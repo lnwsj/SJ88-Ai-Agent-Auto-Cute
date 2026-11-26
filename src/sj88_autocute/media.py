@@ -533,6 +533,53 @@ _XFADE_MAP = {
     "zoom": "zoomin",
 }
 
+COLOR_LOOK_PRESETS: dict[str, dict[str, Any]] = {
+    "standard": {
+        "name": "มาตรฐาน (คมใสธรรมชาติ)",
+        "filters": ["eq=contrast=1.04:saturation=1.08:brightness=0.01", "unsharp=3:3:0.35:3:3:0.0"],
+    },
+    "appetizing_warm": {
+        "name": "อาหารฉ่ำอุ่น (Appetizing Warm)",
+        "filters": [
+            "eq=contrast=1.08:saturation=1.22:brightness=0.02",
+            "colorbalance=rs=0.045:gs=0.01:bs=-0.035",
+            "unsharp=3:3:0.45:3:3:0.0",
+            "vignette=PI/6",
+        ],
+    },
+    "viral_vivid": {
+        "name": "สดเด้งป้ายยา (Viral Vivid)",
+        "filters": [
+            "eq=contrast=1.10:saturation=1.24:brightness=0.01",
+            "unsharp=3:3:0.45:3:3:0.0",
+            "vignette=PI/7",
+        ],
+    },
+    "clean_beauty": {
+        "name": "สกินแคร์คลีนสว่าง (Clean Beauty)",
+        "filters": [
+            "eq=contrast=1.03:saturation=1.06:brightness=0.04:gamma=1.04",
+            "unsharp=3:3:0.25:3:3:0.0",
+        ],
+    },
+    "tech_punch": {
+        "name": "แก็ดเจ็ตคมจัด (Tech Punch)",
+        "filters": [
+            "eq=contrast=1.12:saturation=1.10:brightness=0.0",
+            "colorbalance=rs=-0.025:gs=0.0:bs=0.04",
+            "unsharp=5:5:0.55:3:3:0.0",
+        ],
+    },
+    "film_moody": {
+        "name": "ฟิล์มซีนีม่า (Film Moody)",
+        "filters": [
+            "eq=contrast=1.12:saturation=0.96:brightness=-0.01",
+            "colorbalance=rs=0.03:gs=-0.01:bs=0.04:rh=0.03:bh=-0.03",
+            "vignette=PI/5",
+        ],
+    },
+}
+
 
 def render_cut(
     paths: dict[int, Path],
@@ -543,16 +590,18 @@ def render_cut(
     *,
     fps: int = 30,
     color_grade: bool = True,
+    look: str = "standard",
     fit_mode: str = "smart_crop",
     reframe_cx: float = 0.5,
     reframe_cy: float = 0.5,
     motion: str = "none",
+    punch_zoom: bool = False,
     transition: str = "cut",
     transition_sec: float = 0.22,
     video_tempo: float = 1.0,
     extra_vf: str = "",
 ) -> str:
-    """One-pass FFmpeg cut + smart auto-reframe + optional Ken Burns motion, xfade transitions & pacing retime."""
+    """One-pass FFmpeg cut + smart auto-reframe + Ken Burns/Impact Punch-Zoom, xfade transitions & cinematic looks."""
     segs = plan.get("segments") or []
     if not segs:
         raise ValueError("ไม่มีฉากให้ตัดต่อ")
@@ -563,7 +612,11 @@ def render_cut(
     tr_key = (transition or "cut").strip().lower()
     use_xfade = tr_key in _XFADE_MAP and len(segs) > 1
     td = max(0.12, min(0.45, float(transition_sec))) if use_xfade else 0.0
-    use_kenburns = (motion or "none").strip().lower() == "kenburns"
+    motion_key = (motion or "none").strip().lower()
+    use_kenburns = motion_key in {"kenburns", "dynamic"}
+    use_punch = bool(punch_zoom) or (motion_key == "dynamic")
+    look_key = (look or "standard").strip().lower()
+    look_filters = (COLOR_LOOK_PRESETS.get(look_key) or COLOR_LOOK_PRESETS["standard"])["filters"]
     fit = (fit_mode or "smart_crop").strip().lower()
 
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -622,13 +675,22 @@ def render_cut(
                 f"fps={fps}",
             ])
 
-        if use_kenburns:
-            # Smooth Ken Burns drift (subtle 1.00 -> 1.06 or zoom -> zoom+0.05) toward focal ROI
+        if use_kenburns or use_punch:
+            # Smooth Ken Burns drift + optional snappy 180ms Impact Punch-Zoom settle on cut beats!
             z0 = max(1.0, zoom)
             z1 = min(1.26, z0 + 0.055)
-            z_expr = f"{z0:.3f}+{(z1 - z0):.4f}*min(1,on/{n_frames})"
-            if j % 2 == 1 and z0 > 1.04:
-                z_expr = f"{z1:.3f}-{(z1 - z0):.4f}*min(1,on/{n_frames})"
+            drift_expr = (
+                f"({z1:.3f}-{(z1 - z0):.4f}*min(1,on/{n_frames}))"
+                if (j % 2 == 1 and z0 > 1.04)
+                else f"({z0:.3f}+{(z1 - z0):.4f}*min(1,on/{n_frames}))"
+            )
+            if use_punch and j >= 1:
+                punch_f = max(4, round(fps * 0.20))
+                z_expr = f"min(1.32,{drift_expr}+0.12*pow(max(0,1-on/{punch_f}),2))"
+            elif use_kenburns:
+                z_expr = drift_expr
+            else:
+                z_expr = f"{z0:.3f}"
             x_expr = f"max(0,min(iw-iw/zoom,iw*{seg_cx:.3f}-(iw/zoom)/2))"
             y_expr = f"max(0,min(ih-ih/zoom,ih*{seg_cy:.3f}-(ih/zoom)/2))"
             chain.append(f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':d=1:s={width}x{height}:fps={fps}")
@@ -643,8 +705,7 @@ def render_cut(
         if extra_vf.strip():
             chain.append(extra_vf.strip())
         elif color_grade:
-            chain.append("eq=contrast=1.04:saturation=1.08:brightness=0.01")
-            chain.append("unsharp=3:3:0.35:3:3:0.0")
+            chain.extend(look_filters)
         chain.extend(["setsar=1", "format=yuv420p", "setpts=PTS-STARTPTS"])
         if use_xfade:
             chain.append("settb=AVTB")

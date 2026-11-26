@@ -58,7 +58,66 @@ SUBTITLE_STYLES: dict[str, dict[str, Any]] = {
     "comic_burst": {"name": "การ์ตูน", "text": "#FFFFFF", "outline": "#FF3D00", "back": "#000000", "back_a": 0, "ol": 6, "sh": 2, "bold": 1, "size": 6},
     "white_shadow": {"name": "ขาวเงา", "text": "#FFFFFF", "outline": "#1F2937", "back": "#000000", "back_a": 0, "ol": 2, "sh": 4, "bold": 1},
     "karaoke": {"name": "คาราโอเกะ", "text": "#FFE84D", "second": "#FFFFFF", "outline": "#111111", "back": "#000000", "back_a": 12, "ol": 5, "sh": 2, "bold": 1, "size": 3, "kf": 1},
+    "hormozi_pill": {"name": "ฮอร์โมซี · กล่องเด้งตามคำ", "text": "#FFFFFF", "second": "#FFFFFF", "outline": "#0B0B0B", "back": "#000000", "back_a": 0, "ol": 7, "sh": 4, "bold": 1, "size": 4, "active_pill": 1},
+    "word_bounce": {"name": "เด้งตามคำ (CapCut Pop)", "text": "#FFFFFF", "second": "#FFFFFF", "outline": "#0B0B0B", "back": "#000000", "back_a": 0, "ol": 7, "sh": 4, "bold": 1, "size": 4, "word_bounce": 1},
 }
+
+# Crisp ASS vector icons (immune to missing emoji fonts!) triggered by Thai commercial keywords
+_ICON_RULES: tuple[tuple[str, re.Pattern[str], str, str], ...] = (
+    ("flame", re.compile(r"(?:เผ็ด|แซ่บ|จี๊ด|ร้อน|ซ่า)"), "#FF3B30", "#FFD60A"),
+    ("spark", re.compile(r"(?:อร่อย|ฟิน|ฉ่ำ|ต้องลอง|เด็ด|คุ้ม|ห้ามพลาด)"), "#FFD60A", "#FFFFFF"),
+    ("bolt", re.compile(r"(?:ทำง่าย|แค่คลุก|เร็ว|ง่าย|ทันที|จบ)"), "#FFE84D", "#FF9F0A"),
+)
+
+
+def _detect_cue_icon(text: str) -> tuple[str, str, str] | None:
+    for kind, pat, c1, c2 in _ICON_RULES:
+        if pat.search(text or ""):
+            return (kind, c1, c2)
+    return None
+
+
+def _rounded_rect_ass_path(w: int, h: int, r: int) -> str:
+    r = max(4, min(r, w // 2, h // 2))
+    c = round(r * 0.55)
+    return (
+        f"m {r} 0 l {w - r} 0 "
+        f"b {w - r + c} 0 {w} {r - c} {w} {r} "
+        f"l {w} {h - r} "
+        f"b {w} {h - r + c} {w - r + c} {h} {w - r} {h} "
+        f"l {r} {h} "
+        f"b {r - c} {h} 0 {h - r + c} 0 {h - r} "
+        f"l 0 {r} "
+        f"b 0 {r - c} {r - c} 0 {r} 0"
+    )
+
+
+def _vector_icon_rows(kind: str, c1: str, c2: str, x: int, y: int, start: float, end: float, scale: float = 1.0) -> list[str]:
+    t0, t1 = _ass_time(start), _ass_time(end)
+    sc = max(0.7, min(1.8, float(scale)))
+    pop = r"\fscx50\fscy50\t(0,110,\fscx118\fscy118)\t(110,190,\fscx100\fscy100)\fad(50,80)"
+
+    def scaled(pts: list[tuple[int, int]]) -> str:
+        coords = [f"{round(px * sc)} {round(py * sc)}" for px, py in pts]
+        return f"m {coords[0]} l {' '.join(coords[1:])}"
+
+    if kind == "flame":
+        outer = [(24, 0), (35, 14), (42, 26), (40, 40), (31, 49), (17, 49), (8, 40), (6, 26), (14, 15)]
+        inner = [(24, 16), (31, 27), (30, 39), (24, 45), (18, 39), (17, 27)]
+        return [
+            f"Dialogue: 2,{t0},{t1},Default,,0,0,0,,{{\\an5\\pos({x},{y})\\bord3\\shad1\\1c{_ass_color(c1)}\\3c&H111111&{pop}\\p1}}{scaled(outer)}",
+            f"Dialogue: 3,{t0},{t1},Default,,0,0,0,,{{\\an5\\pos({x},{y + round(6 * sc)})\\bord0\\shad0\\1c{_ass_color(c2)}{pop}\\p1}}{scaled(inner)}",
+        ]
+    if kind == "bolt":
+        bolt = [(28, 0), (8, 28), (22, 28), (16, 52), (40, 21), (26, 21)]
+        return [
+            f"Dialogue: 2,{t0},{t1},Default,,0,0,0,,{{\\an5\\pos({x},{y})\\bord3\\shad1\\1c{_ass_color(c1)}\\3c&H111111&{pop}\\p1}}{scaled(bolt)}",
+        ]
+    # 4-point sparkle star
+    star = [(24, 0), (30, 18), (48, 24), (30, 30), (24, 48), (18, 30), (0, 24), (18, 18)]
+    return [
+        f"Dialogue: 2,{t0},{t1},Default,,0,0,0,,{{\\an5\\pos({x},{y})\\bord3\\shad1\\1c{_ass_color(c1)}\\3c&H111111&{pop}\\p1}}{scaled(star)}",
+    ]
 
 _TOKENIZER = None
 _WHISPER_CACHE: dict[tuple[str, str, str], Any] = {}
@@ -500,7 +559,7 @@ def _is_highlight_word(word: str, extra_keywords: set[str]) -> bool:
     if not clean or len(clean) < 2:
         return False
     low = clean.lower()
-    if low in extra_keywords or clean in _POWER_KEYWORDS:
+    if low in extra_keywords or clean in _POWER_KEYWORDS or any(kw in clean for kw in _POWER_KEYWORDS if len(kw) >= 3):
         return True
     if re.search(r"(?:[x×]\s*\d+|\d+\s*%|\d+\s*(?:ml|g|kg|บาท)|[A-Z]{2,})", clean):
         return True
@@ -523,6 +582,7 @@ def write_ass(
     text_anim: str = "slide_alt",
     anim_speed: str = "normal",
     highlight_keywords: str | list[str] | None = "auto",
+    reaction_icons: bool = False,
 ) -> dict[str, Any]:
     from .platform_safe import get_platform_profile
     from .text_anim import build_animated_dialogues, normalize_text_anim
@@ -594,71 +654,157 @@ def write_ass(
     ) if has_bilingual else None
     primary_y = (y - round(sec_size * 0.56)) if has_bilingual else y
     highlighted_words_count = 0
+    is_active_pill = bool(st.get("active_pill"))
+    is_word_bounce = bool(st.get("word_bounce"))
+    icons_drawn = 0
 
     for cue_idx, cue in enumerate(cues):
         words_list = cue.get("words") or []
-        static_pieces: list[str] = []
-        if hl_enabled and words_list:
-            for i, w in enumerate(words_list):
-                if i and w.get("phrase"):
-                    static_pieces.append(" ")
-                esc = _ass_escape(w["text"])
-                if _is_highlight_word(w["text"], extra_kw):
-                    static_pieces.append(rf"{{\1c{hl_ass}}}{esc}{{\1c{base_ass}}}")
-                else:
-                    static_pieces.append(esc)
-            exit_text = "".join(static_pieces)
-        else:
-            exit_text = _ass_escape(cue["text"])
+        line_x, line_y, fit_tags = fitter.fit(cue["text"], primary_y)
+        fitted_fs_m = re.search(r"\\fs(\d+)", fit_tags)
+        fitted_fs = int(fitted_fs_m.group(1)) if fitted_fs_m else resolved_size
+        cue_start = float(cue["start"])
+        cue_end = float(cue["end"])
 
-        if st.get("kf") and words_list:
-            pieces: list[str] = []
-            for i, w in enumerate(words_list):
-                cs = max(1, int(round((w["end"] - w["start"]) * 100)))
-                if i and w.get("phrase"):
-                    pieces.append(" ")
-                esc = _ass_escape(w["text"])
+        # Hormozi Active-Word Pop Pill / CapCut Word-Bounce mode (word-by-word kinetic spotlight!)
+        if (is_active_pill or is_word_bounce) and words_list:
+            tokens_render = [(((" " if (i and w.get("phrase")) else "") + w["text"]), w) for i, w in enumerate(words_list)]
+            full_str = "".join(t for t, _ in tokens_render)
+            total_w = max(1.0, fitter._measure(full_str, fitted_fs))
+            left_edge = line_x - total_w / 2.0
+            prefix_acc = ""
+            # Count highlighted keywords once per cue
+            for _, w in tokens_render:
                 if hl_enabled and _is_highlight_word(w["text"], extra_kw):
                     highlighted_words_count += 1
-                    pieces.append(rf"{{\kf{cs}\1c{hl_ass}}}{esc}{{\1c{base_ass}}}")
-                else:
-                    pieces.append(rf"{{\kf{cs}}}{esc}")
-            enter_text = "".join(pieces)
-        elif hl_enabled and words_list:
-            for w in words_list:
-                if _is_highlight_word(w["text"], extra_kw):
-                    highlighted_words_count += 1
-            enter_text = exit_text
-        else:
-            enter_text = exit_text
 
-        line_x, line_y, fit_tags = fitter.fit(cue["text"], primary_y)
-        rows.extend(build_animated_dialogues(
-            layer=0,
-            start=float(cue["start"]),
-            end=float(cue["end"]),
-            x=line_x,
-            y=line_y,
-            align=5,
-            width=width,
-            height=height,
-            base_tags=fit_tags,
-            enter_text=enter_text,
-            exit_text=exit_text,
-            preset=eff_anim,
-            role="subtitle",
-            item_index=cue_idx,
-            speed=anim_speed,
-            is_shape=False,
-        ))
+            for wi, (tok_str, w) in enumerate(tokens_render):
+                w_start = cue_start if wi == 0 else max(cue_start, float(w["start"]))
+                w_end = cue_end if wi == len(tokens_render) - 1 else min(cue_end, max(w_start + 0.04, float(words_list[wi + 1]["start"])))
+                t0_w, t1_w = _ass_time(w_start), _ass_time(w_end)
+
+                is_kw = hl_enabled and _is_highlight_word(w["text"], extra_kw)
+                # Measure width with slight calibration to match libass Bai Jamjuree rendering tightly
+                cal = 0.88
+                lead_space = " " if tok_str.startswith(" ") else ""
+                pre_w = (fitter._measure(prefix_acc + lead_space, fitted_fs) * cal) if (prefix_acc or lead_space) else 0.0
+                word_w = max(24.0, (fitter._measure(prefix_acc + tok_str, fitted_fs) * cal) - pre_w)
+                eff_left = line_x - (total_w * cal) / 2.0
+                prefix_acc += tok_str
+
+                if is_active_pill:
+                    pad_x = max(12, round(fitted_fs * 0.14))
+                    pad_y = max(6, round(fitted_fs * 0.09))
+                    pill_w = max(44, int(round(word_w + 2 * pad_x)))
+                    pill_h = max(38, int(round(fitted_fs * 1.04 + 2 * pad_y)))
+                    px = int(round(eff_left + pre_w - pad_x))
+                    py = int(round(line_y - pill_h / 2.0))
+                    pill_color = "#E11D48" if is_kw else "#FF5E1A"
+                    pill_path = _rounded_rect_ass_path(pill_w, pill_h, min(26, pill_h // 3))
+                    rows.append(
+                        f"Dialogue: 0,{t0_w},{t1_w},Default,,0,0,0,,"
+                        rf"{{\an7\pos({px},{py})\bord3\shad2\1c{_ass_color(pill_color)}\3c&H111111&"
+                        rf"\fscx92\fscy92\t(0,80,\fscx100\fscy100)\p1}}{pill_path}"
+                    )
+
+                # Build full line with ONLY active word popping to 116% scale & accent color!
+                pieces_w: list[str] = []
+                for j, (t_j, w_j) in enumerate(tokens_render):
+                    esc_j = _ass_escape(t_j)
+                    if j == wi:
+                        act_col = _ass_color("#FFE84D") if (is_active_pill and not is_kw) else (
+                            _ass_color("#FFFFFF") if is_active_pill else (_ass_color("#FF4D4D") if is_kw else _ass_color("#FFE84D"))
+                        )
+                        pieces_w.append(
+                            rf"{{\1c{act_col}\fscx116\fscy116\t(0,95,\fscx100\fscy100)}}{esc_j}{{\1c{base_ass}\fscx100\fscy100}}"
+                        )
+                    else:
+                        if hl_enabled and _is_highlight_word(w_j["text"], extra_kw):
+                            pieces_w.append(rf"{{\1c{_ass_color('#FFE84D')}}}{esc_j}{{\1c{base_ass}}}")
+                        else:
+                            pieces_w.append(esc_j)
+
+                # Clean anchored phrase with subtle pop on cue entry so eyes stay locked comfortably
+                cue_pop = r"\fscy92\t(0,75,\fscy100)" if (animate and wi == 0) else ""
+                rows.append(
+                    f"Dialogue: 1,{t0_w},{t1_w},Default,,0,0,0,,"
+                    rf"{{\an5\pos({line_x},{line_y}){fit_tags}{cue_pop}}}{''.join(pieces_w)}"
+                )
+        else:
+            static_pieces: list[str] = []
+            if hl_enabled and words_list:
+                for i, w in enumerate(words_list):
+                    if i and w.get("phrase"):
+                        static_pieces.append(" ")
+                    esc = _ass_escape(w["text"])
+                    if _is_highlight_word(w["text"], extra_kw):
+                        static_pieces.append(rf"{{\1c{hl_ass}}}{esc}{{\1c{base_ass}}}")
+                    else:
+                        static_pieces.append(esc)
+                exit_text = "".join(static_pieces)
+            else:
+                exit_text = _ass_escape(cue["text"])
+
+            if st.get("kf") and words_list:
+                pieces: list[str] = []
+                for i, w in enumerate(words_list):
+                    cs = max(1, int(round((w["end"] - w["start"]) * 100)))
+                    if i and w.get("phrase"):
+                        pieces.append(" ")
+                    esc = _ass_escape(w["text"])
+                    if hl_enabled and _is_highlight_word(w["text"], extra_kw):
+                        highlighted_words_count += 1
+                        pieces.append(rf"{{\kf{cs}\1c{hl_ass}}}{esc}{{\1c{base_ass}}}")
+                    else:
+                        pieces.append(rf"{{\kf{cs}}}{esc}")
+                enter_text = "".join(pieces)
+            elif hl_enabled and words_list:
+                for w in words_list:
+                    if _is_highlight_word(w["text"], extra_kw):
+                        highlighted_words_count += 1
+                enter_text = exit_text
+            else:
+                enter_text = exit_text
+
+            rows.extend(build_animated_dialogues(
+                layer=0,
+                start=cue_start,
+                end=cue_end,
+                x=line_x,
+                y=line_y,
+                align=5,
+                width=width,
+                height=height,
+                base_tags=fit_tags,
+                enter_text=enter_text,
+                exit_text=exit_text,
+                preset=eff_anim,
+                role="subtitle",
+                item_index=cue_idx,
+                speed=anim_speed,
+                is_shape=False,
+            ))
+
+        # Optional vector reaction badge floating cleanly beside keyword cues
+        if reaction_icons or is_active_pill or is_word_bounce:
+            icon_hit = _detect_cue_icon(cue["text"])
+            if icon_hit is not None:
+                i_kind, ic1, ic2 = icon_hit
+                line_w = fitter._measure(cue["text"], fitted_fs)
+                ix = min(width - 96, int(round(line_x + line_w / 2.0 + 36)))
+                iy = max(120, line_y - round(fitted_fs * 0.52))
+                rows.extend(_vector_icon_rows(i_kind, ic1, ic2, ix, iy, cue_start, cue_end, scale=fitted_fs / 85.0))
+                icons_drawn += 1
+
         sec_text = str(cue.get("secondary_text") or "").strip()
         if sec_text and sec_fitter is not None:
             sx, sy, s_fit = sec_fitter.fit(sec_text, line_y + round(resolved_size * 0.80))
             sec_esc = _ass_escape(sec_text)
+            sec_anim = "slide_up" if (is_active_pill or is_word_bounce) else eff_anim
             rows.extend(build_animated_dialogues(
-                layer=0,
-                start=float(cue["start"]),
-                end=float(cue["end"]),
+                layer=1,
+                start=cue_start,
+                end=cue_end,
                 x=sx,
                 y=sy,
                 align=5,
@@ -667,7 +813,7 @@ def write_ass(
                 base_tags=rf"{s_fit}\b1\bord3.2\shad1\1c&HFFFFFF&\3c&H101010&",
                 enter_text=sec_esc,
                 exit_text=sec_esc,
-                preset=eff_anim,
+                preset=sec_anim,
                 role="subtitle",
                 item_index=cue_idx,
                 speed=anim_speed,
@@ -684,6 +830,7 @@ def write_ass(
         "position_percent": position_percent,
         "bilingual": has_bilingual,
         "highlighted_keywords": highlighted_words_count,
+        "reaction_icons": icons_drawn,
         "text_anim": eff_anim,
         "anim_speed": anim_speed,
         "cues": len(cues),

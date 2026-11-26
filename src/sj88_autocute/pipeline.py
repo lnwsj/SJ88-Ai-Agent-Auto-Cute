@@ -28,7 +28,9 @@ from .batch_report import discover_batch_jobs, export_deliverable_zip, generate_
 from .compliance import audit_compliance, auto_rewrite_compliant
 from .config import ApiKeyRing, VIDEO_SUFFIXES, detect_thai_font
 from .cover import (
+    append_basket_cta_ass,
     append_opening_cover_ass,
+    append_progress_bar_ass,
     append_visual_callouts_ass,
     append_watermark_ass,
     choose_adaptive_cover_layout,
@@ -97,8 +99,9 @@ PRESET_FIELDS = (
     "cover_style", "cover_position", "cover_duration", "cover_duration_mode", "cover_custom",
     "cover_source", "callout_bg", "callout_count", "animate_overlays", "text_anim", "sub_anim", "anim_speed",
     "sub_style", "sub_position", "font_size", "wordsub", "font_name", "highlight_keywords",
-    "cut_mode", "color_grade", "motion", "transition", "transition_sec",
+    "cut_mode", "color_grade", "look", "motion", "punch_zoom", "transition", "transition_sec",
     "auto_trim_junk", "hook_best_shot", "auto_rescue",
+    "hook_framework", "loop_ending", "progress_bar", "basket_cta", "reaction_icons",
     "platform", "aspect", "fit_mode", "fit_pace", "watermark",
     "compliance", "auto_safe_rewrite",
     "logo_path", "logo_pos", "logo_scale", "end_card", "end_card_sub", "end_card_sec",
@@ -147,13 +150,20 @@ class AutoCuteConfig:
     bilingual_sub: str = ""
     sku: str = ""
 
-    # v5 Vocal Mastering, Keyword Highlight, Compliance, Export Matrix & Timeline
+    # v5 + v6 Viral Edition (Vocal Mastering, Compliance, Export Matrix, Timeline, Hook/Look/CTA)
     audio_master: str = "tiktok_punch"  # tiktok_punch | broadcast | podcast_warm | asmr_soft
     highlight_keywords: str = "auto"    # auto | off | "kw1,kw2"
     compliance: str = "none"            # none | tiktok_shop | shopee | fda_th | all
     auto_safe_rewrite: bool = False
     export_matrix: list[dict[str, str]] = field(default_factory=list)
     from_timeline: Path | None = None
+    hook_framework: str = "auto"        # auto | pain_to_payoff | curiosity_gap | challenge | secret_hack | pov_story
+    loop_ending: bool = False
+    look: str = "standard"              # standard | appetizing_warm | viral_vivid | clean_beauty | tech_punch | film_moody
+    punch_zoom: bool = False
+    progress_bar: bool = False
+    basket_cta: str = ""
+    reaction_icons: bool = False
 
     # A/B-Roll & Green Screen
     b_roll_path: Path | None = None
@@ -414,6 +424,9 @@ def _render_overlays_and_burn(
     text_anim: str = "slide_alt",
     sub_anim: str = "",
     anim_speed: str = "normal",
+    progress_bar: bool = False,
+    basket_cta: str = "",
+    reaction_icons: bool = False,
     font_family: str,
     fonts_dir: Path,
     font_ttf: Path | None,
@@ -444,6 +457,7 @@ def _render_overlays_and_burn(
         text_anim=(sub_anim or text_anim),
         anim_speed=anim_speed,
         highlight_keywords=highlight_keywords,
+        reaction_icons=reaction_icons,
     )
 
     placement_info = choose_adaptive_cover_layout(
@@ -513,6 +527,19 @@ def _render_overlays_and_burn(
             text=watermark, font=font_family, platform=platform,
         )
 
+    progress_meta: dict[str, Any] = {"applied": False}
+    if progress_bar:
+        progress_meta = append_progress_bar_ass(
+            ass_path, width=width, height=height, duration=final_duration,
+        )
+
+    basket_meta: dict[str, Any] = {"applied": False}
+    if basket_cta and basket_cta.strip():
+        basket_meta = append_basket_cta_ass(
+            ass_path, width=width, height=height, duration=final_duration,
+            text=basket_cta, font=font_family, platform=platform,
+        )
+
     thumb_out: str | None = None
     if thumbnail_path and opening_frames:
         frame_pick = opening_frames[min(1, len(opening_frames) - 1)]
@@ -539,8 +566,13 @@ def _render_overlays_and_burn(
 
     burn_encoder = burn_ass_to_mp4(muxed_mp4, ass_path, final_mp4, fonts_dir=fonts_dir)
 
-    # Optional v4 Brand PNG Logo & CTA End-Card post-passes
-    branding_meta: dict[str, Any] = {"logo_applied": False, "end_card": {"applied": False}}
+    # Optional v4/v6 Brand PNG Logo, Progress Bar, Floating Basket CTA & End-Card metadata
+    branding_meta: dict[str, Any] = {
+        "logo_applied": False,
+        "progress_bar": progress_meta,
+        "basket_cta": basket_meta,
+        "end_card": {"applied": False},
+    }
     if logo_path and Path(logo_path).is_file():
         overlay_brand_logo(
             final_mp4, Path(logo_path), final_mp4,
@@ -790,6 +822,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             end_card=cfg.end_card, end_card_sub=cfg.end_card_sub, end_card_sec=cfg.end_card_sec,
             platform=cfg.platform, animate_overlays=cfg.animate_overlays,
             text_anim=cfg.text_anim, sub_anim=cfg.sub_anim, anim_speed=cfg.anim_speed,
+            progress_bar=cfg.progress_bar, basket_cta=cfg.basket_cta, reaction_icons=cfg.reaction_icons,
             font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf, thumbnail_path=thumb_path,
         )
         qa_rep = run_qa_audit(
@@ -1151,7 +1184,8 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
                     vision_data = analyze_frames_and_write_script(
                         frames, analysis_info["duration"], tone=cfg.tone, note=cfg.note, length_scale=cfg.length_scale,
                         cover_line_count=3, callout_count=cfg.callout_count if cfg.enable_callouts else 0,
-                        dialogue=cfg.dialogue or bool(cfg.voice_b), key_ring=key_ring,
+                        dialogue=cfg.dialogue or bool(cfg.voice_b),
+                        hook_framework=cfg.hook_framework, loop_ending=cfg.loop_ending, key_ring=key_ring,
                     )
 
             if timeline_data:
@@ -1283,6 +1317,8 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
                         dsp_meta["duration_seconds"] * video_tempo,
                         scaled_anchors,
                         product_boxes=product_boxes,
+                        min_shot=(1.8 if (cfg.motion == "dynamic" or cfg.punch_zoom) else 2.3),
+                        max_shot=(3.0 if (cfg.motion == "dynamic" or cfg.punch_zoom) else 4.2),
                         usable_start=shot_quality.get("usable_start", 0.0) if cfg.auto_trim_junk else 0.0,
                         usable_end=shot_quality.get("usable_end") if cfg.auto_trim_junk else None,
                         best_hook_window=shot_quality.get("best_hook") if cfg.hook_best_shot else None,
@@ -1290,8 +1326,8 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
                 cut_mp4 = cache_dir / "cut_base.mp4"
                 cut_encoder = render_cut(
                     paths_by_idx, plan, cut_mp4, width, height, fps=30, color_grade=cfg.color_grade,
-                    fit_mode=cfg.fit_mode, reframe_cx=rcx, reframe_cy=rcy,
-                    motion=cfg.motion, transition=cfg.transition, transition_sec=cfg.transition_sec,
+                    look=cfg.look, fit_mode=cfg.fit_mode, reframe_cx=rcx, reframe_cy=rcy,
+                    motion=cfg.motion, punch_zoom=cfg.punch_zoom, transition=cfg.transition, transition_sec=cfg.transition_sec,
                     video_tempo=video_tempo, extra_vf=rescue_vf,
                 )
                 cut_base_saved = cut_mp4
@@ -1304,15 +1340,24 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
                 if timeline_data and timeline_data.get("sfx_track"):
                     sfx_events = [(float(e["time"]), str(e["kind"])) for e in timeline_data["sfx_track"]]
                 else:
+                    eff_cov_d = resolve_cover_duration(dsp_meta["duration_seconds"], cfg.cover_duration_mode, cfg.cover_duration)
                     if cfg.enable_cover and cover_lines:
-                        sfx_events.append((0.08, "pop"))
+                        sfx_events.append((0.04, "impact_sub"))
+                        if cfg.cover_duration_mode != "full" and eff_cov_d >= 1.2:
+                            sfx_events.append((max(0.5, eff_cov_d - 0.44), "whoosh_out"))
                     for seg_i, seg in enumerate(plan.get("segments") or []):
                         if seg_i >= 1:
-                            sfx_events.append((float(seg["start"]) / max(0.5, video_tempo), "whoosh"))
+                            t_seg = float(seg["start"]) / max(0.5, video_tempo)
+                            sfx_events.append((t_seg, "impact_sub" if seg_i == 1 else "whoosh"))
                     for c in raw_callouts:
                         st = float(c.get("start", 0))
                         if st >= 2.5:
                             sfx_events.append((st, "pop"))
+                    # Riser + sparkle ding right when the floating yellow basket CTA appears!
+                    if cfg.basket_cta.strip() and dsp_meta["duration_seconds"] >= 4.0:
+                        t_bask = max(1.6, dsp_meta["duration_seconds"] - 3.2)
+                        sfx_events.append((max(0.8, t_bask - 0.46), "riser"))
+                        sfx_events.append((t_bask, "ding_cta"))
                 sfx_events_applied = list(sfx_events)
                 sfx_meta = mix_sfx_into_wav(voice_wav, sfx_events, voice_wav, sfx_volume=cfg.sfx_volume)
 
@@ -1353,6 +1398,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             end_card=eff_end_card, end_card_sub=cfg.end_card_sub, end_card_sec=cfg.end_card_sec,
             platform=cfg.platform, animate_overlays=cfg.animate_overlays,
             text_anim=cfg.text_anim, sub_anim=cfg.sub_anim, anim_speed=cfg.anim_speed,
+            progress_bar=cfg.progress_bar, basket_cta=cfg.basket_cta, reaction_icons=cfg.reaction_icons,
             font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf, thumbnail_path=thumb_path,
         )
         final_info = probe_video(final_mp4)
@@ -1416,6 +1462,10 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             "text_anim": cfg.text_anim,
             "sub_anim": cfg.sub_anim,
             "anim_speed": cfg.anim_speed,
+            "progress_bar": cfg.progress_bar,
+            "basket_cta": cfg.basket_cta,
+            "reaction_icons": cfg.reaction_icons,
+            "look": cfg.look,
             "watermark": cfg.watermark,
             "logo_path": str(cfg.logo_path) if cfg.logo_path else "",
             "logo_pos": cfg.logo_pos,
@@ -1567,6 +1617,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
                     end_card=eff_end_card, end_card_sub=cfg.end_card_sub, end_card_sec=cfg.end_card_sec,
                     platform=tp, animate_overlays=cfg.animate_overlays,
                     text_anim=cfg.text_anim, sub_anim=cfg.sub_anim, anim_speed=cfg.anim_speed,
+                    progress_bar=cfg.progress_bar, basket_cta=cfg.basket_cta, reaction_icons=cfg.reaction_icons,
                     font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf,
                     thumbnail_path=cfg.output_dir / f"{m_stem}_thumbnail.jpg",
                 )
@@ -1670,6 +1721,9 @@ def run_restyle(
     text_anim: str | None = None,
     sub_anim: str | None = None,
     anim_speed: str | None = None,
+    progress_bar: bool | None = None,
+    basket_cta: str | None = None,
+    reaction_icons: bool | None = None,
     watermark: str | None = None,
     logo_path: Path | None = None,
     logo_pos: str | None = None,
@@ -1726,6 +1780,9 @@ def run_restyle(
     eff_text_anim = text_anim if text_anim is not None else str(state.get("text_anim", "slide_alt"))
     eff_sub_anim = sub_anim if sub_anim is not None else str(state.get("sub_anim", ""))
     eff_anim_speed = anim_speed if anim_speed is not None else str(state.get("anim_speed", "normal"))
+    eff_progress_bar = bool(progress_bar if progress_bar is not None else state.get("progress_bar", False))
+    eff_basket_cta = basket_cta if basket_cta is not None else str(state.get("basket_cta", ""))
+    eff_reaction_icons = bool(reaction_icons if reaction_icons is not None else state.get("reaction_icons", False))
     eff_watermark = watermark if watermark is not None else state.get("watermark", "")
     eff_logo = logo_path if logo_path is not None else (Path(state["logo_path"]) if state.get("logo_path") else None)
     eff_logo_pos = logo_pos or state.get("logo_pos", "top_right")
@@ -1751,6 +1808,7 @@ def run_restyle(
         end_card=eff_end_card, end_card_sub=eff_end_sub, end_card_sec=eff_end_sec,
         platform=eff_platform, animate_overlays=eff_animate,
         text_anim=eff_text_anim, sub_anim=eff_sub_anim, anim_speed=eff_anim_speed,
+        progress_bar=eff_progress_bar, basket_cta=eff_basket_cta, reaction_icons=eff_reaction_icons,
         font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf, thumbnail_path=thumb_path,
     )
 
@@ -1823,6 +1881,9 @@ def run_patch(
     text_anim: str | None = None,
     sub_anim: str | None = None,
     anim_speed: str | None = None,
+    progress_bar: bool | None = None,
+    basket_cta: str | None = None,
+    reaction_icons: bool | None = None,
     watermark: str | None = None,
     logo_path: Path | None = None,
     logo_pos: str | None = None,
@@ -1850,7 +1911,8 @@ def run_patch(
             cover_duration_mode=cover_duration_mode, cover_custom=cover_custom, cover_lines=cover_lines,
             callouts=callouts, callout_bg=callout_bg, sub_style=sub_style, sub_position=sub_position,
             bilingual_sub=bilingual_sub, platform=platform,
-            text_anim=text_anim, sub_anim=sub_anim, anim_speed=anim_speed, watermark=watermark,
+            text_anim=text_anim, sub_anim=sub_anim, anim_speed=anim_speed,
+            progress_bar=progress_bar, basket_cta=basket_cta, reaction_icons=reaction_icons, watermark=watermark,
             logo_path=logo_path, logo_pos=logo_pos, end_card=end_card, end_card_sub=end_card_sub,
             output_suffix=output_suffix, run_verify=run_verify, api_keys_raw=api_keys_raw,
         )
@@ -1946,6 +2008,9 @@ def run_patch(
         text_anim=(text_anim if text_anim is not None else str(state.get("text_anim", "slide_alt"))),
         sub_anim=(sub_anim if sub_anim is not None else str(state.get("sub_anim", ""))),
         anim_speed=(anim_speed if anim_speed is not None else str(state.get("anim_speed", "normal"))),
+        progress_bar=bool(progress_bar if progress_bar is not None else state.get("progress_bar", False)),
+        basket_cta=(basket_cta if basket_cta is not None else str(state.get("basket_cta", ""))),
+        reaction_icons=bool(reaction_icons if reaction_icons is not None else state.get("reaction_icons", False)),
         font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf,
         thumbnail_path=output_dir / f"{out_stem}_thumbnail.jpg",
     )

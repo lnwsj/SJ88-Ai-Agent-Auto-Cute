@@ -62,7 +62,14 @@ py -3.11 scripts/autocute.py [command] [flags...]
 | `--platform` | `clean \| tiktok \| reels \| shorts` | `clean` | ปรับโซนปลอดภัยของปก, Callout, ซับ, ลายน้ำ และโลโก้ให้หลบปุ่ม UI แอป |
 | `--aspect` | `source \| 9:16 \| 4:5 \| 1:1 \| 16:9` | `source` | อัตราส่วนภาพปลายทาง (`9:16` = 1080×1920, `4:5` = 1080×1350, `1:1` = 1080×1080, `16:9` = 1920×1080) |
 | `--fit` | `smart_crop \| blur_pad \| center` | `smart_crop` | โหมดจัดเฟรมเมื่อเปลี่ยนสัดส่วน (`smart_crop` ติดตามกรอบสินค้า/ใบหน้า, `blur_pad` ใส่พื้นหลังเบลอ) |
-| `--motion` | `none \| kenburns` | `none` | เพิ่มการขยับกล้องซูมเข้า/ออกนุ่มนวลแบบ Ken Burns |
+| `--motion` | `none \| kenburns \| dynamic` | `none` | การขยับกล้อง (`dynamic` = Ken Burns + Impact Punch-Zoom + จังหวะตัดไว 1.8–3.0 วิ) |
+| `--punch-zoom` | `flag` | `False` | เปิด Impact Punch-Zoom กระแทกจังหวะตอนสลับช็อต |
+| `--look` | `standard \| appetizing_warm \| viral_vivid \| clean_beauty \| tech_punch \| film_moody` | `standard` | เกรดสีภาพตามหมวดสินค้า |
+| `--hook-framework` | `auto \| pain_to_payoff \| curiosity_gap \| challenge \| secret_hack \| pov_story` | `auto` | สูตรเปิดคลิปหยุดนิ้ว 3 วินาทีแรก |
+| `--loop-ending` | `flag` | `False` | เขียนประโยคจบให้เชื่อมวนกลับต้นคลิปแบบ Infinite Loop |
+| `--progress-bar` | `flag` | `False` | แถบ Retention Progress Bar วิ่ง 0→100% ด้านบนจอ |
+| `--basket-cta` | `str` | `""` | ป้ายชี้ตะกร้าเหลืองมุมซ้ายล่างพร้อมลูกศรเด้งช่วง 3 วิท้าย (เช่น `"กดตะกร้าเหลือง!"`) |
+| `--reaction-icons` | `flag` | `False` | เพิ่มไอคอนเวกเตอร์ ASS (ไฟ/ดาว/สายฟ้า) เด้งข้างคำขายบนซับ |
 | `--transition` | `cut \| fade \| whip \| zoom` | `cut` | ทรานซิชันระหว่างช็อต (`xfade`) |
 | `--transition-sec` | `float` | `0.22` | ความยาวทรานซิชันระหว่างช็อต (0.12–0.45 วินาที) |
 | `--fit-pace` | `auto \| off` | `auto` | ปรับสปีดเสียง/เทมโปวิดีโอหรือกระชับสคริปต์อัตโนมัติเพื่อกันคลิปวนลูป |

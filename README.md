@@ -1,16 +1,19 @@
-# 🎬 SJ88 AI Agent Auto Cute (v5 + Kinetic Motion Engine)
+# 🎬 SJ88 AI Agent Auto Cute (v6 Viral Edition + Kinetic Motion)
 
 **เอนจินและสกิลตัดต่อวิดีโอสั้นเชิงพาณิชย์ระดับสตูดิโอ (TikTok / Instagram Reels / YouTube Shorts / 1:1 / 4:5)** สำหรับทั้งผู้ใช้งานทั่วไปและ **AI Agent**
-ต่อยอดจากเวิร์กโฟลว์จริงของ **Voice8 (`voice8.cutdee.com`)** ผสานพลัง **Gemini 3.8 Vision/Script (`gemini-3.8-flash`)**, **Google TTS 3.8 (`gemini-3.8-flash-tts`)**, **Faster-Whisper CUDA**, **FFmpeg NVENC** และ **Native Local MCP Server (JSON-RPC 2.0)** ในตัวเดียว
+ต่อยอดจากเวิร์กโฟลว์จริงของ **Voice8 (`voice8.cutdee.com`)** ผสานพลัง **Gemini 3.8 Vision/Script (`gemini-3.8-flash`)**, **Google TTS 3.8 (`gemini-3.8-flash-tts`)**, **Hormozi Active-Word Pop Pill**, **Viral Hook Frameworks**, **Faster-Whisper CUDA**, **FFmpeg NVENC** และ **Native Local MCP Server (JSON-RPC 2.0)** ในตัวเดียว
 
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](#ความต้องการระบบและการติดตั้ง)
 [![Google TTS 3.8](https://img.shields.io/badge/Google%20TTS-3.8%20(30%20Voices)-4285F4?logo=google&logoColor=white)](.agents/skills/sj88-auto-cute/references/catalog.md)
 [![MCP Server](https://img.shields.io/badge/MCP%20Server-9%20Typed%20Tools-10B981)](docs/MCP_AND_AGENT_GUIDE.md)
-[![Tests](https://img.shields.io/badge/Unit%20Tests-22%2F22%20Passing-22C55E)](#การทดสอบระบบ-unit-tests--qa)
+[![Tests](https://img.shields.io/badge/Unit%20Tests-23%2F23%20Passing-22C55E)](#การทดสอบระบบ-unit-tests--qa)
 
 ---
 
 ## 🖼️ ตัวอย่างผลงานจริง (Visual Showcase)
+
+### 0. v6 Viral Edition ครบชุด (Frame-0 ปกนิ่งแล้ววิ่งออก + ซับกล่องเด้ง Hormozi + ไอคอนไฟ/ดาว + ป้ายชี้ตะกร้าเหลือง + Progress Bar + โทนอาหารฉ่ำ `appetizing_warm`)
+![v6 Viral Edition Showcase Strip](docs/assets/v6_viral_strip.jpg)
 
 ### 1. ตัวหนังสืออนิเมชั่นวิ่งเข้า-ออกเฟรมต่อเฟรม (`--text-anim slide_alt`)
 ปก 3 บรรทัดพร้อมป้ายริบบิ้น/ตั๋ว (บรรทัด 1 ซ้าย → บรรทัด 2 ขวา → บรรทัด 3 ซ้าย ไล่จังหวะ 70ms) + ซับคาราโอเกะ 2 ภาษา วิ่งเข้า-หยุด-วิ่งออกเป๊ะระดับพิกเซล:

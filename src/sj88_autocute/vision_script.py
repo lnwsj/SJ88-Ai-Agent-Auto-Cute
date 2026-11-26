@@ -22,6 +22,33 @@ GEMINI_MODELS_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 # Thai read-aloud speed calibrated for Gemini 3.8 Flash TTS (~13.5-15 chars/sec)
 CHARS_PER_SEC = 14.5
 
+HOOK_FRAMEWORKS: dict[str, dict[str, str]] = {
+    "auto": {
+        "name": "อัตโนมัติ (หยุดนิ้วแบบธรรมชาติ)",
+        "instruction": "เปิดประโยคแรกให้ดึงความสนใจทันทีแบบครีเอเตอร์คุยกับเพื่อน หลีกเลี่ยงการเปิดด้วยชื่อแบรนด์แบบโฆษณาแข็ง ๆ",
+    },
+    "pain_to_payoff": {
+        "name": "จี้ปัญหา → แก้ทันที",
+        "instruction": "เปิด 2 วินาทีแรกด้วยการจี้ปัญหาที่คนดูเจอบ่อย (เช่น เบื่อเมนูเดิม ๆ จืด ๆ / ขี้เกียจปรุงยุ่งยาก) แล้วเฉลยทันทีว่าสินค้านี้แก้จบในขั้นตอนเดียว",
+    },
+    "curiosity_gap": {
+        "name": "ชวนสงสัย (Curiosity Gap)",
+        "instruction": "เปิดด้วยคำถามหรือความลับชวนสงสัยที่ทำให้คนดูต้องหยุดดูต่อเพื่อรอคำตอบ (เช่น ทำไมจานนี้ถึงฉ่ำเหมือนร้านดังได้ในไม่กี่วิ?) แล้วค่อยเฉลยชื่อสินค้า",
+    },
+    "challenge": {
+        "name": "ท้าทายสายตัวจริง",
+        "instruction": "เปิดด้วยการท้าทายกลุ่มเป้าหมายตรง ๆ แบบสนุกเร้าใจ (เช่น สายแซ่บกล้าลองไหม?! / ใครชอบรสจัดห้ามพลาด!) แล้วชูจุดพีคของสินค้าทันที",
+    },
+    "secret_hack": {
+        "name": "สูตรลับ / แฮ็กชีวิตง่าย",
+        "instruction": "เปิดแบบแชร์สูตรลับหรือทริคเด็ดที่ทำตามได้ง่ายมาก (เช่น สูตรลับเมนูเด็ดแบบไม่ต้องปรุงเพิ่ม แค่มีซองนี้ติดครัว!) แล้วโชว์ผลลัพธ์น่าใช้",
+    },
+    "pov_story": {
+        "name": "เล่าเรื่อง POV ใกล้ตัว",
+        "instruction": "เปิดด้วยสถานการณ์ POV ใกล้ตัวที่คนดูอินตามได้ทันที (เช่น เมื่ออยากกินของอร่อยตอนดึกแต่ไม่อยากรอนาน...) แล้วพาเข้าสู่ตัวสินค้าอย่างเนียน",
+    },
+}
+
 _SAFETY_CATEGORIES = (
     "HARM_CATEGORY_HARASSMENT",
     "HARM_CATEGORY_HATE_SPEECH",
@@ -274,6 +301,8 @@ def analyze_frames_and_write_script(
     callout_count: int = 3,
     variants: int = 1,
     dialogue: bool = False,
+    hook_framework: str = "auto",
+    loop_ending: bool = False,
     model: str | None = None,
     key_ring: ApiKeyRing | None = None,
 ) -> dict[str, Any]:
@@ -293,6 +322,14 @@ def analyze_frames_and_write_script(
     n_variants = max(1, min(3, int(variants)))
 
     extra_lines: list[str] = []
+    fw_key = (hook_framework or "auto").strip().lower()
+    fw_spec = HOOK_FRAMEWORKS.get(fw_key, HOOK_FRAMEWORKS["auto"])
+    extra_lines.append(f"- สูตรเปิดคลิป (Hook Framework = {fw_key}): {fw_spec['instruction']}")
+    if loop_ending:
+        extra_lines.append(
+            "- โหมด Infinite Loop Ending: เขียนประโยคสุดท้ายให้เชื่อมต่อลื่นไหลกลับไปที่ประโยคแรกของบทพูดได้พอดี "
+            "เมื่อคลิปวนเล่นซ้ำ (เช่น จบด้วย '...และนี่แหละคือเหตุผลว่า' เพื่อให้ต่อเข้าประโยคเปิดอย่างเนียน)"
+        )
     if note.strip():
         extra_lines.append(f"- ข้อมูลเพิ่มเติมจากผู้ใช้: {note.strip()}")
     if dialogue:

@@ -25,6 +25,7 @@ from sj88_autocute.compliance import COMPLIANCE_PROFILES, audit_compliance, auto
 from sj88_autocute.cover import list_cover_styles  # noqa: E402
 from sj88_autocute.google_tts_38 import VIP_VOICES, VOICE_TONE_PROFILES  # noqa: E402
 from sj88_autocute.highlights import run_clip_highlights  # noqa: E402
+from sj88_autocute.media import COLOR_LOOK_PRESETS  # noqa: E402
 from sj88_autocute.pipeline import (  # noqa: E402
     AutoCuteConfig,
     apply_preset_file,
@@ -38,6 +39,7 @@ from sj88_autocute.subtitles import SUBTITLE_STYLES  # noqa: E402
 from sj88_autocute.text_anim import TEXT_ANIM_PRESETS  # noqa: E402
 from sj88_autocute.timeline import parse_export_matrix  # noqa: E402
 from sj88_autocute.translator import LANGUAGE_PROFILES  # noqa: E402
+from sj88_autocute.vision_script import HOOK_FRAMEWORKS  # noqa: E402
 from sj88_autocute.voice_lab import BGM_MOODS, run_voice_audition  # noqa: E402
 
 SERVER_INFO = {"name": "sj88-auto-cute-mcp", "version": "5.0.0"}
@@ -128,6 +130,15 @@ TOOLS: list[dict[str, Any]] = [
                 "text_anim": {"type": "string", "enum": sorted(TEXT_ANIM_PRESETS.keys()), "default": "slide_alt"},
                 "sub_anim": {"type": "string", "default": ""},
                 "anim_speed": {"type": "string", "enum": ["fast", "normal", "smooth"], "default": "normal"},
+                "sub_style": {"type": "string", "enum": sorted(SUBTITLE_STYLES.keys()), "default": "karaoke"},
+                "hook_framework": {"type": "string", "enum": sorted(HOOK_FRAMEWORKS.keys()), "default": "auto"},
+                "loop_ending": {"type": "boolean", "default": False},
+                "look": {"type": "string", "enum": sorted(COLOR_LOOK_PRESETS.keys()), "default": "standard"},
+                "motion": {"type": "string", "enum": ["none", "kenburns", "dynamic"], "default": "none"},
+                "punch_zoom": {"type": "boolean", "default": False},
+                "progress_bar": {"type": "boolean", "default": False},
+                "basket_cta": {"type": "string", "default": ""},
+                "reaction_icons": {"type": "boolean", "default": False},
                 "compliance": {"type": "string", "default": "none"},
                 "auto_safe_rewrite": {"type": "boolean", "default": False},
                 "end_card": {"type": "string", "default": ""},
@@ -211,6 +222,8 @@ def _dispatch_tool(name: str, args: dict[str, Any]) -> Any:
             "cover_styles_count": len(list_cover_styles()),
             "subtitle_styles": {k: v["name"] for k, v in SUBTITLE_STYLES.items()},
             "text_animations": {k: v["name"] for k, v in TEXT_ANIM_PRESETS.items()},
+            "hook_frameworks": {k: v["name"] for k, v in HOOK_FRAMEWORKS.items()},
+            "color_looks": {k: v["name"] for k, v in COLOR_LOOK_PRESETS.items()},
             "audio_master_presets": {k: v["name"] for k, v in AUDIO_MASTER_PRESETS.items()},
             "bgm_moods": {k: v["name"] for k, v in BGM_MOODS.items()},
             "platforms": {k: v["name"] for k, v in PLATFORM_PROFILES.items()},
@@ -269,6 +282,15 @@ def _dispatch_tool(name: str, args: dict[str, Any]) -> Any:
             text_anim=str(args.get("text_anim") or "slide_alt"),
             sub_anim=str(args.get("sub_anim") or ""),
             anim_speed=str(args.get("anim_speed") or "normal"),
+            sub_style=str(args.get("sub_style") or "karaoke"),
+            hook_framework=str(args.get("hook_framework") or "auto"),
+            loop_ending=bool(args.get("loop_ending", False)),
+            look=str(args.get("look") or "standard"),
+            motion=str(args.get("motion") or "none"),
+            punch_zoom=bool(args.get("punch_zoom", False)),
+            progress_bar=bool(args.get("progress_bar", False)),
+            basket_cta=str(args.get("basket_cta") or ""),
+            reaction_icons=bool(args.get("reaction_icons", False)),
             compliance=str(args.get("compliance") or "none"),
             auto_safe_rewrite=bool(args.get("auto_safe_rewrite", False)),
             end_card=str(args.get("end_card") or ""),

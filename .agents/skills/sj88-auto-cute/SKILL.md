@@ -62,20 +62,29 @@ py -3.11 scripts/autocute.py doctor --ping-api
 py -3.11 scripts/autocute.py compliance --compliance tiktok_shop --auto-safe-rewrite --text "ครีมนี้ขาวถาวรใน 3 วัน หายขาด 100% แอดไลน์สั่งเลย"
 ```
 
-### 2. Full v5 Commercial Render + Kinetic Text Enter/Exit + Multi-Platform Export Matrix (0 Extra TTS!)
+### 2. Full v6 Viral Edition Render (Challenge Hook + Hormozi Pill + Vector Icons + Basket CTA + Progress Bar + Dynamic Punch-Zoom + Appetizing Warm Look!)
 ```powershell
 py -3.11 scripts/autocute.py render --input input --output output `
   --preset presets/spicy_review.json --platform tiktok `
-  --text-anim slide_alt --anim-speed normal `
-  --audio-master tiktok_punch --bgm-mood cooking --sfx `
-  --compliance tiktok_shop --auto-safe-rewrite `
-  --highlight-keywords auto --bilingual-sub en `
-  --export-matrix tiktok,reels,shorts,clean:1:1 `
+  --hook-framework challenge --sub-style hormozi_pill --reaction-icons `
+  --progress-bar --basket-cta "กดตะกร้าเหลือง!" `
+  --motion dynamic --punch-zoom --look appetizing_warm --transition whip `
+  --text-anim slide_alt --audio-master tiktok_punch --bgm-mood cooking --sfx `
+  --compliance tiktok_shop --auto-safe-rewrite --bilingual-sub en `
+  --export-matrix tiktok,reels,clean:1:1 `
   --end-card "กดตะกร้าเลย!" --end-card-sub "ส่งไว ของแท้" `
   --watermark "@SJ88Review" --zip
 ```
 
+**v6 Viral Retention Controls**:
+- `--hook-framework auto|pain_to_payoff|curiosity_gap|challenge|secret_hack|pov_story` + `--loop-ending`
+- `--sub-style hormozi_pill|word_bounce` (106px active-word pop pill + 116% bounce) + `--reaction-icons` (flame/star/bolt vector badges)
+- `--progress-bar` (smooth 0→100% top retention bar) + `--basket-cta "กดตะกร้าเหลือง!"` (lower-left bouncing arrow CTA pointer)
+- `--look standard|appetizing_warm|viral_vivid|clean_beauty|tech_punch|film_moody` + `--motion dynamic --punch-zoom`
+- Rich 6-kind motion-synced SFX (`impact_sub`, `whoosh_out` on cover exit, `whoosh`, `pop`, `riser`, `ding_cta`, plus optional `assets/sfx/<kind>.wav` drop-in!)
+
 **Kinetic Text Animation Presets (`--text-anim` & optional `--sub-anim`, `--anim-speed fast|normal|smooth`)**:
+- Opening Cover starts **100% solid at Frame 0 (`0.00s`)** for instant feed thumbnails, then **stagger-flies smoothly OUT**!
 - `slide_alt` *(default)*: alternating Left/Right staggered fly-in & fly-out (cover ribbons + text locked pixel-for-pixel!)
 - `slide_lr` / `slide_rl`: fly in Left→Right or Right→Left
 - `whip_pan`: high-speed whip-in/out with kinetic `\fax` shear motion feel

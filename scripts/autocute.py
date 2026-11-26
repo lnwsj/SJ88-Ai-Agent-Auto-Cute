@@ -27,6 +27,7 @@ from sj88_autocute.compliance import COMPLIANCE_PROFILES, audit_compliance, auto
 from sj88_autocute.cover import list_cover_styles, sanitize_cover_custom  # noqa: E402
 from sj88_autocute.google_tts_38 import VIP_VOICES, VOICE_TONE_PROFILES  # noqa: E402
 from sj88_autocute.highlights import run_clip_highlights  # noqa: E402
+from sj88_autocute.media import COLOR_LOOK_PRESETS  # noqa: E402
 from sj88_autocute.pipeline import (  # noqa: E402
     AutoCuteConfig,
     apply_preset_file,
@@ -45,6 +46,7 @@ from sj88_autocute.subtitles import SUBTITLE_STYLES  # noqa: E402
 from sj88_autocute.text_anim import ANIM_SPEED_SCALES, TEXT_ANIM_PRESETS  # noqa: E402
 from sj88_autocute.timeline import parse_export_matrix  # noqa: E402
 from sj88_autocute.translator import LANGUAGE_PROFILES  # noqa: E402
+from sj88_autocute.vision_script import HOOK_FRAMEWORKS  # noqa: E402
 from sj88_autocute.voice_lab import BGM_MOODS, run_voice_audition  # noqa: E402
 
 COMMANDS = {
@@ -120,7 +122,14 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--platform", choices=sorted(PLATFORM_PROFILES.keys()), default="clean", help="โปรไฟล์ Safe-Zone: clean, tiktok, reels, shorts")
     p.add_argument("--aspect", choices=["source", *ASPECT_PRESETS.keys()], default="source", help="อัตราส่วนปลายทาง: source, 9:16, 4:5, 1:1, 16:9")
     p.add_argument("--fit", choices=["smart_crop", "blur_pad", "center"], default="smart_crop", help="การจัดกรอบภาพเมื่อแปลงอัตราส่วน")
-    p.add_argument("--motion", choices=["none", "kenburns"], default="none", help="การขยับกล้อง: none หรือ kenburns")
+    p.add_argument("--motion", choices=["none", "kenburns", "dynamic"], default="none", help="การขยับกล้อง: none, kenburns, หรือ dynamic (Ken Burns + Impact Punch-Zoom + ตัดไวขึ้น)")
+    p.add_argument("--punch-zoom", action="store_true", help="เปิด Impact Punch-Zoom กระแทกจังหวะตอนสลับช็อต")
+    p.add_argument("--look", choices=sorted(COLOR_LOOK_PRESETS.keys()), default="standard", help="โทนสีเกรดภาพ: standard, appetizing_warm, viral_vivid, clean_beauty, tech_punch, film_moody")
+    p.add_argument("--hook-framework", choices=sorted(HOOK_FRAMEWORKS.keys()), default="auto", help="สูตรเปิดคลิปหยุดนิ้ว: auto, pain_to_payoff, curiosity_gap, challenge, secret_hack, pov_story")
+    p.add_argument("--loop-ending", action="store_true", help="เขียนบทท้ายคลิปเชื่อมวนกลับประโยคเปิดแบบ Infinite Loop")
+    p.add_argument("--progress-bar", action="store_true", help="เพิ่มแถบ Progress Bar วิ่ง 0->100% ดึงคนดูจนจบคลิป")
+    p.add_argument("--basket-cta", default="", help="ป้ายชี้ตะกร้าเหลืองมุมซ้ายล่างพร้อมลูกศรเด้งช่วง 3 วิท้าย (เช่น กดตะกร้าเหลือง!)")
+    p.add_argument("--reaction-icons", action="store_true", help="เพิ่มไอคอนเวกเตอร์ (ไฟ/ดาว/สายฟ้า) เด้งข้างคำขายบนซับ")
     p.add_argument("--transition", choices=["cut", "fade", "whip", "zoom"], default="cut", help="ทรานซิชันระหว่างช็อต")
     p.add_argument("--transition-sec", type=float, default=0.22, help="ความยาวทรานซิชัน (0.12–0.45 วิ)")
     p.add_argument("--fit-pace", choices=["auto", "off"], default="auto", help="ปรับจังหวะเสียง/ภาพอัตโนมัติไม่ให้วนลูป")
@@ -247,7 +256,10 @@ def _explicit_flags(argv: list[str]) -> set[str]:
         "--logo": "logo_path", "--logo-pos": "logo_pos", "--logo-scale": "logo_scale",
         "--end-card": "end_card", "--end-card-sub": "end_card_sub", "--end-card-sec": "end_card_sec",
         "--platform": "platform", "--aspect": "aspect", "--fit": "fit_mode",
-        "--motion": "motion", "--transition": "transition", "--transition-sec": "transition_sec",
+        "--motion": "motion", "--punch-zoom": "punch_zoom", "--look": "look",
+        "--hook-framework": "hook_framework", "--loop-ending": "loop_ending",
+        "--progress-bar": "progress_bar", "--basket-cta": "basket_cta", "--reaction-icons": "reaction_icons",
+        "--transition": "transition", "--transition-sec": "transition_sec",
         "--fit-pace": "fit_pace", "--watermark": "watermark", "--script": "script", "--script-file": "script",
         "--audio-master": "audio_master", "--highlight-keywords": "highlight_keywords",
         "--compliance": "compliance", "--auto-safe-rewrite": "auto_safe_rewrite",
@@ -289,6 +301,8 @@ def main() -> int:
             "subtitle_styles": {k: v["name"] for k, v in SUBTITLE_STYLES.items()},
             "text_animations": {k: v["name"] for k, v in TEXT_ANIM_PRESETS.items()},
             "anim_speeds": list(ANIM_SPEED_SCALES.keys()),
+            "hook_frameworks": {k: v["name"] for k, v in HOOK_FRAMEWORKS.items()},
+            "color_looks": {k: v["name"] for k, v in COLOR_LOOK_PRESETS.items()},
             "tone_profiles": list(VOICE_TONE_PROFILES.keys()),
             "audio_master_presets": {k: v["name"] for k, v in AUDIO_MASTER_PRESETS.items()},
             "platforms": {k: v["name"] for k, v in PLATFORM_PROFILES.items()},
@@ -397,6 +411,9 @@ def main() -> int:
                 text_anim=args.text_anim if "text_anim" in explicit else None,
                 sub_anim=args.sub_anim if "sub_anim" in explicit else None,
                 anim_speed=args.anim_speed if "anim_speed" in explicit else None,
+                progress_bar=args.progress_bar if "progress_bar" in explicit else None,
+                basket_cta=args.basket_cta if "basket_cta" in explicit else None,
+                reaction_icons=args.reaction_icons if "reaction_icons" in explicit else None,
                 watermark=args.watermark if "watermark" in explicit else None,
                 logo_path=Path(args.logo) if ("logo_path" in explicit and args.logo) else None,
                 logo_pos=args.logo_pos if "logo_pos" in explicit else None,
@@ -428,6 +445,9 @@ def main() -> int:
                 text_anim=args.text_anim if "text_anim" in explicit else None,
                 sub_anim=args.sub_anim if "sub_anim" in explicit else None,
                 anim_speed=args.anim_speed if "anim_speed" in explicit else None,
+                progress_bar=args.progress_bar if "progress_bar" in explicit else None,
+                basket_cta=args.basket_cta if "basket_cta" in explicit else None,
+                reaction_icons=args.reaction_icons if "reaction_icons" in explicit else None,
                 watermark=args.watermark if "watermark" in explicit else None,
                 logo_path=Path(args.logo) if ("logo_path" in explicit and args.logo) else None,
                 logo_pos=args.logo_pos if "logo_pos" in explicit else None,
@@ -469,6 +489,13 @@ def main() -> int:
         aspect=args.aspect,
         fit_mode=args.fit,
         motion=args.motion,
+        punch_zoom=args.punch_zoom,
+        look=args.look,
+        hook_framework=args.hook_framework,
+        loop_ending=args.loop_ending,
+        progress_bar=args.progress_bar,
+        basket_cta=args.basket_cta,
+        reaction_icons=args.reaction_icons,
         transition=args.transition,
         transition_sec=args.transition_sec,
         fit_pace=args.fit_pace,

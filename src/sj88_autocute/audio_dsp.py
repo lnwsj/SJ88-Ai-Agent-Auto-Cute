@@ -301,44 +301,128 @@ def prepare_original_media(
     }
 
 
+SFX_KINDS = ("pop", "whoosh", "whoosh_out", "impact_sub", "riser", "ding_cta")
+
+
+def _load_custom_sfx_mono(kind: str, sample_rate: int, custom_sfx_dir: Path | None = None):
+    """Optionally load a user-supplied real WAV from `assets/sfx/<kind>.wav` (resampled cleanly)."""
+    import wave
+    import numpy as np
+
+    candidates = []
+    if custom_sfx_dir:
+        candidates.append(Path(custom_sfx_dir) / f"{kind}.wav")
+    candidates.append(Path(__file__).resolve().parents[2] / "assets" / "sfx" / f"{kind}.wav")
+    for p in candidates:
+        if p.is_file():
+            try:
+                with wave.open(str(p), "rb") as wf:
+                    sr = wf.getframerate()
+                    ch = wf.getnchannels()
+                    sw = wf.getsampwidth()
+                    if sw != 2:
+                        continue
+                    raw = np.frombuffer(wf.readframes(wf.getnframes()), dtype="<i2").astype(np.float32) / 32768.0
+                    if ch > 1:
+                        raw = raw.reshape(-1, ch).mean(axis=1)
+                    if sr != sample_rate and len(raw) > 2:
+                        new_len = max(2, int(round(len(raw) * sample_rate / sr)))
+                        raw = np.interp(np.linspace(0, len(raw) - 1, new_len), np.arange(len(raw)), raw).astype(np.float32)
+                    return raw
+            except Exception:
+                continue
+    return None
+
+
 def synthesize_sfx_track(
     duration: float,
     events: list[tuple[float, str]],
     out_wav: Path,
     *,
     sample_rate: int = 48000,
+    custom_sfx_dir: Path | None = None,
 ) -> Path:
-    """Synthesize clean, subtle commercial pop/whoosh SFX WAV purely with NumPy (0 external assets)."""
+    """Synthesize rich motion-synced commercial SFX (`pop`, `whoosh`, `whoosh_out`, `impact_sub`, `riser`, `ding_cta`)
+    with automatic drop-in override from `assets/sfx/<kind>.wav` when present."""
     import wave
     import numpy as np
 
     total_samples = max(sample_rate, int(round(max(0.5, float(duration)) * sample_rate)))
     buf = np.zeros(total_samples, dtype=np.float32)
     rng = np.random.default_rng(88)
+    cache_custom: dict[str, Any] = {}
 
-    for ts, kind in events:
+    for ts, raw_kind in events:
+        kind = str(raw_kind or "pop").strip().lower()
         idx = int(round(max(0.0, float(ts)) * sample_rate))
         if idx >= total_samples:
             continue
-        if kind == "pop":
-            # Crisp subtle bubble pop: 320Hz -> 760Hz chirp over 68ms
-            n = int(round(0.068 * sample_rate))
-            t = np.linspace(0.0, 0.068, n, endpoint=False, dtype=np.float32)
-            freq = 320.0 + (760.0 - 320.0) * (t / 0.068)
-            phase = 2.0 * math.pi * np.cumsum(freq) / sample_rate
-            env = np.sin(math.pi * (t / 0.068)) ** 1.4
-            sig = (0.36 * np.sin(phase) * env).astype(np.float32)
-        else:
-            # Smooth soft air whoosh: smoothed noise swell over 190ms
-            n = int(round(0.190 * sample_rate))
-            noise = rng.standard_normal(n).astype(np.float32)
-            # 2-pass moving-average lowpass for silky air tone (no harsh hiss)
-            k = np.ones(11, dtype=np.float32) / 11.0
-            smooth = np.convolve(np.convolve(noise, k, mode="same"), k, mode="same")
-            t = np.linspace(0.0, 1.0, n, endpoint=False, dtype=np.float32)
-            env = np.sin(math.pi * t) ** 1.8
-            peak = float(np.max(np.abs(smooth)) or 1.0)
-            sig = (0.32 * (smooth / peak) * env).astype(np.float32)
+
+        if kind not in cache_custom:
+            cache_custom[kind] = _load_custom_sfx_mono(kind, sample_rate, custom_sfx_dir)
+        sig = cache_custom[kind]
+
+        if sig is None:
+            if kind == "pop":
+                # Punchy bright bubble pop: 280Hz -> 860Hz over 65ms + harmonic click
+                n = int(round(0.065 * sample_rate))
+                t = np.linspace(0.0, 0.065, n, endpoint=False, dtype=np.float32)
+                freq = 280.0 + (860.0 - 280.0) * (t / 0.065) ** 0.75
+                phase = 2.0 * math.pi * np.cumsum(freq) / sample_rate
+                env = np.sin(math.pi * (t / 0.065)) ** 1.25
+                sig = (0.42 * (0.8 * np.sin(phase) + 0.25 * np.sin(2.0 * phase)) * env).astype(np.float32)
+            elif kind == "impact_sub":
+                # Warm cinematic sub-bass thump: 105Hz -> 42Hz over 260ms
+                n = int(round(0.260 * sample_rate))
+                t = np.linspace(0.0, 0.260, n, endpoint=False, dtype=np.float32)
+                freq = 42.0 + 63.0 * np.exp(-t * 18.0)
+                phase = 2.0 * math.pi * np.cumsum(freq) / sample_rate
+                env = np.minimum(1.0, t / 0.012) * np.exp(-t * 9.5)
+                sig = (0.58 * np.sin(phase) * env).astype(np.float32)
+            elif kind == "ding_cta":
+                # Crisp dual-harmonic sparkle bell (1175Hz + 1760Hz + 2349Hz) over 340ms
+                n = int(round(0.340 * sample_rate))
+                t = np.linspace(0.0, 0.340, n, endpoint=False, dtype=np.float32)
+                env = np.minimum(1.0, t / 0.008) * np.exp(-t * 9.0)
+                sig = (
+                    0.34 * (0.55 * np.sin(2 * math.pi * 1175.0 * t)
+                            + 0.30 * np.sin(2 * math.pi * 1760.0 * t)
+                            + 0.15 * np.sin(2 * math.pi * 2349.0 * t)) * env
+                ).astype(np.float32)
+            elif kind == "riser":
+                # Smooth 480ms tension pitch-sweep riser building into CTA / climax
+                n = int(round(0.480 * sample_rate))
+                t = np.linspace(0.0, 0.480, n, endpoint=False, dtype=np.float32)
+                p = t / 0.480
+                freq = 220.0 + 980.0 * (p ** 2.2)
+                phase = 2.0 * math.pi * np.cumsum(freq) / sample_rate
+                noise = rng.standard_normal(n).astype(np.float32)
+                k = np.ones(15, dtype=np.float32) / 15.0
+                air = np.convolve(noise, k, mode="same")
+                air = air / (float(np.max(np.abs(air))) or 1.0)
+                env = (p ** 1.9) * np.minimum(1.0, (1.0 - p) * 14.0)
+                sig = (0.34 * (0.65 * np.sin(phase) + 0.35 * air) * env).astype(np.float32)
+            elif kind == "whoosh_out":
+                # Crisp upward whip-out air sweep over 250ms (synced to cover fly-out!)
+                n = int(round(0.250 * sample_rate))
+                t = np.linspace(0.0, 0.250, n, endpoint=False, dtype=np.float32)
+                p = t / 0.250
+                noise = rng.standard_normal(n).astype(np.float32)
+                k = np.ones(9, dtype=np.float32) / 9.0
+                air = np.convolve(np.convolve(noise, k, mode="same"), k, mode="same")
+                air = air / (float(np.max(np.abs(air))) or 1.0)
+                tonal = np.sin(2.0 * math.pi * np.cumsum(240.0 + 680.0 * p) / sample_rate)
+                env = np.sin(math.pi * p) ** 1.5
+                sig = (0.42 * (0.72 * air + 0.28 * tonal) * env).astype(np.float32)
+            else:  # whoosh
+                n = int(round(0.200 * sample_rate))
+                noise = rng.standard_normal(n).astype(np.float32)
+                k = np.ones(11, dtype=np.float32) / 11.0
+                smooth = np.convolve(np.convolve(noise, k, mode="same"), k, mode="same")
+                t = np.linspace(0.0, 1.0, n, endpoint=False, dtype=np.float32)
+                env = np.sin(math.pi * t) ** 1.7
+                peak = float(np.max(np.abs(smooth)) or 1.0)
+                sig = (0.36 * (smooth / peak) * env).astype(np.float32)
 
         end = min(total_samples, idx + len(sig))
         buf[idx:end] += sig[:end - idx]

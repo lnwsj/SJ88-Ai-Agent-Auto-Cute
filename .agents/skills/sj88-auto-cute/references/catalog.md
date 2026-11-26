@@ -130,6 +130,16 @@
 | `neon` | นีออน | ฟ้าเรืองแสงขอบน้ำเงิน |
 | `comic_burst` | การ์ตูน | ขาวขอบส้มแดงหนา |
 | `white_shadow` | ขาวเงา | ขาวขอบเทาเข้มเงาชัด |
+| **`hormozi_pill`** *(v6 Viral!)* | ฮอร์โมซี · กล่องเด้งตามคำ | ตัวขาวหนา 106px + กล่องสีแดง/ส้มเด้งวิ่งตามคำที่กำลังพูด + เด้ง 116% + ไอคอนไฟ/ดาว/สายฟ้า |
+| **`word_bounce`** *(v6 Viral!)* | เด้งตามคำ (CapCut Pop) | ตัวขาวหนา 106px เด้งขยาย 116% สีเหลือง/แดงตามจังหวะคำพูด |
+
+---
+
+## 4.5 v6 Viral Hook Frameworks (`--hook-framework`) & Cinematic Looks (`--look`)
+
+- **Hook Frameworks**: `auto`, `pain_to_payoff` (จี้ปัญหา→แก้ทันที), `curiosity_gap` (ชวนสงสัย), `challenge` (ท้าทายสายตัวจริง), `secret_hack` (สูตรลับ), `pov_story` (เล่าเรื่อง POV) + `--loop-ending` (จบวนลูปไร้รอยต่อ)
+- **Cinematic Color Looks (`--look`)**: `standard`, `appetizing_warm` (อาหารฉ่ำอุ่น+vignette), `viral_vivid` (สดเด้งป้ายยา), `clean_beauty` (สกินแคร์สว่างคลีน), `tech_punch` (แก็ดเจ็ตคมจัด), `film_moody` (ฟิล์มซีนีม่า)
+- **Motion-Synced SFX (`--sfx`, รองรับวางไฟล์จริงใน `assets/sfx/<kind>.wav`)**: `impact_sub`, `whoosh_out` (ซิงก์ตอนปกวิ่งออก), `whoosh`, `pop`, `riser`, `ding_cta` (ซิงก์ตอนป้ายชี้ตะกร้าเหลืองเด้ง)
 
 ---
 
