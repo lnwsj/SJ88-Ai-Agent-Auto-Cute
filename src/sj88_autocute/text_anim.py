@@ -131,26 +131,31 @@ def build_animated_dialogues(
         base_in_cs = round(16 * sm)
         base_out_cs = round(13 * sm)
         stagger_cs = 0
+        exit_stagger_cs = 0
         hx = max(120, int(round(width * 0.36)))
         vy = max(36, int(round(height * 0.055)))
     elif role == "callout":
-        base_in_cs = round(26 * sm)
-        base_out_cs = round(22 * sm)
+        base_in_cs = round(28 * sm)
+        base_out_cs = round(34 * sm)
         stagger_cs = 0
-        hx = max(240, int(round(width * 0.88)))
-        vy = max(70, int(round(height * 0.14)))
+        exit_stagger_cs = 0
+        hx = max(280, int(round(width * 1.10)))
+        vy = max(70, int(round(height * 0.16)))
     elif role == "cta":
-        base_in_cs = round(28 * sm)
-        base_out_cs = round(24 * sm)
+        base_in_cs = round(30 * sm)
+        base_out_cs = round(34 * sm)
         stagger_cs = round(8 * sm) * max(0, item_index)
-        hx = max(240, int(round(width * 0.85)))
-        vy = max(70, int(round(height * 0.14)))
-    else:  # cover
-        base_in_cs = round(28 * sm)
-        base_out_cs = round(24 * sm)
-        stagger_cs = round(7 * sm) * max(0, item_index) if mode in {"slide_alt", "whip_pan", "slide_lr", "slide_rl", "drop_in"} else 0
-        hx = max(260, int(round(width * 0.96)))
-        vy = max(90, int(round(height * 0.22)))
+        exit_stagger_cs = 0
+        hx = max(280, int(round(width * 1.10)))
+        vy = max(70, int(round(height * 0.16)))
+    else:  # cover — bold, unmistakable fly-in AND staggered fly-all-the-way-out!
+        base_in_cs = round(30 * sm)
+        base_out_cs = round(42 * sm)
+        is_staggered = mode in {"slide_alt", "whip_pan", "slide_lr", "slide_rl", "drop_in"}
+        stagger_cs = round(7 * sm) * max(0, item_index) if is_staggered else 0
+        exit_stagger_cs = round(6 * sm) * max(0, item_index) if is_staggered else 0
+        hx = max(300, int(round(width * 1.18)))
+        vy = max(110, int(round(height * 0.28)))
 
     if mode == "whip_pan":
         base_in_cs = max(10, round(base_in_cs * 0.78))
@@ -172,21 +177,30 @@ def build_animated_dialogues(
             extra = rf"\fad(140,{fad_out})\fscx88\fscy88\t(0,170,\fscx100\fscy100)"
         return [f"Dialogue: {layer},{t0},{t1},Default,,0,0,0,,{{\\an{align}\\pos({x},{y}){base_tags}{extra}}}{enter_text}"]
 
-    # Staggered start clamped safely so short clips still have ample hold time
+    # Staggered start & staggered exit clamped safely so short clips still have ample hold time
     eff_start_cs = min(end_cs - 10, start_cs + stagger_cs) if dur_cs > 45 else start_cs
-    eff_dur_cs = max(4, end_cs - eff_start_cs)
+    eff_end_cs = max(eff_start_cs + 12, end_cs - exit_stagger_cs) if (allow_exit and dur_cs > 90) else end_cs
+    eff_dur_cs = max(4, eff_end_cs - eff_start_cs)
     in_cs = max(6, min(base_in_cs, int(eff_dur_cs * 0.30)))
-    out_cs = max(6, min(base_out_cs, int(eff_dur_cs * 0.26))) if allow_exit else 0
+    out_cs = max(6, min(base_out_cs, int(eff_dur_cs * 0.28))) if allow_exit else 0
     if allow_exit and eff_dur_cs < 24:
         # Very brief cue: shorten enter/exit proportionally so >= 45% stays rock-solid
         in_cs = max(4, int(eff_dur_cs * 0.28))
         out_cs = max(4, int(eff_dur_cs * 0.24))
 
-    exit_cs = (end_cs - out_cs) if (allow_exit and out_cs > 0 and end_cs - out_cs > eff_start_cs + in_cs) else end_cs
+    exit_cs = (eff_end_cs - out_cs) if (allow_exit and out_cs > 0 and eff_end_cs - out_cs > eff_start_cs + in_cs) else eff_end_cs
     in_ms = in_cs * 10
     out_ms = out_cs * 10
-    fade_in_ms = min(in_ms, 140 if role != "subtitle" else 90)
-    fade_out_ms = min(out_ms, 160 if role != "subtitle" else 100)
+    # Keep cover/callout/CTA crisp & opaque while physically flying off-screen (only subtle tail fade!)
+    if role == "subtitle":
+        fade_in_ms = min(in_ms, 85)
+        fade_out_ms = min(out_ms, 95)
+    elif mode == "zoom_pop":
+        fade_in_ms = min(in_ms, 130)
+        fade_out_ms = min(out_ms, 150)
+    else:
+        fade_in_ms = min(in_ms, 60)
+        fade_out_ms = min(out_ms, 55)
 
     # Resolve direction vector (dx_in, dy_in, dx_out, dy_out) + shear/zoom tags
     dx_in = dy_in = dx_out = dy_out = 0
@@ -236,7 +250,7 @@ def build_animated_dialogues(
 
     t_start = _ass_time_from_cs(eff_start_cs)
     t_exit = _ass_time_from_cs(exit_cs)
-    t_end = _ass_time_from_cs(end_cs)
+    t_end = _ass_time_from_cs(eff_end_cs)
 
     if has_move:
         p1_pos = rf"\move({x + dx_in},{y + dy_in},{x},{y},0,{in_ms})"
@@ -246,7 +260,7 @@ def build_animated_dialogues(
         p2_pos = rf"\pos({x},{y})"
 
     # Phase 1: Enter + Hold
-    if exit_cs < end_cs:
+    if exit_cs < eff_end_cs:
         p1_fad = rf"\fad({fade_in_ms},0)"
         p2_fad = rf"\fad(0,{fade_out_ms})"
         phase1 = (

@@ -422,7 +422,8 @@ def _render_overlays_and_burn(
     """Shared ASS + Bilingual + Keyword Highlight + Logo + CTA End-Card + Thumbnail + NVENC/x264 burn path."""
     cues: list[dict[str, Any]] = []
     if enable_subtitles and display_script.strip():
-        max_chars = max(10, int((width * 0.84) / (max(36, int(round(min(width, height) * 0.068))) * 0.6)))
+        eff_fs = font_size if font_size > 0 else max(44, int(round(min(width, height) * 0.095)))
+        max_chars = max(8, int((width * 0.84) / (eff_fs * 0.56)))
         cues = build_cues(display_script, anchors, max_chars, wordsub=wordsub, tts_script=tts_script)
         if bilingual_sub and bilingual_sub.strip() and cues:
             cues = translate_cues_bilingual(cues, target_lang=bilingual_sub.strip().lower(), key_ring=key_ring)

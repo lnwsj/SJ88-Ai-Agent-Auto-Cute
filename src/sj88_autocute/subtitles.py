@@ -532,19 +532,22 @@ def write_ass(
     st = SUBTITLE_STYLES.get(style_id, SUBTITLE_STYLES["yellow_pop"])
     prof = get_platform_profile(platform)
     if font_size > 0:
-        resolved_size = max(18, min(140, int(font_size)))
+        resolved_size = max(18, min(180, int(font_size)))
     else:
-        base_size = int(round(min(width, height) * 0.068))
-        resolved_size = max(18, min(140, base_size + int(st.get("size", 0))))
+        base_size = int(round(min(width, height) * 0.095))
+        resolved_size = max(24, min(180, base_size + int(st.get("size", 0))))
 
     if not font_family:
         font_family, _, detected_ttf = detect_thai_font()
         font_ttf = font_ttf or detected_ttf
 
+    scaled_ol = max(int(st["ol"]), round(resolved_size * 0.058))
+    scaled_sh = max(int(st["sh"]), round(resolved_size * 0.022)) if st["sh"] > 0 else 0
+
     y = int(round(height * max(5, min(95, position_percent)) / 100))
     fitter = CaptionWidthFitter(
         width, height, font_ttf, resolved_size,
-        outline=st["ol"], shadow=st["sh"],
+        outline=scaled_ol, shadow=scaled_sh,
         left_margin_ratio=float(prof["sub_left_margin_ratio"]),
         right_margin_ratio=float(prof["sub_right_margin_ratio"]),
     )
@@ -575,21 +578,21 @@ def write_ass(
         "Style: Default,"
         f"{font_family},{resolved_size},{_ass_color(st['text'])},{_ass_color(st.get('second', st['text']))},"
         f"{_ass_color(st['outline'])},{_ass_color(st['back'], st['back_a'])},"
-        f"{st.get('bold', 1)},0,0,0,100,100,0,0,{3 if st.get('box') else 1},{st['ol']},{st['sh']},5,20,20,0,1",
+        f"{st.get('bold', 1)},0,0,0,100,100,0,0,{3 if st.get('box') else 1},{scaled_ol},{scaled_sh},5,20,20,0,1",
         "",
         "[Events]",
         "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text",
     ]
 
     has_bilingual = any(bool(c.get("secondary_text")) for c in cues)
-    sec_size = max(18, round(resolved_size * 0.56))
+    sec_size = max(24, round(resolved_size * 0.50))
     sec_fitter = CaptionWidthFitter(
         width, height, font_ttf, sec_size,
-        outline=2, shadow=1,
+        outline=3, shadow=1,
         left_margin_ratio=float(prof["sub_left_margin_ratio"]),
         right_margin_ratio=float(prof["sub_right_margin_ratio"]),
     ) if has_bilingual else None
-    primary_y = (y - round(sec_size * 0.52)) if has_bilingual else y
+    primary_y = (y - round(sec_size * 0.56)) if has_bilingual else y
     highlighted_words_count = 0
 
     for cue_idx, cue in enumerate(cues):
@@ -650,7 +653,7 @@ def write_ass(
         ))
         sec_text = str(cue.get("secondary_text") or "").strip()
         if sec_text and sec_fitter is not None:
-            sx, sy, s_fit = sec_fitter.fit(sec_text, line_y + round(resolved_size * 0.78))
+            sx, sy, s_fit = sec_fitter.fit(sec_text, line_y + round(resolved_size * 0.80))
             sec_esc = _ass_escape(sec_text)
             rows.extend(build_animated_dialogues(
                 layer=0,
@@ -661,7 +664,7 @@ def write_ass(
                 align=5,
                 width=width,
                 height=height,
-                base_tags=rf"{s_fit}\b1\bord2.5\shad1\1c&HFFFFFF&\3c&H101010&",
+                base_tags=rf"{s_fit}\b1\bord3.2\shad1\1c&HFFFFFF&\3c&H101010&",
                 enter_text=sec_esc,
                 exit_text=sec_esc,
                 preset=eff_anim,
