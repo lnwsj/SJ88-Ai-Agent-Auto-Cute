@@ -72,8 +72,7 @@ py -3.11 scripts/autocute.py render --input input --output output `
   --text-anim slide_alt --audio-master tiktok_punch --bgm-mood cooking --sfx `
   --compliance tiktok_shop --auto-safe-rewrite --bilingual-sub en `
   --export-matrix tiktok,reels,clean:1:1 `
-  --end-card "กดตะกร้าเลย!" --end-card-sub "ส่งไว ของแท้" `
-  --watermark "@SJ88Review" --zip
+  --end-card "กดตะกร้าเลย!" --end-card-sub "ส่งไว ของแท้" --zip
 ```
 
 **v6 Viral Retention Controls**:

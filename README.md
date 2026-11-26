@@ -165,8 +165,7 @@ py -3.11 scripts/autocute.py render --input input --output output `
   --compliance tiktok_shop --auto-safe-rewrite `
   --highlight-keywords auto --bilingual-sub en `
   --export-matrix tiktok,reels,clean:1:1 `
-  --end-card "กดตะกร้าเลย!" --end-card-sub "ซอสเคลือบไก่ เพียวฟู้ดส์ X2" `
-  --watermark "@SJ88Review" --zip
+  --end-card "กดตะกร้าเลย!" --end-card-sub "ซอสเคลือบไก่ เพียวฟู้ดส์ X2" --zip
 ```
 
 ### สูตร 2: ลองสลับอนิเมชั่นตัวหนังสือจากแคชเดิมใน ~13 วิ (0 TTS / 0 API!)
