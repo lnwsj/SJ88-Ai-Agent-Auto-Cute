@@ -1011,6 +1011,7 @@ def append_opening_cover_ass(
     animate: bool = True,
     text_anim: str = "slide_alt",
     anim_speed: str = "normal",
+    enter_anim: bool = False,
 ) -> dict[str, Any]:
     """Append Voice8 opening cover graphics + styled Thai lines with synchronized enter/exit motion."""
     from .text_anim import build_animated_dialogues, normalize_text_anim
@@ -1061,6 +1062,7 @@ def append_opening_cover_ass(
                 item_index=item_index,
                 speed=anim_speed,
                 is_shape=is_shape,
+                allow_enter=enter_anim,
                 allow_exit=allow_exit,
             )
         )

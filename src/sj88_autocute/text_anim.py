@@ -101,6 +101,7 @@ def build_animated_dialogues(
     item_index: int = 0,
     speed: str = "normal",
     is_shape: bool = False,
+    allow_enter: bool = True,
     allow_exit: bool = True,
 ) -> list[str]:
     """Return 1 or 2 ASS `Dialogue:` lines implementing enter + hold + exit motion.
@@ -168,24 +169,26 @@ def build_animated_dialogues(
 
     if mode == "pop":
         t0, t1 = _ass_time_from_cs(start_cs), _ass_time_from_cs(end_cs)
+        fad_in = 140 if allow_enter else 0
         fad_out = 220 if allow_exit else 0
         if role == "subtitle":
-            extra = r"\fscy90\t(0,85,\fscy100)"
-        elif is_shape:
-            extra = rf"\fad(140,{fad_out})"
+            extra = r"\fscy90\t(0,85,\fscy100)" if allow_enter else ""
+        elif is_shape or not allow_enter:
+            extra = rf"\fad({fad_in},{fad_out})" if (fad_in or fad_out) else ""
         else:
-            extra = rf"\fad(140,{fad_out})\fscx88\fscy88\t(0,170,\fscx100\fscy100)"
+            extra = rf"\fad({fad_in},{fad_out})\fscx88\fscy88\t(0,170,\fscx100\fscy100)"
         return [f"Dialogue: {layer},{t0},{t1},Default,,0,0,0,,{{\\an{align}\\pos({x},{y}){base_tags}{extra}}}{enter_text}"]
 
     # Staggered start & staggered exit clamped safely so short clips still have ample hold time
-    eff_start_cs = min(end_cs - 10, start_cs + stagger_cs) if dur_cs > 45 else start_cs
+    eff_start_cs = (min(end_cs - 10, start_cs + stagger_cs) if (allow_enter and dur_cs > 45) else start_cs)
     eff_end_cs = max(eff_start_cs + 12, end_cs - exit_stagger_cs) if (allow_exit and dur_cs > 90) else end_cs
     eff_dur_cs = max(4, eff_end_cs - eff_start_cs)
-    in_cs = max(6, min(base_in_cs, int(eff_dur_cs * 0.30)))
+    in_cs = max(6, min(base_in_cs, int(eff_dur_cs * 0.30))) if allow_enter else 0
     out_cs = max(6, min(base_out_cs, int(eff_dur_cs * 0.28))) if allow_exit else 0
     if allow_exit and eff_dur_cs < 24:
         # Very brief cue: shorten enter/exit proportionally so >= 45% stays rock-solid
-        in_cs = max(4, int(eff_dur_cs * 0.28))
+        if allow_enter:
+            in_cs = max(4, int(eff_dur_cs * 0.28))
         out_cs = max(4, int(eff_dur_cs * 0.24))
 
     exit_cs = (eff_end_cs - out_cs) if (allow_exit and out_cs > 0 and eff_end_cs - out_cs > eff_start_cs + in_cs) else eff_end_cs
@@ -193,13 +196,13 @@ def build_animated_dialogues(
     out_ms = out_cs * 10
     # Keep cover/callout/CTA crisp & opaque while physically flying off-screen (only subtle tail fade!)
     if role == "subtitle":
-        fade_in_ms = min(in_ms, 85)
+        fade_in_ms = min(in_ms, 85) if allow_enter else 0
         fade_out_ms = min(out_ms, 95)
     elif mode == "zoom_pop":
-        fade_in_ms = min(in_ms, 130)
+        fade_in_ms = min(in_ms, 130) if allow_enter else 0
         fade_out_ms = min(out_ms, 150)
     else:
-        fade_in_ms = min(in_ms, 60)
+        fade_in_ms = min(in_ms, 60) if allow_enter else 0
         fade_out_ms = min(out_ms, 55)
 
     # Resolve direction vector (dx_in, dy_in, dx_out, dy_out) + shear/zoom tags
@@ -253,19 +256,21 @@ def build_animated_dialogues(
     t_end = _ass_time_from_cs(eff_end_cs)
 
     if has_move:
-        p1_pos = rf"\move({x + dx_in},{y + dy_in},{x},{y},0,{in_ms})"
+        p1_pos = rf"\move({x + dx_in},{y + dy_in},{x},{y},0,{in_ms})" if allow_enter else rf"\pos({x},{y})"
         p2_pos = rf"\move({x},{y},{x + dx_out},{y + dy_out},0,{out_ms})"
     else:
         p1_pos = rf"\pos({x},{y})"
         p2_pos = rf"\pos({x},{y})"
 
-    # Phase 1: Enter + Hold
+    eff_enter_fx = enter_fx if allow_enter else ""
+
+    # Phase 1: Instant Frame-0 Hold (if allow_enter=False) OR Enter + Hold
     if exit_cs < eff_end_cs:
-        p1_fad = rf"\fad({fade_in_ms},0)"
-        p2_fad = rf"\fad(0,{fade_out_ms})"
+        p1_fad = rf"\fad({fade_in_ms},0)" if fade_in_ms > 0 else ""
+        p2_fad = rf"\fad(0,{fade_out_ms})" if fade_out_ms > 0 else ""
         phase1 = (
             f"Dialogue: {layer},{t_start},{t_exit},Default,,0,0,0,,"
-            f"{{\\an{align}{p1_pos}{eff_base_tags}{p1_fad}{enter_fx}}}{enter_text}"
+            f"{{\\an{align}{p1_pos}{eff_base_tags}{p1_fad}{eff_enter_fx}}}{enter_text}"
         )
         phase2 = (
             f"Dialogue: {layer},{t_exit},{t_end},Default,,0,0,0,,"
@@ -274,9 +279,9 @@ def build_animated_dialogues(
         return [phase1, phase2]
 
     # Single-phase enter+hold (when allow_exit=False or clip is too tiny to split)
-    p1_fad = rf"\fad({fade_in_ms},{fade_out_ms if allow_exit else 0})"
+    p1_fad = rf"\fad({fade_in_ms},{fade_out_ms if allow_exit else 0})" if (fade_in_ms > 0 or (allow_exit and fade_out_ms > 0)) else ""
     phase1 = (
         f"Dialogue: {layer},{t_start},{t_end},Default,,0,0,0,,"
-        f"{{\\an{align}{p1_pos}{eff_base_tags}{p1_fad}{enter_fx}}}{enter_text}"
+        f"{{\\an{align}{p1_pos}{eff_base_tags}{p1_fad}{eff_enter_fx}}}{enter_text}"
     )
     return [phase1]

@@ -181,7 +181,7 @@ def test_custom_cover_duration_modes_and_procedural_sfx(tmp_path: Path):
     rec = append_opening_cover_ass(
         ass, width=1080, height=1920, duration=15.0,
         lines=["ซอสเคลือบไก่", "เผ็ด X2"],
-        duration_mode="full", cover_custom=custom, animate=True, text_anim="pop",
+        duration_mode="full", cover_custom=custom, animate=True, text_anim="pop", enter_anim=True,
     )
     assert rec["style"] == "custom"
     assert rec["duration_seconds"] == 15.0
@@ -651,8 +651,12 @@ def test_kinetic_text_enter_exit_animations(tmp_path: Path):
     )
     assert len(cals) == 1
     content = ass.read_text(encoding="utf-8")
-    # Every moving element splits into enter+hold & exit with \move(...)
+    # Every moving element splits into enter/hold & exit; opening cover starts solid at Frame 0 (\pos) and flies OUT (\move)!
     assert content.count(r"\move(") >= 16
+    cover_l1 = [ln for ln in content.splitlines() if ln.startswith("Dialogue: 3,") and "ซอสเคลือบไก่" in ln]
+    assert len(cover_l1) == 2
+    assert cover_l1[0].startswith("Dialogue: 3,0:00:00.00,") and r"\pos(" in cover_l1[0] and r"\move(" not in cover_l1[0]
+    assert r"\move(" in cover_l1[1]
     # Exit phase of karaoke subtitle must NOT reset \kf tags
     sub_lines = [ln for ln in content.splitlines() if ln.startswith("Dialogue: 0,") and "ต้องลอง!" in ln]
     assert len(sub_lines) == 2
