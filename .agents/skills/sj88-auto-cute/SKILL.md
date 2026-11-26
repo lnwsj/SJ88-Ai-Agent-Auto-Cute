@@ -1,0 +1,114 @@
+---
+name: sj88-auto-cute
+description: >-
+  Use this skill whenever the user asks to edit, cut, add on-screen Thai or bilingual text/covers/subtitles,
+  turn product photos into reels, clip long videos into viral shorts, check TikTok Shop/Shopee/Thai FDA
+  ad compliance, translate/dub foreign clips, audition voices, or batch-produce short-form product/review
+  videos in this repository using Voice8 skills and Google TTS 3.8 (gemini-3.8-flash-tts). Supports
+  commercial vocal mastering presets (tiktok_punch/broadcast/podcast_warm/asmr_soft), clause-aware Thai
+  WordSub + keyword pop-highlighting, e-commerce compliance guard + auto-safe rewrite, long-video viral
+  highlight clipper, one-shot multi-platform export matrix (TikTok/Reels/Shorts/1:1/4:5), editable
+  storyboard timeline JSON, local JSON-RPC 2.0 MCP server, Photo-to-Reel, PNG logo overlay, animated CTA
+  end-cards, CV shot quality scoring, TikTok/Reels/Shorts UI safe-zones, Ken Burns & xfade, procedural SFX
+  & Mood BGM, 55 cover templates, multi-language translate + bilingual subtitles, smart 3-tier patch,
+  doctor, atomic SKU naming, watch daemon, resumable batch factory, HTML QA Gallery, and ZIP export.
+---
+
+# SJ88 AutoCute Skill v5 (Voice8 + Google TTS 3.8 + MCP Server)
+
+Complete AI-Agent short-form video production studio ported from `voice8.cutdee.com` and powered by
+Google Gemini Vision + **Google TTS 3.8 (`gemini-3.8-flash-tts`)**, accessible via both CLI (12 commands)
+and a native zero-dependency local **MCP Server** (`scripts/mcp_server.py`).
+
+## Prerequisites
+
+1. **Google API keys**: stored only in local `.env` (gitignored — NEVER commit keys):
+   ```env
+   GOOGLE_TTS_API_KEYS=key1,key2,key3
+   ```
+2. **Pre-flight Check**: run `py -3.11 scripts/autocute.py doctor` anytime to inspect FFmpeg/NVENC, CUDA/Whisper cache, Thai font, disk space, and redacted API key slots.
+
+## 12 Subcommands (Default = `render`)
+
+| Command | Purpose | Cost / Speed |
+| :--- | :--- | :--- |
+| `doctor` | Pre-flight health check (`--ping-api` optional) | 0–1s, 0 TTS |
+| `compliance` | Audit Thai copy against **TikTok Shop / Shopee / Thai FDA** rules (`--auto-safe-rewrite` optional) | 0 API (or 1 text call) |
+| `audition` | Synthesize 3–6 candidate voices in parallel + interactive `audition.html` player | ~4s, short hook TTS |
+| `draft` | Vision OCR/script + Social Pack + real-frame `*_cover_preview.jpg` | Vision only (0 TTS) |
+| `render` | Full video or **Photo-to-Reel** render + Vocal Mastering + Clause-Aware WordSub + Export Matrix + `*_timeline.json` + QA Gate + ZIP | Vision + TTS + Whisper |
+| `restyle` | Tier-0 instant re-burn of cover/custom cover/subs/platform/logo/end-card from cache | **~4s, 0 API / 0 Whisper** |
+| `patch` | Smart incremental edit: Tier 0 (overlays only) or Tier 1 (new voice/script reusing `cut_base.mp4` + Vision ROIs!) | ~4s (T0) / ~10s (T1) |
+| `translate` | Transcribe foreign speech (`--source-lang`) → localize to `--target-lang` → dub & sub | Whisper + Gemini + TTS |
+| `clip-highlights` | Long video / live replay → top N viral 9:16 shorts via Whisper + Gemini highlight ranker + HTML Gallery | Whisper + 1 rank call |
+| `batch` | Multi-product folder or CSV/JSON factory with SHA256 `--resume`, `report.html`, `--zip` | Skips cached SKUs |
+| `watch` | Inbox folder automation (`--inbox inbox --output outbox`, supports `--once`) | Auto on new drops |
+| `verify` | Standalone QA audit (LUFS/peak, SRT copy/fact guard, 5-frame Contact Sheet + UI HUD) | 0 API |
+
+## Native Local MCP Server (9 Typed JSON Tools)
+
+AI Agents can call SJ88 AutoCute directly via JSON-RPC 2.0 stdio with zero PowerShell escaping issues:
+```powershell
+py -3.11 scripts/mcp_server.py
+```
+Tools exposed: `autocute_doctor`, `autocute_list_catalog`, `autocute_compliance_check`, `autocute_audition`,
+`autocute_draft`, `autocute_render`, `autocute_patch`, `autocute_translate`, `autocute_clip_highlights`.
+
+## Quick Recipes
+
+### 1. Pre-Flight Check & TikTok Shop / FDA Compliance Guard
+```powershell
+py -3.11 scripts/autocute.py doctor --ping-api
+py -3.11 scripts/autocute.py compliance --compliance tiktok_shop --auto-safe-rewrite --text "ครีมนี้ขาวถาวรใน 3 วัน หายขาด 100% แอดไลน์สั่งเลย"
+```
+
+### 2. Full v5 Commercial Render + Kinetic Text Enter/Exit + Multi-Platform Export Matrix (0 Extra TTS!)
+```powershell
+py -3.11 scripts/autocute.py render --input input --output output `
+  --preset presets/spicy_review.json --platform tiktok `
+  --text-anim slide_alt --anim-speed normal `
+  --audio-master tiktok_punch --bgm-mood cooking --sfx `
+  --compliance tiktok_shop --auto-safe-rewrite `
+  --highlight-keywords auto --bilingual-sub en `
+  --export-matrix tiktok,reels,shorts,clean:1:1 `
+  --end-card "กดตะกร้าเลย!" --end-card-sub "ส่งไว ของแท้" `
+  --watermark "@SJ88Review" --zip
+```
+
+**Kinetic Text Animation Presets (`--text-anim` & optional `--sub-anim`, `--anim-speed fast|normal|smooth`)**:
+- `slide_alt` *(default)*: alternating Left/Right staggered fly-in & fly-out (cover ribbons + text locked pixel-for-pixel!)
+- `slide_lr` / `slide_rl`: fly in Left→Right or Right→Left
+- `whip_pan`: high-speed whip-in/out with kinetic `\fax` shear motion feel
+- `slide_up` / `drop_in`: vertical glide-in / drop-in & exit
+- `zoom_pop`: elastic spring `55% -> 108% -> 100%` enter + shrink exit
+- `pop` / `none`: classic gentle pop or static
+- Preview any preset in ~4s with **0 TTS / 0 API** via `restyle --cache output/.cache/<stem> --text-anim whip_pan --suffix whip`!
+
+### 3. Re-render from Edited Storyboard/Timeline JSON
+```powershell
+# Every render exports output/<stem>_timeline.json — edit script/cuts/callouts/SFX then re-render:
+py -3.11 scripts/autocute.py render --input input --output output --from-timeline output/VID_20261126_213148_timeline.json
+```
+
+### 4. Long-Video Viral Highlight Clipper (Live / Podcast / Review → Top N Shorts)
+```powershell
+py -3.11 scripts/autocute.py clip-highlights --input long_live.mp4 --output output/shorts --highlights 3 --hl-min 15 --hl-max 40 --audio-mode original --platform tiktok
+```
+
+### 5. Voice Audition, Smart `patch`, Photo-to-Reel, `translate`, `batch`, `watch`
+```powershell
+py -3.11 scripts/autocute.py audition --text "ซอสเคลือบไก่เผ็ด x2 แค่คลุกก็ฉ่ำ!" --voices Zephyr,Laomedeia,Puck --delivery-style "ผู้หญิงวัยรุ่น สดใส"
+py -3.11 scripts/autocute.py patch --cache output/.cache/VID_... --voice Puck --bgm-mood upbeat
+py -3.11 scripts/autocute.py --input product_photos_dir --output output --platform tiktok --bgm-mood upbeat --end-card "ช้อปเลย!"
+py -3.11 scripts/autocute.py translate --input douyin_clip.mp4 --output output --target-lang th --bilingual-sub en
+py -3.11 scripts/autocute.py batch --input jobs.csv --output output --resume --zip
+py -3.11 scripts/autocute.py watch --inbox inbox --output outbox --once
+```
+
+Full catalog: [references/catalog.md](./references/catalog.md).
+
+## Mandatory Verification Checklist
+
+1. Check `output/manifest.json` → `outputs[i].qa.passed == true`, `errors == []`, `qa.audio.integrated_lufs` in `-16.5..-13.0 LUFS` (even with BGM), `qa.visual_cover_diff.cover_visible_early == true`, `qa.audio.clipping_risk == false`.
+2. Inspect `output/<stem>_qa_sheet.jpg`, `output/<stem>_subtitles.srt`, and `output/report.html` visually to verify clean Thai clause-aware WordSub, keyword pop-highlights, and zero UI/face/logo occlusion.
+3. Never commit Google API keys; keep them exclusively in gitignored `.env`.

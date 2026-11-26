@@ -1,0 +1,661 @@
+"""Unit tests covering all 5 SJ88 AutoCute skill upgrades."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import sys
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from sj88_autocute.audio_dsp import build_voice_dsp_filter, kept_sections
+from sj88_autocute.cover import choose_adaptive_cover_layout, choose_callout_top_percent
+from sj88_autocute.media import plan_abroll_segments, plan_beat_synced_cuts
+from sj88_autocute.pipeline import AutoCuteConfig, apply_preset_file, save_preset_file
+from sj88_autocute.qa_verify import audit_srt_and_copy, text_similarity
+from sj88_autocute.subtitles import build_lines
+from sj88_autocute.thai_normalizer import normalize_for_tts
+
+
+def test_dual_track_thai_normalizer():
+    src = "ซอส PURE FOODS สูตรเผ็ด x2 ขนาด 500 ml ลด 20% กันน้ำ IP68 วันที่ 26/11/2569 ราคา ฿199"
+    res = normalize_for_tts(src)
+    assert res.display_text == src
+    assert res.changed is True
+    assert "เพียวฟู้ดส์" in res.tts_text
+    assert "คูณสอง" in res.tts_text
+    assert "ห้าร้อย มิลลิลิตร" in res.tts_text
+    assert "ยี่สิบ เปอร์เซ็นต์" in res.tts_text
+    assert "ไอพีหกแปด" in res.tts_text
+    assert "พฤศจิกายน" in res.tts_text
+    assert "หนึ่งร้อยเก้าสิบเก้า บาท" in res.tts_text
+
+
+def test_voice_dsp_filter_and_silence_trim():
+    flt = build_voice_dsp_filter(24000, speed=1.08, pitch=1.5, gain_db=2.0, tail_pad_sec=0.3)
+    assert "asetrate=24000*" in flt
+    assert "atempo=1.080000000000" in flt
+    assert "volume=2.0000dB" in flt
+    assert "alimiter=" in flt
+    assert "apad=pad_dur=0.30" in flt
+
+    events = "silence_start: 1.0\nsilence_end: 2.5\nsilence_start: 5.0\nsilence_end: 6.2\n"
+    secs = kept_sections(events, 8.0)
+    assert len(secs) == 3
+    assert secs[0][0] == 0.0 and secs[-1][1] == 8.0
+
+
+def test_adaptive_cover_and_callout_avoid_product_roi():
+    # Case 1: Product occupies top-middle (y=0.05..0.42), empty lower area, subtitles at 84% -> shifts cleanly below product
+    prods = [{"kind": "product", "label": "pouch", "box": [0.20, 0.05, 0.80, 0.42]}]
+    layout = choose_adaptive_cover_layout(
+        [], 1080, 1920, requested_position="auto", subtitle_position=84, product_boxes=prods
+    )
+    assert layout["stage"] in {"standard", "shifted", "scaled"}
+    assert layout["selected_sub_overlap"] <= 0.02
+    assert layout["selected_product_overlap"] <= 0.05
+
+    callout_top = choose_callout_top_percent(prods, subtitle_position=84)
+    assert callout_top >= 15.0 or callout_top <= 5.5
+
+    # Case 2: Full-bleed food+pouch frame (no faces, products cover both top & bottom y=0.0..0.98)
+    # Must NOT drop cover or callouts down onto the food plate in the middle/bottom; keep compact in top safe zone!
+    full_bleed = [
+        {"kind": "product", "label": "pouch", "box": [0.30, 0.00, 0.80, 0.51]},
+        {"kind": "product", "label": "plate", "box": [0.00, 0.47, 1.00, 0.98]},
+    ]
+    fb_layout = choose_adaptive_cover_layout(
+        [], 1080, 1920, requested_position="auto", subtitle_position=84, product_boxes=full_bleed
+    )
+    assert fb_layout["position"] == "top"
+    assert fb_layout["top_percent"] <= 8.0
+    assert fb_layout["scale_factor"] >= 0.85
+
+    fb_callout = choose_callout_top_percent(full_bleed, subtitle_position=84)
+    assert fb_callout <= 12.5
+
+    # Case 3: Confirmed face blocking the top band -> callout must relocate away from face
+    face_top = [
+        {"kind": "face", "label": "face", "box": [0.25, 0.02, 0.75, 0.30]},
+        {"kind": "product", "label": "plate", "box": [0.05, 0.55, 0.95, 0.95]},
+    ]
+    assert choose_callout_top_percent(face_top, subtitle_position=84) >= 16.0
+
+
+def test_beat_synced_cuts_and_abroll_planner():
+    anchors = [
+        (0.0, 1.2, "ทุกคน"),
+        (1.25, 2.7, "ชอบกินไก่ทอด"),
+        (3.15, 5.4, "ซอสเคลือบไก่เพียวฟู้ดส์"),  # 0.45s pause at ~2.925s
+        (5.45, 6.4, "สูตรเผ็ดคูณสอง"),
+        (6.85, 9.2, "ทำง่ายๆแค่คลุก"),         # 0.45s pause at ~6.625s
+        (9.3, 12.0, "อร่อยเหมือนที่ร้าน"),
+    ]
+    prods = [
+        {"kind": "product", "label": "pouch", "box": [0.30, 0.15, 0.78, 0.50]},
+        {"kind": "product", "label": "plate", "box": [0.10, 0.55, 0.90, 0.88]},
+    ]
+    plan = plan_beat_synced_cuts(16.0, 12.2, anchors, product_boxes=prods)
+    assert plan["beat_synced"] is True
+    assert len(plan["segments"]) >= 3
+    # First transition should snap right onto the real pause around 2.925s
+    assert 2.6 <= plan["segments"][1]["start"] <= 3.2
+    assert any(s["shot"].startswith("vision_") for s in plan["segments"])
+
+    ab = plan_abroll_segments(12.0, [{"index": 1, "seconds": 5.0}, {"index": 2, "seconds": 4.0}], a_sec=3.0, b_sec=2.5)
+    shots = [s["shot"] for s in ab["segments"]]
+    assert "a_roll" in shots and "b_roll" in shots
+
+
+def test_wordsub_punctuation_attachment_and_qa_copy_guard(tmp_path: Path):
+    lines = build_lines("ทุกคน! ฉ่ำ ๆ เผ็ด ๆ ต้องลองนี่เลย! อร่อยสุด ๆ", 18, wordsub=True)
+    rendered = ["".join(tok[0] for tok in group) for group in lines]
+    assert all(not text.startswith(("!", "ๆ")) for text in rendered)
+
+    srt = tmp_path / "test.srt"
+    srt.write_text("1\n00:00:00,000 --> 00:00:01,000\nทุกคน!\n\n2\n00:00:01,000 --> 00:00:02,000\nซอสเคลือบไก่\n", encoding="utf-8")
+    audit = audit_srt_and_copy(srt, "ซอสเคลือบไก่ ลด 50% ราคา 99 บาท", allowed_context="ซอสเคลือบไก่ เพียวฟู้ดส์")
+    assert audit["dangling_punctuation_cues"] == []
+    assert audit["ungrounded_price_promo_tokens"]  # flags ungrounded 50% / 99 บาท
+    assert text_similarity("ซอสเคลือบไก่ สูตรเผ็ดคูณสอง", "ซอสเคลือบไก่สูตรเผ็ดคูณสอง") == 1.0
+
+
+def test_brand_preset_roundtrip(tmp_path: Path):
+    preset_file = tmp_path / "shop.json"
+    cfg = AutoCuteConfig(
+        input_path=Path("input"), output_dir=Path("output"),
+        voice="Fenrir", voice_speed=1.08, cover_style="yellow_flash", watermark="@MyShop",
+    )
+    save_preset_file(cfg, preset_file, name="myshop")
+    loaded = AutoCuteConfig(input_path=Path("input"), output_dir=Path("output"))
+    apply_preset_file(loaded, preset_file, explicit_cli_keys={"voice"})
+    # Explicit CLI flag `voice` must stay default "Zephyr", while preset fills the rest
+    assert loaded.voice == "Zephyr"
+    assert loaded.voice_speed == 1.08
+    assert loaded.cover_style == "yellow_flash"
+    assert loaded.watermark == "@MyShop"
+
+
+# ---------------------------------------------------------------------------
+# SJ88 AutoCute v3 Upgrade Tests (All 5 New Upgrades)
+# ---------------------------------------------------------------------------
+
+def test_platform_safe_zones_and_aspect_reframe(tmp_path: Path):
+    from sj88_autocute.cover import append_watermark_ass
+    from sj88_autocute.platform_safe import resolve_aspect_dimensions, resolve_subtitle_position
+
+    assert resolve_subtitle_position(84, "tiktok", explicit=False) == 74
+    assert resolve_subtitle_position(92, "tiktok", explicit=True) == 78
+    assert resolve_subtitle_position(84, "clean", explicit=False) == 84
+    assert resolve_aspect_dimensions(1920, 1080, "9:16") == (1080, 1920)
+    assert resolve_aspect_dimensions(1920, 1080, "1:1") == (1080, 1080)
+    assert resolve_aspect_dimensions(1920, 1080, "4:5") == (1080, 1350)
+
+    layout = choose_adaptive_cover_layout([], 1080, 1920, platform="tiktok", subtitle_position=74)
+    assert layout["top_percent"] >= 7.2
+    assert layout["platform"] == "tiktok"
+
+    ass = tmp_path / "wm.ass"
+    ass.write_text("[Events]\n", encoding="utf-8")
+    append_watermark_ass(ass, width=1080, height=1920, duration=10.0, text="@SJ88", platform="tiktok")
+    assert r"\an7\pos(54,73)" in ass.read_text(encoding="utf-8")
+
+
+def test_custom_cover_duration_modes_and_procedural_sfx(tmp_path: Path):
+    import wave
+    from sj88_autocute.audio_dsp import synthesize_sfx_track
+    from sj88_autocute.cover import append_opening_cover_ass, resolve_cover_duration, sanitize_cover_custom
+
+    assert resolve_cover_duration(15.0, "intro_3s") == 3.0
+    assert resolve_cover_duration(15.0, "intro_5s") == 5.0
+    assert resolve_cover_duration(15.0, "full") == 15.0
+
+    custom = sanitize_cover_custom([
+        {"color": "#FFFFFF", "background": "#D30916", "outline": "#111111", "size": 84, "outline_width": 5},
+        {"color": "#FFE84D", "background": "#1B1B1B", "outline": "#000000", "size": 72, "outline_width": 4},
+    ])
+    assert len(custom) == 2 and custom[0]["background"] == "#D30916"
+
+    ass = tmp_path / "custom.ass"
+    ass.write_text("[Events]\n", encoding="utf-8")
+    rec = append_opening_cover_ass(
+        ass, width=1080, height=1920, duration=15.0,
+        lines=["ซอสเคลือบไก่", "เผ็ด X2"],
+        duration_mode="full", cover_custom=custom, animate=True, text_anim="pop",
+    )
+    assert rec["style"] == "custom"
+    assert rec["duration_seconds"] == 15.0
+    ass_txt = ass.read_text(encoding="utf-8")
+    assert r"\t(0,170,\fscx100\fscy100)" in ass_txt
+
+    sfx_wav = synthesize_sfx_track(4.0, [(0.1, "pop"), (2.0, "whoosh")], tmp_path / "sfx.wav")
+    with wave.open(str(sfx_wav), "rb") as wf:
+        assert wf.getnchannels() == 2
+        assert wf.getframerate() == 48000
+        assert wf.getnframes() == 48000 * 4
+
+
+def test_dual_track_alignment_zero_drift_and_autofit_pacing():
+    from sj88_autocute.media import compute_autofit_pacing
+    from sj88_autocute.subtitles import build_cues
+
+    display = "ซอส สูตรเผ็ด X2 ขนาด 500 ml อร่อยมาก"
+    tts = normalize_for_tts(display).tts_text
+    # Spoken anchors aligned to `tts` ("ซอสสูตรเผ็ดคูณสองขนาดห้าร้อยมิลลิลิตรอร่อยมาก")
+    anchors = [
+        (0.0, 0.5, "ซอส"),
+        (0.5, 1.4, "สูตรเผ็ด"),
+        (1.4, 2.3, "คูณสอง"),
+        (2.3, 2.8, "ขนาด"),
+        (2.8, 4.6, "ห้าร้อยมิลลิลิตร"),
+        (4.6, 5.6, "อร่อยมาก"),
+    ]
+    cues = build_cues(display, anchors, 14, wordsub=True, tts_script=tts)
+    # "อร่อย" + "มาก" (tokenized as 2 words) must lock directly onto 4.6..5.6s with ~0.00s drift!
+    all_words = [w for c in cues for w in c["words"]]
+    aroi = next(w for w in all_words if w["text"] == "อร่อย")
+    assert 4.55 <= aroi["start"] <= 4.65
+    assert 5.55 <= all_words[-1]["end"] <= 5.65
+
+    # Auto-Fit pacing controller checks (accounts for 0.35s tail pad to guarantee zero loops)
+    fit_ok = compute_autofit_pacing(16.0, 15.2, 1.0)
+    assert fit_ok["strategy"] == "natural_fit" and fit_ok["video_tempo"] == 1.0
+    fit_boost = compute_autofit_pacing(15.0, 15.8, 1.0)
+    assert fit_boost["strategy"] == "voice_speed_fit" and 1.05 <= fit_boost["effective_voice_speed"] <= 1.14
+    fit_both = compute_autofit_pacing(15.0, 17.5, 1.0)
+    assert fit_both["strategy"] == "voice_plus_video_fit" and fit_both["video_tempo"] < 1.0
+    fit_tighten = compute_autofit_pacing(15.0, 20.5, 1.0)
+    assert fit_tighten["needs_script_tighten"] is True
+    fit_short = compute_autofit_pacing(16.0, 13.5, 1.0)
+    assert fit_short["strategy"] == "video_tempo_preserve_ending" and fit_short["video_tempo"] > 1.0
+
+
+def test_autocute_maximum_planner_and_dialogue_parser():
+    from sj88_autocute.media import plan_autocute_maximum
+    from sj88_autocute.vision_script import parse_dialogue_turns, strip_dialogue_markers
+
+    plans, stats = plan_autocute_maximum([16.04, 16.04], target_sec=10.0, seg_min=3.0, seg_max=5.0, seed=1)
+    assert stats["strategy"] == "maximum"
+    assert stats["repeats_footage"] is False
+    assert len(plans) == stats["maximum_outputs"] >= 2
+
+    short_plans, short_stats = plan_autocute_maximum([12.0], target_sec=30.0)
+    assert len(short_plans) == 0
+    assert short_stats["suggested_target_seconds"] == 10
+
+    raw_dlg = "A: ทำไมไก่ทอดจานนี้ฉ่ำจัง?\nB: ใช้ซอสเคลือบไก่เพียวฟู้ดส์สูตรเผ็ด X2 แค่คลุกก็หอมแล้ว!"
+    turns = parse_dialogue_turns(raw_dlg)
+    assert len(turns) == 2 and turns[0][0] == "A" and turns[1][0] == "B"
+    assert "A:" not in strip_dialogue_markers(raw_dlg) and "B:" not in strip_dialogue_markers(raw_dlg)
+
+
+def test_social_pack_html_gallery_batch_and_zip(tmp_path: Path):
+    import zipfile
+    from sj88_autocute.batch_report import (
+        discover_batch_jobs,
+        export_deliverable_zip,
+        generate_html_qa_gallery,
+        write_social_pack,
+    )
+
+    sp = {
+        "tiktok_caption": "ซอสเคลือบไก่เผ็ด X2 แค่คลุกก็ฉ่ำ! #ซอสเคลือบไก่",
+        "reels_caption": "สายแซ่บต้องลอง",
+        "youtube_title": "รีวิวซอสเคลือบไก่สูตรเผ็ด X2",
+        "hashtags": ["#ซอสเคลือบไก่", "#รีวิวของกิน"],
+        "pinned_comment_cta": "ใครชอบเผ็ดระดับไหนเม้นต์เลย!",
+    }
+    sp_files = write_social_pack(tmp_path, "clip1", sp, product_name="ซอสเคลือบไก่")
+    sp_txt = Path(sp_files["txt"]).read_text(encoding="utf-8")
+    assert sp_txt.splitlines()[3].count("#ซอสเคลือบไก่") == 1  # deduplicates hashtag already in caption
+    assert "#รีวิวของกิน" in sp_txt.splitlines()[3]
+
+    dummy_mp4 = tmp_path / "clip1_edited.mp4"
+    dummy_mp4.write_bytes(b"fake-mp4-data")
+    manifest = {
+        "manifest_path": str(tmp_path / "manifest.json"),
+        "total_elapsed_seconds": 12.3,
+        "outputs": [{
+            "final_mp4": str(dummy_mp4),
+            "product_name": "ซอสเคลือบไก่",
+            "display_script": "อร่อยมาก",
+            "tts_script": "อร่อยมาก",
+            "platform": "tiktok",
+            "cut_mode": "beat",
+            "cut_segments": [],
+            "social_pack": sp,
+            "social_files": sp_files,
+            "qa": {"passed": True, "warnings": [], "errors": [], "audio": {"integrated_lufs": -15.5, "true_peak_dbfs": -2.1}},
+        }],
+    }
+    Path(manifest["manifest_path"]).write_text(json.dumps(manifest), encoding="utf-8")
+    html_out = generate_html_qa_gallery(manifest, tmp_path / "report.html")
+    manifest["html_report"] = html_out
+    assert Path(html_out).is_file() and "SJ88 AutoCute v3" in Path(html_out).read_text(encoding="utf-8")
+
+    zinfo = export_deliverable_zip(manifest, tmp_path / "out.zip")
+    with zipfile.ZipFile(zinfo["zip_path"], "r") as zf:
+        names = set(zf.namelist())
+        assert "clip1_edited.mp4" in names
+        assert "report.html" in names
+        assert "SHA256SUMS.txt" in names
+
+    # Test CSV batch job discovery
+    csv_file = tmp_path / "jobs.csv"
+    csv_file.write_text("input,voice,platform\nclip1.mp4,Zephyr,tiktok\nclip2.mp4,Puck,reels\n", encoding="utf-8")
+    jobs = discover_batch_jobs(csv_file)
+    assert len(jobs) == 2 and jobs[0]["platform"] == "tiktok" and jobs[1]["voice"] == "Puck"
+
+
+# ---------------------------------------------------------------------------
+# SJ88 AutoCute v4 Upgrade Tests (All 5 New v4 Upgrades)
+# ---------------------------------------------------------------------------
+
+def test_photo_media_discovery_and_shot_scorer_hero_hook(tmp_path: Path):
+    from sj88_autocute.photo_reel import discover_input_media
+    from sj88_autocute.shot_scorer import score_video_timeline
+
+    (tmp_path / "01.jpg").write_bytes(b"jpg")
+    (tmp_path / "02.png").write_bytes(b"png")
+    vids, imgs = discover_input_media(tmp_path)
+    assert vids == [] and len(imgs) == 2
+
+    # Score real repo sample video if present
+    sample = REPO_ROOT / "input" / "VID_20261126_213148.mp4"
+    if sample.is_file():
+        q = score_video_timeline(sample, sample_fps=1.5)
+        assert q["available"] is True
+        assert q["sample_count"] >= 5
+        assert q["best_hook"] is not None
+        plan = plan_beat_synced_cuts(
+            q["duration"], 12.0, [],
+            usable_start=q["usable_start"], usable_end=q["usable_end"], best_hook_window=q["best_hook"],
+        )
+        assert plan["hero_hook_applied"] is True
+        assert plan["segments"][0]["shot"] == "hero_best_shot_hook"
+
+
+def test_thai_delivery_style_translator_and_mood_bgm(tmp_path: Path):
+    import wave
+    from sj88_autocute.google_tts_38 import resolve_style
+    from sj88_autocute.voice_lab import synthesize_mood_bgm, translate_thai_delivery_style
+
+    en, meta = translate_thai_delivery_style("ผู้หญิงวัยรุ่น สดใส กระฉับกระเฉง ตื่นเต้นตอนท้าย")
+    assert meta["applied"] is True
+    assert "youthful" in en and "bright cheerful" in en and "excitement" in en
+
+    # Pure English passes through unchanged
+    same, meta2 = translate_thai_delivery_style("Warm calm documentary narrator")
+    assert meta2["applied"] is False and same == "Warm calm documentary narrator"
+
+    # Multi-language style resolution
+    en_style = resolve_style("friendly", "", target_lang="en")
+    assert "American English" in en_style
+    th_custom = resolve_style("tiktok", "เสียงนุ่ม อบอุ่น เน้นคำสุดท้าย", target_lang="th")
+    assert "warm reassuring" in th_custom
+
+    # Procedural Mood BGM WAV verification
+    bgm_wav = synthesize_mood_bgm("cooking", 4.0, tmp_path / "cooking.wav")
+    with wave.open(str(bgm_wav), "rb") as wf:
+        assert wf.getnchannels() == 2
+        assert wf.getframerate() == 48000
+        assert wf.getnframes() >= 48000 * 4
+
+
+def test_bilingual_subtitles_ass_and_srt(tmp_path: Path):
+    from sj88_autocute.subtitles import write_ass, write_srt
+
+    cues = [{
+        "text": "ซอสเคลือบไก่เผ็ด X2",
+        "secondary_text": "Spicy X2 Chicken Glaze",
+        "start": 0.5,
+        "end": 2.4,
+        "words": [{"text": "ซอสเคลือบไก่เผ็ด X2", "start": 0.5, "end": 2.4, "phrase": True}],
+    }]
+    ass_p = tmp_path / "bi.ass"
+    srt_p = tmp_path / "bi.srt"
+    meta = write_ass(cues, ass_p, width=1080, height=1920, style_id="karaoke", position_percent=74, platform="tiktok")
+    write_srt(cues, srt_p)
+    assert meta["bilingual"] is True
+    assert "Spicy X2 Chicken Glaze" in ass_p.read_text(encoding="utf-8")
+    assert "Spicy X2 Chicken Glaze" in srt_p.read_text(encoding="utf-8")
+
+
+def test_doctor_atomic_sku_versions_and_usage_ledger(tmp_path: Path):
+    from sj88_autocute.agent_ops import allocate_sku_stem, append_usage_log, run_doctor
+
+    doc = run_doctor(tmp_path, ping_api=False)
+    assert "checks" in doc and "ffmpeg" in doc["checks"] and "api_keys" in doc["checks"]
+
+    s1 = allocate_sku_stem(tmp_path, "1130417", created_at=1795600000.0)
+    s2 = allocate_sku_stem(tmp_path, "1130417", created_at=1795600000.0)
+    assert s1.endswith("_v1") and s2.endswith("_v2")
+    assert s1.startswith("1130417_")
+
+    log_p = append_usage_log(tmp_path, {"cmd": "test", "qa_passed": True})
+    lines = log_p.read_text(encoding="utf-8").strip().splitlines()
+    assert len(lines) == 1 and json.loads(lines[0])["cmd"] == "test"
+
+
+def test_language_profiles_and_preset_v4_fields(tmp_path: Path):
+    from sj88_autocute.translator import get_language_profile
+
+    assert get_language_profile("ja")["whisper_code"] == "ja"
+    assert get_language_profile("en")["name"] == "English"
+
+    cfg = AutoCuteConfig(
+        input_path=Path("input"), output_dir=tmp_path,
+        bgm_mood="cooking", bilingual_sub="en", end_card="กดตะกร้าเลย!", hook_best_shot=True,
+    )
+    pfile = save_preset_file(cfg, tmp_path / "v4.json")
+    loaded = AutoCuteConfig(input_path=Path("input"), output_dir=tmp_path)
+    apply_preset_file(loaded, pfile)
+    assert loaded.bgm_mood == "cooking"
+    assert loaded.bilingual_sub == "en"
+    assert loaded.end_card == "กดตะกร้าเลย!"
+    assert loaded.hook_best_shot is True
+
+
+# ---------------------------------------------------------------------------
+# SJ88 AutoCute v5 Upgrade Tests (All 5 New v5 Upgrades)
+# ---------------------------------------------------------------------------
+
+def test_audio_master_presets_and_amix_no_normalize_bug(tmp_path: Path):
+    import math
+    import struct
+    import wave
+    from sj88_autocute.audio_dsp import AUDIO_MASTER_PRESETS, process_voice_audio
+    from sj88_autocute.qa_verify import audit_audio_levels
+    from sj88_autocute.voice_lab import synthesize_mood_bgm
+
+    assert set(AUDIO_MASTER_PRESETS.keys()) >= {"tiktok_punch", "broadcast", "podcast_warm", "asmr_soft"}
+    f_punch = build_voice_dsp_filter(24000, master_preset="tiktok_punch")
+    f_asmr = build_voice_dsp_filter(24000, master_preset="asmr_soft")
+    assert "I=-14.5" in f_punch and "I=-16.5" in f_asmr
+
+    # Synthesize a 3s speech-like tone + cooking BGM and verify BGM mixing NEVER causes a -6 dB drop!
+    voice_in = tmp_path / "voice_in.wav"
+    sr = 24000
+    n = sr * 3
+    with wave.open(str(voice_in), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        frames = bytearray()
+        for i in range(n):
+            t = i / sr
+            env = 0.55 + 0.35 * math.sin(2 * math.pi * 3.0 * t)
+            s = env * (0.6 * math.sin(2 * math.pi * 220 * t) + 0.25 * math.sin(2 * math.pi * 660 * t))
+            frames.extend(struct.pack("<h", max(-32767, min(32767, int(s * 22000)))))
+        wf.writeframes(bytes(frames))
+
+    bgm_wav = synthesize_mood_bgm("cooking", 3.5, tmp_path / "bgm.wav")
+    voice_out = tmp_path / "voice_mastered.wav"
+    meta = process_voice_audio(
+        voice_in, voice_out, bgm_path=bgm_wav, bgm_volume=0.16, bgm_ducking=True, master_preset="tiktok_punch"
+    )
+    assert meta["master_preset"] == "tiktok_punch"
+    assert meta["bgm_used"] is True
+    loud = audit_audio_levels(voice_out)
+    assert loud["integrated_lufs"] is not None
+    # With v5 normalize=0 + post-mix loudnorm, loudness must stay commercial (~-14.5 LUFS), never -21 LUFS!
+    assert -17.0 <= loud["integrated_lufs"] <= -12.5
+
+
+def test_clause_aware_thai_wordsub_and_keyword_highlight(tmp_path: Path):
+    from sj88_autocute.subtitles import build_cues, write_ass
+
+    sample = "สูตรเผ็ดจี๊ดจัดเต็ม ทำง่าย แค่คลุกไก่ทอดหรือมาม่าก็หอมฉ่ำ 100% ต้องลอง!"
+    groups = build_lines(sample, max_chars=18, wordsub=True)
+    rendered = ["".join(tok[0] for tok in g).strip() for g in groups]
+    # Must NEVER split key compounds or strand dangling connectors like "แค่" / "หรือ" at cue ends
+    for line in rendered:
+        assert not line.endswith(" แค่") and line != "แค่"
+        assert not line.endswith(" หรือ") and line != "หรือ"
+    assert any("จัดเต็ม" in line for line in rendered)
+
+    anchors = [(0.0, 1.5, "สูตรเผ็ดจี๊ดจัดเต็ม"), (1.5, 3.0, "ทำง่ายแค่คลุก"), (3.0, 4.5, "100%ต้องลอง")]
+    cues = build_cues(sample, anchors, max_chars=18, wordsub=True)
+    ass_auto = tmp_path / "hi_auto.ass"
+    ass_off = tmp_path / "hi_off.ass"
+    m_auto = write_ass(cues, ass_auto, width=1080, height=1920, highlight_keywords="auto")
+    m_off = write_ass(cues, ass_off, width=1080, height=1920, highlight_keywords="off")
+    assert m_auto["highlighted_keywords"] >= 2
+    assert m_off["highlighted_keywords"] == 0
+    assert r"\1c&H" in ass_auto.read_text(encoding="utf-8")
+
+
+def test_ecommerce_compliance_guard_tiktok_shopee_fda():
+    from sj88_autocute.compliance import audit_compliance
+
+    bad = audit_compliance(
+        {
+            "script": "เซรั่มนี้ขาวถาวรใน 3 วัน หายขาด 100% สั่งได้เลย แอดไลน์หรือไปซื้อในช้อปปี้",
+            "cover_lines": ["ขาวถาวร 3 วัน", "เห็นผล 100%"],
+            "end_card": "ทักแชทแอดไลน์เลย",
+        },
+        profile="tiktok_shop",
+    )
+    assert bad["passed"] is False
+    assert bad["blocker_count"] >= 4
+    rule_ids = {v["rule_id"] for v in bad["violations"]}
+    assert "fda_medical_cure" in rule_ids
+    assert "fda_instant_result" in rule_ids
+    assert "tt_offplatform_redirect" in rule_ids
+    assert "tt_competitor_platform" in rule_ids
+
+    shopee_bad = audit_compliance({"script": "กดตามไปดูในติ๊กต๊อกได้เลย"}, profile="shopee")
+    assert shopee_bad["passed"] is False
+
+    clean = audit_compliance(
+        {
+            "script": "ซอสเคลือบไก่เพียวฟู้ดส์ สูตรเผ็ด x2 แค่คลุกกับไก่ทอดก็หอมฉ่ำ อร่อยเข้มข้น กดตะกร้าได้เลย!",
+            "cover_lines": ["ซอสเคลือบไก่", "สูตรเผ็ด X2", "หอมฉ่ำต้องลอง"],
+            "end_card": "กดตะกร้าเลย!",
+        },
+        profile="all",
+    )
+    assert clean["passed"] is True
+    assert clean["blocker_count"] == 0
+
+
+def test_timeline_json_roundtrip_and_export_matrix_parser(tmp_path: Path):
+    from sj88_autocute.timeline import export_timeline_json, load_timeline_json, parse_export_matrix
+
+    targets = parse_export_matrix("tiktok,reels,clean:1:1,shorts:9:16")
+    assert len(targets) == 4
+    assert targets[0] == {"platform": "tiktok", "aspect": "9:16", "suffix": "tiktok"}
+    assert targets[2] == {"platform": "clean", "aspect": "1:1", "suffix": "clean_1x1"}
+
+    tl_path = export_timeline_json(
+        tmp_path / "demo_timeline.json",
+        stem="demo", source_video="input/a.mp4", width=1080, height=1920, duration=15.0,
+        platform="tiktok", aspect="9:16",
+        display_script="ซอสเผ็ด x2", tts_script="ซอสเผ็ด คูณสอง",
+        cut_segments=[{"src": 0, "start": 0.0, "len": 5.0, "shot": "wide"}],
+        cover={"style": "red_tape_header", "lines": ["ซอสเผ็ด X2"]},
+        visual_callouts=[{"start": 3.0, "end": 5.5, "text": "หอมฉ่ำ"}],
+        cues=[{"start": 0.0, "end": 1.2, "text": "ซอสเผ็ด x2", "words": []}],
+        sfx_events=[(0.08, "pop")],
+        audio={"voice": "Zephyr", "master_preset": "tiktok_punch"},
+        branding={"end_card": {"cta_text": "กดตะกร้าเลย!"}},
+    )
+    loaded = load_timeline_json(Path(tl_path))
+    assert loaded["schema"] == "sj88.autocute.timeline.v1"
+    assert loaded["script"]["display"] == "ซอสเผ็ด x2"
+    assert len(loaded["video_track"]) == 1 and len(loaded["sfx_track"]) == 1
+
+
+def test_mcp_server_jsonrpc_and_highlight_fallback():
+    import importlib.util
+    from sj88_autocute.highlights import select_viral_highlights
+
+    spec = importlib.util.spec_from_file_location("mcp_server", REPO_ROOT / "scripts" / "mcp_server.py")
+    assert spec and spec.loader
+    mcp_mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mcp_mod)
+
+    init_resp = mcp_mod.handle_rpc_request({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
+    assert init_resp["result"]["serverInfo"]["name"] == "sj88-auto-cute-mcp"
+
+    list_resp = mcp_mod.handle_rpc_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
+    tool_names = {t["name"] for t in list_resp["result"]["tools"]}
+    assert len(tool_names) == 9
+    assert {"autocute_doctor", "autocute_render", "autocute_compliance_check", "autocute_clip_highlights"} <= tool_names
+
+    cat_resp = mcp_mod.handle_rpc_request({
+        "jsonrpc": "2.0", "id": 3, "method": "tools/call",
+        "params": {"name": "autocute_list_catalog", "arguments": {}},
+    })
+    assert cat_resp["result"]["isError"] is False
+    cat_data = json.loads(cat_resp["result"]["content"][0]["text"])
+    assert "tiktok_punch" in cat_data["audio_master_presets"]
+    assert "tiktok_shop" in cat_data["compliance_profiles"]
+
+    comp_resp = mcp_mod.handle_rpc_request({
+        "jsonrpc": "2.0", "id": 4, "method": "tools/call",
+        "params": {"name": "autocute_compliance_check", "arguments": {"script": "ขาวถาวรใน 3 วัน แอดไลน์", "profile": "tiktok_shop"}},
+    })
+    comp_data = json.loads(comp_resp["result"]["content"][0]["text"])
+    assert comp_data["passed"] is False and comp_data["blocker_count"] >= 2
+
+    # Deterministic fallback highlight selector (no API call)
+    segs = [
+        {"start": 0.0, "end": 8.0, "text": "ทักทายทุกคน"},
+        {"start": 8.0, "end": 18.0, "text": "ซอสเคลือบไก่เผ็ด x2 แค่คลุกก็หอมฉ่ำ"},
+        {"start": 18.0, "end": 30.0, "text": "อร่อยเข้มข้นเหมือนที่ร้าน"},
+        {"start": 30.0, "end": 42.0, "text": "สรุปวิธีทำง่ายๆ ภายใน 1 นาที"},
+    ]
+    hls = select_viral_highlights(segs, 42.0, count=2, min_sec=10.0, max_sec=20.0, key_ring=None)
+    assert len(hls) == 2
+    assert all(h["end"] > h["start"] for h in hls)
+
+
+def test_kinetic_text_enter_exit_animations(tmp_path: Path):
+    from sj88_autocute.cover import append_opening_cover_ass, append_visual_callouts_ass
+    from sj88_autocute.subtitles import write_ass
+    from sj88_autocute.text_anim import TEXT_ANIM_PRESETS, build_animated_dialogues
+
+    assert {"slide_alt", "slide_lr", "slide_rl", "whip_pan", "slide_up", "drop_in", "zoom_pop", "pop", "none"} <= set(TEXT_ANIM_PRESETS)
+
+    # 1. Exact enter + exit centisecond abutment (zero gap, zero double-draw)
+    pair = build_animated_dialogues(
+        layer=3, start=0.0, end=3.0, x=540, y=300, align=5,
+        width=1080, height=1920, base_tags=r"\fs60", enter_text="ซอสเผ็ด X2",
+        preset="slide_lr", role="cover",
+    )
+    assert len(pair) == 2
+    p1_end = pair[0].split(",")[2]
+    p2_start = pair[1].split(",")[1]
+    assert p1_end == p2_start  # seamless handoff!
+    assert r"\move(" in pair[0] and r"\move(" in pair[1]
+
+    # 2. Whip-pan uses kinetic \fax shear on text, NEVER on \p1 vector shapes
+    whip_txt = build_animated_dialogues(
+        layer=3, start=0.0, end=3.0, x=540, y=300, align=5,
+        width=1080, height=1920, base_tags=r"\fs60", enter_text="ต้องลอง!",
+        preset="whip_pan", role="cover", is_shape=False,
+    )
+    whip_shp = build_animated_dialogues(
+        layer=1, start=0.0, end=3.0, x=100, y=200, align=7,
+        width=1080, height=1920, base_tags=r"\p1", enter_text="m 0 0 l 100 0 100 50 0 50",
+        preset="whip_pan", role="cover", is_shape=True,
+    )
+    assert r"\fax" in whip_txt[0] and r"\fax" in whip_txt[1]
+    assert r"\fax" not in whip_shp[0] and r"\move(" in whip_shp[0]
+
+    # 3. Full cover + callouts + karaoke bilingual subtitles emit synchronized enter/exit moves
+    ass = tmp_path / "anim_all.ass"
+    cues = [{
+        "text": "เผ็ดจัดเต็ม ต้องลอง!",
+        "secondary_text": "Full spice! Must try!",
+        "start": 0.0,
+        "end": 1.4,
+        "words": [
+            {"text": "เผ็ดจัดเต็ม", "start": 0.0, "end": 0.7, "phrase": True},
+            {"text": "ต้องลอง!", "start": 0.7, "end": 1.4, "phrase": True},
+        ],
+    }]
+    sub_meta = write_ass(cues, ass, width=1080, height=1920, text_anim="slide_alt", anim_speed="fast")
+    assert sub_meta["text_anim"] == "slide_alt"
+    cov = append_opening_cover_ass(
+        ass, width=1080, height=1920, duration=10.0,
+        lines=["ซอสเคลือบไก่", "เผ็ด X2", "ลองยัง!"],
+        style="quality_red_ticket", animate=True, text_anim="slide_alt",
+    )
+    assert cov["text_anim"] == "slide_alt"
+    cals = append_visual_callouts_ass(
+        ass, width=1080, height=1920,
+        callouts=[{"start": 3.5, "end": 6.0, "text": "ทำง่ายมากกก"}],
+        animate=True, text_anim="whip_pan",
+    )
+    assert len(cals) == 1
+    content = ass.read_text(encoding="utf-8")
+    # Every moving element splits into enter+hold & exit with \move(...)
+    assert content.count(r"\move(") >= 16
+    # Exit phase of karaoke subtitle must NOT reset \kf tags
+    sub_lines = [ln for ln in content.splitlines() if ln.startswith("Dialogue: 0,") and "ต้องลอง!" in ln]
+    assert len(sub_lines) == 2
+    assert r"\kf" in sub_lines[0] and r"\kf" not in sub_lines[1]
+
+

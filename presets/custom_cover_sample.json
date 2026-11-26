@@ -1,0 +1,26 @@
+{
+  "name": "red_gold_custom",
+  "lines": [
+    {
+      "color": "#FFFFFF",
+      "background": "#B80F24",
+      "outline": "#141414",
+      "size": 84,
+      "outline_width": 5
+    },
+    {
+      "color": "#FFE84D",
+      "background": "#18181B",
+      "outline": "#000000",
+      "size": 74,
+      "outline_width": 4
+    },
+    {
+      "color": "#18181B",
+      "background": "#FFE84D",
+      "outline": "#FFFFFF",
+      "size": 60,
+      "outline_width": 3
+    }
+  ]
+}
