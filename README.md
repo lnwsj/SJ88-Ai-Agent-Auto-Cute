@@ -6,7 +6,7 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](#ความต้องการระบบและการติดตั้ง)
 [![Google TTS 3.8](https://img.shields.io/badge/Google%20TTS-3.8%20(30%20Voices)-4285F4?logo=google&logoColor=white)](.agents/skills/sj88-auto-cute/references/catalog.md)
 [![MCP Server](https://img.shields.io/badge/MCP%20Server-9%20Typed%20Tools-10B981)](docs/MCP_AND_AGENT_GUIDE.md)
-[![Tests](https://img.shields.io/badge/Unit%20Tests-23%2F23%20Passing-22C55E)](#การทดสอบระบบ-unit-tests--qa)
+[![Tests](https://img.shields.io/badge/Unit%20Tests-25%2F25%20Passing-22C55E)](#การทดสอบระบบ-unit-tests--qa)
 
 ---
 
@@ -275,45 +275,51 @@ SJ88-Ai-Agent-Auto-Cute/
 ├── presets/
 │   └── spicy_review.json         # Brand Preset ตัวอย่างพร้อมใช้งาน
 ├── scripts/
-│   ├── autocute.py               # CLI หลัก (12 Subcommands)
-│   └── mcp_server.py             # Native Local MCP Server (JSON-RPC 2.0 stdio, 9 Tools)
-├── src/sj88_autocute/            # เอนจินหลัก 22 โมดูล
+│   ├── autocute.py               # Launcher ของ CLI (12 Subcommands) → src/sj88_autocute/cli/
+│   └── mcp_server.py             # Launcher ของ MCP Server (JSON-RPC 2.0 stdio, 9 Tools) → src/sj88_autocute/mcp/
+├── src/sj88_autocute/            # เอนจินหลัก — ทุกไฟล์ไม่เกิน 400 บรรทัด
 │   ├── agent_ops.py              # doctor, Atomic SQLite SKU, .usage_log.jsonl, watch
-│   ├── audio_dsp.py              # Vocal Mastering (4 presets), amix normalize=0, ducking, SFX
+│   ├── audio_dsp/                # Vocal Mastering (4 presets), amix normalize=0, ducking, SFX, original-audio prep
 │   ├── batch_report.py           # Social Pack, HTML QA Gallery, Verified ZIP, CSV/JSON Batch
+│   ├── cli/                      # CLI: parser, config builder, command handlers, main
 │   ├── compliance.py             # TikTok Shop / Shopee / Thai FDA Guard + Auto-Safe Rewrite
 │   ├── config.py                 # .env loader, ApiKeyRing failover, tool & Thai font finder
-│   ├── cover.py                  # 55 Voice8 covers, Custom Cover, 3-Dir Face + ROI Adaptive Layout
+│   ├── cover/                    # Voice8 cover presets + Custom Cover + 3-Dir Face/ROI Adaptive Layout + Overlays
 │   ├── google_tts_38.py          # Google TTS 3.8 client (30 voices, 11 tones, multi-lang)
 │   ├── highlights.py             # Long-Video Whisper ASR + Gemini Viral Highlight Clipper
-│   ├── media.py                  # Beat/AutoCute Max/A-B-Roll/Green Screen/Ken Burns/Auto-Fit
+│   ├── media/                    # FFmpeg tools, Cut planners, Green Screen/Ken Burns/Auto-Fit render, mux
+│   ├── mcp/                      # MCP: tool schemas, dispatch, JSON-RPC 2.0 server
 │   ├── photo_reel.py             # Photo-to-Reel, PNG Brand Logo Overlay, Animated CTA End-Card
-│   ├── pipeline.py               # Orchestrator (render, draft, restyle, patch, translate, batch)
+│   ├── pipeline/                 # Orchestrator (render, draft, restyle, patch, translate, batch, watch)
 │   ├── platform_safe.py          # TikTok/Reels/Shorts UI Safe-Zone + Smart Auto-Reframe
 │   ├── qa_verify.py              # Automated QA Gate (LUFS/Peak/ASR/Copy/Cover Diff) + Contact Sheet
 │   ├── shot_scorer.py            # CV Sharpness/Exposure/Scene Scorer + Auto-Trim + Hero Hook
 │   ├── spoken_hook.py            # Spoken Hook headline extractor
-│   ├── subtitles.py              # Clause-Aware Thai WordSub, Keyword Highlight, Bilingual ASS/SRT
+│   ├── subtitles/                # Clause-Aware Thai WordSub, Whisper Alignment, Keyword Highlight, ASS/SRT
 │   ├── text_anim.py              # Kinetic 2-Phase Enter/Hold/Exit Motion Engine (9 presets)
 │   ├── thai_normalizer.py        # Dual-Track Thai TTS Normalizer (brands, units, dates, ฿, x2)
 │   ├── timeline.py               # Export Matrix Parser + Editable *_timeline.json I/O
 │   ├── translator.py             # 7-Language Transcribe, Translate, Dub & Bilingual Cues
-│   ├── vision_script.py          # Gemini 3.8 Vision OCR, ROI Boxes, Script, A/B/C Variants, Dialogue
+│   ├── vision_script/            # Gemini 3.8 Vision: prompts, client, OCR + ROI Boxes + Script + Variants
 │   └── voice_lab.py              # Parallel Voice Audition Lab + Thai Delivery Translator + Mood BGM
 ├── tests/
-│   └── test_autocute_upgrades.py # 22 Unit Tests ครอบคลุม v2 + v3 + v4 + v5 + Kinetic Motion
+│   ├── test_v2_upgrades.py       # Unit Tests แยกตามเวอร์ชัน (v2 … v6)
+│   ├── … test_v6_viral.py
+│   └── test_file_size_budget.py  # กันทุกไฟล์ .py ไม่ให้เกิน 400 บรรทัด + ตรวจ import path เดิม
 ├── .env.example                  # เทมเพลตตั้งค่าคีย์ (คัดลอกเป็น .env)
 ├── AGENTS.md                     # กฎและคำสั่งด่วนสำหรับ AI Agent ประจำ Repo
 └── requirements.txt              # Python dependencies
 ```
+
+> **กฎ 400 บรรทัดต่อไฟล์:** โมดูลขนาดใหญ่ (`pipeline`, `cover`, `media`, `subtitles`, `audio_dsp`, `vision_script`) ถูกแยกเป็น package ย่อย โดย `__init__.py` ของแต่ละ package re-export ชื่อเดิมทั้งหมด — import path แบบเดิมยังใช้ได้เหมือนเดิม เช่น `from sj88_autocute.pipeline import run_autocute` หรือ `from sj88_autocute.cover import append_opening_cover_ass` (ดูรายละเอียดที่ [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md))
 
 ---
 
 ## ✅ การทดสอบระบบ (Unit Tests & QA)
 
 ```powershell
-# รันชุดทดสอบ Unit Tests ทั้งหมด (22 tests ครอบคลุมทุกฟีเจอร์และ FFmpeg/MCP จริง)
-py -3.11 -m pytest tests/test_autocute_upgrades.py -v
+# รันชุดทดสอบ Unit Tests ทั้งหมด (23 tests ครอบคลุม v2–v6, FFmpeg/MCP จริง + 2 tests กฎโครงสร้างไฟล์)
+py -3.11 -m pytest tests -v
 
 # ตรวจเครื่อง + ทดสอบคีย์ API จริง
 py -3.11 scripts/autocute.py doctor --ping-api

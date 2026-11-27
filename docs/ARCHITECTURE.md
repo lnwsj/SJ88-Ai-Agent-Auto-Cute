@@ -1,37 +1,60 @@
 # 🏛️ Architecture & Engineering Internals — SJ88 AutoCute v5
 
-เอกสารอธิบายสถาปัตยกรรมภายในเชิงลึกครบทุกโมดูล (`22` โมดูลใน `src/sj88_autocute/` + `2` entry points ใน `scripts/`) พร้อมกลไกอัลกอริทึมสำคัญสำหรับการพัฒนาต่อและดีบัก
+เอกสารอธิบายสถาปัตยกรรมภายในเชิงลึกครบทุกโมดูล (`22` กลุ่มความรับผิดชอบใน `src/sj88_autocute/`: 16 โมดูลเดี่ยว + 6 package ย่อย และอีก 2 package ของ entry points + `2` launcher scripts) พร้อมกลไกอัลกอริทึมสำคัญสำหรับการพัฒนาต่อและดีบัก
 
 ---
 
 ## 1. แผนผังโมดูลทั้งหมด (22 Core Modules + 2 Scripts)
 
+> **กฎโครงสร้างไฟล์:** ทุกไฟล์ `.py` ใน `src/`, `scripts/`, `tests/` ต้องไม่เกิน **400 บรรทัด** (บังคับโดย `tests/test_file_size_budget.py`) โมดูลที่ใหญ่เกินถูกแยกเป็น package ย่อยตามตารางในหัวข้อ 1.1 โดย `__init__.py` ของแต่ละ package re-export ชื่อเดิมทั้งหมด — โค้ดที่ import จาก path เดิม (เช่น `from sj88_autocute.pipeline import run_autocute`) จึงทำงานเหมือนเดิมโดยไม่ต้องแก้
+
 | หมวด | ไฟล์ | หน้าที่และความรับผิดชอบหลัก |
 | :--- | :--- | :--- |
-| **Entry Points** | `scripts/autocute.py` | CLI Parser 12 Subcommands, 100+ Flags, Explicit-Flag Precedence, Summary Formatter |
-| | `scripts/mcp_server.py` | Zero-Dependency JSON-RPC 2.0 Stdio MCP Server (9 Typed Tools) |
-| **Orchestration** | `pipeline.py` | `AutoCuteConfig`, `PRESET_FIELDS`, `run_autocute` (Video & Photo-to-Reel), `run_draft`, `run_restyle` (T0), `run_patch` (T0/T1), `run_translate`, `run_batch`, `run_watch`, Matrix Export Loop |
+| **Entry Points** | `scripts/autocute.py` → `cli/` | Thin launcher ของ CLI; โค้ดอยู่ใน `sj88_autocute/cli/` (`parser`, `config_builder`, `handlers`, `handlers_cache`, `handlers_jobs`, `main`): CLI Parser 12 Subcommands, 100+ Flags, Explicit-Flag Precedence, Summary Formatter |
+| | `scripts/mcp_server.py` → `mcp/` | Thin launcher ของ MCP Server; โค้ดอยู่ใน `sj88_autocute/mcp/` (`tools`, `dispatch`, `server`): Zero-Dependency JSON-RPC 2.0 Stdio MCP Server (9 Typed Tools) |
+| **Orchestration** | `pipeline/` | `AutoCuteConfig`, `PRESET_FIELDS`, `run_autocute` (Video & Photo-to-Reel), `run_draft`, `run_restyle` (T0), `run_patch` (T0/T1), `run_translate`, `run_batch`, `run_watch`, Matrix Export Loop — แยกเป็น `settings`, `helpers`, `burn`, `draft`, `state`, `video_job`, `photo`, `render`, `branches`, `branch_dub`, `finalize`, `matrix`, `restyle`, `patch`, `translate`, `automation` |
 | | `config.py` | โหลด `.env` (UTF-8), `ApiKeyRing` สลับคีย์อัตโนมัติพร้อมจำสล็อตที่ใช้ได้, ค้นหา `ffmpeg`/`ffprobe` และฟอนต์ไทย |
 | | `timeline.py` | `parse_export_matrix`, `export_timeline_json`, `load_timeline_json` (`sj88.autocute.timeline.v1`) |
-| **AI Vision & Copy** | `vision_script.py` | Gemini 3.8 Vision: วิเคราะห์เฟรม, OCR ชื่อสินค้า, หา `product_boxes` (ROI), เขียนสคริปต์, Callouts, Social Pack, Hook A/B/C Variants, Dialogue (`A:`/`B:`), `tighten_script_to_fit` |
+| **AI Vision & Copy** | `vision_script/` | Gemini 3.8 Vision: วิเคราะห์เฟรม, OCR ชื่อสินค้า, หา `product_boxes` (ROI), เขียนสคริปต์, Callouts, Social Pack, Hook A/B/C Variants, Dialogue (`A:`/`B:`), `tighten_script_to_fit` (`prompts`, `gemini_client`, `script_writer`) |
 | | `compliance.py` | กฎ Regex ตรวจโฆษณาไทย (`_FDA_RULES`, `_TIKTOK_SHOP_RULES`, `_SHOPEE_RULES`) + `auto_rewrite_compliant` |
 | | `spoken_hook.py` | ดึงประโยคเปิด (Hook) 1–3 บรรทัดจากบทพูดเมื่อไม่ใช้ Vision cover |
 | | `translator.py` | 7 โปรไฟล์ภาษา (`th/en/zh/ja/ko/vi/id`), Whisper transcribe, Gemini localized script adaptation, `translate_cues_bilingual` |
 | **Voice & Audio** | `google_tts_38.py` | Gemini Interactions API (`gemini-3.8-flash-tts`), 30 เสียง, 11 Tone Profiles, multi-lang style prompt, PCM→WAV |
 | | `thai_normalizer.py` | Dual-Track Normalizer: แปลงแบรนด์อังกฤษ, หน่วย (`ml/kg/cm`), เปอร์เซ็นต์, `x2`, IP68, วันที่ไทย, เงินบาท `฿` สำหรับ TTS โดยคงข้อความแสดงผลเดิม |
-| | `audio_dsp.py` | 4 Vocal Master Presets (`tiktok_punch/broadcast/podcast_warm/asmr_soft`), FFmpeg `amix:normalize=0` + Sidechain Ducking + Post-Mix `loudnorm`, Silence Trim + Denoise, Procedural SFX (`pop/whoosh/chime`), Dialogue WAV Concat |
+| | `audio_dsp/` | 4 Vocal Master Presets (`tiktok_punch/broadcast/podcast_warm/asmr_soft`), FFmpeg `amix:normalize=0` + Sidechain Ducking + Post-Mix `loudnorm`, Silence Trim + Denoise, Procedural SFX (`pop/whoosh/chime`), Dialogue WAV Concat (`mastering`, `original_audio`, `sfx`) |
 | | `voice_lab.py` | Parallel Voice Audition Lab + `audition.html`, Thai Delivery Style Translator (`ผู้หญิงวัยรุ่น สดใส` → English style directives), Procedural Mood BGM Synthesizer (`upbeat/lofi/cooking/luxury`) |
-| **Video & CV** | `media.py` | `probe_video`, `extract_frames`, `plan_beat_synced_cuts`, `plan_autocute_outputs`, `plan_autocute_maximum`, `plan_abroll_segments`, `compute_autofit_pacing`, `render_cut` (Smart Crop/Blur Pad/Ken Burns/`xfade`/NVENC), `composite_green`, `mux_video_and_audio` |
+| **Video & CV** | `media/` | `probe_video`, `extract_frames`, `plan_beat_synced_cuts`, `plan_autocute_outputs`, `plan_autocute_maximum`, `plan_abroll_segments`, `compute_autofit_pacing`, `render_cut` (Smart Crop/Blur Pad/Ken Burns/`xfade`/NVENC), `composite_green`, `mux_video_and_audio` (`ffmpeg_tools`, `planners`, `render`, `mux`) |
 | | `shot_scorer.py` | OpenCV Laplacian sharpness + brightness/contrast + HSV histogram scene diff: หา `usable_start..usable_end`, `best_hook` 2 วิ, และ `rescue_filter` |
 | | `photo_reel.py` | `discover_input_media`, `render_photo_reel` (Ken Burns + `xfade`), `overlay_brand_logo` (PNG/WebP), `append_cta_end_card` (Blurred hold + Animated CTA) |
 | | `highlights.py` | `transcribe_timestamped_segments`, `select_viral_highlights` (Gemini ranker + deterministic fallback), `extract_subclip`, `run_clip_highlights` |
-| **Overlays & Motion** | `cover.py` | คลังปก Voice8 55 แบบ + Custom Cover, 3-Dir OpenCV Face Detector (multi-frame confirmation) + Product ROI Adaptive Placement, Visual Callout Pills, Watermark, Cover Preview JPG |
-| | `subtitles.py` | PyThaiNLP `newmm` + Custom Compound Dict, Clause-Aware Thai WordSub Chunker, Keyword Pop-Highlight (`\1c`), Zero-Drift Dual-Track Sequence Alignment, `CaptionWidthFitter`, Bilingual ASS/SRT, NVENC/x264 Burn |
+| **Overlays & Motion** | `cover/` | คลังปก Voice8 + Custom Cover, 3-Dir OpenCV Face Detector (multi-frame confirmation) + Product ROI Adaptive Placement, Visual Callout Pills, Watermark, Cover Preview JPG (`templates_classic`, `shapes`, `templates_v5`, `templates_signature`, `registry`, `geometry`, `detection`, `layout`, `ass_common`, `cover_ass`, `overlays`) |
+| | `subtitles/` | PyThaiNLP `newmm` + Custom Compound Dict, Clause-Aware Thai WordSub Chunker, Keyword Pop-Highlight (`\1c`), Zero-Drift Dual-Track Sequence Alignment, `CaptionWidthFitter`, Bilingual ASS/SRT, NVENC/x264 Burn (`lexicon`, `styles`, `alignment`, `chunker`, `ass_common`, `writer`, `export`) |
 | | `text_anim.py` | 9 Kinetic Enter/Hold/Exit Motion Presets (`slide_alt`, `slide_lr`, `slide_rl`, `whip_pan`, `slide_up`, `drop_in`, `zoom_pop`, `pop`, `none`), 2-Phase Centisecond Handoff, `\fax` Motion Shear |
 | | `platform_safe.py` | โปรไฟล์ Safe-Zone + UI HUD Rects สำหรับ `tiktok`, `reels`, `shorts`, `clean` + Aspect Resolver (`9:16/4:5/1:1/16:9`) + `compute_smart_reframe_center` |
 | **QA, Ops & Reports** | `qa_verify.py` | Automated QA Gate (`audit_audio_levels` ebur128/volumedetect, SRT/Copy/Price Guard, ASR similarity, Early/Late Pixel Diff Cover Check, Aspect-Preserving 5-Panel QA Contact Sheet + Platform HUD) |
 | | `batch_report.py` | Social Pack Writer (deduplicated hashtags), Interactive `report.html` QA Gallery, Atomic Verified ZIP (`SHA256SUMS.txt`), CSV/JSON/Folder Batch Discovery |
 | | `agent_ops.py` | `run_doctor` (redacted keys + optional API ping), Atomic SQLite `allocate_sku_stem`, `append_usage_log` (`.usage_log.jsonl`), `run_watch` daemon |
+
+### 1.1 Package ย่อย (โมดูลเดิม → ไฟล์ย่อย)
+
+| โมดูลเดิม | ไฟล์ใน package | เนื้อหา |
+| :--- | :--- | :--- |
+| `pipeline.py` (2,252 บรรทัด) | `pipeline/settings.py` | `AutoCuteConfig`, `PRESET_FIELDS`, Brand Preset load / save |
+| | `pipeline/helpers.py`, `burn.py`, `draft.py` | ตัวช่วย TTS/BGM/cover lines, `_render_overlays_and_burn` (ASS + cover + callouts + logo + CTA + burn), `run_draft` |
+| | `pipeline/state.py`, `video_job.py` | `_OutputState` (state ต่อ 1 output), `_VideoJob` + `_prepare_video_job` (ส่วนเตรียมงานก่อน loop ของ `run_autocute`) |
+| | `pipeline/photo.py`, `render.py` | `_render_photo_reel` (โหมด Photo-to-Reel), `run_autocute` + `_render_output` (preamble + เลือก branch เสียง) |
+| | `pipeline/branches.py`, `branch_dub.py` | Branch A เสียงต้นฉบับ, Branch B voice-file, Branch C AI dubbing (Vision → compliance → TTS → Whisper → cut → SFX → mux) |
+| | `pipeline/finalize.py`, `matrix.py` | ส่วนท้ายต่อ output (burn, timeline, cache state, QA, summary), Export Matrix หลายแพลตฟอร์ม |
+| | `pipeline/restyle.py`, `patch.py`, `translate.py`, `automation.py` | `run_restyle`, `run_patch`, `run_translate`, `run_batch` + `run_watch` |
+| `cover.py` (1,495) | `templates_classic.py`, `shapes.py`, `templates_v5.py`, `templates_signature.py`, `registry.py` | ข้อมูลปกทั้ง 3 ตระกูล, ตัวสร้างรูปทรง ASS, รีจิสทรี `ALL_COVER_STYLES` |
+| | `geometry.py`, `detection.py`, `layout.py`, `ass_common.py`, `cover_ass.py`, `overlays.py` | rect/IoU, ตรวจหน้า + salient ROI, adaptive layout, primitive ของ ASS, ตัวเรนเดอร์ปก + preview, watermark/callout/progress bar/basket CTA |
+| `media.py` (913) | `ffmpeg_tools.py`, `planners.py`, `render.py`, `mux.py` | probe/frames/subprocess, cut planners, `render_cut` + green screen, pacing + mux |
+| `subtitles.py` (889) | `lexicon.py`, `styles.py`, `alignment.py`, `chunker.py`, `ass_common.py`, `writer.py`, `export.py` | คลังคำ + tokenizer, style + ไอคอน, Whisper + `_TimeMap`, WordSub chunker, primitive ASS, `write_ass`, SRT + burn |
+| `audio_dsp.py` (514) | `mastering.py`, `original_audio.py`, `sfx.py` | vocal mastering + dialogue concat, เตรียมเสียงต้นฉบับ, procedural SFX |
+| `vision_script.py` (456) | `prompts.py`, `gemini_client.py`, `script_writer.py` | prompt + hook frameworks, client Gemini + JSON repair, ตัววิเคราะห์ภาพ/เขียนสคริปต์ |
+| `scripts/autocute.py` (671) | `cli/parser.py`, `config_builder.py`, `handlers.py`, `handlers_cache.py`, `handlers_jobs.py`, `main.py` | parser + flag map, สร้าง `AutoCuteConfig`, คำสั่งง่าย, restyle/patch, คำสั่งที่รัน pipeline, `main()` dispatch |
+| `scripts/mcp_server.py` (422) | `mcp/tools.py`, `dispatch.py`, `server.py` | schema ของ 9 tools, router, JSON-RPC 2.0 stdio |
+| `tests/test_autocute_upgrades.py` (723) | `tests/test_v2_upgrades.py` … `test_v6_viral.py` | unit tests เดิมทั้ง 23 ตัว แยกตามเวอร์ชัน (+ `test_file_size_budget.py`) |
 
 ---
 
