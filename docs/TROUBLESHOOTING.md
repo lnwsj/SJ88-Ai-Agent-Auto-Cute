@@ -96,6 +96,9 @@
 | `error: argument --extra: expected one argument` | ธงที่ขึ้นต้นด้วย `--` ถูก argparse กิน | ใช้ `--extra=--transition --extra=whip` |
 | ทรานซิชัน `zoom` มีเฟรมสีเรียบ 1–2 เฟรมต่อจุดตัด | xfade `zoomin` ของ FFmpeg เป็นแบบนี้ตามดีไซน์ | เปลี่ยนเป็น `whip`: `tts_only_render.py --reuse-voice --force --extra=--transition --extra=whip <STEM>` (0 API) |
 | `warn: … shortest cue 0.1xs` ที่ยังเหลือหลังรอบ 2026-11-29 / ซับกะพริบหายระหว่างวลี | cue ของคลิปเก่าที่ render ก่อนจะมีกฎค้างท้ายคำ + `MIN_WORD_CUE` | re-render ด้วย `--reuse-voice --force` (คลิป TTS) หรือ `--force` (คลิปพูด) — 0 API ทั้งคู่ |
+| verify พิมพ์ `denoise afftdn (FFmpeg)` หรือ check บอกว่า `DeepFilterNet3 is not installed` | แพ็กเกจ DeepFilterNet ยังไม่อยู่ใน environment ของเครื่องนี้ | `py -3.11 -m pip install --no-deps deepfilternet==0.5.6 deepfilterlib==0.5.6` แล้ว re-render ด้วย `--force` (0 API) — ห้ามติดตั้งแบบพร้อม dependency: มันล็อก `numpy < 2` จะดึง numpy ลงและทำ Whisper พัง |
+| `DeepFilterNet3 failed, afftdn was used: …` | โปรเซสลูกของ DeepFilterNet3 ล้ม (ไม่มี torch / ไฟล์โมเดลใน `audio_dsp/models` หาย) | render ยังเดินต่อด้วย `afftdn` — อ่านเหตุผลในวงเล็บ แก้แล้ว `--force` |
+| `speech track noisier than the source` | คลิปพูด render ด้วย `--speech-denoise off` หรือ `--no-denoise` | เอา flag ออกแล้ว re-render (0 API) |
 | ป้าย callout ไม่ตรงกับเสียง (คลิป TTS) | เวลาป้ายวางไว้ตามแผนก่อนมีเสียงจริง (เลื่อน 1.5–1.9 วิ), หรือป้ายใบแรกเริ่มก่อนปกปิด | จับเวลาป้ายใหม่จาก `<STEM>_reels.srt` (วลีที่ป้ายพูดถึง − 0.15 วิ), ป้ายแรกเริ่ม ≥ 3.2 วิ แล้ว `--reuse-voice --force` (0 API) |
 | `--reuse-voice` กลับเจนเสียงใหม่ | บทพากย์หรือ `tts_style` ใน content ต่างจากที่อยู่ในแคช (ดูเหตุผลใน log) | ตั้งใจให้เป็นเช่นนั้น หรือคืนบทเดิมถ้าไม่ต้องการใช้โควต้า |
 | ตัวอักษรไทยในคอนโซลเป็นกล่อง | คอนโซลไม่ใช่ UTF-8 | รันด้วย `PYTHONUTF8=1` หรือดูไฟล์ log (script ตั้งค่า stdout เป็น UTF-8 ให้อยู่แล้ว) |

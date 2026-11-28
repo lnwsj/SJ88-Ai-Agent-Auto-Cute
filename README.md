@@ -11,7 +11,7 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](#ความต้องการระบบและการติดตั้ง)
 [![Google TTS 3.8](https://img.shields.io/badge/Google%20TTS-3.8%20(30%20Voices)-4285F4?logo=google&logoColor=white)](.agents/skills/sj88-auto-cute/references/catalog.md)
 [![MCP Server](https://img.shields.io/badge/MCP%20Server-9%20Typed%20Tools-10B981)](docs/MCP_AND_AGENT_GUIDE.md)
-[![Tests](https://img.shields.io/badge/Unit%20Tests-92%2F92%20Passing-22C55E)](#การทดสอบระบบ-unit-tests--qa)
+[![Tests](https://img.shields.io/badge/Unit%20Tests-99%2F99%20Passing-22C55E)](#การทดสอบระบบ-unit-tests--qa)
 
 ---
 
@@ -430,7 +430,7 @@ py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_render.py --content outp
 21. **Production Factory & Automated QA Gate**: `doctor` ตรวจเครื่อง, Atomic SQLite `--sku` naming, Resumable `batch --resume` (CSV/JSON/Folder), `watch` daemon, `.usage_log.jsonl`, QA Gate + 5-Panel Contact Sheet, `report.html` และ Verified ZIP (`SHA256SUMS.txt`)
 23. **4K zoom + Auto exposure (`media/ken_burns.py`, `media/exposure.py`, `--zoom-max`, `--exposure auto`)**: ต้นฉบับ 4K ถูก crop จากเฟรมทำงานความละเอียดสูงก่อน zoompan จึงซูมเข้า-ออกได้ถึง `--zoom-max 1.9` แบบคมทุกช็อต (ค่าเดิม 1.26 ยังให้ผลเหมือนเดิมทุกฟังก์ชัน) · ปรับแสงด้วยการวัด luma ของเฟรมจริง + ผลของโทนสีที่วัดจาก FFmpeg เอง → `eq=gamma` นำหน้าโทนสี (ภาพตัดสินคาด 23% มืดกว่าต้นฉบับไม่ได้อีก) · `vignette` ของ `appetizing_warm`/`viral_vivid` บางลงเป็น PI/8
 24. **Censor stickers + Tracker (`cover/tracker.py`, `cover/censor.py`, `--censor-json`)**: ปิด QR Code/เบอร์โทร/โลโก้คู่แข่งที่ขยับไปมาในคลิปด้วยสติ๊กเกอร์ยิ้ม — Agent ให้ seed (เวลา + กรอบ) ระบบตามด้วย template matching + badge finder ตามสี แล้ววาดสติ๊กเกอร์ทุกเลเยอร์ด้วยจุดยึด `\an7` ของ libass (0 API) · verify มีแผ่น `<STEM>_censor.jpg` และตรวจความครอบ
-25. **Talking clips — own voice kept (`"audio": "speech"`, `audio_dsp/speech.py`, `subtitles/word_align.py`)**: คลิปที่พรีเซนเตอร์พูดเองไม่ต้องพากย์ทับ — Silero VAD หาช่วงพูดจริงแล้วตัดเดดแอร์ (ช่วงเงียบ > 0.6 วิ → 0.35 วิ, ช็อต 2.4–4.2 วิ ที่จุดเงียบสุด, ปากตรงเสียงทุกจุดตัด), เสียงเดิมถูกลดนอยส์/มาสเตอร์/ใส่ BGM และ SFX, ซับคือ transcript ที่ล้างแล้ว (`phrases`) จับเวลาด้วย Whisper large 4 หน้าต่าง × 2 แทร็ก แล้วจับคู่คำต่อคำด้วย DP (คำซ้ำตามลำดับ คำที่ฟังไม่ได้ถูกกางเวลา) — render ไม่ใช้ TTS; สำรวจคลิปด้วย `tts_only_speech.py --input … --asr --json …` · รอบเดียวกัน: `--exposure auto` กับคลิปกลางคืนยกตามสัดส่วน ×1.5 (ไม่เกิน 132) และไม่นับหลอดไฟเป็นไฮไลต์แตก
+25. **Talking clips — own voice kept (`"audio": "speech"`, `audio_dsp/speech.py`, `subtitles/word_align.py`)**: คลิปที่พรีเซนเตอร์พูดเองไม่ต้องพากย์ทับ — Silero VAD หาช่วงพูดจริงแล้วตัดเดดแอร์ (ช่วงเงียบ > 0.6 วิ → 0.35 วิ, ช็อต 2.4–4.2 วิ ที่จุดเงียบสุด, ปากตรงเสียงทุกจุดตัด), เสียงเดิมถูกลดนอยส์/มาสเตอร์/ใส่ BGM และ SFX, ซับคือ transcript ที่ล้างแล้ว (`phrases`) จับเวลาด้วย Whisper large 4 หน้าต่าง × 2 แทร็ก แล้วจับคู่คำต่อคำด้วย DP (คำซ้ำตามลำดับ คำที่ฟังไม่ได้ถูกกางเวลา) — render ไม่ใช้ TTS; สำรวจคลิปด้วย `tts_only_speech.py --input … --asr --json …` · รอบเดียวกัน: `--exposure auto` กับคลิปกลางคืนยกตามสัดส่วน ×1.5 (ไม่เกิน 132) และไม่นับหลอดไฟเป็นไฮไลต์แตก · เสียงพูดผ่าน **DeepFilterNet3** (`audio_dsp/denoise.py`, `--speech-denoise auto`) — พื้นเสียงระหว่างวลีลดลงอีก 17–34 dB โดยเสียงพูดแทบไม่เปลี่ยน (ตัวเดิม `afftdn` ลดได้ 3–5 dB)
 
 ---
 
@@ -452,6 +452,9 @@ cd SJ88-Ai-Agent-Auto-Cute
 
 # 2) ติดตั้ง Python dependencies
 py -3.11 -m pip install -r requirements.txt
+
+# 2b) ทางเลือก — ตัดเสียงรบกวนของคลิปที่พูดเองด้วย DeepFilterNet3 (ติดตั้งแบบไม่มี dependency เท่านั้น: แพ็กเกจล็อก numpy < 2)
+py -3.11 -m pip install --no-deps deepfilternet==0.5.6 deepfilterlib==0.5.6
 
 # 3) ตั้งค่าคีย์ Google API (ห้าม commit ไฟล์ .env — ถูกกันไว้ใน .gitignore แล้ว)
 Copy-Item .env.example .env
@@ -686,7 +689,7 @@ SJ88-Ai-Agent-Auto-Cute/
 ## ✅ การทดสอบระบบ (Unit Tests & QA)
 
 ```powershell
-# รันชุดทดสอบ Unit Tests ทั้งหมด (23 tests ครอบคลุม v2–v6, FFmpeg/MCP จริง + 2 tests กฎโครงสร้างไฟล์ + 10 tests TTS-only Workflow + 3 tests End-Card/TTS take journal + 8 tests motion kit ใหม่/similarity metric + 7 tests Product FX + 15 tests 4K toolkit (zoom/exposure incl. night scenes/tracker/censor/cover scale) + 24 tests speech mode (dead-air plan, trimmed track, word alignment, cue hold and minimum) = 92, นอกจากนี้มี tests ของ WebApp ใน `tests/test_webapp.py`)
+# รันชุดทดสอบ Unit Tests ทั้งหมด (23 tests ครอบคลุม v2–v6, FFmpeg/MCP จริง + 2 tests กฎโครงสร้างไฟล์ + 10 tests TTS-only Workflow + 3 tests End-Card/TTS take journal + 8 tests motion kit ใหม่/similarity metric + 7 tests Product FX + 15 tests 4K toolkit (zoom/exposure incl. night scenes/tracker/censor/cover scale) + 24 25 tests speech mode (dead-air plan, trimmed track, word alignment, cue hold, minimum, no overlap) + 6 tests noise removal = 99, นอกจากนี้มี tests ของ WebApp ใน `tests/test_webapp.py`)
 py -3.11 -m pytest tests -v
 
 # ตรวจเครื่อง (0 API) + ลิสต์สล็อตคีย์ใน .env (เพิ่ม --ping เพื่อทดสอบ TTS จริงทุกสล็อต: 1 ครั้ง/คีย์)

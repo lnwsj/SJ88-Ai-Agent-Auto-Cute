@@ -132,6 +132,7 @@ py -3.11 scripts/autocute.py [command] [flags...]
 | `--mix` | `replace \| mix` | `replace` | `replace` แทนที่เสียงต้นฉบับ, `mix` ผสมเสียงพากย์กับเสียงบรรยากาศเดิม |
 | `--original-volume` | `float` | `0.15` | ระดับเสียงต้นฉบับเมื่อใช้ `--mix mix` |
 | `--no-trim-silence` / `--no-denoise` | `flag` | `False` | ปิดการตัดเงียบ / ลดเสียงรบกวนในโหมด `--audio-mode original` (ไม่ตัด = เก็บไทม์ไลน์เดิมทั้งคลิป แต่ยังซอยช็อตสำหรับ Ken Burns) |
+| `--speech-denoise` | `auto \| df \| fftdn \| off` | `auto` | ตัวตัดเสียงรบกวนของคลิปที่พูดเอง (`--audio-mode original` ที่มี draft): `auto` = DeepFilterNet3 (neural denoiser สำหรับเสียงพูด 48 kHz, รันในโปรเซสลูก) เมื่อติดตั้งแล้ว ไม่งั้น `afftdn` ของ FFmpeg · `df` / `fftdn` / `off` บังคับเอง · ผลอยู่ใน manifest ที่ `outputs[].tts.audio_cleanup.denoise` |
 | `--source-lang` | `str` | `""` | ภาษาต้นฉบับสำหรับ `translate`/`clip-highlights` (ว่าง = ตรวจจับอัตโนมัติ) |
 | `--target-lang` | `th \| en \| zh \| ja \| ko \| vi \| id` | `th` | ภาษาพากย์ปลายทาง |
 | `--bilingual-sub` | `"" \| th \| en \| zh \| ja \| ko \| vi \| id` | `""` | เพิ่มซับแปลบรรทัดที่ 2 ใต้ซับหลัก |
