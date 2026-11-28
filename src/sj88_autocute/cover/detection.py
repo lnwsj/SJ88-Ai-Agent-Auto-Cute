@@ -1,14 +1,42 @@
 """OpenCV subject detection: 3-direction faces (multi-frame confirmed) and salient product ROI."""
 from __future__ import annotations
 
+import json
+import os
+import subprocess
+import sys
 from itertools import islice
 from pathlib import Path
 from typing import Any
 
 from .geometry import _rect_iou
 
+_NO_FACES: dict[str, Any] = {"confirmed": [], "single": [], "sampled": 0, "available": False}
+
 
 def detect_faces_3dir(frames: list[Path]) -> dict[str, Any]:
+    """3-direction face detection (`_detect_faces_3dir`), run in a helper process and returned as plain data.
+
+    Loaded into a render process right after its PyTorch / Whisper work, OpenCV's cascade detector crashed with an
+    access violation (2026-11-28: 4 of 7 renders, single- or multi-threaded alike), while the identical call never
+    fails in a fresh process — so the detector gets a fresh process (`python -m sj88_autocute.cover.detection`).
+    """
+    frames = list(frames)
+    if not frames:
+        return dict(_NO_FACES)
+    root = Path(__file__).resolve().parents[2]
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, [str(root), os.environ.get("PYTHONPATH", "")]))}
+    try:
+        res = subprocess.run([sys.executable, "-m", "sj88_autocute.cover.detection", "--faces", *map(str, frames)],
+                             capture_output=True, timeout=120, env=env, check=False)
+        data = json.loads((res.stdout or b"").decode("utf-8", "replace") or "null")
+        return {"confirmed": [tuple(box) for box in data["confirmed"]], "single": [tuple(box) for box in data["single"]],
+                "sampled": int(data["sampled"]), "available": bool(data["available"])}
+    except Exception:
+        return dict(_NO_FACES)
+
+
+def _detect_faces_3dir(frames: list[Path]) -> dict[str, Any]:
     """3-direction OpenCV face detector (frontal-alt2 + left/right profile) with multi-frame confirmation.
 
     Ported from Voice8 V6 `v6_autocute_pro_face_geometry.py` + `cover_face_placement.py`.
@@ -23,9 +51,10 @@ def detect_faces_3dir(frames: list[Path]) -> dict[str, Any]:
             frontal = cv2.CascadeClassifier(str(casc_dir / "haarcascade_frontalface_default.xml"))
         profile = cv2.CascadeClassifier(str(casc_dir / "haarcascade_profileface.xml"))
         if frontal.empty():
-            return {"confirmed": [], "single": [], "sampled": 0, "available": False}
+            return dict(_NO_FACES)
+        cv2.setNumThreads(1)  # 4 small frames: the cascade does not need OpenCV's thread pool
     except Exception:
-        return {"confirmed": [], "single": [], "sampled": 0, "available": False}
+        return dict(_NO_FACES)
 
     raw_hits: list[tuple[int, str, tuple[float, float, float, float]]] = []
     sampled = 0
@@ -119,3 +148,7 @@ def detect_salient_product_boxes(frames: list[Path]) -> list[dict[str, Any]]:
     if x2 - x1 < 0.15 or y2 - y1 < 0.15:
         return []
     return [{"kind": "product", "label": "salient_subject", "box": [round(x1, 4), round(y1, 4), round(x2, 4), round(y2, 4)]}]
+
+
+if __name__ == "__main__":  # helper process of `detect_faces_3dir`: `python -m sj88_autocute.cover.detection --faces IMG...`
+    print(json.dumps(_detect_faces_3dir([Path(argument) for argument in sys.argv[2:]]) if "--faces" in sys.argv else _NO_FACES))

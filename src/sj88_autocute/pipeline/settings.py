@@ -6,17 +6,17 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from ..media import SCRIPT_LENGTH_SCALE
+from ..media import LEGACY_ZOOM_MAX, SCRIPT_LENGTH_SCALE
 
 
 PRESET_FIELDS = (
     "voice", "voice_b", "dialogue", "tone", "tone_profile", "delivery_style", "target_lang", "bilingual_sub",
     "voice_speed", "voice_pitch", "voice_gain_db", "audio_master",
     "bgm_path", "bgm_mood", "bgm_volume", "bgm_ducking", "sfx", "sfx_volume",
-    "cover_style", "cover_position", "cover_duration", "cover_duration_mode", "cover_custom",
+    "cover_style", "cover_position", "cover_scale", "cover_duration", "cover_duration_mode", "cover_custom",
     "cover_source", "callout_bg", "callout_count", "animate_overlays", "text_anim", "sub_anim", "anim_speed",
     "sub_style", "sub_position", "font_size", "wordsub", "font_name", "highlight_keywords",
-    "cut_mode", "color_grade", "look", "motion", "punch_zoom", "transition", "transition_sec",
+    "cut_mode", "color_grade", "look", "zoom_max", "exposure", "motion", "punch_zoom", "transition", "transition_sec",
     "auto_trim_junk", "hook_best_shot", "auto_rescue",
     "hook_framework", "loop_ending", "progress_bar", "basket_cta", "reaction_icons",
     "platform", "aspect", "fit_mode", "fit_pace", "watermark",
@@ -81,10 +81,13 @@ class AutoCuteConfig:
     loop_ending: bool = False
     look: str = "standard"              # standard | appetizing_warm | viral_vivid | clean_beauty | tech_punch | film_moody
     punch_zoom: bool = False
+    zoom_max: float = LEGACY_ZOOM_MAX  # 1.26 = legacy; 1.8-2.0 when the source has 4K pixels for a 1080p output
+    exposure: str = "off"           # off | auto (measured light adjustment in front of the look)
     progress_bar: bool = False
     basket_cta: str = ""
     reaction_icons: bool = False
 
+    fx_events: list[dict[str, Any]] = field(default_factory=list)  # Product FX on a region: sparkle | shine | flame
     # A/B-Roll & Green Screen
     b_roll_path: Path | None = None
     ab_a_sec: float = 3.0
@@ -127,12 +130,14 @@ class AutoCuteConfig:
     enable_cover: bool = True
     cover_style: str = "quality_red_ticket"
     cover_position: str = "auto"
+    cover_scale: float = 1.0  # with an explicit position: 1.0 = full block, 0.72 = compact (close-ups)
     cover_duration: float = 3.0
     cover_duration_mode: str = "intro_3s"
     cover_custom: list[dict[str, Any]] = field(default_factory=list)
     cover_source: str = "vision"
     cover_lines_override: list[str] = field(default_factory=list)
 
+    censor: list[dict[str, Any]] = field(default_factory=list)  # censor seeds {at, box}: stickers hide e.g. a QR code
     enable_callouts: bool = True
     callout_count: int = 3
     callout_bg: str = "#C81D25"

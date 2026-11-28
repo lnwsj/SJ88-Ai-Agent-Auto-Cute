@@ -8,6 +8,8 @@ from typing import Any
 
 from ..config import find_tool
 
+from .exposure import auto_exposure_filter
+from .ken_burns import LEGACY_ZOOM_MAX, RENDER_SHOTS, ken_burns, ken_burns_expr, segment_offsets
 from .ffmpeg_tools import has_encoder, media_duration, probe_video, run_subprocess
 
 
@@ -104,7 +106,7 @@ COLOR_LOOK_PRESETS: dict[str, dict[str, Any]] = {
             "eq=contrast=1.08:saturation=1.22:brightness=0.02",
             "colorbalance=rs=0.045:gs=0.01:bs=-0.035",
             "unsharp=3:3:0.45:3:3:0.0",
-            "vignette=PI/6",
+            "vignette=PI/8",
         ],
     },
     "viral_vivid": {
@@ -112,7 +114,7 @@ COLOR_LOOK_PRESETS: dict[str, dict[str, Any]] = {
         "filters": [
             "eq=contrast=1.10:saturation=1.24:brightness=0.01",
             "unsharp=3:3:0.45:3:3:0.0",
-            "vignette=PI/7",
+            "vignette=PI/8",
         ],
     },
     "clean_beauty": {
@@ -128,6 +130,17 @@ COLOR_LOOK_PRESETS: dict[str, dict[str, Any]] = {
             "eq=contrast=1.12:saturation=1.10:brightness=0.0",
             "colorbalance=rs=-0.025:gs=0.0:bs=0.04",
             "unsharp=5:5:0.55:3:3:0.0",
+        ],
+    },
+    "teal_orange": {
+        "name": "ซีนีม่าเทล-ออเรนจ์ (Teal & Orange)",
+        # Teal shadows / orange highlights without dimming the picture: on a 1080x1920 frame `vignette` alone
+        # costs ~19 % mean luma at PI/5.5 (the first cut came out 23 % darker than the source clip).
+        "filters": [
+            "eq=contrast=1.05:saturation=1.14:brightness=0.03:gamma=1.08",
+            "colorbalance=rs=-0.045:gs=0.01:bs=0.075:rm=0.045:gm=0.0:bm=-0.055:rh=0.06:gh=0.01:bh=-0.075",
+            "unsharp=3:3:0.4:3:3:0.0",
+            "vignette=PI/8",
         ],
     },
     "film_moody": {
@@ -160,8 +173,15 @@ def render_cut(
     transition_sec: float = 0.22,
     video_tempo: float = 1.0,
     extra_vf: str = "",
+    zoom_max: float = LEGACY_ZOOM_MAX,
+    exposure: str = "off",
 ) -> str:
-    """One-pass FFmpeg cut + smart auto-reframe + Ken Burns/Impact Punch-Zoom, xfade transitions & cinematic looks."""
+    """One-pass FFmpeg cut + smart auto-reframe + Ken Burns/Impact Punch-Zoom, xfade transitions & cinematic looks.
+
+    `zoom_max` above 1.26 is meant for sources with more pixels than the output (4K -> 1080p): the shot is then
+    cropped from a hi-res working frame, so punch-ins stay sharp instead of upsampling the output frame.
+    `exposure="auto"` puts a measured light adjustment in front of the look (see media/exposure.py).
+    """
     segs = plan.get("segments") or []
     if not segs:
         raise ValueError("ไม่มีฉากให้ตัดต่อ")
@@ -178,6 +198,9 @@ def render_cut(
     look_key = (look or "standard").strip().lower()
     look_filters = (COLOR_LOOK_PRESETS.get(look_key) or COLOR_LOOK_PRESETS["standard"])["filters"]
     fit = (fit_mode or "smart_crop").strip().lower()
+    zoom_cap = max(1.0, float(zoom_max))
+    auto_light = color_grade and not extra_vf.strip() and (exposure or "off").strip().lower() == "auto"
+    shots: list[dict[str, Any]] = []
 
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_name(f".{out.stem}.{uuid.uuid4().hex[:8]}.tmp.mp4")
@@ -201,12 +224,51 @@ def render_cut(
     parts: list[str] = []
     rcx = max(0.15, min(0.85, float(reframe_cx)))
     rcy = max(0.15, min(0.85, float(reframe_cy)))
+    moving = use_kenburns or use_punch
+
+    source_sizes: dict[int, tuple[int, int]] = {}
+
+    def source_size(src_i: int) -> tuple[int, int]:
+        if src_i not in source_sizes:
+            try:
+                info = probe_video(paths[src_i])
+                source_sizes[src_i] = (int(info.get("width") or 0), int(info.get("height") or 0))
+            except Exception:
+                source_sizes[src_i] = (0, 0)
+        return source_sizes[src_i]
+
+    def work_scale(src_i: int, zoom: float) -> float:
+        """Working-frame multiplier: keep the source's extra pixels so zooming never upsamples the output frame."""
+        if fit == "blur_pad" or not (moving or zoom > 1.005) or zoom_cap <= 1.0:
+            return 1.0
+        sw, sh = source_size(src_i)
+        return max(1.0, min(zoom_cap, min(sw / width, sh / height))) if sw and sh else 1.0
+
+    def frame_view(src_i: int, WW: int, HH: int) -> tuple[float, float, float, float]:
+        """Which part of the (cover-fitted) source the working frame shows: (x, y, w, h) normalised to the source."""
+        sw, sh = source_size(src_i)
+        if not (sw and sh):
+            return (0.0, 0.0, 1.0, 1.0)
+        cover = max(WW / sw, HH / sh)
+        fw, fh = min(1.0, WW / (sw * cover)), min(1.0, HH / (sh * cover))
+        x0 = (1.0 - fw) / 2 if fit == "center" else min(max(rcx - fw / 2, 0.0), 1.0 - fw)
+        y0 = (1.0 - fh) / 2 if fit == "center" else min(max(rcy - fh / 2, 0.0), 1.0 - fh)
+        return (round(x0, 5), round(y0, 5), round(fw, 5), round(fh, 5))
 
     for j, s in enumerate(segs):
+        src_i = int(s["src"])
         seg_cx = max(0.15, min(0.85, float(s.get("cx", rcx))))
         seg_cy = max(0.15, min(0.85, float(s.get("cy", rcy))))
         zoom = float(s.get("zoom") or 1.0)
         n_frames = max(2, int(round(eff_durs[j] * fps)))
+        work = work_scale(src_i, zoom)
+        WW, HH = (round(width * work / 2) * 2, round(height * work / 2) * 2) if work > 1.05 else (width, height)
+        # legacy: a punch-only shot (no Ken Burns) still travels its drift while the punch settles
+        settling = use_punch and j >= 1
+        kb = ken_burns(j, zoom, zoom_max=zoom_cap, drift=use_kenburns or settling, punch=settling, fps=fps, n_frames=n_frames)
+        shots.append({"index": j, "src": src_i, "start": float(s["start"]), "dur": eff_durs[j], "tempo": tempo,
+                      "n_frames": n_frames, "fps": fps, "cx": seg_cx, "cy": seg_cy, "zoom": kb,
+                      "view": frame_view(src_i, WW, HH) if fit != "blur_pad" else [0.0, 0.0, 1.0, 1.0]})
 
         if fit == "blur_pad":
             # Voice8-style blurred background pillarbox/letterbox for cross-aspect preservation
@@ -224,63 +286,59 @@ def render_cut(
             chain: list[str] = []
         else:
             src_label = f"[{j}:v]"
-            crop_x = f"'max(0,min(iw-{width},iw*{rcx:.4f}-{width}/2))'" if fit == "smart_crop" else f"(iw-{width})/2"
-            crop_y = f"'max(0,min(ih-{height},ih*{rcy:.4f}-{height}/2))'" if fit == "smart_crop" else f"(ih-{height})/2"
+            crop_x = f"'max(0,min(iw-{WW},iw*{rcx:.4f}-{WW}/2))'" if fit == "smart_crop" else f"(iw-{WW})/2"
+            crop_y = f"'max(0,min(ih-{HH},ih*{rcy:.4f}-{HH}/2))'" if fit == "smart_crop" else f"(ih-{HH})/2"
             chain = []
             if abs(tempo - 1.0) > 1e-3:
                 chain.append(f"setpts=PTS/{tempo:.5f}")
             chain.extend([
-                f"scale={width}:{height}:force_original_aspect_ratio=increase",
-                f"crop=w={width}:h={height}:x={crop_x}:y={crop_y}",
+                f"scale={WW}:{HH}:force_original_aspect_ratio=increase",
+                f"crop=w={WW}:h={HH}:x={crop_x}:y={crop_y}",
                 f"fps={fps}",
             ])
 
-        if use_kenburns or use_punch:
+        if moving:
             # Smooth Ken Burns drift + optional snappy 180ms Impact Punch-Zoom settle on cut beats!
-            z0 = max(1.0, zoom)
-            z1 = min(1.26, z0 + 0.055)
-            drift_expr = (
-                f"({z1:.3f}-{(z1 - z0):.4f}*min(1,on/{n_frames}))"
-                if (j % 2 == 1 and z0 > 1.04)
-                else f"({z0:.3f}+{(z1 - z0):.4f}*min(1,on/{n_frames}))"
+            chain.append(
+                f"zoompan=z='{ken_burns_expr(kb, n_frames)}'"
+                f":x='max(0,min(iw-iw/zoom,iw*{seg_cx:.3f}-(iw/zoom)/2))'"
+                f":y='max(0,min(ih-ih/zoom,ih*{seg_cy:.3f}-(ih/zoom)/2))'"
+                f":d=1:s={width}x{height}:fps={fps}"
             )
-            if use_punch and j >= 1:
-                punch_f = max(4, round(fps * 0.20))
-                z_expr = f"min(1.32,{drift_expr}+0.12*pow(max(0,1-on/{punch_f}),2))"
-            elif use_kenburns:
-                z_expr = drift_expr
-            else:
-                z_expr = f"{z0:.3f}"
-            x_expr = f"max(0,min(iw-iw/zoom,iw*{seg_cx:.3f}-(iw/zoom)/2))"
-            y_expr = f"max(0,min(ih-ih/zoom,ih*{seg_cy:.3f}-(ih/zoom)/2))"
-            chain.append(f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':d=1:s={width}x{height}:fps={fps}")
         elif zoom > 1.005:
-            cw = max(64, int(round(width / zoom)) // 2 * 2)
-            ch = max(64, int(round(height / zoom)) // 2 * 2)
-            x = max(0, min(width - cw, int(round(width * seg_cx - cw / 2))))
-            y = max(0, min(height - ch, int(round(height * seg_cy - ch / 2))))
+            cw = max(64, int(round(WW / zoom)) // 2 * 2)
+            ch = max(64, int(round(HH / zoom)) // 2 * 2)
+            x = max(0, min(WW - cw, int(round(WW * seg_cx - cw / 2))))
+            y = max(0, min(HH - ch, int(round(HH * seg_cy - ch / 2))))
             chain.append(f"crop={cw}:{ch}:{x}:{y}")
             chain.append(f"scale={width}:{height}:flags=lanczos")
 
         if extra_vf.strip():
             chain.append(extra_vf.strip())
         elif color_grade:
+            if auto_light:
+                pre = auto_exposure_filter(ffmpeg, paths[src_i], look_filters)
+                if pre:
+                    chain.append(pre)
             chain.extend(look_filters)
         chain.extend(["setsar=1", "format=yuv420p", "setpts=PTS-STARTPTS"])
         if use_xfade:
             chain.append("settb=AVTB")
         parts.append(f"{src_label}" + ",".join(chain) + f"[v{j}]")
 
+    starts = segment_offsets(eff_durs, td)
+    for shot, start in zip(shots, starts):
+        shot["out_start"] = start
+    RENDER_SHOTS[str(out.resolve())] = shots
+
     if use_xfade:
         xf_name = _XFADE_MAP[tr_key]
         cur_label = "[v0]"
-        acc = eff_durs[0]
         for j in range(1, len(segs)):
-            offset = max(0.05, round(acc - td, 3))
+            offset = starts[j]
             nxt_label = "[out]" if j == len(segs) - 1 else f"[xf{j}]"
             parts.append(f"{cur_label}[v{j}]xfade=transition={xf_name}:duration={td:.3f}:offset={offset:.3f}{nxt_label}")
             cur_label = nxt_label
-            acc = offset + eff_durs[j]
         fc = ";".join(parts)
     else:
         fc = ";".join(parts) + ";" + "".join(f"[v{j}]" for j in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[out]"

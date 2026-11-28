@@ -215,6 +215,19 @@ def overlay_brand_logo(
         tmp.unlink(missing_ok=True)
 
 
+def _video_stream_duration(media: Path) -> float:
+    """Duration of the first video stream in seconds (0.0 when unknown) — the audio track can outlast the picture."""
+    try:
+        res = run_subprocess([
+            find_tool("ffprobe"), "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration",
+            "-of", "csv=p=0", str(media),
+        ], timeout=30)
+        value = float((res.stdout or b"").decode("utf-8", "replace").strip().splitlines()[0])
+    except (ValueError, IndexError, OSError, RuntimeError):
+        return 0.0
+    return value if value > 0 else 0.0
+
+
 def append_cta_end_card(
     src_mp4: Path,
     out_mp4: Path,
@@ -238,6 +251,7 @@ def append_cta_end_card(
     height = int(info["height"]) // 2 * 2
     fps = max(24, min(60, int(round(float(info.get("fps") or 30)))))
     src_dur = float(info["duration"])
+    video_dur = _video_stream_duration(src_mp4) or src_dur  # seek inside the picture, not the longer audio track
     card_dur = max(0.8, min(4.0, float(duration_sec)))
 
     clean_cta = " ".join(re.sub(r"[{}\\\x00-\x1f\x7f]", " ", str(cta_text or "")).split()).strip()[:42]
@@ -252,8 +266,8 @@ def append_cta_end_card(
     with tempfile.TemporaryDirectory(prefix="end_card_") as tmpdir:
         td = Path(tmpdir)
         last_jpg = td / "last.jpg"
-        # Grab final sharp frame
-        grab_t = max(0.0, src_dur - 0.12)
+        # Grab final sharp frame (0.12 s before the last *video* frame)
+        grab_t = max(0.0, video_dur - 0.12)
         run_subprocess([
             ffmpeg, "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
             "-ss", f"{grab_t:.3f}", "-i", str(src_mp4), "-frames:v", "1", "-q:v", "2", str(last_jpg),

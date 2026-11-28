@@ -125,6 +125,7 @@ def _render_photo_reel(
         font_size=cfg.font_size, wordsub=cfg.wordsub, bilingual_sub=cfg.bilingual_sub,
         highlight_keywords=cfg.highlight_keywords, key_ring=key_ring,
         enable_cover=cfg.enable_cover, cover_style=cfg.cover_style, cover_position=cfg.cover_position,
+        cover_scale=cfg.cover_scale,
         cover_duration=cfg.cover_duration, cover_duration_mode=cfg.cover_duration_mode,
         cover_custom=cfg.cover_custom or None, enable_callouts=cfg.enable_callouts, callout_bg=cfg.callout_bg,
         watermark=cfg.watermark, logo_path=cfg.logo_path, logo_pos=cfg.logo_pos, logo_scale=cfg.logo_scale,
@@ -133,6 +134,7 @@ def _render_photo_reel(
         text_anim=cfg.text_anim, sub_anim=cfg.sub_anim, anim_speed=cfg.anim_speed,
         progress_bar=cfg.progress_bar, basket_cta=cfg.basket_cta, reaction_icons=cfg.reaction_icons,
         font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf, thumbnail_path=thumb_path,
+        fx_events=cfg.fx_events,
     )
     qa_rep = run_qa_audit(
         final_mp4=final_mp4, clean_mp4=muxed_mp4, srt_path=srt_path if cfg.enable_subtitles else None,

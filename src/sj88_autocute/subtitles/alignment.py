@@ -10,6 +10,8 @@ from typing import Any
 
 from ..config import load_env_files
 from ..media import media_duration
+from .lexicon import _tokenize
+from .word_align import word_anchors, word_times
 
 
 _WHISPER_CACHE: dict[tuple[str, str, str], Any] = {}
@@ -167,6 +169,9 @@ class _TimeMap:
 
         asr_clean = "".join(asr_parts)
         self._display_to_asr: list[float] | None = None
+        self._words: list[tuple[int, int, tuple[float, float, bool]]] = []
+        self._starts: list[int] = []
+        self._word_anchors: list[tuple[float, float, str]] | None = None
         if display_clean and asr_clean and len(asr_clean) >= 4:
             if tts_clean and tts_clean != display_clean:
                 d2t = self._build_char_map(display_clean, tts_clean)
@@ -179,10 +184,78 @@ class _TimeMap:
                     frac = pos_t - lo
                     composed.append(t2a[lo] + frac * (t2a[hi] - t2a[lo]))
                 self._display_to_asr = composed
-            else:
-                self._display_to_asr = self._build_char_map(display_clean, asr_clean)
+            else:  # spoken as written (a transcript, or a script without pronunciation rewrites): word by word
+                self._word_anchors = word_anchors(anchors, _tokenize)
+                self._set_words(self._word_spans(display_clean, self._word_anchors, _tokenize))
+        # display words the recogniser did not hear share one anchor boundary: give them the real time gap instead
+        self._gap_time = self._spread_gaps(len(display_clean)) if self._display_to_asr is not None else None
 
-    def t(self, offset: int) -> float:
+    def _set_words(self, spans: list[tuple[int, int, tuple[float, float, bool]]]) -> None:
+        self._words = spans
+        self._starts = [span[0] for span in spans]
+
+    def set_tokens(self, tokens: list[tuple[str, int, int]]) -> None:
+        """Re-time the word map with the chunker's own tokens (text, char start, char end): it tokenizes phrase by
+        phrase, which can differ from tokenizing the whole script ("ครับผม" is one dictionary word)."""
+        if self._word_anchors is not None and tokens:
+            self._set_words([(a, b, when) for (_text, a, b), when in
+                             zip(tokens, word_times([text for text, _a, _b in tokens], self._word_anchors))])
+
+    @staticmethod
+    def _word_spans(display: str, anchors: list[tuple[float, float, str]], tokenize) -> list[tuple[int, int, tuple[float, float, bool]]]:
+        """(char start, char end, (start, end, heard)) of every display token, see `word_align.word_times`."""
+        spans, position = [], 0
+        tokens = tokenize(display)
+        for token, when in zip(tokens, word_times(tokens, anchors)):
+            index = display.find(token, position)
+            index = position if index < 0 else index
+            spans.append((index, index + len(token), when))
+            position = index + len(token)
+        return [span for span in spans if span[1] > span[0]]
+
+    def heard(self, offset: int) -> bool:
+        """Whether the display token at `offset` was paired with a recognised word (False without a word map)."""
+        if not self._words:
+            return False
+        _a, _b, (_start, _end, heard) = self._words[max(0, bisect.bisect_right(self._starts, int(offset)) - 1)]
+        return heard
+
+    def _spread_gaps(self, length: int) -> list[float | None]:
+        """Direct times for display characters that fall on an interior anchor boundary as a run.
+
+        Real speech loses soft words to the recogniser ("อ่า จะเป็นโหมด…" heard as nothing): bunched on one boundary
+        their cues would all appear with the next heard word, seconds late. A run is spread linearly from the end of
+        the previous anchor to the start of the next one (no change when the anchors are contiguous).
+        """
+        times: list[float | None] = [None] * (length + 1)
+        boundary = {value: index for index, value in enumerate(self.cum)}
+        start = 0
+        while start <= length:
+            value = self._display_to_asr[start]
+            end = start
+            while end + 1 <= length and self._display_to_asr[end + 1] == value:
+                end += 1
+            index = boundary.get(value)
+            if index is not None and 0 < index < len(self.anchors) and end > start:
+                previous_end, next_start = self.anchors[index - 1][1], self.anchors[index][0]
+                for offset in range(start, end + 1):
+                    times[offset] = previous_end + (next_start - previous_end) * (offset - start) / (end - start)
+            start = end + 1
+        return times
+
+    def t(self, offset: int, *, closing: bool = False) -> float:
+        """Time of a character offset of the display script; `closing` asks for a token's last offset (the next
+        token's first), which belongs to the token that is ending."""
+        if self._words:
+            idx = bisect.bisect_right(self._starts, int(offset)) - 1
+            if closing and idx > 0 and self._words[idx][0] == int(offset):
+                idx -= 1
+            a, b, (start, end, _heard) = self._words[max(0, idx)]
+            return start + max(0.0, min(1.0, (offset - a) / max(1, b - a))) * (end - start)
+        if self._gap_time is not None:
+            idx = max(0, min(len(self._gap_time) - 1, int(offset)))
+            if self._gap_time[idx] is not None:
+                return float(self._gap_time[idx])
         if self._display_to_asr is not None:
             idx = max(0, min(len(self._display_to_asr) - 1, int(offset)))
             a = min(float(self.total_asr), max(0.0, self._display_to_asr[idx]))

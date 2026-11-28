@@ -49,6 +49,18 @@ TEXT_ANIM_PRESETS: dict[str, dict[str, Any]] = {
         "name": "เด้งนุ่ม (คลาสสิก)",
         "description": "ขยายเล็กน้อย 88% -> 100% พร้อมเฟดเข้าออกโดยไม่เลื่อนตำแหน่ง",
     },
+    "blur_zoom": {
+        "name": "เบลอโฟกัสเข้า-เบลอหดออก (Focus Pull)",
+        "description": "เข้าแบบเบลอคูณ 124% แล้วโฟกัสชัด 100% ออกแบบเบลอหด 64% สไตล์ซีนีม่า",
+    },
+    "bounce_drop": {
+        "name": "ตกลงมาเด้งดึ๋ง-เด้งออก (Squash & Stretch)",
+        "description": "ร่วงลงจากบนแล้วยืบ-ยืดเด้งตอนแตะพื้น ออกด้วยการยืดตัวเด้งขึ้น สไตล์การ์ตูน",
+    },
+    "flip_in": {
+        "name": "พลิกเข้า-พลิกออก (3D Flip)",
+        "description": "พลิกเข้าแบบ 3 มิติจากด้านข้าง แล้วพลิกออกอีกด้าน",
+    },
     "none": {
         "name": "นิ่งสนิท",
         "description": "แสดงนิ่งไม่มีอนิเมชั่น (เหมาะกับภาพนิ่งหรือพรีวิวปก)",
@@ -152,7 +164,7 @@ def build_animated_dialogues(
     else:  # cover — bold, unmistakable fly-in AND staggered fly-all-the-way-out!
         base_in_cs = round(30 * sm)
         base_out_cs = round(42 * sm)
-        is_staggered = mode in {"slide_alt", "whip_pan", "slide_lr", "slide_rl", "drop_in"}
+        is_staggered = mode in {"slide_alt", "whip_pan", "slide_lr", "slide_rl", "drop_in", "blur_zoom", "bounce_drop", "flip_in"}
         stagger_cs = round(7 * sm) * max(0, item_index) if is_staggered else 0
         exit_stagger_cs = round(6 * sm) * max(0, item_index) if is_staggered else 0
         hx = max(300, int(round(width * 1.18)))
@@ -198,9 +210,12 @@ def build_animated_dialogues(
     if role == "subtitle":
         fade_in_ms = min(in_ms, 85) if allow_enter else 0
         fade_out_ms = min(out_ms, 95)
-    elif mode == "zoom_pop":
+    elif mode in {"zoom_pop", "blur_zoom"}:
         fade_in_ms = min(in_ms, 130) if allow_enter else 0
         fade_out_ms = min(out_ms, 150)
+    elif mode == "flip_in":
+        fade_in_ms = min(in_ms, 170) if allow_enter else 0
+        fade_out_ms = min(out_ms, 170)
     else:
         fade_in_ms = min(in_ms, 60) if allow_enter else 0
         fade_out_ms = min(out_ms, 55)
@@ -242,6 +257,31 @@ def build_animated_dialogues(
             # Shapes stay clean with vertical settle + fade matching text pop
             dy_in = max(24, int(round(vy * 0.35)))
             dy_out = -max(24, int(round(vy * 0.35)))
+    elif mode == "blur_zoom":
+        # Focus pull: text (and its shape) soften into focus, then blur away while shrinking
+        if not is_shape:
+            enter_fx = rf"\fscx124\fscy124\blur16\t(0,{in_ms},\fscx100\fscy100\blur0)"
+            exit_fx = rf"\blur0\t(0,{out_ms},\blur14\fscx64\fscy64)"
+        else:
+            enter_fx = rf"\blur10\t(0,{in_ms},\blur0)"
+            exit_fx = rf"\blur0\t(0,{out_ms},\blur10)"
+    elif mode == "bounce_drop":
+        # Cartoon drop: shape + text fall together; the text squashes on landing and stretches as it leaps out
+        dy_in = -vy
+        dy_out = -vy
+        if not is_shape:
+            land = in_ms
+            enter_fx = (
+                rf"\t({land},{land + 80},\fscx124\fscy76)"
+                rf"\t({land + 80},{land + 190},\fscx92\fscy112)"
+                rf"\t({land + 190},{land + 260},\fscx100\fscy100)"
+            )
+            exit_fx = rf"\t(0,{min(out_ms, 120)},\fscx86\fscy120)"
+    elif mode == "flip_in":
+        # 3D flip around the vertical axis; shapes keep their place so text lands back on them
+        if not is_shape:
+            enter_fx = rf"\fry-92\t(0,{in_ms},\fry0)"
+            exit_fx = rf"\fry0\t(0,{out_ms},\fry92)"
 
     has_move = any(v != 0 for v in (dx_in, dy_in, dx_out, dy_out))
 

@@ -50,6 +50,16 @@ def _parse_cover_custom(raw: str) -> list[dict]:
     return sanitize_cover_custom(json.loads(text))
 
 
+def _parse_fx_json(raw: str) -> list[dict]:
+    """Product FX events: inline JSON or a path to a JSON file (`[{"kind": "sparkle", "box": [...], "at": "..."}]`)."""
+    if not raw.strip():
+        return []
+    p = Path(raw)
+    text = p.read_text(encoding="utf-8") if p.is_file() else raw
+    data = json.loads(text)
+    return [item for item in data if isinstance(item, dict)] if isinstance(data, list) else []
+
+
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="autocute",
@@ -93,7 +103,13 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--fit", choices=["smart_crop", "blur_pad", "center"], default="smart_crop", help="การจัดกรอบภาพเมื่อแปลงอัตราส่วน")
     p.add_argument("--motion", choices=["none", "kenburns", "dynamic"], default="none", help="การขยับกล้อง: none, kenburns, หรือ dynamic (Ken Burns + Impact Punch-Zoom + ตัดไวขึ้น)")
     p.add_argument("--punch-zoom", action="store_true", help="เปิด Impact Punch-Zoom กระแทกจังหวะตอนสลับช็อต")
-    p.add_argument("--look", choices=sorted(COLOR_LOOK_PRESETS.keys()), default="standard", help="โทนสีเกรดภาพ: standard, appetizing_warm, viral_vivid, clean_beauty, tech_punch, film_moody")
+    p.add_argument("--zoom-max", type=float, default=1.26,
+                   help="ซูมสูงสุดของ Ken Burns/Punch-Zoom (ค่าเดิม 1.26; ใช้ 1.8-2.0 เมื่อต้นฉบับ 4K แต่ output 1080p — ตัดจากภาพความละเอียดสูงก่อนย่อ จึงคม)")
+    p.add_argument("--exposure", choices=["off", "auto"], default="off",
+                   help="ปรับแสงอัตโนมัติก่อนเกรดสี: ภาพมืด -> ยกขึ้น, ภาพโปร่งเกิน -> กดลงเบา ๆ, ไฮไลท์ทะลุ -> ม้วนยอด (auto)")
+    p.add_argument("--censor-json", default="",
+                   help="จุดที่ต้องปิดด้วยสติ๊กเกอร์ (เช่น QR Code): JSON หรือพาธไฟล์ [{at: วินาที, box: [x1, y1, x2, y2] 0..1}]")
+    p.add_argument("--look", choices=sorted(COLOR_LOOK_PRESETS.keys()), default="standard", help="โทนสีเกรดภาพ: standard, appetizing_warm, viral_vivid, clean_beauty, tech_punch, film_moody, teal_orange")
     p.add_argument("--hook-framework", choices=sorted(HOOK_FRAMEWORKS.keys()), default="auto", help="สูตรเปิดคลิปหยุดนิ้ว: auto, pain_to_payoff, curiosity_gap, challenge, secret_hack, pov_story")
     p.add_argument("--loop-ending", action="store_true", help="เขียนบทท้ายคลิปเชื่อมวนกลับประโยคเปิดแบบ Infinite Loop")
     p.add_argument("--progress-bar", action="store_true", help="เพิ่มแถบ Progress Bar วิ่ง 0->100% ดึงคนดูจนจบคลิป")
@@ -156,7 +172,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--bgm-mood", choices=["", *sorted(BGM_MOODS.keys())], default="", help="สร้าง BGM สังเคราะห์ปลอดลิขสิทธิ์ตามอารมณ์ (upbeat, lofi, cooking, luxury)")
     p.add_argument("--bgm-volume", type=float, default=0.16)
     p.add_argument("--no-bgm-ducking", action="store_true")
-    p.add_argument("--sfx", action="store_true", help="เปิดเสียง SFX pop/whoosh")
+    p.add_argument("--sfx", action="store_true", help="เปิดเสียง SFX (pop, whoosh, whoosh_out, impact_sub, riser, ding_cta, swish, boing, zip, boom, ding)")
     p.add_argument("--sfx-volume", type=float, default=0.20)
     p.add_argument("--mix", choices=["replace", "mix"], default="replace")
     p.add_argument("--original-volume", type=float, default=0.15)
@@ -165,6 +181,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-cover", action="store_true")
     p.add_argument("--cover-style", default="quality_red_ticket")
     p.add_argument("--cover-position", choices=["auto", "top", "center", "bottom"], default="auto")
+    p.add_argument("--cover-scale", type=float, default=1.0, help="ขนาดปกเมื่อระบุ --cover-position ชัดเจน: 1.0 = ก้อนเต็ม, 0.72 = กะทัดรัด (close-up ที่ชื่อสินค้าอยู่กลางจอ)")
     p.add_argument("--cover-duration", type=float, default=3.0)
     p.add_argument("--cover-duration-mode", choices=["intro_3s", "intro_5s", "full", "custom"], default="intro_3s")
     p.add_argument("--cover-custom", default="")
@@ -175,8 +192,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--callout-bg", default="#C81D25")
     p.add_argument("--callouts", default="")
     p.add_argument("--callouts-json", default="")
+    p.add_argument("--fx-json", default="", help="เอฟเฟกต์บนวัตถุในภาพ (sparkle ประกาย / shine แสงเงา / flame เปลวไฟ): JSON หรือพาธไฟล์ JSON [{kind, box, at|start, dur, count}]")
     p.add_argument("--no-animate", action="store_true")
-    p.add_argument("--text-anim", choices=sorted(TEXT_ANIM_PRESETS.keys()), default="slide_alt", help="อนิเมชั่นตัวหนังสือวิ่งเข้าออก (slide_alt, slide_lr, slide_rl, whip_pan, slide_up, drop_in, zoom_pop, pop, none)")
+    p.add_argument("--text-anim", choices=sorted(TEXT_ANIM_PRESETS.keys()), default="slide_alt", help="อนิเมชั่นตัวหนังสือวิ่งเข้าออก (slide_alt, slide_lr, slide_rl, whip_pan, slide_up, drop_in, zoom_pop, pop, blur_zoom, bounce_drop, flip_in, none)")
     p.add_argument("--sub-anim", choices=["", *sorted(TEXT_ANIM_PRESETS.keys())], default="", help="อนิเมชั่นแยกเฉพาะซับไตเติล (ว่าง=ใช้ตาม --text-anim)")
     p.add_argument("--anim-speed", choices=sorted(ANIM_SPEED_SCALES.keys()), default="normal", help="ความเร็วอนิเมชั่นตัวหนังสือ (fast, normal, smooth)")
     p.add_argument("--watermark", default="")
@@ -213,7 +231,7 @@ def _explicit_flags(argv: list[str]) -> set[str]:
         "--voice-speed": "voice_speed", "--voice-pitch": "voice_pitch", "--voice-gain-db": "voice_gain_db",
         "--bgm": "bgm_path", "--bgm-mood": "bgm_mood", "--bgm-volume": "bgm_volume", "--no-bgm-ducking": "bgm_ducking",
         "--sfx": "sfx", "--sfx-volume": "sfx_volume",
-        "--cover-style": "cover_style", "--cover-position": "cover_position",
+        "--cover-style": "cover_style", "--cover-position": "cover_position", "--cover-scale": "cover_scale",
         "--cover-duration": "cover_duration", "--cover-duration-mode": "cover_duration_mode",
         "--cover-custom": "cover_custom", "--cover-source": "cover_source",
         "--callout-bg": "callout_bg", "--callout-count": "callout_count", "--no-animate": "animate_overlays",
@@ -225,13 +243,14 @@ def _explicit_flags(argv: list[str]) -> set[str]:
         "--logo": "logo_path", "--logo-pos": "logo_pos", "--logo-scale": "logo_scale",
         "--end-card": "end_card", "--end-card-sub": "end_card_sub", "--end-card-sec": "end_card_sec",
         "--platform": "platform", "--aspect": "aspect", "--fit": "fit_mode",
-        "--motion": "motion", "--punch-zoom": "punch_zoom", "--look": "look",
+        "--motion": "motion", "--punch-zoom": "punch_zoom", "--look": "look", "--zoom-max": "zoom_max", "--exposure": "exposure", "--censor-json": "censor",
         "--hook-framework": "hook_framework", "--loop-ending": "loop_ending",
         "--progress-bar": "progress_bar", "--basket-cta": "basket_cta", "--reaction-icons": "reaction_icons",
         "--transition": "transition", "--transition-sec": "transition_sec",
         "--fit-pace": "fit_pace", "--watermark": "watermark", "--script": "script", "--script-file": "script",
         "--audio-master": "audio_master", "--highlight-keywords": "highlight_keywords",
         "--compliance": "compliance", "--auto-safe-rewrite": "auto_safe_rewrite",
+        "--fx-json": "fx_events",
     }
     found: set[str] = set()
     for token in argv:

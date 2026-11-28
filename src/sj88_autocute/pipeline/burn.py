@@ -7,14 +7,36 @@ from typing import Any
 
 from ..config import ApiKeyRing
 from ..cover import (
+    append_censor_ass, append_product_fx_ass, censor_runs, map_to_output, normalize_fx_events, track_seeds,
     append_basket_cta_ass, append_opening_cover_ass, append_progress_bar_ass,
     append_visual_callouts_ass, append_watermark_ass, choose_adaptive_cover_layout,
     choose_callout_top_percent, render_cover_preview_jpg, resolve_cover_duration,
 )
 from ..photo_reel import append_cta_end_card, overlay_brand_logo
+from ..media import RENDER_SHOTS
+from ..media.exposure import exposure_report
 from ..platform_safe import get_platform_profile
 from ..subtitles import build_cues, burn_ass_to_mp4, write_ass, write_srt
 from ..translator import translate_cues_bilingual
+
+
+def _tracked_fx(events: list[dict[str, Any]], shots: list[dict[str, Any]], source: Path | None) -> list[dict[str, Any]]:
+    """FX seeded on the source frame (`seed_at`): follow the object once, then emit one event per shot that shows it."""
+    if not events or source is None or not shots:
+        return []
+    # one call per seed: `track_seeds` reads several seeds as re-seeds of ONE target and splits the time between them
+    paths = [(track_seeds(source, [{"at": event["seed_at"], "box": list(event["box"])}], light=True) or [[]])[0]
+             for event in events]
+    mapped: list[dict[str, Any]] = []
+    for event, path in zip(events, paths):
+        for run in map_to_output(path, shots):
+            inside = [s for s in run if event["start"] - 0.05 <= s["t"] <= event["end"] + 0.05]
+            if len(inside) < 3:  # a sliver of the event on the far side of a cut (0.1-0.2 s) would only flash
+                continue
+            keys = [(s["t"], [s["cx"] - s["w"] / 2, s["cy"] - s["h"] / 2, s["cx"] + s["w"] / 2, s["cy"] + s["h"] / 2]) for s in inside]
+            mapped.append({**event, "start": max(event["start"], keys[0][0]), "end": min(event["end"], keys[-1][0]),
+                           "path": keys, "box": tuple(keys[0][1]), "box_end": tuple(keys[-1][1])})
+    return mapped
 
 
 def _render_overlays_and_burn(
@@ -44,6 +66,7 @@ def _render_overlays_and_burn(
     enable_cover: bool,
     cover_style: str,
     cover_position: str,
+    cover_scale: float = 1.0,
     cover_duration: float,
     cover_duration_mode: str,
     cover_custom: list[dict[str, Any]] | None,
@@ -68,6 +91,12 @@ def _render_overlays_and_burn(
     fonts_dir: Path,
     font_ttf: Path | None,
     thumbnail_path: Path | None = None,
+    fx_events: list[dict[str, Any]] | None = None,
+    fx_view: tuple[float, float, float, float] = (0.0, 0.0, 1.0, 1.0),
+    censor_seeds: list[dict[str, Any]] | None = None,
+    censor_shots: list[dict[str, Any]] | None = None,
+    censor_source: Path | None = None,
+    censor_track: list[list[dict[str, Any]]] | None = None,
 ) -> tuple[str, dict[str, Any], dict[str, Any], list[dict[str, Any]], list[dict[str, Any]], str | None, dict[str, Any]]:
     """Shared ASS + Bilingual + Keyword Highlight + Logo + CTA End-Card + Thumbnail + NVENC/x264 burn path."""
     cues: list[dict[str, Any]] = []
@@ -101,7 +130,7 @@ def _render_overlays_and_burn(
         opening_frames,
         width,
         height,
-        requested_position=cover_position,
+        requested_position=cover_position, requested_scale=cover_scale,
         subtitle_position=sub_position,
         subtitles_enabled=enable_subtitles,
         product_boxes=product_boxes,
@@ -158,6 +187,18 @@ def _render_overlays_and_burn(
             anim_speed=anim_speed,
         )
 
+    fx_applied: list[dict[str, Any]] = []
+    shots: list[dict[str, Any]] = []
+    if censor_source is not None:
+        shots = censor_shots if censor_shots is not None else RENDER_SHOTS.get(str(Path(muxed_mp4).resolve()), [])
+    if fx_events:
+        # `at` phrases resolve against cues (script text + Whisper timing); with subtitles off build them anyway
+        reference = cues or (build_cues(display_script, anchors, 40, wordsub=wordsub, tts_script=tts_script) if display_script.strip() else [])
+        events = normalize_fx_events(fx_events, duration=final_duration, cues=reference)
+        events = [event for event in events if not event.get("seed_at")] + _tracked_fx(
+            [event for event in events if event.get("seed_at")], shots, censor_source)
+        fx_applied = append_product_fx_ass(ass_path, width=width, height=height, view=fx_view, events=events)
+
     if watermark.strip():
         append_watermark_ass(
             ass_path, width=width, height=height, duration=final_duration,
@@ -176,6 +217,14 @@ def _render_overlays_and_burn(
             ass_path, width=width, height=height, duration=final_duration,
             text=basket_cta, font=font_family, platform=platform,
         )
+
+    # Censor stickers (a QR code on the pouch, ...): followed once on the source, pushed through this output's cut
+    censor_meta: dict[str, Any] = {"applied": False}
+    if censor_seeds and censor_source is not None:
+        tracks = censor_track or [t for t in track_seeds(censor_source, censor_seeds) if t]
+        if tracks:
+            censor_meta = append_censor_ass(ass_path, width=width, height=height, runs=censor_runs(tracks, shots))
+            censor_meta.update({"track": tracks, "seeds": len(censor_seeds)})
 
     thumb_out: str | None = None
     if thumbnail_path and opening_frames:
@@ -209,6 +258,9 @@ def _render_overlays_and_burn(
         "progress_bar": progress_meta,
         "basket_cta": basket_meta,
         "end_card": {"applied": False},
+        "product_fx": fx_applied,
+        "censor": censor_meta,
+        "exposure": exposure_report(censor_source) if censor_source is not None else {},
     }
     if logo_path and Path(logo_path).is_file():
         overlay_brand_logo(

@@ -6,7 +6,7 @@ from pathlib import Path
 from ..pipeline import AutoCuteConfig, apply_preset_file, save_preset_file
 from ..timeline import parse_export_matrix
 
-from .parser import _parse_callouts, _parse_cover_custom
+from .parser import _parse_callouts, _parse_cover_custom, _parse_fx_json
 
 
 def build_config(args, explicit: set[str]) -> AutoCuteConfig:
@@ -36,6 +36,8 @@ def build_config(args, explicit: set[str]) -> AutoCuteConfig:
         motion=args.motion,
         punch_zoom=args.punch_zoom,
         look=args.look,
+        zoom_max=args.zoom_max,
+        exposure=args.exposure,
         hook_framework=args.hook_framework,
         loop_ending=args.loop_ending,
         progress_bar=args.progress_bar,
@@ -97,7 +99,7 @@ def build_config(args, explicit: set[str]) -> AutoCuteConfig:
         original_volume=args.original_volume,
         enable_cover=not args.no_cover,
         cover_style=args.cover_style,
-        cover_position=args.cover_position,
+        cover_position=args.cover_position, cover_scale=args.cover_scale,
         cover_duration=args.cover_duration,
         cover_duration_mode=args.cover_duration_mode,
         cover_custom=_parse_cover_custom(args.cover_custom),
@@ -107,6 +109,8 @@ def build_config(args, explicit: set[str]) -> AutoCuteConfig:
         callout_count=args.callout_count,
         callout_bg=args.callout_bg,
         callouts_override=_parse_callouts(args.callouts, args.callouts_json),
+        censor=_parse_fx_json(args.censor_json),
+        fx_events=_parse_fx_json(args.fx_json),
         animate_overlays=not args.no_animate,
         text_anim=args.text_anim,
         sub_anim=args.sub_anim,

@@ -27,6 +27,9 @@ from .overlays import (
     append_watermark_ass, append_visual_callouts_ass, append_progress_bar_ass,
     append_basket_cta_ass,
 )
+from .product_fx import PRODUCT_FX_KINDS, anchor_time, append_product_fx_ass, fx_view_for_output, normalize_fx_events
+from .censor import append_censor_ass, censor_runs
+from .tracker import map_to_output, track_seeds
 
 __all__ = [
     "REVIEW_STYLE",
@@ -72,4 +75,13 @@ __all__ = [
     "append_visual_callouts_ass",
     "append_progress_bar_ass",
     "append_basket_cta_ass",
+    "PRODUCT_FX_KINDS",
+    "anchor_time",
+    "append_product_fx_ass",
+    "fx_view_for_output",
+    "normalize_fx_events",
+    "append_censor_ass",
+    "censor_runs",
+    "map_to_output",
+    "track_seeds",
 ]

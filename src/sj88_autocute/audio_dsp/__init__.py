@@ -11,6 +11,10 @@ from .mastering import (
     AUDIO_MASTER_PRESETS, build_voice_dsp_filter, process_voice_audio, concat_dialogue_wavs,
 )
 from .sfx import SFX_KINDS, _load_custom_sfx_mono, synthesize_sfx_track, mix_sfx_into_wav
+from .speech import (
+    KEEP_GAP, MIN_GAP, MIN_SHOT, TAIL, decode_mono, plan_speech, shot_plan, speech_sections, to_output_time, to_source_time,
+    trim_speech_audio, vad_segments,
+)
 
 # Backward compatibility: names the original flat module imported from sibling packages.
 from ..config import find_tool
@@ -31,6 +35,18 @@ __all__ = [
     "synthesize_sfx_track",
     "mix_sfx_into_wav",
     "concat_dialogue_wavs",
+    "KEEP_GAP",
+    "MIN_GAP",
+    "MIN_SHOT",
+    "TAIL",
+    "decode_mono",
+    "plan_speech",
+    "shot_plan",
+    "speech_sections",
+    "to_output_time",
+    "to_source_time",
+    "trim_speech_audio",
+    "vad_segments",
     "find_tool",
     "has_encoder",
     "media_duration",

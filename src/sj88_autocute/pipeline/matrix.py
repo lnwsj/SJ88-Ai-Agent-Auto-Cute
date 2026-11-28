@@ -5,7 +5,8 @@ import sys
 import time
 from typing import Any
 
-from ..media import extract_frames, mux_video_and_audio, probe_video, render_cut
+from ..cover import fx_view_for_output
+from ..media import RENDER_SHOTS, extract_frames, mux_video_and_audio, probe_video, render_cut
 from ..platform_safe import resolve_aspect_dimensions, resolve_subtitle_position
 from ..qa_verify import run_qa_audit
 from ..vision_script import strip_dialogue_markers
@@ -90,6 +91,7 @@ def _export_matrix(job: _VideoJob, ost: _OutputState, social_files: Any) -> None
                 "cover": m_res["cover"],
                 "visual_callouts": m_res["visual_callouts"],
                 "subtitles": m_res["subtitles"],
+                "branding": m_res.get("branding"),
                 "qa": m_res["qa"],
                 "elapsed_seconds": m_res["elapsed_seconds"],
             })
@@ -102,6 +104,7 @@ def _export_matrix(job: _VideoJob, ost: _OutputState, social_files: Any) -> None
             render_cut(
                 paths_by_idx, m_plan, m_cut, tw, th, fps=30, color_grade=cfg.color_grade,
                 fit_mode=cfg.fit_mode, reframe_cx=float(reframe_meta["cx"]), reframe_cy=float(reframe_meta["cy"]),
+                look=cfg.look, punch_zoom=cfg.punch_zoom, zoom_max=cfg.zoom_max, exposure=cfg.exposure,
                 motion=cfg.motion, transition=cfg.transition, transition_sec=cfg.transition_sec,
                 video_tempo=float(pacing_meta.get("video_tempo") or 1.0), extra_vf=rescue_vf,
             )
@@ -121,6 +124,7 @@ def _export_matrix(job: _VideoJob, ost: _OutputState, social_files: Any) -> None
                 font_size=cfg.font_size, wordsub=cfg.wordsub, bilingual_sub=cfg.bilingual_sub,
                 highlight_keywords=cfg.highlight_keywords, key_ring=key_ring,
                 enable_cover=cfg.enable_cover, cover_style=eff_cover_style, cover_position=cfg.cover_position,
+                cover_scale=cfg.cover_scale,
                 cover_duration=cfg.cover_duration, cover_duration_mode=cfg.cover_duration_mode,
                 cover_custom=cfg.cover_custom or None, enable_callouts=cfg.enable_callouts, callout_bg=cfg.callout_bg,
                 watermark=cfg.watermark, logo_path=cfg.logo_path, logo_pos=cfg.logo_pos, logo_scale=cfg.logo_scale,
@@ -130,6 +134,13 @@ def _export_matrix(job: _VideoJob, ost: _OutputState, social_files: Any) -> None
                 progress_bar=cfg.progress_bar, basket_cta=cfg.basket_cta, reaction_icons=cfg.reaction_icons,
                 font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf,
                 thumbnail_path=cfg.output_dir / f"{m_stem}_thumbnail.jpg",
+                censor_seeds=cfg.censor or vision_data.get("censor") or [], censor_shots=RENDER_SHOTS.get(str(m_cut.resolve())),
+                censor_source=job.input_videos[0],
+                fx_events=cfg.fx_events or vision_data.get("fx") or [],
+                fx_view=fx_view_for_output(
+                    (first_info["width"], first_info["height"]), (width, height), (tw, th),
+                    (float(reframe_meta["cx"]), float(reframe_meta["cy"])),
+                ),
             )
             m_qa = run_qa_audit(
                 final_mp4=m_mp4, clean_mp4=m_mux, srt_path=m_srt if cfg.enable_subtitles else None,

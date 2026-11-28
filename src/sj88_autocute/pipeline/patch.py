@@ -46,6 +46,7 @@ def run_patch(
     # Tier-0 overlay overrides
     cover_style: str | None = None,
     cover_position: str | None = None,
+    cover_scale: float | None = None,
     cover_duration: float | None = None,
     cover_duration_mode: str | None = None,
     cover_custom: list[dict[str, Any]] | None = None,
@@ -63,6 +64,7 @@ def run_patch(
     basket_cta: str | None = None,
     reaction_icons: bool | None = None,
     watermark: str | None = None,
+    fx_events: list[dict[str, Any]] | None = None,
     logo_path: Path | None = None,
     logo_pos: str | None = None,
     end_card: str | None = None,
@@ -93,6 +95,7 @@ def run_patch(
             progress_bar=progress_bar, basket_cta=basket_cta, reaction_icons=reaction_icons, watermark=watermark,
             logo_path=logo_path, logo_pos=logo_pos, end_card=end_card, end_card_sub=end_card_sub,
             output_suffix=output_suffix, run_verify=run_verify, api_keys_raw=api_keys_raw,
+            fx_events=fx_events,
         )
         res["mode"] = "patch"
         return res
@@ -172,6 +175,7 @@ def run_patch(
         bilingual_sub=bilingual_sub if bilingual_sub is not None else state.get("bilingual_sub", ""), key_ring=key_ring,
         enable_cover=True, cover_style=cover_style or state.get("cover_style", "quality_red_ticket"),
         cover_position=cover_position or state.get("cover_position", "auto"),
+        cover_scale=cover_scale if cover_scale is not None else float(state.get("cover_scale", 1.0)),
         cover_duration=float(cover_duration if cover_duration is not None else state.get("cover_duration", 3.0)),
         cover_duration_mode=cover_duration_mode or state.get("cover_duration_mode", "intro_3s"),
         cover_custom=cover_custom if cover_custom is not None else (state.get("cover_custom") or None),
@@ -191,6 +195,9 @@ def run_patch(
         reaction_icons=bool(reaction_icons if reaction_icons is not None else state.get("reaction_icons", False)),
         font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf,
         thumbnail_path=output_dir / f"{out_stem}_thumbnail.jpg",
+        censor_seeds=state.get("censor") or None, censor_track=state.get("censor_track") or None,
+        censor_shots=state.get("shots") or None, censor_source=Path(state["source_video"]) if state.get("source_video") else None,
+        fx_events=fx_events if fx_events is not None else list(state.get("fx") or []),
     )
     qa_report = run_qa_audit(
         final_mp4=final_mp4, clean_mp4=patched_muxed, srt_path=srt_path,

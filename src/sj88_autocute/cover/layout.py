@@ -16,6 +16,7 @@ def choose_adaptive_cover_layout(
     height: int,
     *,
     requested_position: str = "auto",
+    requested_scale: float = 1.0,
     subtitle_position: int = 84,
     subtitles_enabled: bool = True,
     product_boxes: list[dict[str, Any]] | None = None,
@@ -68,12 +69,16 @@ def choose_adaptive_cover_layout(
 
     pref_top = max(4.8, top_floor)
     if requested_position in {"top", "center", "bottom"}:
+        # `requested_scale` < 1 shrinks the cover (a close-up whose product name sits mid-frame needs a smaller
+        # block to leave the name visible above the subtitles)
+        scale = max(0.5, min(1.0, float(requested_scale or 1.0)))
+        cover_h = base_h_norm * scale
         pos_top = {
             "top": pref_top,
-            "center": (1.0 - base_h_norm) * 50.0,
-            "bottom": max(pref_top, (min(0.92, (eff_sub_pos - 6) / 100.0) - base_h_norm) * 100.0),
+            "center": (1.0 - cover_h) * 50.0,
+            "bottom": max(pref_top, (min(0.92, (eff_sub_pos - 6) / 100.0) - cover_h) * 100.0),
         }[requested_position]
-        rect = make_rect(pos_top, 1.0)
+        rect = make_rect(pos_top, scale)
         sub_ov, face_ov, prod_ov, _, _ = evaluate(rect, rect[1])
         return {
             "stage": "manual",
@@ -81,7 +86,7 @@ def choose_adaptive_cover_layout(
             "platform": platform,
             "position": requested_position,
             "top_percent": round(rect[1] * 100.0, 2),
-            "scale_factor": 1.0,
+            "scale_factor": scale,
             "selected_rect": [round(v, 4) for v in rect],
             "selected_face_overlap": round(face_ov, 4),
             "selected_product_overlap": round(prod_ov, 4),

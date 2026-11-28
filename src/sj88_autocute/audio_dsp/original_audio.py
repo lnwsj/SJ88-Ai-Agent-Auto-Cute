@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from ..config import find_tool
-from ..media import has_encoder, probe_video, run_subprocess
+from ..media import filter_complex_args, has_encoder, probe_video, run_subprocess
 
 
 SILENCE_FILTER = "silencedetect=n=-40dB:d=0.65"
@@ -101,9 +101,7 @@ def prepare_original_media(
             pairs = "".join(f"[vt{i}][at{i}]" for i in range(count))
             graph.append(f"{pairs}concat=n={count}:v=1:a=1[joined][outa]")
             graph.append("[joined]pad=ceil(iw/2)*2:ceil(ih/2)*2,format=yuv420p[outv]")
-            script_file = Path(tmpdir) / "timeline.txt"
-            script_file.write_text(";\n".join(graph), encoding="ascii")
-            args += ["-filter_complex_script", str(script_file), "-map", "[outv]", "-map", "[outa]"]
+            args += [*filter_complex_args(";".join(graph), Path(tmpdir)), "-map", "[outv]", "-map", "[outa]"]
         else:
             args += ["-map", "0:v:0", "-map", "0:a:0", "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2,format=yuv420p"]
             if reduce_noise:

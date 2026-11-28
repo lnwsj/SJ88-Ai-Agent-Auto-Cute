@@ -4,6 +4,8 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import tempfile
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +17,19 @@ _ENC_CACHE: dict[str, bool] = {}
 
 def run_subprocess(args: list[str], *, timeout: int = 600) -> subprocess.CompletedProcess:
     return subprocess.run(args, capture_output=True, timeout=timeout, check=False)
+
+
+def filter_complex_args(graph: str, tmpdir: Path | None = None) -> list[str]:
+    """`-filter_complex GRAPH`, or the graph read from a file when it is too long for a command line.
+
+    FFmpeg 9 removed `-filter_complex_script`; a graph file is handed over as `-/filter_complex FILE` there
+    (FFmpeg 7+), so only graphs above 8000 characters (some 60 cuts) take that road.
+    """
+    if len(graph) <= 8000:
+        return ["-filter_complex", graph]
+    path = Path(tmpdir or tempfile.gettempdir()) / f"sj88_graph_{uuid.uuid4().hex[:8]}.txt"
+    path.write_text(graph, encoding="utf-8")
+    return ["-/filter_complex", str(path)]
 
 
 def has_encoder(name: str) -> bool:

@@ -30,6 +30,44 @@ def _make_key_ring(raw: str) -> ApiKeyRing:
     return ApiKeyRing()
 
 
+def _draft_vision(draft_data: dict[str, Any]) -> dict[str, Any]:
+    """What a hand-written `--from-draft` file carries (the keys a Vision analysis returns)."""
+    return {
+        "product_name": draft_data.get("product_name", ""),
+        "script": draft_data.get("raw_script") or draft_data.get("display_script", ""),
+        "cover_lines": draft_data.get("cover_lines") or [],
+        "visual_callouts": draft_data.get("visual_callouts") or [],
+        "product_boxes": draft_data.get("product_boxes") or [],
+        "fx": draft_data.get("fx") or [],
+        "censor": draft_data.get("censor") or [],
+        "social_pack": draft_data.get("social_pack") or {},
+    }
+
+
+def stock_sfx_events(cfg: AutoCuteConfig, cover_lines: list[str], callouts: list[dict[str, Any]],
+                     shot_starts: list[float], duration: float) -> list[tuple[float, str]]:
+    """The stock motion-synced SFX on a known timeline: cover hit + exit whoosh, a hit on the first later shot and a
+    whoosh on every other one, a pop per callout, and the riser + ding when the floating basket CTA appears."""
+    from ..cover import resolve_cover_duration
+
+    events: list[tuple[float, str]] = []
+    cover_end = resolve_cover_duration(duration, cfg.cover_duration_mode, cfg.cover_duration)
+    if cfg.enable_cover and cover_lines:
+        events.append((0.04, "impact_sub"))
+        if cfg.cover_duration_mode != "full" and cover_end >= 1.2:
+            events.append((max(0.5, cover_end - 0.44), "whoosh_out"))
+    for index, start in enumerate(shot_starts[1:]):
+        if start >= 0.6:
+            events.append((start, "impact_sub" if index == 0 else "whoosh"))
+    for callout in callouts:
+        if float(callout.get("start", 0)) >= 2.5:
+            events.append((float(callout["start"]), "pop"))
+    if cfg.basket_cta.strip() and duration >= 4.0:
+        basket = max(1.6, duration - 3.2)
+        events.extend([(max(0.8, basket - 0.46), "riser"), (basket, "ding_cta")])
+    return events
+
+
 def _resolve_cover_lines(
     cfg: AutoCuteConfig,
     display_script: str,

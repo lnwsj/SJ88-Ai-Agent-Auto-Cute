@@ -20,7 +20,7 @@ from ..vision_script import (
     tighten_script_to_fit,
 )
 
-from .helpers import _resolve_bgm_path, _resolve_cover_lines, _synthesize_single_or_dialogue
+from .helpers import _draft_vision, _resolve_bgm_path, _resolve_cover_lines, _synthesize_single_or_dialogue
 from .state import _OutputState
 from .video_job import _VideoJob
 
@@ -76,7 +76,7 @@ def _render_ai_dub(job: _VideoJob, ost: _OutputState) -> None:
             cut_encoder = render_cut(
                 paths_by_idx, plan, cut_mp4, width, height, fps=30, color_grade=cfg.color_grade,
                 fit_mode=cfg.fit_mode, reframe_cx=rcx, reframe_cy=rcy,
-                motion=cfg.motion, transition=cfg.transition, transition_sec=cfg.transition_sec, extra_vf=rescue_vf,
+                look=cfg.look, punch_zoom=cfg.punch_zoom, zoom_max=cfg.zoom_max, exposure=cfg.exposure, motion=cfg.motion, transition=cfg.transition, transition_sec=cfg.transition_sec, extra_vf=rescue_vf,
             )
             cut_base_saved = cut_mp4
             analysis_video = cut_mp4
@@ -96,14 +96,7 @@ def _render_ai_dub(job: _VideoJob, ost: _OutputState) -> None:
     if shared_vision is not None:
         vision_data = shared_vision
     elif draft_data:
-        vision_data = {
-            "product_name": draft_data.get("product_name", ""),
-            "script": draft_data.get("raw_script") or draft_data.get("display_script", ""),
-            "cover_lines": draft_data.get("cover_lines") or [],
-            "visual_callouts": draft_data.get("visual_callouts") or [],
-            "product_boxes": draft_data.get("product_boxes") or [],
-            "social_pack": draft_data.get("social_pack") or {},
-        }
+        vision_data = _draft_vision(draft_data)
     else:
         need_vision = (
             not cfg.script_override.strip()
@@ -131,6 +124,8 @@ def _render_ai_dub(job: _VideoJob, ost: _OutputState) -> None:
             "cover_lines": tl_cover or vision_data.get("cover_lines") or [],
             "visual_callouts": tl_callouts or vision_data.get("visual_callouts") or [],
             "product_boxes": vision_data.get("product_boxes") or [],
+            "fx": timeline_data.get("fx") or vision_data.get("fx") or [],
+            "censor": timeline_data.get("censor") or vision_data.get("censor") or [],
             "social_pack": vision_data.get("social_pack") or {},
         }
         if tl_end and not eff_end_card:
@@ -258,8 +253,9 @@ def _render_ai_dub(job: _VideoJob, ost: _OutputState) -> None:
         cut_mp4 = cache_dir / "cut_base.mp4"
         cut_encoder = render_cut(
             paths_by_idx, plan, cut_mp4, width, height, fps=30, color_grade=cfg.color_grade,
-            look=cfg.look, fit_mode=cfg.fit_mode, reframe_cx=rcx, reframe_cy=rcy,
-            motion=cfg.motion, punch_zoom=cfg.punch_zoom, transition=cfg.transition, transition_sec=cfg.transition_sec,
+            look=cfg.look, punch_zoom=cfg.punch_zoom, zoom_max=cfg.zoom_max, exposure=cfg.exposure,
+            fit_mode=cfg.fit_mode, reframe_cx=rcx, reframe_cy=rcy,
+            motion=cfg.motion, transition=cfg.transition, transition_sec=cfg.transition_sec,
             video_tempo=video_tempo, extra_vf=rescue_vf,
         )
         cut_base_saved = cut_mp4

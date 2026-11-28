@@ -1,0 +1,769 @@
+{
+  "_about": "Example content file of the TTS-only workflow (batch 'epic', 2026-11-27: 4 Pure Foods pouch clips rendered with the full motion kit; its args predate the 4K rules below). Copy it, then replace every value after reading the frames of the new clips. Rules for every new clip (2026-11-28): add `--zoom-max 1.9 --exposure auto` to args (4K source, 1080p output, good lighting); presenter clips `--cover-position bottom` (+ `--cover-scale 0.72–0.78` for close-ups); a QR code / phone number / rival logo -> block `censor` with seeds {at, box, since?, until?} read off a gridded frame, checked with scripts/tts_only_seed.py, audited with scripts/tts_only_qr_audit.py. Schema: docs/WORKFLOW_TTS_ONLY.md sections 7 and 15.1.",
+  "batch": "epic_20261127",
+  "chars_per_sec": 11.3,
+  "extra_tokens": [
+    "กดตะกร้า",
+    "กลมกล่อม",
+    "กำลังดี",
+    "ก็อร่อย",
+    "ก็เข้ากัน",
+    "ก็ได้",
+    "ข้าวสวย",
+    "จัดเต็ม",
+    "ซองบีบ",
+    "ซีฟู้ด",
+    "ตะกร้า",
+    "ตัวเด่น",
+    "ตั้งแต่",
+    "ทันที",
+    "ทำกิน",
+    "ทำง่าย",
+    "ทำยำ",
+    "ทำสุกี้",
+    "ที่บ้าน",
+    "น้ำจิ้มหมึก",
+    "น้ำซุปชาบู",
+    "บีบีคิว",
+    "ปรุงเอง",
+    "ปาร์ตี้",
+    "ผักสด",
+    "พกง่าย",
+    "พร้อมเสิร์ฟ",
+    "พอดี",
+    "ภาเจี้ยบบีน",
+    "รสเข้ม",
+    "ร้านดัง",
+    "ลวกผัก",
+    "วาซะบิ",
+    "สักพัก",
+    "สุดซอสต์",
+    "สูตรข้น",
+    "สูตรนุ่ม",
+    "สไตล์เกาหลี",
+    "หมักเนื้อ",
+    "หัวสเกล",
+    "ห้ามพลาด",
+    "เขยะ",
+    "เข้ากัน",
+    "เตะจมูก",
+    "เท่าไหร่",
+    "เลอะเทอะ",
+    "เหมือนร้าน",
+    "แซ่บซ่า",
+    "โปรดปราน",
+    "ใช่เลย",
+    "ใช้ง่าย",
+    "ใช้เป็น"
+  ],
+  "pronunciation": {
+    "1993": "หนึ่งเก้าเก้าสาม"
+  },
+  "clips": {
+    "VID_20261127_084203": {
+      "input": "input/VID_20261127_084203.mp4",
+      "duration": 24.659,
+      "product": "น้ำจิ้มหมึกสุดซอสต์ เพียวฟู้ดส์",
+      "end_card_sub": "น้ำจิ้มหมึกสุดซอสต์ เพียวฟู้ดส์",
+      "phrases": [
+        [
+          "ชาบูที่บ้าน",
+          "Shabu at home"
+        ],
+        [
+          "จิ้มอะไรดี?",
+          "what to dip in?"
+        ],
+        [
+          "ซองนี้เลย",
+          "this pouch here"
+        ],
+        [
+          "น้ำจิ้มหมึกสุดซอสต์",
+          "Sood Sauce suki dip"
+        ],
+        [
+          "จากเพียวฟู้ดส์",
+          "from Pure Foods"
+        ],
+        [
+          "ซองขาวแถบทอง",
+          "white pouch, gold band"
+        ],
+        [
+          "เป็นสูตรนุ่ม",
+          "it's the Soft Recipe"
+        ],
+        [
+          "รสซีฟู้ดนุ่ม ๆ",
+          "a soft seafood taste"
+        ],
+        [
+          "จิ้มได้ทันที",
+          "and dip right away"
+        ],
+        [
+          "จิ้มชาบู",
+          "for shabu"
+        ],
+        [
+          "ปิ้งย่างบีบีคิว",
+          "BBQ and grilled meats"
+        ],
+        [
+          "ทำยำทำสุกี้",
+          "yam or suki too"
+        ],
+        [
+          "ซองบีบพกง่าย",
+          "squeeze pouch, easy to carry"
+        ],
+        [
+          "เทเท่าไหร่",
+          "pour as much as"
+        ],
+        [
+          "ก็กินพอดี",
+          "as you'll eat"
+        ],
+        [
+          "เขยะซอง",
+          "shake the pouch"
+        ],
+        [
+          "ก่อนใช้ทุกครั้ง",
+          "before every use"
+        ],
+        [
+          "ให้รสเข้ากัน",
+          "so the flavor blends"
+        ],
+        [
+          "ลวกเนื้อ",
+          "blanch the meat"
+        ],
+        [
+          "ลวกผักสด ๆ",
+          "and fresh veggies"
+        ],
+        [
+          "จิ้มแล้วฟิน",
+          "dip and enjoy"
+        ],
+        [
+          "อร่อยจัดเต็ม",
+          "so satisfying"
+        ],
+        [
+          "ติดครัวไว้เลย",
+          "keep it in your kitchen"
+        ],
+        [
+          "กดตะกร้าเหลืองเลย!",
+          "hit the yellow cart now!"
+        ]
+      ],
+      "cover_lines": [
+        "น้ำจิ้มหมึกสุดซอสต์",
+        "เพียวฟู้ดส์ สูตรนุ่ม",
+        "จิ้มชาบู ปิ้งย่าง"
+      ],
+      "callouts": [
+        {
+          "start": 3.3,
+          "end": 7.3,
+          "text": "สูตรนุ่ม รสซีฟู้ด"
+        },
+        {
+          "start": 7.6,
+          "end": 11.6,
+          "text": "จิ้มชาบู ปิ้งย่าง"
+        },
+        {
+          "start": 11.9,
+          "end": 15.9,
+          "text": "ซองบีบหัวสเกล ใช้ง่าย"
+        },
+        {
+          "start": 16.2,
+          "end": 20.6,
+          "text": "เขยะก่อนใช้ จิ้มให้ฟิน"
+        }
+      ],
+      "product_boxes": [
+        {
+          "kind": "product",
+          "label": "ซองน้ำจิ้มหมึกสุดซอสต์ (ทั้งซอง)",
+          "box": [
+            0.03,
+            0.0,
+            0.97,
+            0.85
+          ]
+        },
+        {
+          "kind": "product",
+          "label": "ภาพชาบู/ถ้วยซอสงาบนซอง",
+          "box": [
+            0.03,
+            0.27,
+            0.85,
+            0.76
+          ]
+        }
+      ],
+      "social_pack": {
+        "tiktok_caption": "ชาบูที่บ้านต้องมี! น้ำจิ้มหมึกสุดซอสต์ สูตรนุ่ม จากเพียวฟู้ดส์ จิ้มชาบู ปิ้งย่าง บีบีคิว ยำ สุกี้ ก็เข้ากันหมด",
+        "reels_caption": "ซองจิ้มซีฟู้ดสูตรนุ่มจากเพียวฟู้ดส์ ซองบีบหัวสเกล เขยะก่อนใช้ แล้วจิ้มให้ฟินทุกคำ มีซองนี้ติดครัวไว้เลย",
+        "youtube_title": "น้ำจิ้มหมึกสุดซอสต์ เพียวฟู้ดส์ | จิ้มชาบู ปิ้งย่าง บีบีคิว",
+        "hashtags": [
+          "#รีวิวซอส",
+          "#เพียวฟู้ดส์",
+          "#น้ำจิ้มชาบู",
+          "#ป้ายยาของกิน",
+          "#TikTokพากิน",
+          "#ของดีบอกต่อ"
+        ],
+        "pinned_comment_cta": "บ้านไหนจิ้มชาบูคู่กับอะไร คอมเมนต์บอกกันหน่อยน้า!"
+      },
+      "args": [
+        "--cover-style",
+        "gold_editorial",
+        "--text-anim",
+        "zoom_pop",
+        "--sub-anim",
+        "slide_up",
+        "--sub-style",
+        "word_bounce",
+        "--transition",
+        "zoom",
+        "--look",
+        "appetizing_warm"
+      ]
+    },
+    "VID_20261127_084329": {
+      "input": "input/VID_20261127_084329.mp4",
+      "duration": 22.297,
+      "product": "น้ำซอสหมักเนื้อ รสหมักเนื้อ สไตล์จีน เพียวฟู้ดส์",
+      "end_card_sub": "ซอสหมักเนื้อสไตล์จีน เพียวฟู้ดส์",
+      "phrases": [
+        [
+          "เนื้อย่าง",
+          "grilled meat"
+        ],
+        [
+          "ทำกินที่บ้าน",
+          "made at home"
+        ],
+        [
+          "เริ่มที่ซอส",
+          "it starts with the sauce"
+        ],
+        [
+          "ซอสหมักเนื้อ",
+          "this meat marinade"
+        ],
+        [
+          "รสหมักเนื้อ",
+          "marinated-meat flavor"
+        ],
+        [
+          "สไตล์จีน",
+          "Chinese style"
+        ],
+        [
+          "จากเพียวฟู้ดส์",
+          "from Pure Foods"
+        ],
+        [
+          "ซองแดงทอง",
+          "red and gold pouch"
+        ],
+        [
+          "ตราสูตรข้น",
+          "marked Rich Recipe"
+        ],
+        [
+          "หมาก ๆ แล้วย่าง",
+          "marinate, then grill"
+        ],
+        [
+          "อบยำก็อร่อย",
+          "bake or yam it, so tasty"
+        ],
+        [
+          "เทซอสหมัก",
+          "pour in the marinade"
+        ],
+        [
+          "นวดเบา ๆ",
+          "massage gently"
+        ],
+        [
+          "พักไว้สักพัก",
+          "let it rest a while"
+        ],
+        [
+          "แล้วย่างได้เลย",
+          "then grill away"
+        ],
+        [
+          "หอมเตะจมูก",
+          "the aroma hits you"
+        ],
+        [
+          "เนื้อนุ่ม",
+          "tender meat"
+        ],
+        [
+          "รสเข้มกำลังดี",
+          "rich flavor, just right"
+        ],
+        [
+          "กินกับข้าวสวย",
+          "eat with jasmine rice"
+        ],
+        [
+          "เข้ากันมาก",
+          "a perfect match"
+        ],
+        [
+          "ซองบีบใช้ง่าย",
+          "squeeze pouch, easy to use"
+        ],
+        [
+          "กดตะกร้าเหลืองเลย!",
+          "hit the yellow cart now!"
+        ]
+      ],
+      "cover_lines": [
+        "ซอสหมักเนื้อสไตล์จีน",
+        "เพียวฟู้ดส์ สูตรข้น",
+        "หมักแล้วย่าง อร่อยจัด"
+      ],
+      "callouts": [
+        {
+          "start": 3.3,
+          "end": 7.3,
+          "text": "ซอสหมักเนื้อ สไตล์จีน"
+        },
+        {
+          "start": 7.6,
+          "end": 11.6,
+          "text": "ย่าง อบ ยำ แซ่บได้หมด"
+        },
+        {
+          "start": 11.9,
+          "end": 15.9,
+          "text": "หมักแล้วย่าง หอมเตะจมูก"
+        },
+        {
+          "start": 16.2,
+          "end": 20.6,
+          "text": "สูตรข้น เข้ากันกับข้าว"
+        }
+      ],
+      "product_boxes": [
+        {
+          "kind": "product",
+          "label": "ซองซอสหมักเนื้อสไตล์จีน (ทั้งซอง)",
+          "box": [
+            0.0,
+            0.0,
+            0.89,
+            0.86
+          ]
+        },
+        {
+          "kind": "product",
+          "label": "ภาพเนื้อหมักบนซอง",
+          "box": [
+            0.0,
+            0.44,
+            0.81,
+            0.85
+          ]
+        }
+      ],
+      "social_pack": {
+        "tiktok_caption": "เนื้อย่างอร่อย ๆ ทำกินที่บ้าน เริ่มที่ซอสหมักที่ใช่ ซอสหมักเนื้อรสหมักเนื้อ สไตล์จีน สูตรข้น จากเพียวฟู้ดส์ ย่าง อบ ยำ ก็อร่อย",
+        "reels_caption": "ซอสหมักเนื้อสไตล์จีนสูตรข้นจากเพียวฟู้ดส์ เท นวด พัก แล้วย่าง หอมเตะจมูก กินกับข้าวสวยร้อน ๆ เข้ากันมาก",
+        "youtube_title": "ซอสหมักเนื้อสไตล์จีน เพียวฟู้ดส์ | หมักแล้วย่าง อร่อยจัด",
+        "hashtags": [
+          "#รีวิวซอส",
+          "#เพียวฟู้ดส์",
+          "#ซอสหมักเนื้อ",
+          "#ป้ายยาของกิน",
+          "#TikTokพากิน",
+          "#หมักแล้วย่าง"
+        ],
+        "pinned_comment_cta": "ชอบหมักแล้วย่างหรือทำยำ คอมเมนต์บอกกันหน่อยน้า!"
+      },
+      "args": [
+        "--cover-style",
+        "quality_red_ticket",
+        "--text-anim",
+        "whip_pan",
+        "--sub-anim",
+        "slide_up",
+        "--sub-style",
+        "hormozi_pill",
+        "--transition",
+        "whip",
+        "--look",
+        "viral_vivid"
+      ]
+    },
+    "VID_20261127_084428": {
+      "input": "input/VID_20261127_084428.mp4",
+      "duration": 25.834,
+      "product": "ซุปภาเจี้ยบบีน since 1993 เพียวฟู้ดส์",
+      "end_card_sub": "ซุปภาเจี้ยบบีน เพียวฟู้ดส์",
+      "phrases": [
+        [
+          "สายชาบูเอ๋ย",
+          "hey shabu lovers"
+        ],
+        [
+          "ฟังทางนี้เลย",
+          "listen up"
+        ],
+        [
+          "อยากกินชาบู",
+          "craving shabu?"
+        ],
+        [
+          "รสแบบร้านดัง",
+          "with famous-shop flavor"
+        ],
+        [
+          "ทำกินที่บ้าน",
+          "made at home"
+        ],
+        [
+          "ประเด็นคือซุป",
+          "it's all about the broth"
+        ],
+        [
+          "ซุปภาเจี้ยบบีน",
+          "Pajeabbean soup"
+        ],
+        [
+          "จากเพียวฟู้ดส์",
+          "from Pure Foods"
+        ],
+        [
+          "สูตรดั้งเดิม",
+          "the original formula"
+        ],
+        [
+          "ตั้งแต่ปี",
+          "around since"
+        ],
+        [
+          "1993 ทีเดียว",
+          "1993, no less"
+        ],
+        [
+          "ซองดำทอง",
+          "black and gold pouch"
+        ],
+        [
+          "เป็นสูตรนุ่ม",
+          "it's the Soft Recipe"
+        ],
+        [
+          "เติมน้ำต้ม",
+          "add boiling water"
+        ],
+        [
+          "ก็ได้น้ำซุปชาบู",
+          "and you get shabu broth"
+        ],
+        [
+          "ลวกเนื้อ",
+          "blanch the meat"
+        ],
+        [
+          "ลวกผักสด ๆ",
+          "and fresh veggies"
+        ],
+        [
+          "จิ้มน้ำจิ้มโปรด",
+          "dip in your favorite sauce"
+        ],
+        [
+          "อร่อยเหมือนร้าน",
+          "as good as the restaurant's"
+        ],
+        [
+          "ไม่ต้องต้ม",
+          "no need to boil"
+        ],
+        [
+          "เคี่ยวกระดูก",
+          "bones for hours"
+        ],
+        [
+          "ไม่ต้องปรุงเอง",
+          "no seasoning needed"
+        ],
+        [
+          "ติดครัวไว้เลย",
+          "keep it in your kitchen"
+        ],
+        [
+          "กดตะกร้าเหลืองเลย!",
+          "hit the yellow cart now!"
+        ]
+      ],
+      "cover_lines": [
+        "ซุปภาเจี้ยบบีน",
+        "เพียวฟู้ดส์ since 1993",
+        "ชาบูอร่อยสูตรดั้งเดิม"
+      ],
+      "callouts": [
+        {
+          "start": 3.3,
+          "end": 7.3,
+          "text": "สูตรดั้งเดิม since 1993"
+        },
+        {
+          "start": 7.6,
+          "end": 11.6,
+          "text": "ซองดำ สูตรนุ่ม"
+        },
+        {
+          "start": 11.9,
+          "end": 15.9,
+          "text": "ลวกเนื้อ ลวกผัก อร่อย"
+        },
+        {
+          "start": 16.2,
+          "end": 20.6,
+          "text": "ทำง่าย ไม่ต้องปรุงเอง"
+        }
+      ],
+      "product_boxes": [
+        {
+          "kind": "product",
+          "label": "ซองซุปภาเจี้ยบบีน (ทั้งซอง)",
+          "box": [
+            0.05,
+            0.08,
+            0.78,
+            0.83
+          ]
+        },
+        {
+          "kind": "product",
+          "label": "ภาพหม้อชาบูบนซอง",
+          "box": [
+            0.05,
+            0.3,
+            0.77,
+            0.78
+          ]
+        }
+      ],
+      "social_pack": {
+        "tiktok_caption": "สายชาบูฟังทางนี้เลย ซุปภาเจี้ยบบีน สูตรดั้งเดิมตั้งแต่ปี 1993 จากเพียวฟู้ดส์ สูตรนุ่ม ลวกเนื้อลวกผัก อร่อยเหมือนร้าน",
+        "reels_caption": "ซุปภาเจี้ยบบีน since 1993 สูตรดั้งเดิมแบบสูตรนุ่ม ทำชาบูที่บ้านได้ง่าย ๆ ไม่ต้องต้มกระดูก ไม่ต้องปรุงเอง",
+        "youtube_title": "ซุปภาเจี้ยบบีน since 1993 เพียวฟู้ดส์ | ชาบูอร่อยสูตรดั้งเดิม",
+        "hashtags": [
+          "#รีวิวซอส",
+          "#เพียวฟู้ดส์",
+          "#ซุปภาเจี้ยบบีน",
+          "#ชาบู",
+          "#ป้ายยาของกิน",
+          "#TikTokพากิน"
+        ],
+        "pinned_comment_cta": "ชาบูที่บ้านคุณลวกอะไรบ้าง คอมเมนต์บอกกันหน่อยน้า!"
+      },
+      "tts_style": "Speak like a warm Thai food creator talking to camera at an easy, unhurried pace with clear articulation. Open with a bright, friendly hook, say the product name slowly and distinctly, and land the ending with a cheerful, smiling call to action.",
+      "args": [
+        "--cover-style",
+        "quality_noir_marquee",
+        "--text-anim",
+        "drop_in",
+        "--sub-anim",
+        "slide_up",
+        "--sub-style",
+        "hormozi_pill",
+        "--transition",
+        "zoom",
+        "--look",
+        "appetizing_warm"
+      ]
+    },
+    "VID_20261127_084519": {
+      "input": "input/VID_20261127_084519.mp4",
+      "duration": 21.916,
+      "product": "ซอสสลัดวาซะบิ แซ่บซ่า สไตล์เกาหลี เพียวฟู้ดส์",
+      "end_card_sub": "ซอสสลัดวาซะบิ สไตล์เกาหลี เพียวฟู้ดส์",
+      "phrases": [
+        [
+          "สายสลัดแซ่บ ๆ",
+          "spicy salad crew"
+        ],
+        [
+          "ต้องห้ามพลาด",
+          "don't miss this"
+        ],
+        [
+          "ซอสสลัดวาซะบิ",
+          "wasabi salad dressing"
+        ],
+        [
+          "แซ่บซ่าสไตล์เกาหลี",
+          "hot Korean-style zing"
+        ],
+        [
+          "จากเพียวฟู้ดส์",
+          "from Pure Foods"
+        ],
+        [
+          "ซองดำตัวเด่น",
+          "standout black pouch"
+        ],
+        [
+          "รสเผ็ดซ่า ๆ",
+          "a spicy, zingy kick"
+        ],
+        [
+          "เผ็ดกำลังดี",
+          "just the right heat"
+        ],
+        [
+          "เข้ากับผักสด ๆ",
+          "goes with fresh greens"
+        ],
+        [
+          "สลัดทะเล",
+          "seafood salad"
+        ],
+        [
+          "กุ้งหมึกปู",
+          "shrimp, squid, crab"
+        ],
+        [
+          "ยำผลไม้",
+          "fruit salad"
+        ],
+        [
+          "ยำไก่ก็ได้",
+          "chicken salad works"
+        ],
+        [
+          "ยำปลาก็อร่อย",
+          "fish salad too"
+        ],
+        [
+          "แค่เทราด ๆ",
+          "just drizzle it on"
+        ],
+        [
+          "คลุกเบา ๆ",
+          "toss lightly"
+        ],
+        [
+          "ก็พร้อมเสิร์ฟ",
+          "ready to serve"
+        ],
+        [
+          "สวยเหมือนร้าน",
+          "pretty like the shops"
+        ],
+        [
+          "ไม่ต้องปรุงเอง",
+          "no homemade dressing"
+        ],
+        [
+          "สายแซ่บต้องตาม",
+          "spicy fans must follow"
+        ],
+        [
+          "กดตะกร้าเหลืองเลย!",
+          "hit the yellow cart now!"
+        ]
+      ],
+      "cover_lines": [
+        "ซอสสลัดวาซะบิ",
+        "แซ่บซ่า สไตล์เกาหลี",
+        "ยำสลัดก็อร่อย"
+      ],
+      "callouts": [
+        {
+          "start": 3.3,
+          "end": 7.3,
+          "text": "แซ่บซ่า สไตล์เกาหลี"
+        },
+        {
+          "start": 7.6,
+          "end": 11.6,
+          "text": "เผ็ดซ่า เข้ากับสลัดทะเล"
+        },
+        {
+          "start": 11.9,
+          "end": 15.9,
+          "text": "ยำผลไม้ ยำไก่ ก็อร่อย"
+        },
+        {
+          "start": 16.2,
+          "end": 20.0,
+          "text": "เท คลุก แล้วเสิร์ฟได้เลย"
+        }
+      ],
+      "product_boxes": [
+        {
+          "kind": "product",
+          "label": "ซองซอสสลัดวาซะบิ (ทั้งซอง)",
+          "box": [
+            0.0,
+            0.0,
+            0.92,
+            0.98
+          ]
+        },
+        {
+          "kind": "product",
+          "label": "ภาพยำ/สลัดในชามบนซอง",
+          "box": [
+            0.05,
+            0.53,
+            0.78,
+            0.95
+          ]
+        }
+      ],
+      "social_pack": {
+        "tiktok_caption": "สายสลัดแซ่บ ๆ ต้องห้ามพลาด ซอสสลัดวาซะบิ แซ่บซ่า สไตล์เกาหลี จากเพียวฟู้ดส์ ยำผัก ยำทะเล ยำผลไม้ ก็อร่อย",
+        "reels_caption": "ซอสสลัดวาซะบิ แซ่บซ่า สไตล์เกาหลี จากเพียวฟู้ดส์ เท คลุก แล้วเสิร์ฟได้เลย สวยเหมือนร้านในเกาหลี",
+        "youtube_title": "ซอสสลัดวาซะบิ แซ่บซ่า สไตล์เกาหลี เพียวฟู้ดส์",
+        "hashtags": [
+          "#รีวิวซอส",
+          "#เพียวฟู้ดส์",
+          "#ซอสสลัดวาซะบิ",
+          "#ยำสไตล์เกาหลี",
+          "#ป้ายยาของกิน",
+          "#TikTokพากิน"
+        ],
+        "pinned_comment_cta": "ชอบยำอะไรคู่กับซอสนี้ คอมเมนต์บอกกันหน่อยน้า!"
+      },
+      "args": [
+        "--cover-style",
+        "quality_lime_meter",
+        "--text-anim",
+        "slide_rl",
+        "--sub-anim",
+        "pop",
+        "--sub-style",
+        "word_bounce",
+        "--transition",
+        "whip",
+        "--look",
+        "viral_vivid"
+      ]
+    }
+  }
+}

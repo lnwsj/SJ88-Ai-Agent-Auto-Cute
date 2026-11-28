@@ -123,6 +123,8 @@ def run_draft(cfg: AutoCuteConfig) -> dict[str, Any]:
         "cover_placement": placement,
         "visual_callouts": cfg.callouts_override or vision_data.get("visual_callouts") or [],
         "product_boxes": product_boxes,
+        "fx": cfg.fx_events or vision_data.get("fx") or [],
+        "censor": cfg.censor or vision_data.get("censor") or [],
         "social_pack": vision_data.get("social_pack") or {},
         "social_files": social_files,
         "variants": vision_data.get("variants") or [],

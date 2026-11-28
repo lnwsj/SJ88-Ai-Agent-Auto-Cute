@@ -27,6 +27,7 @@ def run_restyle(
     *,
     cover_style: str | None = None,
     cover_position: str | None = None,
+    cover_scale: float | None = None,
     cover_duration: float | None = None,
     cover_duration_mode: str | None = None,
     cover_custom: list[dict[str, Any]] | None = None,
@@ -50,6 +51,7 @@ def run_restyle(
     basket_cta: str | None = None,
     reaction_icons: bool | None = None,
     watermark: str | None = None,
+    fx_events: list[dict[str, Any]] | None = None,
     logo_path: Path | None = None,
     logo_pos: str | None = None,
     end_card: str | None = None,
@@ -108,6 +110,7 @@ def run_restyle(
     eff_progress_bar = bool(progress_bar if progress_bar is not None else state.get("progress_bar", False))
     eff_basket_cta = basket_cta if basket_cta is not None else str(state.get("basket_cta", ""))
     eff_reaction_icons = bool(reaction_icons if reaction_icons is not None else state.get("reaction_icons", False))
+    eff_fx = fx_events if fx_events is not None else list(state.get("fx") or [])
     eff_watermark = watermark if watermark is not None else state.get("watermark", "")
     eff_logo = logo_path if logo_path is not None else (Path(state["logo_path"]) if state.get("logo_path") else None)
     eff_logo_pos = logo_pos or state.get("logo_pos", "top_right")
@@ -127,6 +130,7 @@ def run_restyle(
         font_size=eff_font_size, wordsub=eff_wordsub, bilingual_sub=eff_bilingual,
         highlight_keywords=str(state.get("highlight_keywords", "auto")), key_ring=key_ring,
         enable_cover=enable_cover, cover_style=eff_cover_style, cover_position=eff_cover_pos,
+        cover_scale=cover_scale if cover_scale is not None else float(state.get("cover_scale", 1.0)),
         cover_duration=eff_cover_dur, cover_duration_mode=eff_cover_dur_mode, cover_custom=eff_cover_custom,
         enable_callouts=enable_callouts, callout_bg=eff_callout_bg, watermark=eff_watermark,
         logo_path=eff_logo, logo_pos=eff_logo_pos, logo_scale=float(state.get("logo_scale", 0.14)),
@@ -135,6 +139,9 @@ def run_restyle(
         text_anim=eff_text_anim, sub_anim=eff_sub_anim, anim_speed=eff_anim_speed,
         progress_bar=eff_progress_bar, basket_cta=eff_basket_cta, reaction_icons=eff_reaction_icons,
         font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf, thumbnail_path=thumb_path,
+        fx_events=eff_fx,
+        censor_seeds=state.get("censor") or None, censor_track=state.get("censor_track") or None,
+        censor_shots=state.get("shots") or None, censor_source=Path(state["source_video"]) if state.get("source_video") else None,
     )
 
     qa_report: dict[str, Any] = {"skipped": True}

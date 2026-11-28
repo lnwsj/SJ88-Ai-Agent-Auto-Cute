@@ -10,6 +10,7 @@ from .lexicon import _ATTACH_PREV_WORDS, _DANGLING_TAIL_WORDS, _tokenize
 
 
 MIN_CUE_SEC = 0.35
+MIN_WORD_CUE = 0.50   # word-by-word timed (WordSub) cue: shortest readable display when a pause is next to it
 
 
 MAX_WORDS_WORDSUB = 3
@@ -149,6 +150,34 @@ def _render_line(words: list[dict[str, Any]]) -> str:
     return "".join(out)
 
 
+def _readable_word_cues(cues: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Word-timed cues follow the voice exactly, so a phrase said in a flash gets a cue nobody can read: grow every cue
+    shorter than `MIN_WORD_CUE` — first into the pause after it, then out of the next cue's and the previous cue's time
+    while those stay readable themselves."""
+    for i, cue in enumerate(cues):
+        short = MIN_WORD_CUE - (cue["end"] - cue["start"])
+        if short <= 0:
+            continue
+        following, previous = (cues[i + 1] if i + 1 < len(cues) else None), (cues[i - 1] if i else None)
+        room = short if following is None else following["start"] - 0.02 - cue["end"]
+        grow = min(short, max(0.0, room))
+        cue["end"] += grow
+        short -= grow
+        if short > 0 and following is not None:
+            take = min(short, max(0.0, following["end"] - following["start"] - MIN_WORD_CUE - 0.02))
+            cue["end"] += take
+            following["start"] += take
+            following["words"][0]["start"] = following["start"]
+            short -= take
+        if short > 0 and previous is not None:
+            take = min(short, max(0.0, previous["end"] - previous["start"] - MIN_WORD_CUE - 0.02))
+            cue["start"] -= take
+            previous["end"] -= take
+            previous["words"][-1]["end"] = previous["end"]
+        cue["words"][0]["start"], cue["words"][-1]["end"] = cue["start"], cue["end"]
+    return cues
+
+
 def build_cues(
     script: str,
     anchors: list[tuple[float, float, str]],
@@ -160,9 +189,11 @@ def build_cues(
     clean = re.sub(r"\s+", "", script)
     tts_clean = re.sub(r"\s+", "", tts_script) if tts_script else ""
     tmap = _TimeMap(anchors, len(clean), display_clean=clean, tts_clean=tts_clean)
+    lines = build_lines(script, max_chars, wordsub=wordsub)
+    tmap.set_tokens([(w, a, b) for line in lines for (w, a, b, _nf) in line])
     cues: list[dict[str, Any]] = []
-    for line in build_lines(script, max_chars, wordsub=wordsub):
-        words = [{"text": w, "start": tmap.t(a), "end": tmap.t(b), "phrase": nf} for w, a, b, nf in line]
+    for line in lines:
+        words = [{"text": w, "start": tmap.t(a), "end": tmap.t(b, closing=True), "phrase": nf, "heard": tmap.heard(a)} for w, a, b, nf in line]
         start, end = words[0]["start"], words[-1]["end"]
         if wordsub and end <= start:
             continue
@@ -173,7 +204,7 @@ def build_cues(
             "words": words,
         })
     if wordsub:
-        return cues
+        return _readable_word_cues(cues)
 
     for i, cue in enumerate(cues):
         if i:

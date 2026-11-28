@@ -13,7 +13,7 @@ from ..config import find_tool
 from ..media import media_duration, run_subprocess
 
 
-SFX_KINDS = ("pop", "whoosh", "whoosh_out", "impact_sub", "riser", "ding_cta")
+SFX_KINDS = ("pop", "whoosh", "whoosh_out", "impact_sub", "riser", "ding_cta", "swish", "boing", "zip", "boom", "ding")
 
 
 def _load_custom_sfx_mono(kind: str, sample_rate: int, custom_sfx_dir: Path | None = None):
@@ -54,7 +54,8 @@ def synthesize_sfx_track(
     sample_rate: int = 48000,
     custom_sfx_dir: Path | None = None,
 ) -> Path:
-    """Synthesize rich motion-synced commercial SFX (`pop`, `whoosh`, `whoosh_out`, `impact_sub`, `riser`, `ding_cta`)
+    """Synthesize rich motion-synced commercial SFX (`pop`, `whoosh`, `whoosh_out`, `impact_sub`, `riser`, `ding_cta`,
+    `swish`, `boing`, `zip`, `boom`, `ding`)
     with automatic drop-in override from `assets/sfx/<kind>.wav` when present."""
     import wave
     import numpy as np
@@ -126,6 +127,57 @@ def synthesize_sfx_track(
                 tonal = np.sin(2.0 * math.pi * np.cumsum(240.0 + 680.0 * p) / sample_rate)
                 env = np.sin(math.pi * p) ** 1.5
                 sig = (0.42 * (0.72 * air + 0.28 * tonal) * env).astype(np.float32)
+            elif kind == "swish":
+                # Bright airy swish over 140ms (focus-pull / flip text)
+                n = int(round(0.140 * sample_rate))
+                p = np.linspace(0.0, 1.0, n, endpoint=False, dtype=np.float32)
+                noise = rng.standard_normal(n).astype(np.float32)
+                k = np.ones(5, dtype=np.float32) / 5.0
+                air = np.convolve(noise, k, mode="same")
+                air = air - np.concatenate((np.zeros(1, dtype=np.float32), air[:-1]))  # first difference = high-pass
+                air = air / (float(np.max(np.abs(air))) or 1.0)
+                tone = np.sin(2.0 * math.pi * np.cumsum(900.0 + 1700.0 * p) / sample_rate)
+                env = np.sin(math.pi * p) ** 1.2
+                sig = (0.34 * (0.75 * air + 0.25 * tone) * env).astype(np.float32)
+            elif kind == "boing":
+                # Cartoon spring "boing" over 380ms: pitch drops with a decaying wobble
+                n = int(round(0.380 * sample_rate))
+                t = np.linspace(0.0, 0.380, n, endpoint=False, dtype=np.float32)
+                wobble = 1.0 + 0.22 * np.sin(2.0 * math.pi * 13.0 * t) * np.exp(-t * 7.0)
+                freq = (165.0 + 330.0 * np.exp(-t * 9.0)) * wobble
+                phase = 2.0 * math.pi * np.cumsum(freq) / sample_rate
+                env = np.minimum(1.0, t / 0.006) * np.exp(-t * 6.5)
+                sig = (0.46 * (np.sin(phase) + 0.3 * np.sin(2.0 * phase)) * env).astype(np.float32)
+            elif kind == "zip":
+                # Quick upward "zip" over 130ms (3D flip text)
+                n = int(round(0.130 * sample_rate))
+                t = np.linspace(0.0, 0.130, n, endpoint=False, dtype=np.float32)
+                freq = 320.0 * (2600.0 / 320.0) ** (t / 0.130)
+                phase = 2.0 * math.pi * np.cumsum(freq) / sample_rate
+                env = np.minimum(1.0, t / 0.004) * np.exp(-t * 22.0)
+                sig = (0.38 * np.sin(phase) * env).astype(np.float32)
+            elif kind == "boom":
+                # Deep cinematic boom over 420ms: sub drop + short crack
+                n = int(round(0.420 * sample_rate))
+                t = np.linspace(0.0, 0.420, n, endpoint=False, dtype=np.float32)
+                freq = 34.0 + 30.0 * np.exp(-t * 11.0)
+                phase = 2.0 * math.pi * np.cumsum(freq) / sample_rate
+                env = np.minimum(1.0, t / 0.010) * np.exp(-t * 5.2)
+                crack = rng.standard_normal(n).astype(np.float32)
+                kk = np.ones(25, dtype=np.float32) / 25.0
+                crack = np.convolve(crack, kk, mode="same")
+                crack = crack / (float(np.max(np.abs(crack))) or 1.0)
+                sig = (0.62 * np.sin(phase) * env + 0.16 * crack * np.exp(-t * 60.0)).astype(np.float32)
+            elif kind == "ding":
+                # Bright single bell over 650ms (word hit)
+                n = int(round(0.650 * sample_rate))
+                t = np.linspace(0.0, 0.650, n, endpoint=False, dtype=np.float32)
+                env = np.minimum(1.0, t / 0.005) * np.exp(-t * 6.0)
+                sig = (
+                    0.30 * (0.62 * np.sin(2 * math.pi * 2093.0 * t)
+                            + 0.28 * np.sin(2 * math.pi * 3136.0 * t)
+                            + 0.10 * np.sin(2 * math.pi * 4186.0 * t)) * env
+                ).astype(np.float32)
             else:  # whoosh
                 n = int(round(0.200 * sample_rate))
                 noise = rng.standard_normal(n).astype(np.float32)

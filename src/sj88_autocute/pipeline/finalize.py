@@ -5,12 +5,14 @@ import json
 import shutil
 import sys
 import time
+from pathlib import Path
 from typing import Any
 
 from ..agent_ops import append_usage_log
 from ..batch_report import write_social_pack
 from ..cover import sanitize_cover_custom
 from ..media import probe_video
+from ..media import RENDER_SHOTS
 from ..qa_verify import run_qa_audit
 from ..timeline import export_timeline_json
 from ..vision_script import strip_dialogue_markers
@@ -97,6 +99,7 @@ def _finalize_output(job: _VideoJob, ost: _OutputState) -> None:
         font_size=cfg.font_size, wordsub=cfg.wordsub, bilingual_sub=cfg.bilingual_sub,
         highlight_keywords=cfg.highlight_keywords, key_ring=key_ring,
         enable_cover=cfg.enable_cover, cover_style=eff_cover_style, cover_position=cfg.cover_position,
+        cover_scale=cfg.cover_scale,
         cover_duration=cfg.cover_duration, cover_duration_mode=cfg.cover_duration_mode,
         cover_custom=cfg.cover_custom or None, enable_callouts=cfg.enable_callouts, callout_bg=cfg.callout_bg,
         watermark=cfg.watermark, logo_path=cfg.logo_path, logo_pos=cfg.logo_pos, logo_scale=cfg.logo_scale,
@@ -105,6 +108,9 @@ def _finalize_output(job: _VideoJob, ost: _OutputState) -> None:
         text_anim=cfg.text_anim, sub_anim=cfg.sub_anim, anim_speed=cfg.anim_speed,
         progress_bar=cfg.progress_bar, basket_cta=cfg.basket_cta, reaction_icons=cfg.reaction_icons,
         font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf, thumbnail_path=thumb_path,
+        fx_events=cfg.fx_events or vision_data.get("fx") or [],
+        censor_seeds=cfg.censor or vision_data.get("censor") or [], censor_shots=RENDER_SHOTS.get(str(Path(cut_base_saved).resolve())),
+        censor_source=input_videos[0],
     )
     final_info = probe_video(final_mp4)
 
@@ -137,6 +143,7 @@ def _finalize_output(job: _VideoJob, ost: _OutputState) -> None:
         "cover_lines": cover_lines,
         "cover_style": eff_cover_style,
         "cover_position": cfg.cover_position,
+        "cover_scale": cfg.cover_scale,
         "cover_duration": cfg.cover_duration,
         "cover_duration_mode": cfg.cover_duration_mode,
         "cover_custom": sanitize_cover_custom(cfg.cover_custom),
@@ -171,6 +178,11 @@ def _finalize_output(job: _VideoJob, ost: _OutputState) -> None:
         "basket_cta": cfg.basket_cta,
         "reaction_icons": cfg.reaction_icons,
         "look": cfg.look,
+        "fx": cfg.fx_events or vision_data.get("fx") or [],
+        "censor": cfg.censor or vision_data.get("censor") or [],
+        "censor_track": brand_meta.get("censor", {}).get("track") or [],
+        "shots": RENDER_SHOTS.get(str(Path(cut_base_saved).resolve()), []),
+        "source_video": str(input_videos[0]) if input_videos else "",
         "watermark": cfg.watermark,
         "logo_path": str(cfg.logo_path) if cfg.logo_path else "",
         "logo_pos": cfg.logo_pos,

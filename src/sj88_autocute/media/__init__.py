@@ -6,7 +6,7 @@ Ported from Voice8 `app/video_routes.py` and `app/autocut_routes.py`, extended w
 """
 
 from .ffmpeg_tools import (
-    _ENC_CACHE, run_subprocess, has_encoder, discover_input_videos, media_duration,
+    _ENC_CACHE, run_subprocess, has_encoder, discover_input_videos, filter_complex_args, media_duration,
     probe_video, extract_frames,
 )
 from .planners import (
@@ -16,6 +16,7 @@ from .planners import (
 from .render import (
     composite_green, _video_encoder_args, _XFADE_MAP, COLOR_LOOK_PRESETS, render_cut,
 )
+from .ken_burns import LEGACY_ZOOM_MAX, RENDER_SHOTS, ken_burns, ken_burns_expr, segment_offsets, zoom_at
 from .mux import compute_autofit_pacing, master_voice_wav, mux_video_and_audio
 
 # Backward compatibility: names the original flat module imported from sibling packages.
@@ -28,6 +29,7 @@ __all__ = [
     "run_subprocess",
     "has_encoder",
     "discover_input_videos",
+    "filter_complex_args",
     "media_duration",
     "probe_video",
     "extract_frames",
@@ -42,6 +44,12 @@ __all__ = [
     "_XFADE_MAP",
     "COLOR_LOOK_PRESETS",
     "render_cut",
+    "LEGACY_ZOOM_MAX",
+    "RENDER_SHOTS",
+    "ken_burns",
+    "ken_burns_expr",
+    "segment_offsets",
+    "zoom_at",
     "compute_autofit_pacing",
     "master_voice_wav",
     "mux_video_and_audio",

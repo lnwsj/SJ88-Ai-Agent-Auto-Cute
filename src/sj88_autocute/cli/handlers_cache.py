@@ -6,7 +6,7 @@ from pathlib import Path
 
 from ..pipeline import run_patch, run_restyle
 
-from .parser import _parse_callouts, _parse_cover_custom
+from .parser import _parse_callouts, _parse_cover_custom, _parse_fx_json
 
 
 def _cmd_restyle_patch(args, explicit) -> int:
@@ -17,6 +17,7 @@ def _cmd_restyle_patch(args, explicit) -> int:
     cover_ov = [l.strip() for l in args.cover_lines.split("|") if l.strip()] if args.cover_lines else None
     callouts_ov = _parse_callouts(args.callouts, args.callouts_json) if (args.callouts or args.callouts_json) else None
     custom_ov = _parse_cover_custom(args.cover_custom) if args.cover_custom else None
+    fx_ov = _parse_fx_json(args.fx_json) if args.fx_json else None
     script_ov = (args.script or (Path(args.script_file).read_text(encoding="utf-8").strip() if args.script_file else "")) if "script" in explicit else None
 
     if args.command == "patch":
@@ -35,10 +36,12 @@ def _cmd_restyle_patch(args, explicit) -> int:
             target_lang=args.target_lang if "target_lang" in explicit else None,
             cover_style=args.cover_style if "cover_style" in explicit else None,
             cover_position=args.cover_position if "cover_position" in explicit else None,
+            cover_scale=args.cover_scale if "cover_scale" in explicit else None,
             cover_duration=args.cover_duration if "cover_duration" in explicit else None,
             cover_duration_mode=args.cover_duration_mode if "cover_duration_mode" in explicit else None,
             cover_custom=custom_ov, cover_lines=cover_ov, callouts=callouts_ov,
             callout_bg=args.callout_bg if "callout_bg" in explicit else None,
+            fx_events=fx_ov,
             sub_style=args.sub_style if "sub_style" in explicit else None,
             sub_position=args.sub_position if "sub_position" in explicit else None,
             bilingual_sub=args.bilingual_sub if "bilingual_sub" in explicit else None,
@@ -63,11 +66,13 @@ def _cmd_restyle_patch(args, explicit) -> int:
             Path(args.cache), Path(args.output),
             cover_style=args.cover_style if "cover_style" in explicit else None,
             cover_position=args.cover_position if "cover_position" in explicit else None,
+            cover_scale=args.cover_scale if "cover_scale" in explicit else None,
             cover_duration=args.cover_duration if "cover_duration" in explicit else None,
             cover_duration_mode=args.cover_duration_mode if "cover_duration_mode" in explicit else None,
             cover_custom=custom_ov, cover_lines=cover_ov,
             enable_cover=not args.no_cover, callouts=callouts_ov,
             callout_bg=args.callout_bg if "callout_bg" in explicit else None,
+            fx_events=fx_ov,
             enable_callouts=not args.no_callouts,
             sub_style=args.sub_style if "sub_style" in explicit else None,
             sub_position=args.sub_position if "sub_position" in explicit else None,

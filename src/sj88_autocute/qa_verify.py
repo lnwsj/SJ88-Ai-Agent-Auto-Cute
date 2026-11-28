@@ -30,7 +30,9 @@ def text_similarity(expected: str, observed: str) -> float:
     b = re.sub(r"[\s!?,.;:…\"'()\-]+", "", observed or "").lower()
     if not a or not b:
         return 0.0
-    return round(SequenceMatcher(None, a, b).ratio(), 3)
+    # autojunk=False: for strings over 200 chars difflib would treat the frequent Thai combining marks as
+    # "junk" and report ~0.4 for a take that is really ~0.9 similar (which then triggers a needless TTS retry).
+    return round(SequenceMatcher(None, a, b, autojunk=False).ratio(), 3)
 
 
 def audit_audio_levels(media_path: Path) -> dict[str, Any]:
