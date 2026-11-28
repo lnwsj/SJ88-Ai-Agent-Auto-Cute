@@ -23,7 +23,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tts_only_common import clip_args, clip_input, flag_value, load_content, use_utf8_console  # noqa: E402
 
-from sj88_autocute.audio_dsp import plan_speech, trim_speech_audio  # noqa: E402
+from sj88_autocute.audio_dsp import noise_floor, plan_speech, trim_speech_audio  # noqa: E402
 from sj88_autocute.media import find_tool  # noqa: E402
 
 SPEECH_SEG = (2.4, 4.2)  # shot length (seconds) of a talking clip unless --seg-min / --seg-max say otherwise
@@ -89,6 +89,26 @@ def cut_sheet(mp4: Path, plan: dict[str, Any], frames_dir: Path, grab, tile_shee
         for label, when in (("before", cut["out"] - 0.30), ("after", cut["out"] + 0.30)):
             tiles.append((f"cut {index} @{cut['out']:.2f}s (-{cut['removed']:.2f}s) {label}", grab(ffmpeg, mp4, when)))
     return tile_sheet(tiles, frames_dir / f"{mp4.stem.replace('_edited', '')}_cuts.jpg", cols=6, tile_width=240)
+
+
+def noise_report(stem: str, manifest: dict[str, Any], out_dir: Path) -> tuple[str, list[str]]:
+    """The denoiser a talking clip went through and what it did to the noise between phrases: the noise floor of the
+    source against the floor of the cut speech track (10th percentile of the pause frames; see `audio_dsp.denoise`)."""
+    warnings: list[str] = []
+    denoise = (((manifest["outputs"][0].get("tts") or {}).get("audio_cleanup") or {}).get("denoise")) or {}
+    tool = {"deepfilternet3": "DeepFilterNet3", "afftdn": "afftdn (FFmpeg)", "off": "off"}.get(denoise.get("tool"), "not recorded")
+    note = f"denoise {tool}"
+    source = Path(((manifest.get("inputs") or [{}])[0]).get("path") or "")
+    track = out_dir / stem / ".cache" / stem / "voice_raw.wav"
+    if source.is_file() and track.is_file():
+        before, after = noise_floor(source), noise_floor(track)
+        if before == before and after == after:  # NaN = no pause to measure in
+            note += f" | noise floor {before:.0f} -> {after:.0f} dBFS ({after - before:+.0f} dB)"
+            if after > before + 1:
+                warnings.append(f"speech track noisier than the source ({before:.0f} -> {after:.0f} dBFS)")
+    if denoise.get("fallback_from"):
+        warnings.append(f"DeepFilterNet3 failed, afftdn was used: {denoise.get('error')}")
+    return note, warnings
 
 
 def main() -> int:

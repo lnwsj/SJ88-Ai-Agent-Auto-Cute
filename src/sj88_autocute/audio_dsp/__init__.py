@@ -3,6 +3,7 @@
 Ported from Voice8 `app/v4_voice_dsp.py` and `app/pf_media.py`.
 """
 
+from .denoise import MODES as DENOISE_MODES, deepfilter_available, denoise_wav, noise_floor, resolve_mode
 from .original_audio import (
     SILENCE_FILTER, DENOISE_FILTER, EDGE_PADDING, _SILENCE_EVENT, kept_sections,
     prepare_original_media,
@@ -23,6 +24,11 @@ from ..media import has_encoder, media_duration, probe_video, run_subprocess
 __all__ = [
     "SILENCE_FILTER",
     "DENOISE_FILTER",
+    "DENOISE_MODES",
+    "deepfilter_available",
+    "denoise_wav",
+    "noise_floor",
+    "resolve_mode",
     "EDGE_PADDING",
     "_SILENCE_EVENT",
     "AUDIO_MASTER_PRESETS",

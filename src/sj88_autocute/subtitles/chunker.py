@@ -154,6 +154,15 @@ def _readable_word_cues(cues: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Word-timed cues follow the voice exactly, so a phrase said in a flash gets a cue nobody can read: grow every cue
     shorter than `MIN_WORD_CUE` — first into the pause after it, then out of the next cue's and the previous cue's time
     while those stay readable themselves."""
+    for i in range(1, len(cues)):               # two cues are never on screen at once: one that runs into the next ends where
+        previous, cue = cues[i - 1], cues[i]    # the next begins — unless that would make it unreadable, then the next waits
+        if cue["start"] < previous["start"]:
+            cue["start"] = cue["words"][0]["start"] = previous["start"]
+        if previous["end"] > cue["start"]:
+            if cue["start"] - previous["start"] >= MIN_WORD_CUE:
+                previous["end"] = previous["words"][-1]["end"] = cue["start"] - 0.02
+            else:
+                cue["start"] = cue["words"][0]["start"] = previous["end"] + 0.02
     for i, cue in enumerate(cues):
         short = MIN_WORD_CUE - (cue["end"] - cue["start"])
         if short <= 0:

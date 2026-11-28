@@ -157,6 +157,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--text", default="", help="ประโยคตัวอย่างสำหรับคำสั่ง audition")
     p.add_argument("--no-trim-silence", action="store_true")
     p.add_argument("--no-denoise", action="store_true")
+    p.add_argument("--speech-denoise", choices=("auto", "df", "fftdn", "off"), default="auto",
+                   help="ตัวตัดเสียงรบกวนของคลิปที่พูดเอง (--audio-mode original): auto = DeepFilterNet3 เมื่อติดตั้งแล้ว ไม่งั้น afftdn")
     p.add_argument("--voice", default="Zephyr", help="รหัสเสียง Google TTS 3.8 (30 เสียง)")
     p.add_argument("--voices", default="", help="รายการเสียงคั่นด้วยจุลภาค (สำหรับหลายคลิปหรือ audition)")
     p.add_argument("--tone", default="รีวิวสายกิน/ขายของ สดใส เป็นกันเอง น่าลอง")

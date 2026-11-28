@@ -24,6 +24,7 @@ from tts_only_common import (  # noqa: E402
 )
 from tts_only_speech import is_speech, speech_plan  # noqa: E402
 
+from sj88_autocute.audio_dsp import resolve_mode  # noqa: E402
 from sj88_autocute.compliance import audit_compliance  # noqa: E402
 from sj88_autocute.subtitles.lexicon import _DANGLING_TAIL_WORDS  # noqa: E402
 from sj88_autocute.thai_normalizer import normalize_for_tts  # noqa: E402
@@ -101,6 +102,9 @@ def check_clip(stem: str, clip: dict[str, Any], content: dict[str, Any], *, max_
 
     if speech:
         print(f"   transcript ({chars} chars): the presenter's own words; timing comes from Whisper large at render time")
+        tool = resolve_mode(flag_value(common + clip_args(clip), "--speech-denoise", "auto"))
+        print(f"   denoise {tool}" + ("" if tool != "afftdn" or flag_value(common + clip_args(clip), "--speech-denoise") == "fftdn"
+                                     else "  <- DeepFilterNet3 is not installed: pip install --no-deps deepfilternet==0.5.6 deepfilterlib==0.5.6"))
     else:
         normal = normalize_for_tts(script, pronunciation_map=content.get("pronunciation") or None)
         foreign = re.findall(r"[A-Za-z0-9]+", normal.tts_text)

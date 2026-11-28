@@ -78,6 +78,7 @@ def build_config(args, explicit: set[str]) -> AutoCuteConfig:
         voice_b=args.voice_b,
         trim_silence=not args.no_trim_silence,
         reduce_noise=not args.no_denoise,
+        speech_denoise=args.speech_denoise,
         voice=args.voice,
         voices=[v.strip() for v in args.voices.split(",") if v.strip()] if args.voices else [],
         tone=args.tone,

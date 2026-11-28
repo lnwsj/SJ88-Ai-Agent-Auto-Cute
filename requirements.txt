@@ -3,3 +3,7 @@ Pillow>=10.0.0
 pythainlp>=5.0.0
 faster-whisper>=1.0.0
 opencv-python>=4.8.0
+
+
+# Optional — noise removal on talking clips (DeepFilterNet3). NOT a requirement line on purpose: the package pins numpy < 2,
+# so install it without dependencies:  py -3.11 -m pip install --no-deps deepfilternet==0.5.6 deepfilterlib==0.5.6

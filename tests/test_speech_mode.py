@@ -227,6 +227,22 @@ def test_a_flash_cue_between_two_contiguous_cues_borrows_from_the_longer_neighbo
     assert cues[2]["words"][0]["start"] == 1.5
 
 
+def test_a_word_never_runs_into_the_next_one_and_cues_never_overlap():
+    from sj88_autocute.subtitles.word_align import word_times
+
+    # two recogniser passes stamped "เนี่ย" twice: a long drawn-out one and a short duplicate that starts inside it
+    assert word_times(["ก", "ข"], [(0.0, 2.0, "ก"), (1.0, 1.2, "ข")]) == [(0.0, 1.0, True), (1.0, 1.45, True)]
+    anchors = [(0.0, 1.0, "ไฟแต่งสวน"), (1.0, 1.3, "สวย"), (1.3, 1.6, "มาก"), (1.6, 2.6, "เลย"), (2.0, 2.3, "แนะนำ"), (2.3, 2.6, "เลย")]
+    cues = build_cues("ไฟแต่งสวน สวยมากเลย แนะนำเลย", anchors, 15, wordsub=True)
+    assert [(c["text"], round(c["start"], 2), round(c["end"], 2)) for c in cues] == [
+        ("ไฟแต่งสวน", 0.0, 1.0), ("สวยมากเลย", 1.0, 2.0), ("แนะนำเลย", 2.0, 2.85)]
+    assert all(cues[i]["end"] <= cues[i + 1]["start"] + 1e-9 and cues[i]["end"] - cues[i]["start"] >= 0.5 - 1e-9 for i in range(len(cues) - 1))
+    # a cue that cannot give up its tail (it would fall under half a second) makes the next one wait instead
+    tight = build_cues("ไฟแต่งสวน สวยมากเลย แนะนำเลย", [(0.0, 1.0, "ไฟแต่งสวน"), (1.0, 1.3, "สวย"), (1.3, 1.6, "มาก"), (1.6, 2.6, "เลย"),
+                                                       (2.0, 2.3, "แนะนำ"), (2.3, 2.6, "เลย")], 15, wordsub=True)
+    assert tight[2]["start"] >= tight[1]["end"] and tight[2]["end"] - tight[2]["start"] >= 0.5 - 1e-9
+
+
 def test_word_anchors_never_run_backwards_on_overlapping_chunks():
     from tts_only_asr import word_anchors
 

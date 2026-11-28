@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from ..audio_dsp import (
-    mix_sfx_into_wav, plan_speech, prepare_original_media, process_voice_audio, to_output_time, trim_speech_audio,
+    denoise_wav, mix_sfx_into_wav, plan_speech, prepare_original_media, process_voice_audio, to_output_time, trim_speech_audio,
 )
 from ..compliance import audit_compliance
 from ..cover import clean_cover_lines
@@ -104,7 +104,8 @@ def _render_original_audio(job: _VideoJob, ost: _OutputState) -> None:
         )
         cut_base_saved = cut_mp4
         raw_wav = cache_dir / "voice_raw.wav"
-        trim_speech_audio(source, speech["sections"], raw_wav, reduce_noise=cfg.reduce_noise)
+        trim_speech_audio(source, speech["sections"], raw_wav, reduce_noise=False)
+        denoise = denoise_wav(raw_wav, raw_wav, getattr(cfg, "speech_denoise", "auto")) if cfg.reduce_noise else {"tool": "off"}
         dsp_meta = process_voice_audio(
             raw_wav, voice_wav, speed=1.0, pitch=0.0, gain_db=0.0, tail_pad_sec=0.0,  # the last section already carries TAIL
             bgm_path=_resolve_bgm_path(cfg.bgm_path, cfg.bgm_mood, speech["seconds"], cache_dir),
@@ -112,7 +113,7 @@ def _render_original_audio(job: _VideoJob, ost: _OutputState) -> None:
         )
         align_wav = source  # the source keeps its natural pauses: the recogniser reads the trimmed track much worse
         sections = speech["sections"]
-        cleanup = {key: speech[key] for key in ("detector", "source_duration", "kept_seconds", "speech_seconds", "head", "tail", "cuts")}
+        cleanup = {**{key: speech[key] for key in ("detector", "source_duration", "kept_seconds", "speech_seconds", "head", "tail", "cuts")}, "denoise": denoise}
         pacing_meta = {**pacing_meta, "strategy": "original_speech", "removed_seconds": round(speech["source_duration"] - speech["kept_seconds"], 3)}
         if cfg.sfx:
             shots = RENDER_SHOTS.get(str(cut_mp4.resolve()), [])

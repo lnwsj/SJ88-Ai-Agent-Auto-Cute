@@ -142,6 +142,9 @@ def word_times(display_tokens: list[str], anchors: list[tuple[float, float, str]
         finish = max(finish, begin + (MIN_WORD if heard[index] is not None else MIN_STEP))
         out.append([begin, finish, heard[index] is not None])
         previous = begin
+    for index, item in enumerate(out):          # two recogniser passes may stamp two heard words with overlapping
+        if index + 1 < count and out[index + 1][2]:   # times: a word never runs into the next heard one
+            item[1] = max(min(item[1], out[index + 1][0]), item[0] + (MIN_WORD if item[2] else MIN_STEP))
     # a cue ends with its last word: without a hold the subtitle blinks off in every short pause between phrases
     for index, item in enumerate(out):
         if index + 1 < count:

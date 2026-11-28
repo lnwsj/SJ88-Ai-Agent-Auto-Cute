@@ -105,6 +105,7 @@ class AutoCuteConfig:
     voice_b: str = ""
     trim_silence: bool = True
     reduce_noise: bool = True
+    speech_denoise: str = "auto"  # auto = DeepFilterNet3 when installed, else afftdn; df | fftdn | off
     voice: str = "Zephyr"
     voices: list[str] = field(default_factory=list)
     tone: str = "รีวิวสายกิน/ขายของ สดใส เป็นกันเอง น่าลอง"

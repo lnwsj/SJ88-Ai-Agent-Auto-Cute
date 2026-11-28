@@ -32,7 +32,7 @@ from tts_only_asr import load_large_asr, transcribe, transcribe_chunks, word_anc
 from tts_only_common import (  # noqa: E402
     MAX_CUE_CHARS, REPO_ROOT, compact, load_content, parse_srt, srt_for, use_utf8_console,
 )
-from tts_only_speech import cut_sheet, is_speech, speech_plan  # noqa: E402
+from tts_only_speech import cut_sheet, is_speech, noise_report, speech_plan  # noqa: E402
 
 from sj88_autocute.config import detect_thai_font  # noqa: E402
 from sj88_autocute.media import find_tool, media_duration, run_subprocess  # noqa: E402
@@ -85,6 +85,9 @@ def check_output(stem: str, clip: dict[str, Any], output: dict[str, Any], primar
     shortest = min((cue["end"] - cue["start"] for cue in cues), default=0.0)
     if shortest < 0.4:
         warnings.append(f"shortest cue {shortest:.2f}s")
+    stacked = sum(1 for earlier, later in zip(cues, cues[1:]) if earlier["end"] > later["start"] + 0.001)   # two lines on screen at once
+    if stacked:
+        failures.append(f"{stacked} cue pair(s) overlap")
     cover = output.get("cover") or {}
     placement = cover.get("placement") or {}
     overlap = float(placement.get("selected_product_overlap") or 0.0)
@@ -343,6 +346,9 @@ def main() -> int:
             print(f"  - speech clip (own voice): source {float(cleanup.get('source_duration') or 0):.2f}s -> output "
                   f"{float(cleanup.get('kept_seconds') or 0):.2f}s, {len(cleanup.get('cuts') or [])} dead-air cut(s), "
                   f"transcript similarity {tts.get('pronunciation_similarity')}")
+            noise_note, noise_warnings = noise_report(stem, manifest, out_dir)
+            print(f"  - {noise_note}")
+            warnings += noise_warnings
         elif not str(tts.get("provider") or "").startswith("gemini_38"):
             warnings.append(f"voice provider is {tts.get('provider')} (not a TTS 3.8 take)")
         if args.frames:
