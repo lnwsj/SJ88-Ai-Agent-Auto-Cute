@@ -12,6 +12,7 @@
 | :--- | :--- | :--- |
 | **Entry Points** | `scripts/autocute.py` → `cli/` | Thin launcher ของ CLI; โค้ดอยู่ใน `sj88_autocute/cli/` (`parser`, `config_builder`, `handlers`, `handlers_cache`, `handlers_jobs`, `main`): CLI Parser 12 Subcommands, 100+ Flags, Explicit-Flag Precedence, Summary Formatter |
 | | `scripts/mcp_server.py` → `mcp/` | Thin launcher ของ MCP Server; โค้ดอยู่ใน `sj88_autocute/mcp/` (`tools`, `dispatch`, `server`): Zero-Dependency JSON-RPC 2.0 Stdio MCP Server (9 Typed Tools) |
+| | `.agents/skills/sj88-auto-cute/scripts/` | **TTS-only Workflow** ([WORKFLOW_TTS_ONLY.md](WORKFLOW_TTS_ONLY.md) — คีย์ Gemini ใช้เจนเสียงเท่านั้น): `tts_only_frames` (สกัดเฟรมให้ Agent อ่านเองแทน Gemini Vision), `tts_only_check` (ตรวจ content ออฟไลน์ก่อนใช้โควต้า), `tts_only_render` (driver เรียก CLI จริงผ่าน `render --from-draft` พร้อมบล็อก Gemini text ทุกจุด, แปลซับจาก glossary ในเครื่อง, จับเวลาซับด้วย Whisper large-v3-turbo ในเครื่อง), `tts_only_verify` (ตรวจผลหลัง render), `tts_only_keys` (สล็อตคีย์) + ตัวช่วย `tts_only_common`, `tts_only_asr` — เป็น in-process substitute ระหว่าง render เท่านั้น ไม่แก้ `src/` |
 | **Orchestration** | `pipeline/` | `AutoCuteConfig`, `PRESET_FIELDS`, `run_autocute` (Video & Photo-to-Reel), `run_draft`, `run_restyle` (T0), `run_patch` (T0/T1), `run_translate`, `run_batch`, `run_watch`, Matrix Export Loop — แยกเป็น `settings`, `helpers`, `burn`, `draft`, `state`, `video_job`, `photo`, `render`, `branches`, `branch_dub`, `finalize`, `matrix`, `restyle`, `patch`, `translate`, `automation` |
 | | `config.py` | โหลด `.env` (UTF-8), `ApiKeyRing` สลับคีย์อัตโนมัติพร้อมจำสล็อตที่ใช้ได้, ค้นหา `ffmpeg`/`ffprobe` และฟอนต์ไทย |
 | | `timeline.py` | `parse_export_matrix`, `export_timeline_json`, `load_timeline_json` (`sj88.autocute.timeline.v1`) |
@@ -21,15 +22,20 @@
 | | `translator.py` | 7 โปรไฟล์ภาษา (`th/en/zh/ja/ko/vi/id`), Whisper transcribe, Gemini localized script adaptation, `translate_cues_bilingual` |
 | **Voice & Audio** | `google_tts_38.py` | Gemini Interactions API (`gemini-3.8-flash-tts`), 30 เสียง, 11 Tone Profiles, multi-lang style prompt, PCM→WAV |
 | | `thai_normalizer.py` | Dual-Track Normalizer: แปลงแบรนด์อังกฤษ, หน่วย (`ml/kg/cm`), เปอร์เซ็นต์, `x2`, IP68, วันที่ไทย, เงินบาท `฿` สำหรับ TTS โดยคงข้อความแสดงผลเดิม |
-| | `audio_dsp/` | 4 Vocal Master Presets (`tiktok_punch/broadcast/podcast_warm/asmr_soft`), FFmpeg `amix:normalize=0` + Sidechain Ducking + Post-Mix `loudnorm`, Silence Trim + Denoise, Procedural SFX (`pop/whoosh/chime`), Dialogue WAV Concat (`mastering`, `original_audio`, `sfx`) |
+| | `audio_dsp/` | 4 Vocal Master Presets (`tiktok_punch/broadcast/podcast_warm/asmr_soft`), FFmpeg `amix:normalize=0` + Sidechain Ducking + Post-Mix `loudnorm`, Silence Trim + Denoise, Procedural SFX (11 kinds: `pop`, `whoosh`, `whoosh_out`, `impact_sub`, `riser`, `ding_cta`, `swish`, `boing`, `zip`, `boom`, `ding` + `assets/sfx/<kind>.wav` drop-in), Dialogue WAV Concat (`mastering`, `original_audio`, `sfx`) + **speech planning** (`speech.py`: Silero VAD sections in a helper process, dead-air cuts, shot plan at the quietest points, `to_output_time` / `to_source_time`, `trim_speech_audio`) |
 | | `voice_lab.py` | Parallel Voice Audition Lab + `audition.html`, Thai Delivery Style Translator (`ผู้หญิงวัยรุ่น สดใส` → English style directives), Procedural Mood BGM Synthesizer (`upbeat/lofi/cooking/luxury`) |
 | **Video & CV** | `media/` | `probe_video`, `extract_frames`, `plan_beat_synced_cuts`, `plan_autocute_outputs`, `plan_autocute_maximum`, `plan_abroll_segments`, `compute_autofit_pacing`, `render_cut` (Smart Crop/Blur Pad/Ken Burns/`xfade`/NVENC), `composite_green`, `mux_video_and_audio` (`ffmpeg_tools`, `planners`, `render`, `mux`) |
 | | `shot_scorer.py` | OpenCV Laplacian sharpness + brightness/contrast + HSV histogram scene diff: หา `usable_start..usable_end`, `best_hook` 2 วิ, และ `rescue_filter` |
+| | `media/ken_burns.py` | เส้นทางซูม Ken Burns/Punch-Zoom ต่อช็อต (`ken_burns`, `zoom_at`, `ken_burns_expr` สำหรับ zoompan) ที่ scale ตาม `zoom_max` (1.26 = สูตรเดิม) + `RENDER_SHOTS` ตารางช็อต (เริ่ม/tempo/เฟรม/จุดกึ่งกลาง/ซูม) ให้ tracker ใช้แปลงพิกัด |
+| | `media/exposure.py` | ปรับแสงอัตโนมัติ: `source_luma` (key frames), `look_factor` (ผลของโทนสีบนเฟรมเทา), `eq_lut` (LUT จริงของ FFmpeg `eq`), `final_target`/`target_for` (เส้นเป้าหมาย), `choose_exposure` (หา gamma ในงบพิกเซลขาว), `auto_exposure_filter` (แคชข้ามโปรเซส) |
 | | `photo_reel.py` | `discover_input_media`, `render_photo_reel` (Ken Burns + `xfade`), `overlay_brand_logo` (PNG/WebP), `append_cta_end_card` (Blurred hold + Animated CTA) |
 | | `highlights.py` | `transcribe_timestamped_segments`, `select_viral_highlights` (Gemini ranker + deterministic fallback), `extract_subclip`, `run_clip_highlights` |
 | **Overlays & Motion** | `cover/` | คลังปก Voice8 + Custom Cover, 3-Dir OpenCV Face Detector (multi-frame confirmation) + Product ROI Adaptive Placement, Visual Callout Pills, Watermark, Cover Preview JPG (`templates_classic`, `shapes`, `templates_v5`, `templates_signature`, `registry`, `geometry`, `detection`, `layout`, `ass_common`, `cover_ass`, `overlays`) |
-| | `subtitles/` | PyThaiNLP `newmm` + Custom Compound Dict, Clause-Aware Thai WordSub Chunker, Keyword Pop-Highlight (`\1c`), Zero-Drift Dual-Track Sequence Alignment, `CaptionWidthFitter`, Bilingual ASS/SRT, NVENC/x264 Burn (`lexicon`, `styles`, `alignment`, `chunker`, `ass_common`, `writer`, `export`) |
-| | `text_anim.py` | 9 Kinetic Enter/Hold/Exit Motion Presets (`slide_alt`, `slide_lr`, `slide_rl`, `whip_pan`, `slide_up`, `drop_in`, `zoom_pop`, `pop`, `none`), 2-Phase Centisecond Handoff, `\fax` Motion Shear |
+| | `cover/product_fx.py` | Product FX บนบริเวณของภาพ: `normalize_fx_events` (ชนิด `sparkle`/`shine`/`flame`, `at` จับคู่กับ cue ของซับ), `append_product_fx_ass` (แถว ASS vector ใน style `SJ88FX` แทรกใต้ซับ; `box` → `box_end` ตามวัตถุที่ขยับ), `fx_view_for_output` (แปลงพิกัดให้ output สัดส่วนอื่น) |
+| | `cover/tracker.py` | Tracker: `_frames` (ถอดเฟรม 10 fps กว้าง 720px เป็นเทา + mask แดง/ขาว แบบ packbits), `_badges` (badge finder ตามสี), `_match`/`_ncc` (template matching มีค่าปรับให้ไม่หด), `_run` (ตามจาก seed สองทิศทาง: badge → template → ทั้งเฟรม, ยึดกรอบเมื่อเบลอ), `_smooth`, `track_seeds` (แบ่งเวลาตาม seed, `since`/`until`, แคช), `map_to_output` (แปลงเป็นพิกัด output ผ่าน `RENDER_SHOTS`) |
+| | `cover/censor.py` | สติ๊กเกอร์เซนเซอร์: `censor_runs`, `sticker_layers` (ขอบขาว + หน้ายิ้ม 7 เลเยอร์), `append_censor_ass` (แถว ASS ชั้น 8 ยึด `\an7`, ขนาด = กรอบ × `COVER_PAD`) |
+| | `subtitles/` | PyThaiNLP `newmm` + Custom Compound Dict, Clause-Aware Thai WordSub Chunker, Keyword Pop-Highlight (`\1c`), Zero-Drift Dual-Track Sequence Alignment, `CaptionWidthFitter`, Bilingual ASS/SRT, NVENC/x264 Burn (`lexicon`, `styles`, `alignment`, `chunker`, `ass_common`, `writer`, `export`) + **word-level DP alignment** (`word_align.py`: pairs every display word with a recognised word by text similarity minus its distance from the expected time; fillers, hallucination loops and repeated words handled) |
+| | `text_anim.py` | 12 Kinetic Enter/Hold/Exit Motion Presets (`slide_alt`, `slide_lr`, `slide_rl`, `whip_pan`, `slide_up`, `drop_in`, `zoom_pop`, `pop`, `blur_zoom`, `bounce_drop`, `flip_in`, `none`), 2-Phase Centisecond Handoff, `\fax` Motion Shear, `\blur` Focus Pull, `\fry` 3D Flip |
 | | `platform_safe.py` | โปรไฟล์ Safe-Zone + UI HUD Rects สำหรับ `tiktok`, `reels`, `shorts`, `clean` + Aspect Resolver (`9:16/4:5/1:1/16:9`) + `compute_smart_reframe_center` |
 | **QA, Ops & Reports** | `qa_verify.py` | Automated QA Gate (`audit_audio_levels` ebur128/volumedetect, SRT/Copy/Price Guard, ASR similarity, Early/Late Pixel Diff Cover Check, Aspect-Preserving 5-Panel QA Contact Sheet + Platform HUD) |
 | | `batch_report.py` | Social Pack Writer (deduplicated hashtags), Interactive `report.html` QA Gallery, Atomic Verified ZIP (`SHA256SUMS.txt`), CSV/JSON/Folder Batch Discovery |
@@ -108,9 +114,43 @@ flowchart LR
 3. ค้นหาตำแหน่งวางปก 3 ขั้นตอน: **Stage 1 (Standard)** → **Stage 2 (Shifted)** → **Stage 3 (Scaled 0.88/0.78/0.72)** พร้อมข้อบังคับห้ามดึงปกลงไปทับจานอาหาร/สินค้าเต็มเฟรมกลางจอ
 
 ### 3.6 Auto-Fit Pacing Controller (`media.py`)
-คำนวณอัตราส่วน `ratio = (raw_voice_dur + tail_pad_sec) / source_video_dur`:
-- `0.90 <= ratio <= 1.03`: `natural_fit` (ความเร็วเดิม 1.0x)
-- `1.03 < ratio <= 1.15`: `voice_speed_fit` (เร่งเสียงพูดนุ่มนวล 1.04x–1.14x)
-- `1.15 < ratio <= 1.24`: `voice_plus_video_fit` (เร่งเสียง + ชะลอวิดีโอเล็กน้อย `video_tempo >= 0.88x` กันวนลูป)
-- `ratio > 1.24`: ตั้งธง `needs_script_tighten=True` ให้ Gemini กระชับสคริปต์แล้วพากย์ใหม่ 1 รอบ
-- `ratio < 0.90`: `video_tempo_preserve_ending` (เร่งวิดีโอสูงสุด `1.12x` เพื่อรักษาซีนจบสำคัญของคลิปไว้ครบ)
+คำนวณอัตราส่วน `ratio = (raw_voice_dur / voice_speed + tail_pad 0.35s) / source_video_dur` แล้วเลือกกลยุทธ์ให้เสียงจบพร้อมวิดีโอโดยไม่ต้องวนลูป:
+- `0.94 <= ratio <= 1.02`: `natural_fit` (ความเร็วเดิม 1.0x)
+- `ratio > 1.02`: เร่งเสียงพูดนุ่มนวล (`speed_boost` สูงสุดราว 1.12–1.14x) — ถ้าเสียงพอดีคลิปแล้วเป็น `voice_speed_fit` (tempo 1.0x) ถ้ายังยาวกว่าคลิปจะชะลอวิดีโอลงเป็น `voice_plus_video_fit` (`video_tempo >= 0.86x`) และตั้งธง `needs_script_tighten=True` (กลยุทธ์ `tighten_recommended`) เมื่อ `raw_voice_dur / source_dur > 1.22`
+- `ratio < 0.94`: `video_tempo_preserve_ending` (เร่งวิดีโอสูงสุด `1.12x` เพื่อรักษาซีนจบสำคัญของคลิปไว้ครบ)
+- เมื่อ `needs_script_tighten` เป็นจริง เส้นทางเดิมเรียก `tighten_script_to_fit` (Gemini) เพื่อย่อบทแล้วพากย์ใหม่ 1 รอบ — ใน TTS-only Workflow (§3.7) driver คงบทเดิมไว้ จึงต้องวัดความยาวบทล่วงหน้าด้วย `tts_only_check.py`
+
+### 3.7 TTS-only Workflow: In-process Substitutes ของ `tts_only_render.py`
+Workflow ผลิตปัจจุบัน ([WORKFLOW_TTS_ONLY.md](WORKFLOW_TTS_ONLY.md)) ใช้คีย์ Google Gemini เฉพาะเจนเสียง `gemini-3.8-flash-tts`
+driver `.agents/skills/sj88-auto-cute/scripts/tts_only_render.py` **ไม่แก้ไฟล์ใน `src/`** แต่รัน CLI entry point จริง (`sj88_autocute.cli.main.main()`) ในโปรเซสเดียวกัน
+พร้อมแทนที่จุดทำงานต่อไปนี้ด้วย monkeypatch เฉพาะช่วง render:
+
+| จุดใน pipeline | ค่าเดิม | สิ่งที่ driver ทำ |
+| :--- | :--- | :--- |
+| ข้อมูลจาก Vision (`_render_ai_dub`) | Gemini ดูเฟรม → JSON | ข้าม: `render --from-draft <STEM>_draft.json` ที่สร้างจาก `content.json` (`product_name`, `raw_script`, `cover_lines`, `visual_callouts`, `product_boxes`, `social_pack`) |
+| `_call_gemini_generate` (5 โมดูล: `gemini_client`, `script_writer`, `compliance`, `translator`, `highlights`) | เรียก Gemini text | แทนด้วยฟังก์ชันที่ raise `GeminiTextBlocked` ทันที |
+| `httpx.Client.post/get` | — | ปฏิเสธทุก URL `generativelanguage.googleapis.com/…` ที่ไม่ใช่ `INTERACTIONS_ENDPOINT` (defence in depth — ไม่ว่าจะเรียกผ่าน path ใด) |
+| แปลซับ `translate_cues_bilingual` | Gemini 1 ครั้งต่อ output | `GlossTranslator`: หาตำแหน่ง cue ในบท → ใช้คำแปลของวลีที่ cue ครอบคลุม (วลีที่โดนตัดได้สัดส่วนคำตามสัดส่วนตัวอักษร) — ทั้ง 3 output ใช้ glossary เดียวกัน จึงได้คำแปลเหมือนกันทุกแพลตฟอร์ม |
+| ย่อบท `tighten_script_to_fit` | Gemini | คงบทเดิม (pipeline จัดการด้วย §3.6) |
+| จับเวลาซับ `anchors_from_audio` | faster-whisper `small` | `openai/whisper-large-v3-turbo` (transformers, GPU, เก็บใน HF cache): timestamp ระดับวลี → แบ่งเป็นคำด้วย `_tokenize` ตามสัดส่วนตัวอักษร แล้วคืน `anchor_mode="whisper_words"` + `asr_text` ให้ `_TimeMap` (§3.2) ต่อ |
+| เจนเสียง `synthesize_tts_38` | TTS 3.8 | คงเดิม + แคชในหน่วยความจำตามข้อความ (ข้อความซ้ำไม่เรียกซ้ำ) + โหมด `--dry-voice` / `--reuse-voice` (ใช้เสียงเดิมจาก `.cache/<STEM>/voice_raw.wav` เมื่อบทไม่เปลี่ยน) |
+| ตัวตัดคำ `subtitles.lexicon._TOKENIZER` | พจนานุกรมมาตรฐาน | สร้างใหม่ด้วย `Tokenizer(custom_dict=thai_words() \| EXTRA_WORDS \| extra_tokens, engine="newmm")` เพื่อไม่หัดคำสินค้า |
+
+ข้อกำหนดที่เกิดจากกลไกนี้: บทพากย์ต้องเขียนเป็นวลี 2–3 คำ (1 วลี = 1 cue) เพื่อให้ WordSub chunker (§3.3) ไม่หัดคำ และความยาวบทต้องอยู่ใน natural-fit window
+เพราะไม่มีการย่อบทด้วย Gemini — ตรวจทั้งสองอย่างออฟไลน์ด้วย `tts_only_check.py` ก่อนเจนเสียง (โควต้า Free Tier: 10 TTS requests/วัน/คีย์)
+ผลตรวจหลัง render อยู่ที่ `tts_only_verify.py` (QA ทุก output, จำนวน cue = จำนวนวลี, transcript ของ take ด้วย whisper-large, ซิงค์บนเสียงรวม)
+
+
+### 3.8 Talking Clips: Dead-Air Cut + Word Alignment (`audio_dsp/speech.py`, `subtitles/word_align.py`)
+
+`--audio-mode original` with a draft (`"audio": "speech"` in the TTS-only content file) keeps the presenter's voice. `plan_speech()` is the single
+source of truth: voice activity (Silero VAD, run as `python -m sj88_autocute.audio_dsp.speech --vad FILE` so onnxruntime never shares a render
+process with PyTorch) → kept sections (pauses over 0.6 s shortened to 0.35 s, lead-in 0.2 s, tail 0.45 s, passages under 1.4 s borrow pause time
+back) → a shot plan that tiles the sections with `--seg-min`..`--seg-max` shots cut at their quietest point. The video is cut on the **source**
+(`RENDER_SHOTS` stays in source time, so censor stickers and tracked FX map as before), the speech track is trimmed by the same sections, and
+`process_voice_audio` masters it with BGM. Subtitle timing: Whisper large transcribes the source (4 windowings) and the cut track (4 more) in the
+driver; `subtitles.word_align.heard_pairs` then pairs display words with recognised words by a monotonic dynamic program
+(`MATCH_GAIN * similarity - MATCH_COST - PRIOR * distance from the expected time`, `-SQUEEZE_COST` for a word too short for its text), unheard
+words are interpolated, and `_TimeMap` exposes `t()` / `heard()` per token. Each word's end is held until the next word starts when they are
+less than `HOLD_GAP` (1.0 s) apart and lingers `HOLD_AFTER` (0.25 s) after a longer pause, so a cue does not blink off between two phrases; `chunker._readable_word_cues` then grows every cue shorter than `MIN_WORD_CUE` (0.5 s) into the following pause or out of a longer neighbour.
+Face detection runs in a helper process (see `cover/detection.py`).

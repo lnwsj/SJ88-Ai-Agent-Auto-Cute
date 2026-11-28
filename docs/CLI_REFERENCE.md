@@ -7,6 +7,10 @@ py -3.11 scripts/autocute.py [command] [flags...]
 # หากละเว้น [command] ระบบจะใช้ `render` โดยอัตโนมัติ
 ```
 
+> [!IMPORTANT]
+> **นโยบายปัจจุบัน: คีย์ Google Gemini ใช้เพื่อเจนเสียง `gemini-3.8-flash-tts` เท่านั้น** — `draft`, `render` ที่ไม่มี `--from-draft`, `translate`, `clip-highlights`, `batch`, `watch` เรียก Gemini Vision/Text และ `doctor --ping-api` ใช้คีย์กับ request ที่ไม่ใช่ TTS จึง**ปิดไว้ตามค่าเริ่มต้น**
+> งานผลิตใช้ [WORKFLOW_TTS_ONLY.md](WORKFLOW_TTS_ONLY.md) ผ่าน script ใน `.agents/skills/sj88-auto-cute/scripts/` (ดู §3.6–3.7 และ §4 ด้านล่างของเอกสารนี้) โดย `tts_only_render.py` เรียก `render --from-draft` ของ CLI ตัวนี้ภายใต้การบล็อก Gemini text ทุกจุด
+
 ---
 
 ## 1. สรุปทั้ง 12 Subcommands
@@ -64,7 +68,10 @@ py -3.11 scripts/autocute.py [command] [flags...]
 | `--fit` | `smart_crop \| blur_pad \| center` | `smart_crop` | โหมดจัดเฟรมเมื่อเปลี่ยนสัดส่วน (`smart_crop` ติดตามกรอบสินค้า/ใบหน้า, `blur_pad` ใส่พื้นหลังเบลอ) |
 | `--motion` | `none \| kenburns \| dynamic` | `none` | การขยับกล้อง (`dynamic` = Ken Burns + Impact Punch-Zoom + จังหวะตัดไว 1.8–3.0 วิ) |
 | `--punch-zoom` | `flag` | `False` | เปิด Impact Punch-Zoom กระแทกจังหวะตอนสลับช็อต |
-| `--look` | `standard \| appetizing_warm \| viral_vivid \| clean_beauty \| tech_punch \| film_moody` | `standard` | เกรดสีภาพตามหมวดสินค้า |
+| `--look` | `standard \| appetizing_warm \| viral_vivid \| clean_beauty \| tech_punch \| film_moody \| teal_orange` | `standard` | เกรดสีภาพตามหมวดสินค้า (`teal_orange` = ซีนีม่าเทล-ออเรนจ์ vignette เบา ไม่ทำภาพมืดลง) |
+| `--zoom-max` | `float` | `1.26` | ซูมเข้าสูงสุดของ Ken Burns/Punch-Zoom; ต้นฉบับพิกเซลมากกว่า output (4K → 1080p) ใช้ `1.9`–`2.0` — ช็อตถูก crop จากเฟรมทำงานความละเอียดสูงจึงคมทุกซูม (`media/ken_burns.py`) |
+| `--exposure` | `off \| auto` | `off` | ปรับแสงจากการวัด luma ของต้นฉบับ + ผลของโทนสี (`eq=gamma` นำหน้าโทนสี: มืด → 132, ปกติ → คงระดับ, สว่างล้น → กดลง, ขาวล้น → ม้วนไฮไลท์) — ผลใน `manifest.json` → `outputs[].branding.exposure` (`media/exposure.py`) |
+| `--cover-scale` | `float` | `1.0` | ขนาดปกเปิดเมื่อระบุ `--cover-position top\|center\|bottom` ชัดเจน (0.5–1.0): `1.0` = ก้อนเต็ม (~23% ของความสูง), `0.72` = กะทัดรัด — ใช้กับ close-up ที่ชื่อสินค้าอยู่กลางจอเพื่อไม่ให้ปกบังชื่อ (`bottom` จะเลื่อนลงไปชิดเหนือแถบซับ) · ค่าถูกจดใน cache state สำหรับ `restyle`/`patch` |
 | `--hook-framework` | `auto \| pain_to_payoff \| curiosity_gap \| challenge \| secret_hack \| pov_story` | `auto` | สูตรเปิดคลิปหยุดนิ้ว 3 วินาทีแรก |
 | `--loop-ending` | `flag` | `False` | เขียนประโยคจบให้เชื่อมวนกลับต้นคลิปแบบ Infinite Loop |
 | `--progress-bar` | `flag` | `False` | แถบ Retention Progress Bar วิ่ง 0→100% ด้านบนจอ |
@@ -101,7 +108,7 @@ py -3.11 scripts/autocute.py [command] [flags...]
 
 | Flag | Type / Choices | Default | คำอธิบาย |
 | :--- | :--- | :--- | :--- |
-| `--audio-mode` | `ai \| original` | `ai` | `ai` = พากย์ใหม่ด้วย Google TTS 3.8, `original` = ใช้เสียงพูดต้นฉบับพร้อมตัดเงียบ+ลดนอยส์+ซับ |
+| `--audio-mode` | `ai \| original` | `ai` | `ai` = พากย์ใหม่ด้วย Google TTS 3.8, `original` = เก็บเสียงพูดต้นฉบับ: ตัดเดดแอร์ด้วย Silero VAD ของ `audio_dsp/speech.py` (ช่วงเงียบ > 0.6 วิ → 0.35 วิ, ช็อตยาว `--seg-min`..`--seg-max` วิ ที่จุดเงียบสุด), ลดนอยส์, มาสเตอร์ + BGM/SFX, ซับจาก `--script` / `--from-draft` จับเวลาคำต่อคำด้วย Whisper (`subtitles/word_align.py`; ถ้าไม่มีบท ซับ = ผลถอดเสียง) — ใน TTS-only workflow ใช้ผ่าน `"audio": "speech"` ใน content file |
 | `--voice-file` | `path` | `""` | โหมด AutoClip ใช้ไฟล์เสียงพากย์ WAV/MP3 ที่อัดมาเอง (0 TTS) |
 | `--dialogue` | `flag` | `False` | เปิดโหมดบทสนทนาถาม-ตอบ 2 เสียง (`A:` / `B:`) |
 | `--voice` | `30 voices` | `Zephyr` | เสียงหลัก Google TTS 3.8 (ดูรายชื่อครบ 30 เสียงด้วย `--list-voices`) |
@@ -124,7 +131,7 @@ py -3.11 scripts/autocute.py [command] [flags...]
 | `--sfx-volume` | `float` | `0.20` | ระดับความดัง SFX |
 | `--mix` | `replace \| mix` | `replace` | `replace` แทนที่เสียงต้นฉบับ, `mix` ผสมเสียงพากย์กับเสียงบรรยากาศเดิม |
 | `--original-volume` | `float` | `0.15` | ระดับเสียงต้นฉบับเมื่อใช้ `--mix mix` |
-| `--no-trim-silence` / `--no-denoise` | `flag` | `False` | ปิดการตัดเงียบ / ลดเสียงรบกวนในโหมด `--audio-mode original` |
+| `--no-trim-silence` / `--no-denoise` | `flag` | `False` | ปิดการตัดเงียบ / ลดเสียงรบกวนในโหมด `--audio-mode original` (ไม่ตัด = เก็บไทม์ไลน์เดิมทั้งคลิป แต่ยังซอยช็อตสำหรับ Ken Burns) |
 | `--source-lang` | `str` | `""` | ภาษาต้นฉบับสำหรับ `translate`/`clip-highlights` (ว่าง = ตรวจจับอัตโนมัติ) |
 | `--target-lang` | `th \| en \| zh \| ja \| ko \| vi \| id` | `th` | ภาษาพากย์ปลายทาง |
 | `--bilingual-sub` | `"" \| th \| en \| zh \| ja \| ko \| vi \| id` | `""` | เพิ่มซับแปลบรรทัดที่ 2 ใต้ซับหลัก |
@@ -146,8 +153,10 @@ py -3.11 scripts/autocute.py [command] [flags...]
 | `--callout-bg` | `hex` | `#C81D25` | สีพื้นหลังป้าย Callout และปุ่ม CTA End-Card |
 | `--callouts` | `pipe str` | `""` | ระบุ Callout เอง เช่น `"3.2-6.0:เผ็ดจี๊ด!\|6.5-9.5:ทำง่ายแค่คลุก"` |
 | `--callouts-json` | `json \| path` | `""` | ระบุ Callout จาก JSON string หรือไฟล์ JSON |
-| **`--text-anim`** | `slide_alt \| slide_lr \| slide_rl \| whip_pan \| slide_up \| drop_in \| zoom_pop \| pop \| none` | **`slide_alt`** | **รูปแบบอนิเมชั่นตัวหนังสือวิ่งเข้า-ออก** สำหรับปก, Callout, ซับ และ CTA |
-| **`--sub-anim`** | `""` หรือ 9 โหมดข้างต้น | `""` | แยกอนิเมชั่นเฉพาะซับไตเติล (ว่าง = ใช้ตาม `--text-anim`) |
+| `--fx-json` | `json \| path` | `""` | เอฟเฟกต์บนวัตถุในภาพ: `[{kind: sparkle\|shine\|flame, at\|start, dur, count, size, box, box_end}]` (ผูกเวลากับวลีในบทด้วย `at` หรือระบุ `start` วินาที; กรอบ 0–1 ของเฟรมหลัก) |
+| `--censor-json` | `json \| path` | `""` | seed ของสติ๊กเกอร์เซนเซอร์ `[{at, box: [x1, y1, x2, y2], since?, until?, label?}]` — `at` วินาทีของต้นฉบับ, `box` 0–1 ของเฟรมต้นฉบับ (ป้ายทั้งป้าย), `since`/`until` จำกัดช่วงเวลาของ seed; ใช้บล็อก `censor` ของ draft/content แทนก็ได้ (`cover/tracker.py`, `cover/censor.py`) |
+| **`--text-anim`** | `slide_alt \| slide_lr \| slide_rl \| whip_pan \| slide_up \| drop_in \| zoom_pop \| pop \| blur_zoom \| bounce_drop \| flip_in \| none` | **`slide_alt`** | **รูปแบบอนิเมชั่นตัวหนังสือวิ่งเข้า-ออก** สำหรับปก, Callout, ซับ และ CTA |
+| **`--sub-anim`** | `""` หรือ 12 โหมดข้างต้น | `""` | แยกอนิเมชั่นเฉพาะซับไตเติล (ว่าง = ใช้ตาม `--text-anim`) |
 | **`--anim-speed`** | `fast \| normal \| smooth` | `normal` | จังหวะความเร็วอนิเมชั่น (`fast` 0.72x, `normal` 1.0x, `smooth` 1.35x) |
 | `--no-animate` | `flag` | `False` | ปิดอนิเมชั่นตัวหนังสือทั้งหมด (เท่ากับ `--text-anim none`) |
 | `--no-subtitles` | `flag` | `False` | ปิดซับไตเติล |
@@ -253,3 +262,78 @@ input,name,sku,voice,platform,preset,note
 input/product_a.mp4,sauce_x2,1130417,Zephyr,tiktok,presets/spicy_review.json,ซอสเคลือบไก่สูตรเผ็ด X2
 input/photos_b,serum_b,1130418,Aoede,reels,,เซรั่มบำรุงผิวสูตรอ่อนโยน
 ```
+
+### 3.6 TTS-only Batch Content (`output/<batch>/content.json`)
+ไฟล์เดียวต่อ batch ที่ Agent เขียนเองหลังอ่านเฟรม — แทนที่ผลลัพธ์ของ Gemini Vision ทั้งหมด (บทพากย์, ปก, ป้าย, กรอบสินค้า, แคปชัน, คำแปลซับ) — แม่แบบจริง: [tts_only_example.content.json](../.agents/skills/sj88-auto-cute/references/tts_only_example.content.json)
+```jsonc
+{
+  "batch": "epic_20261127",
+  "chars_per_sec": 11.3,                                  // ความเร็วพากย์ที่วัดได้ → ใช้คำนวณช่วงความยาวบท
+  "extra_tokens": ["ซีฟู้ด", "เขยะ"],                     // คำศัพท์สินค้าให้ตัวตัดคำไทย
+  "pronunciation": {"1993": "หนึ่งเก้าเก้าสาม"},          // ส่งต่อเป็น --pronunciation-file
+  "common_args": ["--preset", "presets/spicy_review.json"], // (ไม่บังคับ) แทนธงร่วมเริ่มต้นของ driver
+  "clips": {
+    "VID_20261127_084203": {
+      "input": "input/VID_20261127_084203.mp4",           // ค่าเริ่มต้น input/<STEM>.mp4
+      "duration": 24.659,                                  // (ไม่บังคับ) ถ้าไม่ใส่จะ probe เอง
+      "product": "น้ำจิ้มหมึกสุดซอสต์ เพียวฟู้ดส์",
+      "end_card_sub": "น้ำจิ้มหมึกสุดซอสต์ เพียวฟู้ดส์",
+      "phrases": [["ชาบูที่บ้าน", "Shabu at home"], ["จิ้มอะไรดี?", "what to dip in?"]],   // 1 วลี (2–3 คำ, ไม่เกิน 15 ตัวอักษร) = 1 ซับ
+      "cover_lines": ["น้ำจิ้มหมึกสุดซอสต์", "เพียวฟู้ดส์ สูตรนุ่ม", "จิ้มชาบู ปิ้งย่าง"],
+      "callouts": [{"start": 3.3, "end": 7.3, "text": "สูตรนุ่ม รสซีฟู้ด"}],
+      "product_boxes": [{"kind": "product", "label": "ซอง (ทั้งซอง)", "box": [0.03, 0.0, 0.97, 0.85]}],
+      "social_pack": {"tiktok_caption": "…", "reels_caption": "…", "youtube_title": "…", "hashtags": ["#รีวิวซอส"], "pinned_comment_cta": "…"},
+      "tts_style": "(ไม่บังคับ) ข้อความสั่งสไตล์พากย์เป็นอังกฤษ → --delivery-style",
+      "sfx": {                                            // (ไม่บังคับ) แผนเสียงเอฟเฟกต์ — ใช้ได้เฉพาะใน tts_only_render.py
+        "remap": {"pop": "zip", "whoosh": "swish"},       //   สลับชนิด SFX ที่ pipeline ใช้ปกติ
+        "on_phrase": {"สูตรเผ็ด X2": "boom"},              //   ยิงเสียงเมื่อถึง cue ที่มีคำนี้ (ผูกกับคำพูด)
+        "extra": [[0.16, "swish"]], "on_phrase_offset": 0  //   เหตุการณ์เพิ่มตามเวลา absolute / ชดเชยเวลาของ on_phrase
+      },                                                 //   ชนิด: pop whoosh whoosh_out impact_sub riser ding_cta swish boing zip boom ding
+      "fx": [                                              // (ไม่บังคับ) เอฟเฟกต์บนภาพ วาดใต้ซับ/ป้าย: sparkle ประกาย / shine แสงเงาวาบ / flame เปลวไฟ
+        {"kind": "sparkle", "at": "ยกด้วยตะเกียบ", "dur": 1.3, "count": 8,   //   at = วลีในบท (จับเวลาจาก cue ของเสียงจริง) หรือ "start": 14.68
+         "box": [0.30, 0.54, 0.70, 0.74], "box_end": [0.46, 0.58, 0.78, 0.76]}  //   กรอบ [x1, y1, x2, y2] 0..1 ของเฟรมหลัก; box_end ให้ตามวัตถุที่ขยับ
+      ],
+      "args": ["--cover-style", "gold_editorial", "--text-anim", "zoom_pop", "--sub-anim", "slide_up",
+               "--sub-style", "word_bounce", "--transition", "zoom", "--look", "appetizing_warm"]
+    }
+  }
+}
+```
+ช่องที่ต้องมีทุกคลิป: `product`, `end_card_sub`, `phrases`, `cover_lines`, `callouts`, `product_boxes`, `social_pack` — กฎการเขียนบทและความยาวอยู่ที่ [WORKFLOW_TTS_ONLY.md §7](WORKFLOW_TTS_ONLY.md)
+
+### 3.7 Draft File สำหรับ `--from-draft` (`<stem>_draft.json`)
+ไฟล์ที่ `render --from-draft <path>` อ่านแทนขั้น Gemini Vision — ได้จากคำสั่ง `draft` (เส้นทางเดิม) หรือจาก `tts_only_render.py` (ปัจจุบัน: สร้างอัตโนมัติจาก `content.json` ตาม §3.6 แล้ววางไว้ใน `output/<batch>/<STEM>/`)
+`_prepare_video_job` อ่านคีย์เหล่านี้ (ค่าในไฟล์ถูก override โดยธงที่ระบุมาจาก CLI):
+
+| คีย์ | ใช้ทำอะไร | ธงที่ชนะ |
+| :--- | :--- | :--- |
+| `product_name` | ชื่อสินค้าใน `manifest.json` / `report.html` | — |
+| `raw_script` (หรือ `display_script`) | บทพากย์ | `--script` / `--script-file` |
+| `cover_lines` | ปกเปิด 3 บรรทัด | `--cover-lines` |
+| `visual_callouts` | ป้ายจุดเด่น `{start, end, text}` | `--callouts` / `--callouts-json` |
+| `product_boxes` | กรอบสินค้า `[x1, y1, x2, y2]` (0–1) สำหรับวางปกและ smart reframe | — |
+| `fx` | เอฟเฟกต์บนภาพ `[{kind, at \| start, offset, dur, count, size, box, box_end, seed_at}]` — `seed_at` = วินาทีของต้นฉบับที่ `box` ตรงวัตถุ (tracker ตามวัตถุให้) | `--fx-json` |
+| `censor` | seed สติ๊กเกอร์เซนเซอร์ `[{at, box, since?, until?}]` (รูปแบบเดียวกับ `--censor-json`) | `--censor-json` |
+| `social_pack` | แคปชัน/แท็กสำหรับ `*_social.json` / `*_social.txt` | — |
+| `variants` | Hook A/B/C variants | ใช้เมื่อ `--variants > 1` |
+
+> ใช้ `--from-draft` ตรง ๆ กับ CLI ยังคงแปลซับ `--bilingual-sub` ด้วย Gemini และไม่บังคับบล็อก Gemini text — งานผลิตจึง render ผ่าน `tts_only_render.py` (§4) เท่านั้น
+
+---
+
+## 4. Script ของ TTS-only Workflow (Gemini = เจนเสียงเท่านั้น)
+
+อยู่ใน `.agents/skills/sj88-auto-cute/scripts/` รันจาก root ของ repo ด้วย `py -3.11` · รายละเอียดทีละขั้น: [WORKFLOW_TTS_ONLY.md](WORKFLOW_TTS_ONLY.md)
+
+| Script | แฟล็ก | ทำอะไร | API |
+| :--- | :--- | :--- | :--- |
+| `tts_only_keys.py` | `[--ping] [--voice Zephyr] [--text "…"]` | ลิสต์สล็อตคีย์ใน `.env` (ไม่พิมพ์คีย์) / `--ping` ส่ง TTS สั้น ๆ ทีละสล็อต | `--ping` = 1 ครั้ง/คีย์ |
+| `tts_only_frames.py` | `--input <mp4> [--out DIR] [--count 12] [--cols 3] [--tile-width 540] [--at T] [--crop X1 Y1 X2 Y2] [--name NAME]` | contact sheet 12 เฟรม + เฟรมเปิด 4 เฟรม / ภาพเต็ม / crop ฉลากคมชัด ให้ Agent อ่านด้วยตัวเอง | 0 |
+| `tts_only_check.py` | `--content <json> [--write-drafts DIR] [--max-chars 15] [--all] [STEM …]` | ตรวจออฟไลน์: การตัดซับ (1 วลี = 1 ซับ), ความยาวบทเทียบคลิป, compliance, ข้อความ TTS, แผน `sfx`/`fx` → exit 0 เมื่อ `hard problems=0` | 0 |
+| `tts_only_render.py` | `--content <json> --out DIR [--force] [--dry-voice WAV \| --reuse-voice] [--extra TOKEN]… [--device cuda:0] STEM…` | เรนเดอร์ผ่าน CLI `render --from-draft` ตัวจริง + บล็อก Gemini text ทุกจุด + แปลซับจาก glossary + whisper-large จับเวลาซับ | **1 TTS/คลิป** (0 เมื่อ `--dry-voice` หรือ `--reuse-voice` ใช้แคชได้ — take จริงถูกบันทึกเป็น `tts_take.json` ทันทีหลังเรียก TTS) |
+| `tts_only_verify.py` | `--content <json> --out DIR [--frames DIR] [--asr] [--device cuda:0] [STEM …]` | ตรวจผลทุก output: QA, ซับครบ/ตรงบท, ปก/ป้าย, จังหวะเสียง (+ `--frames` สร้าง contact sheet รวม `<STEM>_fx.jpg` ของทุกเอฟเฟกต์, `--asr` ถอดเสียง take และวัดซิงค์) → `RESULT: PASS` | 0 |
+
+ธงที่ส่งต่อให้ `render` (ค่าเริ่มต้นของ `tts_only_render.py`): `--preset presets/spicy_review.json --platform tiktok --audio-master tiktok_punch --bgm-mood cooking --sfx
+--compliance tiktok_shop --auto-safe-rewrite --highlight-keywords auto --bilingual-sub en --export-matrix tiktok,reels,clean:1:1 --end-card "กดตะกร้าเลย!"
+--zip --anim-speed fast --no-self-retry --pronunciation-file <โฟลเดอร์คลิป>/pronunciation.json` + `--end-card-sub` + `args` ของคลิป + (`--delivery-style`) + `--extra`
+(`--extra` ใช้รูปแบบ `--extra=--transition --extra=whip` เพราะธงที่ขึ้นต้นด้วย `--` ต้องใช้ `=`)

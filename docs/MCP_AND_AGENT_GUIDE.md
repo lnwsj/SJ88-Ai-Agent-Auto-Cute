@@ -2,6 +2,10 @@
 
 `scripts/mcp_server.py` คือ **Native Local MCP Server** ที่พัฒนาด้วย Python Standard Library 100% (ไม่ต้องลงไลบรารี `mcp`/`fastmcp` เพิ่ม) สื่อสารผ่าน **JSON-RPC 2.0 over stdio** (`protocolVersion: 2024-11-05`) ทำให้ AI Agent ทุกค่ายเรียกใช้ SJ88 AutoCute ด้วยพารามิเตอร์ JSON ที่มี Schema ชัดเจน ปราศจากปัญหา PowerShell escaping/quoting
 
+> [!IMPORTANT]
+> **นโยบายปัจจุบัน: คีย์ Google Gemini ใช้เพื่อเจนเสียง `gemini-3.8-flash-tts` เท่านั้น** — Tools ที่เรียก Gemini Vision/Text ได้แก่ `autocute_draft`, `autocute_translate`, `autocute_clip_highlights` และ `autocute_render` (เมื่อไม่ได้ส่ง `from_draft` หรือเปิด `bilingual_sub`) จึง**ปิดไว้ตามค่าเริ่มต้น** และไม่มี Tool ใดบังคับบล็อกให้
+> งานผลิตใช้ [TTS-only Workflow](WORKFLOW_TTS_ONLY.md): Agent อ่านเฟรมและเขียนเนื้อหาเอง แล้วเรนเดอร์ผ่าน `.agents/skills/sj88-auto-cute/scripts/tts_only_render.py` (เรียก `render --from-draft` ภายใต้การบล็อก Gemini text ทุกจุด) · `autocute_doctor` อย่าส่ง `ping_api: true` (เป็น request ที่ไม่ใช่ TTS ด้วยคีย์)
+
 ---
 
 ## 1. การติดตั้งและเชื่อมต่อกับ AI Agent Clients
@@ -44,7 +48,7 @@ $msgs = @(
 ```
 
 ### Tool 2: `autocute_list_catalog`
-คืนแคตตาล็อกทั้งหมด: 30 เสียงพากย์, 11 โทนเสียง, 55 ปก, 8 ซับ, 9 อนิเมชั่นตัวหนังสือ, 4 Audio Master, 4 BGM Moods, 4 แพลตฟอร์ม, 7 ภาษา, 5 Compliance Profiles
+คืนแคตตาล็อกทั้งหมด: 30 เสียงพากย์, 11 โทนเสียง, 55 ปก, 8 ซับ, 12 อนิเมชั่นตัวหนังสือ, 7 โทนสี, 4 Audio Master, 4 BGM Moods, 4 แพลตฟอร์ม, 7 ภาษา, 5 Compliance Profiles
 ```json
 {
   "name": "autocute_list_catalog",
@@ -184,6 +188,27 @@ $msgs = @(
 
 ## 3. แนวทางตัดสินใจสำหรับ AI Agent (Recommended Execution Playbook)
 
+### 3.1 เส้นทางเริ่มต้น: TTS-only Workflow (Gemini = เจนเสียงเท่านั้น)
+
+คีย์ Google Gemini ใช้เพื่อเจนเสียง `gemini-3.8-flash-tts` เท่านั้น — Agent อ่านเฟรมและเขียนเนื้อหาเอง (ไม่ใช้ `autocute_draft` / `autocute_render`) ·
+ขั้นตอนละเอียด: [WORKFLOW_TTS_ONLY.md](WORKFLOW_TTS_ONLY.md) และ README (หัวข้อ 🧭 Workflow มาตรฐาน)
+
+```mermaid
+flowchart TD
+    S["รับคำสั่งจากผู้ใช้"] --> F["tts_only_frames.py<br/>Agent อ่านเฟรม/ฉลากด้วยตัวเอง (0 API)"]
+    F --> C["Agent เขียน output/&lt;batch&gt;/content.json<br/>บทพากย์ ปก ป้าย กรอบสินค้า แคปชัน คำแปล EN"]
+    C --> K["tts_only_check.py<br/>ต้องได้ hard problems = 0"]
+    K --> R["tts_only_render.py<br/>render --from-draft + บล็อก Gemini text<br/>TTS 3.8 = 1 ครั้ง/คลิป"]
+    R --> V["tts_only_verify.py<br/>ต้องได้ RESULT: PASS + ดู *_moments.jpg / *_sub_sync.jpg"]
+    V --> E{"ผู้ใช้ขอแก้เพิ่ม?"}
+    E -- "ปก/ป้าย/อนิเมชัน<br/>(บทพากย์ไม่เปลี่ยน)" --> RV["tts_only_render.py --reuse-voice --force<br/>0 API"]
+    E -- "แก้คำในบท / take เดิมเพี้ยน" --> K
+```
+
+จาก MCP Server ให้ใช้เฉพาะ `autocute_doctor` (ไม่ส่ง `ping_api`), `autocute_list_catalog`, `autocute_audition` และ `autocute_patch` Tier 0 เท่านั้น
+
+### 3.2 (เดิม) เส้นทางที่ใช้ Gemini Vision/Text — เปิดใช้เฉพาะเมื่อผู้ใช้สั่งชัดเจน
+
 ```mermaid
 flowchart TD
     S["รับคำสั่งจากผู้ใช้"] --> D["1. เรียก autocute_doctor (ครั้งแรกของ session)"]
@@ -204,3 +229,4 @@ flowchart TD
 2. **ใช้ `autocute_patch` เสมอเมื่อผู้ใช้ขอปรับแก้งานเดิม**: หลีกเลี่ยงการสั่ง `autocute_render` เต็มรอบซ้ำโดยไม่จำเป็น
 3. **ใช้ `export_matrix` แทนการเรนเดอร์แยกทีละแพลตฟอร์ม**: ได้ทั้ง TikTok, Reels, Shorts, 1:1 และ 4:5 โดยเสีย TTS แค่ 1 ครั้ง
 4. **ตรวจภาพ QA Sheet ทุกครั้งก่อนส่งงาน**: อ่านไฟล์ `output/<stem>_qa_sheet.jpg` เพื่อยืนยันด้วยตาว่าฟอนต์ไทยคมชัด ปกไม่บังสินค้า/หน้า และซับไม่ชนปุ่ม UI
+5. **คีย์ Gemini ใช้เพื่อเจนเสียงเท่านั้น (TTS-only Workflow)**: ผังด้านบนใช้ได้เต็มรูปแบบเฉพาะเมื่อผู้ใช้เลือกเปิด Gemini Vision/Text เอง — งานผลิตปกติให้ใช้เฉพาะ `autocute_doctor` (ไม่ส่ง `ping_api`), `autocute_audition` และ `autocute_patch` Tier 0 จากผังนี้ ส่วนการเรนเดอร์ทำผ่าน [TTS-only Workflow](WORKFLOW_TTS_ONLY.md) (`tts_only_render.py` 1 TTS request/คลิป, Gemini text 0 ครั้ง) และตรวจผลด้วย `tts_only_verify.py` จนได้ `RESULT: PASS`

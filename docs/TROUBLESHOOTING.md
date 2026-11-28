@@ -25,14 +25,17 @@
 - **สาเหตุ**: Windows PowerShell 5.1 (ค่าเริ่มต้นบน Windows 10/11) ไม่รองรับตัวเชื่อม `&&` แบบ Bash/PowerShell 7
 - **วิธีแก้**: ใช้ `; if ($LASTEXITCODE -eq 0) { ... }` หรือแยกบรรทัดคำสั่ง
 
-### 2.2 Google API แจ้ง `429 Too Many Requests` หรือ `403`
-- **วิธีแก้**:
-  1. รัน `py -3.11 scripts/autocute.py doctor --ping-api` เพื่อดูว่าคีย์สล็อตไหนตอบ HTTP 200 / 429 / 403
+### 2.2 Google API แจ้ง `429 Too Many Requests`, `503` หรือ `403`
+- **เพดานโควต้าที่วัดจริง (Free Tier, 2026-11-27)**: `gemini-3.8-flash-tts` ได้ **10 requests/วัน/คีย์** (ข้อความ 429: `limit: 10 requests per day on Free Tier`) และ `gemini-3.8-flash` (text/vision) ได้ 20 requests/วัน/คีย์ — โมเดล text/vision ยังล้นด้วย HTTP 503 ในช่วงโหลดสูง
+- **ทางแก้ถาวร — ใช้ TTS-only Workflow** ([WORKFLOW_TTS_ONLY.md](WORKFLOW_TTS_ONLY.md)): คีย์ใช้เพื่อเจนเสียงเท่านั้น 1 request/คลิป ไม่พึ่ง Gemini Vision/Text เลย และตรวจบทให้พอดีก่อนเจนเสียงเพื่อไม่เผาโควต้า
+- **วิธีแก้เมื่อเจอ 429**:
+  1. ลิสต์/ทดสอบสล็อตคีย์ด้วย `py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_keys.py --ping` (1 TTS request/คีย์ — ทำครั้งเดียว; **ไม่ใช้** `doctor --ping-api` เพราะเป็น request ที่ไม่ใช่ TTS ด้วยคีย์)
   2. ใส่คีย์หลายตัวคั่นด้วยจุลภาคใน `.env`:
      ```env
      GOOGLE_TTS_API_KEYS=KEY_1,KEY_2,KEY_3
      ```
-     ตัว `ApiKeyRing` จะสลับไปใช้คีย์ถัดไปและจำสล็อตที่ใช้งานได้ให้โดยอัตโนมัติ
+     ตัว `ApiKeyRing` จะสลับไปใช้คีย์ถัดไปและข้ามสล็อตที่ตอบ 429 ให้โดยอัตโนมัติ
+  3. ถ้าต้องเรนเดอร์ซ้ำโดยบทพากย์ไม่เปลี่ยน ใช้ `tts_only_render.py --reuse-voice --force` (0 API)
 
 ### 2.3 ตัวอักษรภาษาไทยขึ้นเป็นสี่เหลี่ยม (`□□□`) หรือสระลอย
 - **สาเหตุ**: เครื่องไม่มีฟอนต์ไทยตระกูล modern หรือ `fontsdir` หาไฟล์ `.ttf` ไม่เจอ
@@ -76,3 +79,52 @@
 
 ### 2.10 งาน `batch` หยุดกลางคันเพราะเน็ตหลุดหรือไฟดับ
 - **วิธีแก้**: รันคำสั่ง `batch` เดิมซ้ำพร้อมแฟล็ก **`--resume`** ระบบจะตรวจสอบ SHA256 checkpoint แล้วข้ามงานที่ทำเสร็จแล้วทันที ทำต่อเฉพาะงานที่ค้างอยู่
+
+### 2.11 TTS-only Workflow (Gemini = เจนเสียงเท่านั้น): อาการและวิธีแก้
+ใช้ script ใน `.agents/skills/sj88-auto-cute/scripts/` (`tts_only_keys` → `tts_only_frames` → `tts_only_check` → `tts_only_render` → `tts_only_verify`) ·
+ขั้นตอนเต็ม: [WORKFLOW_TTS_ONLY.md](WORKFLOW_TTS_ONLY.md) / README (หัวข้อ 🧭 Workflow มาตรฐาน)
+
+| อาการ | สาเหตุ | วิธีแก้ |
+| :--- | :--- | :--- |
+| `content file problems: …` | JSON ผิด schema | แก้ตามข้อความ เทียบกับ `references/tts_only_example.content.json` |
+| `HARD: … cue(s) split a phrase` | วลีไม่เข้ากฎ WordSub (2–3 คำ, วลี 2 คำ ≥ 7 ตัวอักษร, วลี 3 คำ ≤ 15, ห้ามจบด้วยตัวเชื่อน) | แก้วลีแล้วรัน `tts_only_check.py` ใหม่ (0 API) |
+| `warn: script N chars outside natural-fit window` | บทยาว/สั้นกว่าคลิป | เพิ่ม/ลดวลีให้อยู่ในช่วง (TTS อ่านบทสไตล์นี้ได้ 10.2–11.3 ตัวอักษร/วินาที) |
+| `[tts] … HTTP 429 … limit: 10 requests per day` | คีย์สล็อตนั้นโควต้า TTS หมด | ปกติ — `ApiKeyRing` ข้ามไปสล็อตถัดไปเอง ถ้าหมดทุกสล็อตให้เพิ่มคีย์ใน `.env` |
+| `warn: voice sped up to x1.1x` | บทยาวกว่าคลิปเล็กน้อย | ยอมรับได้ หรือตัดวลีแล้ว render ใหม่ (ใช้ 1 TTS) |
+| similarity ต่ำ / transcript ไม่ครบ / `rushed take (> 12.5 chars/s)` | take เอื้อนหรือเร่งเกิน | ใส่ `tts_style` (อังกฤษ: ช้าลง ออกเสียงชื่อสินค้าชัด) แล้ว `tts_only_render.py --force` เฉพาะคลิปนั้น (1 TTS) |
+| `GeminiTextBlocked: …` | มี path ในโค้ดพยายามเรียก Gemini text/vision | ดีแล้ว — บล็อกสำเร็จ ตรวจว่า content ไม่มีคำผิดกฎ compliance (จะทำให้ต้อง rewrite ด้วย Gemini) |
+| `error: argument --extra: expected one argument` | ธงที่ขึ้นต้นด้วย `--` ถูก argparse กิน | ใช้ `--extra=--transition --extra=whip` |
+| ทรานซิชัน `zoom` มีเฟรมสีเรียบ 1–2 เฟรมต่อจุดตัด | xfade `zoomin` ของ FFmpeg เป็นแบบนี้ตามดีไซน์ | เปลี่ยนเป็น `whip`: `tts_only_render.py --reuse-voice --force --extra=--transition --extra=whip <STEM>` (0 API) |
+| `warn: … shortest cue 0.1xs` ที่ยังเหลือหลังรอบ 2026-11-29 / ซับกะพริบหายระหว่างวลี | cue ของคลิปเก่าที่ render ก่อนจะมีกฎค้างท้ายคำ + `MIN_WORD_CUE` | re-render ด้วย `--reuse-voice --force` (คลิป TTS) หรือ `--force` (คลิปพูด) — 0 API ทั้งคู่ |
+| ป้าย callout ไม่ตรงกับเสียง (คลิป TTS) | เวลาป้ายวางไว้ตามแผนก่อนมีเสียงจริง (เลื่อน 1.5–1.9 วิ), หรือป้ายใบแรกเริ่มก่อนปกปิด | จับเวลาป้ายใหม่จาก `<STEM>_reels.srt` (วลีที่ป้ายพูดถึง − 0.15 วิ), ป้ายแรกเริ่ม ≥ 3.2 วิ แล้ว `--reuse-voice --force` (0 API) |
+| `--reuse-voice` กลับเจนเสียงใหม่ | บทพากย์หรือ `tts_style` ใน content ต่างจากที่อยู่ในแคช (ดูเหตุผลใน log) | ตั้งใจให้เป็นเช่นนั้น หรือคืนบทเดิมถ้าไม่ต้องการใช้โควต้า |
+| ตัวอักษรไทยในคอนโซลเป็นกล่อง | คอนโซลไม่ใช่ UTF-8 | รันด้วย `PYTHONUTF8=1` หรือดูไฟล์ log (script ตั้งค่า stdout เป็น UTF-8 ให้อยู่แล้ว) |
+| โมเดล `openai/whisper-large-v3-turbo` ยังไม่อยู่ในแคช | ครั้งแรกของเครื่อง | driver ดาวน์โหลดให้เองครั้งเดียว (ราว 1.6 GB) — ต้องต่อเน็ตเฉพาะครั้งนั้น |
+| render ล้มหลังเจนเสียง (`ดึงเฟรมท้ายสำหรับ CTA End-Card ไม่สำเร็จ`) | ดู §2.12 — **แก้โค้ดแล้ว** | รัน `tts_only_render.py --reuse-voice` ต่อจากเสียงเดิม (0 API) |
+| `low_tts_asr_similarity_0.4x` ทั้งที่ transcript ครบทุกวลี | ดู §2.13 — **แก้โค้ดแล้ว** (เกจวัดความคล้ายเพี้ยนกับข้อความไทยยาว) | `tts_only_render.py --reuse-voice --force` แล้ว verify ซ้ำ (0 API) |
+| `sfx kinds not in the engine: [...]` จาก `tts_only_check.py` | ใส่ชนิดเสียงที่ไม่มีจริงในบล็อก `sfx` ของ content | ใช้ชนิดที่มี: `pop whoosh whoosh_out impact_sub riser ding_cta swish boing zip boom ding` (แก้ได้ 0 API) |
+| เอฟเฟกต์ (`fx`) ตกนอกตัวสินค้า / ลอยอยู่กลางจอ | กรอบ `box` อ่านจากคลิปต้นฉบับหรือภาพย่อ ไม่ใช่เฟรมของไฟล์สุดท้ายที่ตัด/ซูมแล้ว | ดู `output/_frames/verify/<STEM>_fx.jpg`, แก้ `box` และใส่ `box_end` ให้ตามวัตถุ แล้ว `--reuse-voice --force` (0 API) |
+| `fx[i]: unknown kind` / `'at' phrase … is not in the voice-over script` | ชนิดหรือวลีในบล็อก `fx` ผิด | ชนิดที่มี `sparkle shine flame`; `at` ต้องเป็นวลีในบทพากย์ |
+| สติ๊กเกอร์เซนเซอร์ (QR) ลอยเยื้องไปครึ่งตัว หน้ายิ้มไม่ตรงตัวสติ๊กเกอร์ | libass ยึด `\p1` drawing ด้วย bounding box ของ drawing เองเมื่อใช้ `\an5` — **แก้โค้ดแล้ว 2026-11-28** (ทุกเลเยอร์ยึด `\an7`) | render ซ้ำ `tts_only_render.py --reuse-voice --force` (0 API); ตรวจ `output/_frames/verify/<STEM>_censor.jpg` |
+| สติ๊กเกอร์ไปตามนิ้ว/โต๊ะ หรือ QR โผล่ในบางช่วง | กรอบ seed อ่านคลาดจากภาพย่อ (0.05–0.08 ของจอ) / ป้ายถูกบัง-เบลอนาน ๆ แล้ว tracker ยึดของอื่น | วาดกรอบ seed ลงเฟรมซูมเพื่อตรวจ ใช้กรอบป้ายทั้งป้าย · ช่วงที่ป้ายหายใช้ seed ที่สอง + `since`/`until` · ดู `censor Ns` เทียบความยาวคลิป |
+| render ค้างที่ `Aligning words with Whisper` นานผิดปกติ | การเรียก GPU ค้าง (พบครั้งเดียว รอบ 2026-11-28 — replay ปกติ) | **แก้โค้ดแล้ว**: `transcribe()` มีเดดไลน์ 240 วิ คลิปนั้นล้มแล้ว batch เดินต่อ → `tts_only_render.py --reuse-voice --force <STEM>` (0 API) |
+| ปกเปิดทับชื่อสินค้าบนซอง / ทับหน้าคน | คลิปที่มีพรีเซนเตอร์: layout `auto` วางปกกลางจอ; close-up ปกเต็มขนาดยังบังชื่อที่อยู่กลางจอ | `--cover-position bottom`; ชื่อสินค้ากลางจอ → เพิ่ม `--cover-scale 0.72–0.78` แล้วดูช่อง t=0.3/1.2 ใน `_moments.jpg` |
+| สติ๊กเกอร์เซนเซอร์ชิดขอบเฟรมแล้วเผย QR | ป้ายแกว่งไปริมเฟรม ตำแหน่งที่ map ได้เลยขอบออกไป | **แก้โค้ดแล้ว** (จุดกึ่งกลางสติ๊กเกอร์อยู่ในเฟรมอย่างน้อย 80% ของครึ่งขนาด) · ตรวจด้วย `tts_only_qr_audit.py` + `_censor.jpg` |
+| คลิปพูดเอง (`"audio": "speech"`): ซับเหลื่อม / หาย (`cues N/M`) | ถอดเสียงรอบเดียวบนแทร็กที่ตัดแล้ว — ช่วงที่ Whisper ฟังพลาดทำให้จับคู่คำผิดตำแหน่ง | **แก้โค้ดแล้ว**: ถอด 4 หน้าต่าง × 2 แทร็ก (`tts_only_asr.transcribe_chunks(passes=4)`) แล้วจับคู่คำด้วย DP (`subtitles/word_align.py`) → render ซ้ำ (0 API) |
+| render ล้มด้วย `Segmentation fault` หลัง `Aligning words with Whisper` | OpenCV Haar (หาหน้า) ในโปรเซสที่เพิ่งรัน PyTorch ทับกัน | **แก้โค้ดแล้ว**: หาหน้าในโปรเซสลูก (`python -m sj88_autocute.cover.detection`) + Whisper โหลด/ถูกเรียกบนเธรดเดียว (`tts_only_asr._on_inference_thread`) |
+| คลิปกลางคืน/โพลย์มืดยังมืดแม้ใส่ `--exposure auto` | เป้าเดิมดันขึ้น 132 เสมอ และนับพิกเซลหลอดไฟ (≥235) เป็นไฮไลต์แตก จึงลด gamma | **แก้แล้ว**: `final_target` = min(132, mean × 1.5) และ `choose_exposure` นับพิกเซลที่แตกใหม่เฉพาะต่ำกว่า `NEAR_WHITE` 235 |
+| `darker than its exposure target` จาก `tts_only_verify.py` | output มืดกว่าเป้าหมายของ `--exposure auto` (ไม่ได้ใส่ธง / โทนสีกินความสว่าง) | ใส่ `--exposure auto` ใน `args` ของคลิปแล้ว render ซ้ำ `--reuse-voice --force` (0 API) · อ่าน `branding.exposure` ใน manifest |
+| `fx N/M` (event ที่ใส่ `seed_at` ถูกตก) | วลี `at` ไม่อยู่ใน cue หรือช่วงเวลาของ event ไม่มีวัตถุในภาพ | ดู `output/_frames/verify/<STEM>_fx.jpg` แก้วลี/เวลา แล้ว render ซ้ำ (0 API) |
+| เพิ่ม drawing ลง style ซับแล้วเป็นกล่องสี่เหลี่ยม | style `Default` ใช้ `BorderStyle 3` (opaque box) ซึ่งวาดกล่องทับ drawing ด้วย | ใช้ style `BorderStyle 1` เช่น `SJ88FX` ที่ Product FX เพิ่มให้อัตโนมัติ |
+| คลิปมืดกว่าต้นฉบับ | `vignette` ในโทนสีลดความสว่างเฉลี่ยบนจอแนวตั้ง: `film_moody` ≈ −25%, `appetizing_warm` ≈ −10%, `viral_vivid` ≈ −12% (วัดบนเฟรมเทากลาง 1080x1920; สองโทนหลังลด vignette เป็น PI/8 เมื่อ 2026-11-28 — ก่อนลดจะ −17% / −15%; `standard`/`tech_punch` ≈ 0, `clean_beauty` +13%, `teal_orange` ≈ +1–3%) — `teal_orange` รุ่นแรก (vignette PI/5.5) มืดลง 23% จนผู้ใช้ขอเพิ่มความสว่าง · **ปรับแล้ว 2026-11-27** และมี test กันไว้ | เปลี่ยน `--look` หรือปรับตัวเลขใน `COLOR_LOOK_PRESETS` แล้ว render ซ้ำ `--reuse-voice --force` (0 API) · ตั้งแต่ 2026-11-28 ใส่ `--exposure auto` ทุกคลิป จึงชดเชยความมืดของโทนสีให้อัตโนมัติ |
+
+### 2.12 `RuntimeError: ดึงเฟรมท้ายสำหรับ CTA End-Card ไม่สำเร็จ` (แก้แล้วตั้งแต่ 2026-11-27)
+- **สาเหตุ (เดิม):** ขั้นต่อ CTA End-Card หาเฟรมสุดท้ายที่เวลา `ความยาวรวมของไฟล์ − 0.12 วิ` แต่ความยาวรวมเป็นของ stream เสียง — เมื่อ**เสียงยาวกว่าภาพ**แม้เพียง ~0.1 วิ (เช่น เสียง 19.685 วิ ภาพ 19.567 วิ) จะหาเฟรมไม่เจอแล้ว render ล้มหลังเสียง TTS ถูกเจนไปแล้ว
+- **ทางแก้ (อยู่ในโค้ดแล้ว):** `append_cta_end_card` ถามความยาวของ stream วิดีโอจาก ffprobe (`_video_stream_duration`) แล้วหาเฟรมท้ายจากค่านั้น — ทดสอบโดย `tests/test_end_card_tail_frame.py`
+- **ถ้า render ล้มหลังเจนเสียงด้วยเหตุอื่น:** ใน TTS-only Workflow ให้รัน `tts_only_render.py --content … --out … --reuse-voice <STEM>` — เสียงที่เจนไว้ถูกบันทึกเป็น `tts_take.json` ทันทีหลังเรียก TTS จึงไม่เสียโควต้าเพิ่ม
+
+### 2.13 `low_tts_asr_similarity_0.4x` ทั้งที่เสียงอ่านครบทุกวลี (แก้แล้วตั้งแต่ 2026-11-27)
+- **สาเหตุ (เดิม):** `text_similarity` ใน `qa_verify.py` เรียก `difflib.SequenceMatcher` แบบ `autojunk=True` — สำหรับข้อความยาวกว่า 200 ตัวอักษร difflib จะถือว่าสระ/วรรณยุกต์ไทยที่ซ้ำบ่อยเป็น "junk" ทำให้คะแนนตกลงมาก (take จริงคล้าย 0.90 ถูกรายงานว่า 0.435) และอาจไปกระตุ้นการเจนเสียงซ้ำ (self-retry) โดยไม่จำเป็น
+- **ทางแก้ (อยู่ในโค้ดแล้ว):** ใช้ `autojunk=False` — ค่าที่ได้ตรงกับความคล้ายจริง (0.90 สำหรับ take เดิม) · ทดสอบใน `tests/test_tts_only_workflow.py`
+- **ถ้าเจอค่าต่ำบน render ที่ทำก่อนแก้โค้ด:** ไม่ต้องเจนเสียงใหม่ — รัน `tts_only_render.py --reuse-voice --force` (0 API) แล้วตรวจ `tts_only_verify.py --asr` ซ้ำ
+- ถ้าค่ายังต่ำบนโค้ดใหม่ ให้เทียบ transcript ใน `state.json` (`asr_observed`) กับบทก่อนเจนเสียงซ้ำ — ตัวสะกดพ้องเสียง (ซอง→สอง, รส→รถ) ถือว่าปกติ

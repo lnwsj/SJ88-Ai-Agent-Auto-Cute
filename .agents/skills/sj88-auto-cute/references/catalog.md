@@ -138,12 +138,18 @@
 ## 4.5 v6 Viral Hook Frameworks (`--hook-framework`) & Cinematic Looks (`--look`)
 
 - **Hook Frameworks**: `auto`, `pain_to_payoff` (จี้ปัญหา→แก้ทันที), `curiosity_gap` (ชวนสงสัย), `challenge` (ท้าทายสายตัวจริง), `secret_hack` (สูตรลับ), `pov_story` (เล่าเรื่อง POV) + `--loop-ending` (จบวนลูปไร้รอยต่อ)
-- **Cinematic Color Looks (`--look`)**: `standard`, `appetizing_warm` (อาหารฉ่ำอุ่น+vignette), `viral_vivid` (สดเด้งป้ายยา), `clean_beauty` (สกินแคร์สว่างคลีน), `tech_punch` (แก็ดเจ็ตคมจัด), `film_moody` (ฟิล์มซีนีม่า)
-- **Motion-Synced SFX (`--sfx`, รองรับวางไฟล์จริงใน `assets/sfx/<kind>.wav`)**: `impact_sub`, `whoosh_out` (ซิงก์ตอนปกวิ่งออก), `whoosh`, `pop`, `riser`, `ding_cta` (ซิงก์ตอนป้ายชี้ตะกร้าเหลืองเด้ง)
+- **Cinematic Color Looks (`--look`)**: `standard`, `appetizing_warm` (อาหารฉ่ำอุ่น+vignette), `viral_vivid` (สดเด้งป้ายยา), `clean_beauty` (สกินแคร์สว่างคลีน), `tech_punch` (แก็ดเจ็ตคมจัด), `film_moody` (ฟิล์มซีนีม่า), `teal_orange` (ซีนีม่าเทล-ออเรนจ์: เงาเย็น ไฮไลท์อุ่น+vignette เบา ไม่ทำภาพมืดลง) — ทุกโทนที่มี `vignette` จะลดความสว่างเฉลี่ยบนจอแนวตั้ง: `film_moody` ≈ −25%, `appetizing_warm` ≈ −10%, `viral_vivid` ≈ −12% (วัดบนเฟรมเทากลาง 1080x1920; สองโทนหลังลด vignette เป็น PI/8 เมื่อ 2026-11-28 — ก่อนลดจะ −17% / −15%; `standard`/`tech_punch` ≈ 0, `clean_beauty` +13%, `teal_orange` ≈ +1–3%)
+- **Motion-Synced SFX (`--sfx`, รองรับวางไฟล์จริงใน `assets/sfx/<kind>.wav`)**: `impact_sub`, `whoosh_out` (ซิงก์ตอนปกวิ่งออก), `whoosh`, `pop`, `riser`, `ding_cta` (ซิงก์ตอนป้ายชี้ตะกร้าเหลืองเด้ง), `swish` (แว้บอากาศสั้นสดใส), `boing` (สปริงการ์ตูน), `zip` (ซิบขึ้นเร็ว), `boom` (บูมซีนีม่าลึก), `ding` (ระฆังใส) — 5 ชนิดล่าสุดใช้ผ่านบล็อก `sfx` ใน TTS-only Workflow (`remap` / `on_phrase` / `extra`)
+- **Product FX (`--fx-json` / บล็อก `fx` ของ content)**: `sparkle` (ประกาย 4 แฉกขอบทอง เด้งเข้า-หดออก), `shine` (เงาเงางาม + แสงกวาดเฉียงภายในกรอบ), `flame` (เปลวไฟการ์ตูนไล่จากขอบล่างของกรอบ) — event = `{kind, at|start, offset, dur, count, size, box, box_end}`; `at` = วลีในบทพากย์ (จับเวลาจาก cue ของเสียงจริง); `box`/`box_end` = `[x1, y1, x2, y2]` 0..1 ของเฟรมหลัก (output สัดส่วนอื่นแปลงพิกัดแบบประมาณให้เอง)
+- **Auto exposure (`--exposure auto`)**: วัด luma ต้นฉบับ + ผลของโทนสี → `eq=gamma` นำหน้าโทนสี ให้ภาพตัดสินได้ระดับตามเส้นเป้าหมาย (มืด → 132, ปกติ → คงระดับต้นฉบับ, สว่างล้น → กดลง, ขาวล้น ≥ 10% → ม้วนไฮไลท์อย่างเดียว) — ใช้กับทุกโทนสี โดยเฉพาะโทนที่มี `vignette`
+- **4K zoom (`--zoom-max 1.9`)**: ต้นฉบับ 4K → output 1080p ซูมเข้า-ออกได้เต็มที่แบบคม (ช็อตถูก crop จากเฟรมทำงานความละเอียดสูงก่อน zoompan)
+- **Censor stickers (`--censor-json` / บล็อก `censor` ของ content)**: สติ๊กเกอร์ยิ้มเหลืองขอบขาว ปิด QR Code/เบอร์/โลโก้ที่ขยับไปมา — seed = `{at, box}` (+ `since`/`until`) จากเฟรมกริด, tracker ตามด้วย template + badge finder สี (ป้าย "Scan QR")
+- **Cover placement for presenter clips**: `--cover-position bottom` (the face is in the top third, the product name mid-pouch; `auto` put the block over the name) + `--cover-scale 0.72–0.78` for close-ups whose product name sits mid-frame
+- **Tracked Product FX (`seed_at`)**: event ของ `fx` ใส่ `seed_at` เพื่อให้ tracker ตามวัตถุ (กรอบ `box` เป็นพิกัดต้นฉบับ ณ เวลานั้น) แล้วแปลงเป็น event ของเฉพาะช็อตที่เห็นวัตถุ
 
 ---
 
-## 5. Kinetic Text Animations (`--text-anim` & `--sub-anim`, 9 โหมด)
+## 5. Kinetic Text Animations (`--text-anim` & `--sub-anim`, 12 โหมด)
 
 | Mode ID | ชื่อไทย | ทิศทางเข้า / ออก |
 | :--- | :--- | :--- |
@@ -155,6 +161,9 @@
 | `drop_in` | ร่วงลงจากบน-ดีดกลับ | ร่วงลงจากขอบบน → พุ่งดีดกลับขึ้นขอบบน |
 | `zoom_pop` | เด้งสปริงเข้า-หดออก | เด้งสปริง `55% → 108% → 100%` แล้วหดพุ่งออก |
 | `pop` | เด้งนุ่ม (คลาสสิก) | ขยาย `88% → 100%` + เฟด ไม่เลื่อนตำแหน่ง |
+| `blur_zoom` | เบลอโฟกัสเข้า-เบลอหดออก (Focus Pull) | เข้าแบบเบลอคูณ `124%` แล้วโฟกัสชัด `100%` ออกแบบเบลอหด `64%` สไตล์ซีนีม่า |
+| `bounce_drop` | ตกลงมาเด้งดึ๋ง-เด้งออก (Squash & Stretch) | ร่วงลงจากบน ยืบ-ยืดเด้งตอนแตะพื้น ออกด้วยการยืดตัวเด้งขึ้น สไตล์การ์ตูน |
+| `flip_in` | พลิกเข้า-พลิกออก (3D Flip) | พลิกเข้าแบบ 3 มิติจากด้านข้าง แล้วพลิกออกอีกด้าน (ปก 3 บรรทัดพลิกไล่จังหวะ) |
 | `none` | นิ่งสนิท | ปิดอนิเมชั่น |
 
 **ความเร็ว (`--anim-speed`)**: `fast` (0.72x ฉับไว) · `normal` (1.0x สมดุล) · `smooth` (1.35x นุ่มนวล)
