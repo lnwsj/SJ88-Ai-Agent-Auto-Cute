@@ -1,0 +1,47 @@
+{
+  "pair_id": "r9_mala",
+  "request_id": "002b8af7-b631-4951-bfc0-d16e4ec2accb",
+  "status": 200,
+  "body": {
+    "id": "56b59521bffa4ad6b170e7632ccc9835",
+    "name": "VID_20261129_140916.mp4",
+    "status": "rendering",
+    "created_at": 1796126267.6377878,
+    "expires_at": 1796212751.787345,
+    "input": {
+      "duration": 26.8559,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 159893800,
+      "sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626"
+    },
+    "settings": {
+      "auto_review": true,
+      "caption_language": "auto",
+      "cover": false,
+      "cover_text": "",
+      "edit_mode": "auto",
+      "narration_text": "",
+      "subtitles": true,
+      "workflow": "creative"
+    },
+    "stage": "reading_review",
+    "retryable": false,
+    "upload_id": "5aaca8caade44bf493c78a3d4a2f74d0",
+    "poster_url": "/api/jobs/56b59521bffa4ad6b170e7632ccc9835/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 1,
+    "error_code": null
+  }
+}

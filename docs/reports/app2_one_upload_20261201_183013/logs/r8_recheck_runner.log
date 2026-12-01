@@ -1,0 +1,13 @@
+auto upload r8_recheck_short HTTP 422 job —
+{"pair": "r8_recheck_short", "job": null, "verdict": "PASS", "failed": [], "error": null, "upload_http": 422}
+auto upload r8_recheck_mala HTTP 202 job f5d28a9de32e4a7d92ee577259d70c1b
+browser download r8_recheck_mala job f5d28a9de32e4a7d92ee577259d70c1b saved C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\app2_one_upload_20261201_183013\r8_recheck\VID_20261129_140916_auto_review.mp4
+
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]
+Loading weights:  53%|█████▎    | 309/587 [00:00<00:00, 3071.67it/s]
+Loading weights: 100%|██████████| 587/587 [00:00<00:00, 2998.71it/s]
+[transformers] A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> to see related `.generate()` flags.
+[transformers] A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> to see related `.generate()` flags.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{"pair": "r8_recheck_mala", "job": "f5d28a9de32e4a7d92ee577259d70c1b", "verdict": "PASS", "failed": [], "error": null, "upload_http": 202}
+{"verdict": "PASS", "build": "app2-20261201_183013-r8", "expected_cases": ["short", "mala"], "total": 2, "pass": 2, "checks_passed": 60, "checks_total": 60, "critical_errors": 0, "complete_pct": 100.0, "consistent_pct": 100.0, "verified_at": "2026-12-01T18:51:21.974+07:00"}

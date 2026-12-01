@@ -1,0 +1,102 @@
+{
+  "total": 24,
+  "files": [
+    {
+      "matches_release": true,
+      "path": "app2/README.md"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/__init__.py"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/api.py"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/auto_qr.py"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/creative_job.py"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/creative_visual.py"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/deploy/http-acme.conf"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/deploy/https.conf"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/deploy/proxy.conf"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/deploy/renew-app2-nginx.sh"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/deploy/sj88-app2-web.service"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/deploy/sj88-app2-worker.service"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/media.py"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/narration.py"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/requirements.txt"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/review_draft.py"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/review_workflow.py"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/settings.py"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/static/index.html"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/static/studio.css"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/static/studio.js"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/store.py"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/voice.py"
+    },
+    {
+      "matches_release": true,
+      "path": "app2/worker.py"
+    }
+  ],
+  "matches": 24
+}

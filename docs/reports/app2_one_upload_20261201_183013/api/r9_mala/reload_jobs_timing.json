@@ -1,0 +1,16 @@
+{
+  "pair_id": "r9_mala",
+  "request_id": "4b78b410-e1cf-4ee5-8c5f-c38ac6051fbc",
+  "collected_at": "2026-12-01T18:59:12.077+07:00",
+  "timing": {
+    "startTime": 1796126352006.105,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.329,
+    "responseStart": 55.823,
+    "responseEnd": 56.623
+  }
+}

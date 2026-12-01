@@ -1,0 +1,26 @@
+<!doctype html><html lang='th'><meta charset='utf-8'><title>ผลทดสอบเลือกไฟล์ครั้งเดียว</title><style>body{font:16px/1.65 system-ui;max-width:1000px;margin:auto;padding:20px}img{max-width:100%}pre{white-space:pre-wrap}</style><body><h1>เลือกไฟล์ครั้งเดียวจนได้คลิปพากย์</h1>
+<p><strong>PASS</strong> · รุ่น app2-20261201_183013-r8 · 2/2 คู่ UI/API</p>
+<h2>r8_recheck_short</h2>
+<p>PASS · HTTP 422</p>
+<p><a href="pairs/r8_recheck_short__binding.json">คู่หลักฐาน</a> · <a href="api/r8_recheck_short/request.json">คำขอ</a> · <a href="api/r8_recheck_short/response.json">ผลตอบกลับ</a> · <a href="api/r8_recheck_short/timing.json">เวลา</a></p>
+<p>เลือกคลิปตั้งแต่ 6 วินาทีเพื่อทำรีวิวพร้อมเสียงพากย์</p>
+<p><a href="screenshots/r8_recheck_short__01_open_page.png">เปิดหน้าเว็บและอ่านสถานะความพร้อม</a></p>
+<p><a href="screenshots/r8_recheck_short__02_input_ready.png">ปุ่มเลือกคลิปก่อนส่งข้อมูล</a></p>
+<p><a href="screenshots/r8_recheck_short__03_click_generate.png">เลือกคลิปครั้งเดียว เว็บเริ่มงานอัตโนมัติ</a></p>
+<p><a href="screenshots/r8_recheck_short__04_result_state.png">เว็บแจ้งว่าไฟล์สั้นเกินกำหนด</a></p>
+<p><a href="screenshots/r8_recheck_short__05_audio_ready_or_error.png">แสดงข้อผิดพลาดและไม่มีไฟล์ดาวน์โหลด</a></p>
+<h2>r8_recheck_mala</h2>
+<p>PASS · HTTP 202</p>
+<p><a href="pairs/r8_recheck_mala__binding.json">คู่หลักฐาน</a> · <a href="api/r8_recheck_mala/request.json">คำขอ</a> · <a href="api/r8_recheck_mala/response.json">ผลตอบกลับ</a> · <a href="api/r8_recheck_mala/timing.json">เวลา</a></p>
+<p>คลิปพร้อมแล้ว</p>
+<p>ก่อนรีเฟรช queued หลังรีเฟรช queued งาน f5d28a9de32e4a7d92ee577259d70c1b</p>
+<p><a href="../../../output/app2_one_upload_20261201_183013/r8_recheck/VID_20261129_140916_auto_review.mp4">MP4 ที่ดาวน์โหลดจากหน้าเว็บ</a> · <a href="../../../output/app2_one_upload_20261201_183013/r8_recheck/VID_20261129_140916_auto_review.srt">SRT ที่ดึงจาก API ของงานเดียวกัน</a></p>
+<p><img alt="ภาพเทียบคัตและซูมจากคลิปจริง" src="screenshots/r8_recheck_mala__physical_frames.jpg" /></p>
+<p><img alt="ภาพเทียบตำแหน่งสติกเกอร์ปิด QR" src="screenshots/r8_recheck_mala__qr_physical.png" /></p>
+<p><a href="screenshots/r8_recheck_mala__01_open_page.png">เปิดหน้าเว็บและอ่านสถานะความพร้อม</a></p>
+<p><a href="screenshots/r8_recheck_mala__02_input_ready.png">ปุ่มเลือกคลิปก่อนส่งข้อมูล</a></p>
+<p><a href="screenshots/r8_recheck_mala__03_click_generate.png">เลือกคลิปครั้งเดียว เว็บเริ่มงานอัตโนมัติ</a></p>
+<p><a href="screenshots/r8_recheck_mala__03_before_reload.png">งานเดิมอยู่ระหว่างประมวลผล</a></p>
+<p><a href="screenshots/r8_recheck_mala__03_after_reload.png">รีเฟรชแล้วเว็บติดตามงานเดิมต่อ</a></p>
+<p><a href="screenshots/r8_recheck_mala__04_result_state.png">สถานะสุดท้ายของงานเดิมหลังรีเฟรช</a></p>
+<p><a href="screenshots/r8_recheck_mala__05_audio_ready_or_error.png">คลิปเล่นในหน้าและพร้อมดาวน์โหลด</a></p></body></html>

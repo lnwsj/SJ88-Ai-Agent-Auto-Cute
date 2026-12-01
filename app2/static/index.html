@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3faf6">
+  <title>SJ88 AutoCute</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/studio.css?v=9">
+  <script defer src="/assets/studio.js?v=9"></script>
+</head>
+<body>
+  <header class="brand">
+    <span class="brand-mark" aria-hidden="true">▶</span>
+    <span>SJ88 AutoCute</span>
+  </header>
+  <main class="studio">
+    <div class="intro">
+      <h1>ทำคลิปรีวิวอัตโนมัติ</h1>
+      <p>เลือกคลิปสินค้า แล้วรับคลิปตัดต่อพร้อมเสียงพากย์ไทย</p>
+    </div>
+    <div class="workspace">
+      <div id="work" class="work" hidden>
+        <p id="work-status" role="status" aria-live="polite" data-status="idle"></p>
+        <p id="work-file" class="work-file" hidden></p>
+        <div id="work-result" class="result" hidden>
+          <video id="result-video" controls playsinline preload="metadata" aria-label="คลิปรีวิวที่ตัดต่อเสร็จแล้ว"></video>
+          <a id="download-video" class="primary" download>ดาวน์โหลดคลิป</a>
+        </div>
+        <button id="retry-work" class="secondary" type="button" hidden>ลองอีกครั้ง</button>
+      </div>
+      <div id="dropzone" class="dropzone">
+        <span id="upload-mark" class="upload-mark" aria-hidden="true">↑</span>
+        <button id="choose-file" class="primary" type="button" disabled>เลือกวิดีโอ</button>
+        <input id="file" type="file" accept=".mp4,.mov,.m4v,video/mp4,video/quicktime" hidden>
+        <p id="drop-hint">หรือลากไฟล์มาวางที่นี่</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

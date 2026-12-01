@@ -1,0 +1,6 @@
+usage: one_upload_qa.py [-h] --build BUILD [--base BASE] [--prefix PREFIX]
+                        [--cases {mala,short} [{mala,short} ...]]
+                        [--short-code SHORT_CODE [SHORT_CODE ...]]
+                        [--health-feature HEALTH_FEATURE] [--approved-live]
+                        [--approved-render]
+one_upload_qa.py: error: Choose unique cases and a safe evidence prefix

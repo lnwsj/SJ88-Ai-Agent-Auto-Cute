@@ -1,0 +1,16 @@
+{
+  "pair_id": "r8_recheck_mala",
+  "request_id": "ede13787-b165-4a6e-a81c-86501b0fdbb8",
+  "collected_at": "2026-12-01T18:45:26.453+07:00",
+  "timing": {
+    "startTime": 1796125526413.278,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.173,
+    "responseStart": 34.697,
+    "responseEnd": 35.157
+  }
+}

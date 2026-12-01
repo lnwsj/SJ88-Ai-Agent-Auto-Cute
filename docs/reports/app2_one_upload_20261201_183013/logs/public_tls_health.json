@@ -1,0 +1,32 @@
+{
+  "ip": "::ffff:110.164.203.216",
+  "cert_issuer": "CN=YE2, O=Let's Encrypt, C=US",
+  "public_health": {
+    "app": "sj88-autocute-app2",
+    "build": "app2-20261201_183013-r8",
+    "ok": true,
+    "worker": true,
+    "features": {
+      "original_audio": true,
+      "subtitles": true,
+      "opening_cover": true,
+      "creative": true,
+      "review_draft": true,
+      "auto_upload": true
+    },
+    "limits": {
+      "upload_mib": 256,
+      "seconds": 120,
+      "keep_hours": 24
+    },
+    "queue": {
+      "waiting": 0,
+      "processing": 0
+    }
+  },
+  "cert_expiry_utc": "2027-03-01T06:31:01.0000000Z",
+  "tls": "Tls12",
+  "cert_subject": "CN=app2.cutdee.com",
+  "domain": "app2.cutdee.com",
+  "utc": "2026-12-01T11:43:50.0243440Z"
+}

@@ -1,0 +1,41 @@
+{
+  "pair_id": "r9_mala",
+  "job_id": "56b59521bffa4ad6b170e7632ccc9835",
+  "verdict": "PASS",
+  "scope": "Independent visual inspection of the browser-downloaded R9 MP4, matched to the original with 26 decoded frame pairs",
+  "source_sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+  "downloaded_mp4_sha256": "2e99d09275daf61aa0aa5f92447030fb778475216207791bba16d125397d624e",
+  "downloaded_duration_seconds": 12.533333,
+  "downloaded_fps": 30,
+  "sampled_frame_pairs": 26,
+  "inspected_shot_count": 6,
+  "final_decoded_qrs_in_samples": 0,
+  "findings": [
+    {
+      "output_seconds": 12.5,
+      "output_frame": 375,
+      "approximate_source_seconds": 26.7667,
+      "observation": "The sticker is fully opaque over the printed QR area on the last encoded frame. The sauce bowl and lifted bite remain recognizable.",
+      "evidence": "screenshots/r9_independent_qr_last_frame_roi.png"
+    },
+    {
+      "output_seconds": 9.4667,
+      "approximate_source_seconds": 20.8667,
+      "observation": "A single sticker protects the badge at the prior overlap point, with the lifted bite and bowl clearly visible.",
+      "evidence": "screenshots/r9_independent_qr_comparison_05.jpg"
+    },
+    {
+      "output_seconds": [6.5333, 8.6667, 10.9],
+      "observation": "Three close crops compare printed QR areas in the original with solid coverage in the exported MP4, including the partly occluded badge near the food.",
+      "evidence": "screenshots/r9_independent_qr_anchor_roi.jpg"
+    },
+    {
+      "output_seconds": [0, 0.5667, 4.0333, 4.2333],
+      "observation": "The opening pour is unobstructed. The tracked sticker appears by the package and briefly reaches the bowl rim, with the sauce visible. The first sampled forward-facing printed QR at 4.233 seconds is covered.",
+      "evidence": ["screenshots/r9_independent_qr_comparison_01.jpg", "screenshots/r9_independent_qr_comparison_02.jpg", "screenshots/r9_independent_qr_comparison_03.jpg"]
+    }
+  ],
+  "comparison_index": "logs/r9_independent_qr_frame_index.json",
+  "prior_failed_attempt": "logs/independent_qr_verdict_r8.json",
+  "coverage_limit": "This checks the retained content at the sampled begins, middles, ends and QR anchors across all six shots. QR decode counts supplement visual inspection because some readable-looking source badges do not decode."
+}

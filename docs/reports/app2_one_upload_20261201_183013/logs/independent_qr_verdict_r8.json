@@ -1,0 +1,37 @@
+{
+  "pair_id": "r8_recheck_mala",
+  "job_id": "f5d28a9de32e4a7d92ee577259d70c1b",
+  "verdict": "FAIL",
+  "scope": "Independent visual opacity and subject inspection of the browser-downloaded production MP4",
+  "source_sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+  "downloaded_mp4_sha256": "ed078a78e4130328c83e4f2b5fcedee966a5ef8c5d29e3302cdafe904319c769",
+  "downloaded_duration_seconds": 12.533333,
+  "downloaded_fps": 30,
+  "sampled_frame_pairs": 26,
+  "decoded_qrs_in_samples": {"source": 0, "final": 0},
+  "physical_inspection_precedence": "The original clearly shows a printed QR in sampled frames that OpenCV cannot decode. The visual opacity criterion therefore remains decisive.",
+  "source_windows": [[0.0, 2.3333], [5.2, 7.1], [9.9333, 12.0667], [14.9333, 16.8667], [19.7, 22.0333], [24.9, 26.8]],
+  "findings": [
+    {
+      "severity": "critical",
+      "output_seconds": 12.5,
+      "output_frame": 375,
+      "approximate_source_seconds": 26.7667,
+      "final_roi_pixels": [435, 1055, 735, 1375],
+      "observation": "The yellow sticker fades on the last encoded frame. The underlying QR badge contrast and pattern are faintly visible through it. The mask is opaque in the adjacent comparison frame at 12.433 seconds.",
+      "evidence": "screenshots/independent_qr_last_frame_roi.png"
+    },
+    {
+      "severity": "visual",
+      "output_seconds": 9.4667,
+      "approximate_source_seconds": 20.8667,
+      "observation": "Two stickers overlap during the mask transition and encroach on the left edge of the lifted bite. The sauce, most of the lifted bite, and product labels remain visible in sampled full-frame views.",
+      "evidence": "screenshots/independent_qr_comparison_05.jpg"
+    }
+  ],
+  "observed_opaque_examples_seconds": [4.2333, 4.9333, 6.5333, 8.6667, 10.9, 12.4333],
+  "root_cause": "The QR-specific protection layer uses the generic sticker compositor with a reduced starting size and animated fade-in/fade-out. The final protection interval is clamped to source duration, allowing the generic end fade to reach the last retained frame.",
+  "corrective_plan": "Render QR protection at full size with opaque fill from the first protected frame through the final protected frame. Keep other sticker effects unchanged and recheck the physical export, including the terminal frame and overlap transitions.",
+  "comparison_index": "logs/independent_qr_frame_index.json",
+  "anchor_roi_comparisons": "screenshots/independent_qr_anchor_roi.jpg"
+}

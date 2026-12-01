@@ -1,0 +1,14 @@
+{
+  "pair_id": "r8_recheck_short",
+  "request_id": "d7641cb8-47c2-4f28-98b1-7a02b04b9599",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/uploads/auto",
+  "data": {
+    "file": "short_valid_three_seconds.mp4",
+    "size": 1190924,
+    "sha256": "9e465c81d05835470c1c703a0115cfc68141088be8183d3353f34c69033badb8",
+    "x_file_name": "short_valid_three_seconds.mp4",
+    "content_type": "application/octet-stream",
+    "upload_id": "63240751-2a7d-409e-9c30-e4ff4bc45334"
+  }
+}

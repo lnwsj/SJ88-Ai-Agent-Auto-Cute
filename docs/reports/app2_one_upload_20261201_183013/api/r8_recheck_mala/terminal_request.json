@@ -1,0 +1,9 @@
+{
+  "pair_id": "r8_recheck_mala",
+  "request_id": "d9ecdf6d-b4fb-4835-ad6c-568f11faa3a4",
+  "method": "GET",
+  "url": "https://app2.cutdee.com/api/jobs/f5d28a9de32e4a7d92ee577259d70c1b",
+  "data": {
+    "linked_job": "f5d28a9de32e4a7d92ee577259d70c1b"
+  }
+}

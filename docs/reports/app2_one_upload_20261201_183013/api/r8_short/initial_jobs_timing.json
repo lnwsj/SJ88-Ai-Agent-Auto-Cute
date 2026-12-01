@@ -1,0 +1,16 @@
+{
+  "pair_id": "r8_short",
+  "request_id": "b256079a-1f1e-4d2c-8ed7-b82bdd1cad32",
+  "collected_at": "2026-12-01T18:42:33.190+07:00",
+  "timing": {
+    "startTime": 1796125353157.382,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.281,
+    "responseStart": 25.823,
+    "responseEnd": 26.306
+  }
+}

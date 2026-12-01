@@ -1,0 +1,8 @@
+{
+  "recorded_take_sha256_before": "154743961976dffe9b9e0e1c0971c2d119e90baa7a533ec20c5dfd67b3d59927",
+  "recorded_take_sha256_after": "154743961976dffe9b9e0e1c0971c2d119e90baa7a533ec20c5dfd67b3d59927",
+  "pcm_sha256_before": "66158b1e507de5b8194e2fb0416d456b9bc765a97ee73033a18d9d9dbf08463d",
+  "pcm_sha256_after": "66158b1e507de5b8194e2fb0416d456b9bc765a97ee73033a18d9d9dbf08463d",
+  "pcm_exact_match": true,
+  "decoder": "FFmpeg mono 16000Hz signed PCM"
+}

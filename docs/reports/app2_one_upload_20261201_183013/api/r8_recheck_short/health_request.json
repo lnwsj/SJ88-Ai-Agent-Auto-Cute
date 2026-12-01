@@ -1,0 +1,9 @@
+{
+  "pair_id": "r8_recheck_short",
+  "request_id": "d3caa7eb-b680-4a9e-8ddc-dbce5065a317",
+  "method": "GET",
+  "url": "https://app2.cutdee.com/api/health",
+  "data": {
+    "linked_job": null
+  }
+}

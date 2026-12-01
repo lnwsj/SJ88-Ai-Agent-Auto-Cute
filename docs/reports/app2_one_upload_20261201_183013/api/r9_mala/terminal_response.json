@@ -1,0 +1,318 @@
+{
+  "pair_id": "r9_mala",
+  "request_id": "3ea77da4-3fd3-4377-98b0-d35511925c67",
+  "status": 200,
+  "body": {
+    "id": "56b59521bffa4ad6b170e7632ccc9835",
+    "name": "VID_20261129_140916.mp4",
+    "status": "ready",
+    "created_at": 1796126267.6377878,
+    "expires_at": 1796212938.6494615,
+    "input": {
+      "duration": 26.8559,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 159893800,
+      "sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626"
+    },
+    "settings": {
+      "auto_review": true,
+      "caption_language": "auto",
+      "cover": false,
+      "cover_text": "",
+      "edit_mode": "auto",
+      "narration_text": "ชวนทำมื้อปิ้งย่างกับเพื่อน! ใช้น้ำจิ้มงาคั่ว เพียวฟู้ดส์ รสหม่าล่า ลองจิ้มหมูย่างกับน้ำจิ้มทีละนิด จะกินคู่ชาบูร้อน ๆ ก็เข้ากัน ใครอยากลองกดตะกร้าเหลืองเลย!",
+      "review_draft": {
+        "generator": "local_food_review",
+        "script_sha256": "45cc2d9498d0bc49403c13302479b28a301e871e322a07d76d139af717aebab7",
+        "source_sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+        "version": 2
+      },
+      "review_title": "น้ำจิ้มงาคั่ว เพียวฟู้ดส์ รสหม่าล่า",
+      "subtitles": true,
+      "workflow": "creative"
+    },
+    "stage": "ready",
+    "retryable": false,
+    "upload_id": "5aaca8caade44bf493c78a3d4a2f74d0",
+    "poster_url": "/api/jobs/56b59521bffa4ad6b170e7632ccc9835/poster",
+    "error": null,
+    "video_url": "/api/jobs/56b59521bffa4ad6b170e7632ccc9835/video",
+    "download_url": "/api/jobs/56b59521bffa4ad6b170e7632ccc9835/download",
+    "captions_url": "/api/jobs/56b59521bffa4ad6b170e7632ccc9835/captions",
+    "verification": {
+      "verified": true,
+      "checks": {
+        "portrait_h264": true,
+        "duration": true,
+        "cover_burned": true,
+        "cue_order": true,
+        "brightness": true,
+        "narrated_audio": true,
+        "cuts_zoom_and_effects": true
+      },
+      "media": {
+        "duration": 12.5333,
+        "width": 1080,
+        "height": 1920,
+        "encoded_width": 1080,
+        "encoded_height": 1920,
+        "rotation": 0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "has_audio": true,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "cover": {},
+      "luma": {
+        "input": 106.5,
+        "footage": 142.96,
+        "output": 132.17,
+        "target": 132
+      },
+      "subtitle_cues": 14,
+      "audio": "narration",
+      "tts_requests": 0,
+      "denoise": {},
+      "workflow": "creative",
+      "speech": true,
+      "subtitle_language": "th",
+      "encoder": "h264_nvenc",
+      "narration": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "script_sha256": "45cc2d9498d0bc49403c13302479b28a301e871e322a07d76d139af717aebab7",
+        "tts_text_sha256": "45cc2d9498d0bc49403c13302479b28a301e871e322a07d76d139af717aebab7",
+        "provider": "gemini_38",
+        "audio_sha256": "154743961976dffe9b9e0e1c0971c2d119e90baa7a533ec20c5dfd67b3d59927",
+        "raw_bytes": 585148,
+        "raw_duration_seconds": 12.03,
+        "http": 200,
+        "tone_profile": "tiktok",
+        "reused": true,
+        "cache_origin": "verified_auto_review",
+        "duration_seconds": 12.38,
+        "tts_requests": 0,
+        "cache_hit": true,
+        "voice_mix_sha256": "5733592d64507653744cd9ff3fd7499f2d393e3147ef2c36c083ddae34383c75",
+        "alignment": "local_whisper_words",
+        "script_similarity": 0.928,
+        "cue_text_matches_script": true,
+        "master_preset": "tiktok_punch",
+        "target_lufs": -14.5
+      },
+      "creative": {
+        "duration": 12.5333,
+        "shots": [
+          {
+            "index": 0,
+            "source_start": 0,
+            "source_end": 2.3333,
+            "output_start": 0,
+            "output_end": 2.3333,
+            "framing": "wide",
+            "zoom_start": 1,
+            "zoom_end": 1.19,
+            "zoom_min": 1,
+            "zoom_max": 1.19
+          },
+          {
+            "index": 1,
+            "source_start": 5.2,
+            "source_end": 7.1,
+            "output_start": 2.3333,
+            "output_end": 4.2333,
+            "framing": "close",
+            "zoom_start": 1.537,
+            "zoom_end": 1.346,
+            "zoom_min": 1.346,
+            "zoom_max": 1.537
+          },
+          {
+            "index": 2,
+            "source_start": 9.9333,
+            "source_end": 12.0667,
+            "output_start": 4.2333,
+            "output_end": 6.3667,
+            "framing": "wide",
+            "zoom_start": 1,
+            "zoom_end": 1.19,
+            "zoom_min": 1,
+            "zoom_max": 1.19
+          },
+          {
+            "index": 3,
+            "source_start": 14.9333,
+            "source_end": 16.8667,
+            "output_start": 6.3667,
+            "output_end": 8.3,
+            "framing": "close",
+            "zoom_start": 1.537,
+            "zoom_end": 1.346,
+            "zoom_min": 1.346,
+            "zoom_max": 1.537
+          },
+          {
+            "index": 4,
+            "source_start": 19.7,
+            "source_end": 22.0333,
+            "output_start": 8.3,
+            "output_end": 10.6333,
+            "framing": "wide",
+            "zoom_start": 1,
+            "zoom_end": 1.19,
+            "zoom_min": 1,
+            "zoom_max": 1.19
+          },
+          {
+            "index": 5,
+            "source_start": 24.9,
+            "source_end": 26.8,
+            "output_start": 10.6333,
+            "output_end": 12.5333,
+            "framing": "close",
+            "zoom_start": 1.537,
+            "zoom_end": 1.346,
+            "zoom_min": 1.346,
+            "zoom_max": 1.537
+          }
+        ],
+        "cut_count": 5,
+        "cut_times": [
+          2.3333,
+          4.2333,
+          6.3667,
+          8.3,
+          10.6333
+        ],
+        "source_jump_count": 5,
+        "zoom_range": [
+          1,
+          1.537
+        ],
+        "effects": [
+          {
+            "type": "amber_sweep",
+            "at": 2.3333,
+            "end": 2.5333,
+            "side": "left",
+            "region": [
+              0.0954,
+              0.1552,
+              0.2556,
+              0.163
+            ]
+          },
+          {
+            "type": "amber_sweep",
+            "at": 6.3667,
+            "end": 6.5667,
+            "side": "right",
+            "region": [
+              0.7444,
+              0.1552,
+              0.9046,
+              0.163
+            ]
+          },
+          {
+            "type": "amber_sweep",
+            "at": 10.6333,
+            "end": 10.8333,
+            "side": "left",
+            "region": [
+              0.0954,
+              0.1552,
+              0.2556,
+              0.163
+            ]
+          }
+        ],
+        "color_look": "standard",
+        "exposure": "auto",
+        "sound_effects": {
+          "sfx_used": true,
+          "event_count": 3,
+          "sfx_volume": 0.13,
+          "events": [
+            [
+              2.3333,
+              "whoosh"
+            ],
+            [
+              6.3667,
+              "whoosh"
+            ],
+            [
+              10.6333,
+              "whoosh"
+            ]
+          ]
+        }
+      },
+      "review_draft": {
+        "source_sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+        "script_sha256": "45cc2d9498d0bc49403c13302479b28a301e871e322a07d76d139af717aebab7",
+        "generator": "local_food_review",
+        "version": 2
+      },
+      "auto_review": true,
+      "review_title": "น้ำจิ้มงาคั่ว เพียวฟู้ดส์ รสหม่าล่า",
+      "qr_protection": {
+        "mode": "tracked_source_stickers",
+        "source_sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+        "sampled_frames": 54,
+        "track_samples": 205,
+        "protected_intervals": [
+          [
+            6.8,
+            10
+          ],
+          [
+            10,
+            17.15
+          ],
+          [
+            17.15,
+            18.8
+          ],
+          [
+            18.8,
+            19.7
+          ],
+          [
+            19.7,
+            20.8
+          ],
+          [
+            20.8,
+            22.5
+          ],
+          [
+            22.5,
+            24.6
+          ],
+          [
+            24.6,
+            26.856
+          ]
+        ]
+      },
+      "sha256": "2e99d09275daf61aa0aa5f92447030fb778475216207791bba16d125397d624e",
+      "size_bytes": 25253379,
+      "build": "app2-20261201_183013-r9",
+      "qr_sampled_frames": 54,
+      "source_sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+      "subtitle_sha256": "b23affcc4092852b3fa84e3ab57336303c6de3e6277688540571d0fddbdbfad1"
+    },
+    "attempts": 1,
+    "error_code": null
+  }
+}

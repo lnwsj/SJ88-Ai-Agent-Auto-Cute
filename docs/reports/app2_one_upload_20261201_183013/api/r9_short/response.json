@@ -1,0 +1,9 @@
+{
+  "pair_id": "r9_short",
+  "request_id": "d9e5f0b9-7f3e-4fad-8afa-941acea8406c",
+  "status": 422,
+  "body": {
+    "error": "REVIEW_DURATION",
+    "detail": "เลือกคลิปตั้งแต่ 6 วินาทีเพื่อทำรีวิวพร้อมเสียงพากย์"
+  }
+}

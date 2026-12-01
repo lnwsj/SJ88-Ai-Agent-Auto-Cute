@@ -1,0 +1,10 @@
+{
+  "pair_id": "r9_mala",
+  "request_id": "bf5e5318-c95c-4f9c-983c-92839c03b4db",
+  "status": 200,
+  "body": {
+    "bytes": 25253379,
+    "sha256": "2e99d09275daf61aa0aa5f92447030fb778475216207791bba16d125397d624e",
+    "content_type": "video/mp4"
+  }
+}

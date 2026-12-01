@@ -1,0 +1,14 @@
+{
+  "pair_id": "r8_recheck_mala",
+  "request_id": "cb3a429f-be9b-4ab4-97a0-1815ee7087a7",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/uploads/auto",
+  "data": {
+    "file": "VID_20261129_140916.mp4",
+    "size": 159893800,
+    "sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+    "x_file_name": "VID_20261129_140916.mp4",
+    "content_type": "application/octet-stream",
+    "upload_id": "fe2f7ff6-104d-47a6-96c4-8342dbbdcd50"
+  }
+}

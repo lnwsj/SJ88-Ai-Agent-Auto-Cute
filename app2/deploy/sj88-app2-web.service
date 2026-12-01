@@ -1,0 +1,20 @@
+[Unit]
+Description=SJ88 AutoCute Studio web API (app2)
+After=network.target
+
+[Service]
+Type=simple
+User=sj88app2
+Group=sj88app2
+WorkingDirectory=/opt/sj88-app2/current
+EnvironmentFile=/etc/sj88-app2.env
+ExecStart=/opt/sj88-app2/venv/bin/uvicorn app2.api:app --host 127.0.0.1 --port 22155 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,28 @@
+{
+  "pair_id": "r8_recheck_short",
+  "request_id": "d3caa7eb-b680-4a9e-8ddc-dbce5065a317",
+  "status": 200,
+  "body": {
+    "app": "sj88-autocute-app2",
+    "build": "app2-20261201_183013-r8",
+    "ok": true,
+    "worker": true,
+    "features": {
+      "original_audio": true,
+      "subtitles": true,
+      "opening_cover": true,
+      "creative": true,
+      "review_draft": true,
+      "auto_upload": true
+    },
+    "limits": {
+      "upload_mib": 256,
+      "seconds": 120,
+      "keep_hours": 24
+    },
+    "queue": {
+      "waiting": 0,
+      "processing": 0
+    }
+  }
+}

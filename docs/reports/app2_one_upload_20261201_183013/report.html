@@ -1,0 +1,44 @@
+<!doctype html><html lang='th'><meta charset='utf-8'><title>ผลทดสอบเลือกไฟล์ครั้งเดียว</title><style>body{font:16px/1.65 system-ui;max-width:1000px;margin:auto;padding:20px}img{max-width:100%}pre{white-space:pre-wrap}</style><body><h1>เลือกไฟล์ครั้งเดียวจนได้คลิปพากย์</h1>
+<p><strong>PASS</strong> · รุ่น app2-20261201_183013-r9 · 2/2 คู่ UI/API</p>
+<h2>r9_short</h2>
+<p>PASS · HTTP 422</p>
+<p><a href="pairs/r9_short__binding.json">คู่หลักฐาน</a> · <a href="api/r9_short/request.json">คำขอ</a> · <a href="api/r9_short/response.json">ผลตอบกลับ</a> · <a href="api/r9_short/timing.json">เวลา</a></p>
+<p>เลือกคลิปตั้งแต่ 6 วินาทีเพื่อทำรีวิวพร้อมเสียงพากย์</p>
+<p><a href="screenshots/r9_short__01_open_page.png">เปิดหน้าเว็บและอ่านสถานะความพร้อม</a></p>
+<p><a href="screenshots/r9_short__02_input_ready.png">ปุ่มเลือกคลิปก่อนส่งข้อมูล</a></p>
+<p><a href="screenshots/r9_short__03_click_generate.png">เลือกคลิปครั้งเดียว เว็บเริ่มงานอัตโนมัติ</a></p>
+<p><a href="screenshots/r9_short__04_result_state.png">เว็บแจ้งว่าไฟล์สั้นเกินกำหนด</a></p>
+<p><a href="screenshots/r9_short__05_audio_ready_or_error.png">แสดงข้อผิดพลาดและไม่มีไฟล์ดาวน์โหลด</a></p>
+<h2>r9_mala</h2>
+<p>PASS · HTTP 202</p>
+<p><a href="pairs/r9_mala__binding.json">คู่หลักฐาน</a> · <a href="api/r9_mala/request.json">คำขอ</a> · <a href="api/r9_mala/response.json">ผลตอบกลับ</a> · <a href="api/r9_mala/timing.json">เวลา</a></p>
+<p>คลิปพร้อมแล้ว</p>
+<p>ก่อนรีเฟรช queued หลังรีเฟรช reading_review งาน 56b59521bffa4ad6b170e7632ccc9835</p>
+<p><a href="../../../output/app2_one_upload_20261201_183013/r9/VID_20261129_140916_auto_review.mp4">MP4 ที่ดาวน์โหลดจากหน้าเว็บ</a> · <a href="../../../output/app2_one_upload_20261201_183013/r9/VID_20261129_140916_auto_review.srt">SRT ที่ดึงจาก API ของงานเดียวกัน</a></p>
+<p><img alt="ภาพเทียบคัตและซูมจากคลิปจริง" src="screenshots/r9_mala__physical_frames.jpg" /></p>
+<p><img alt="ภาพเทียบตำแหน่งสติกเกอร์ปิด QR" src="screenshots/r9_mala__qr_physical.png" /></p>
+<p><a href="screenshots/r9_mala__01_open_page.png">เปิดหน้าเว็บและอ่านสถานะความพร้อม</a></p>
+<p><a href="screenshots/r9_mala__02_input_ready.png">ปุ่มเลือกคลิปก่อนส่งข้อมูล</a></p>
+<p><a href="screenshots/r9_mala__03_click_generate.png">เลือกคลิปครั้งเดียว เว็บเริ่มงานอัตโนมัติ</a></p>
+<p><a href="screenshots/r9_mala__03_before_reload.png">งานเดิมอยู่ระหว่างประมวลผล</a></p>
+<p><a href="screenshots/r9_mala__03_after_reload.png">รีเฟรชแล้วเว็บติดตามงานเดิมต่อ</a></p>
+<p><a href="screenshots/r9_mala__04_result_state.png">สถานะสุดท้ายของงานเดิมหลังรีเฟรช</a></p>
+<p><a href="screenshots/r9_mala__05_audio_ready_or_error.png">คลิปเล่นในหน้าและพร้อมดาวน์โหลด</a></p>
+<h2>ประวัติการทดสอบ</h2>
+<p>รอบแรก <strong>FAIL</strong> เพราะ Chrome ล้างสำเนาผลตอบกลับ XHR ก่อนเก็บ JSON จึงหยุดรอบแรกระหว่างอัปโหลดคลิปจริงและก่อนรับใบงาน เซิร์ฟเวอร์ตรวจพบการจองเสียงใหม่ 0 ครั้ง ชุดทดสอบรอบถัดไปเก็บข้อมูลจริงจาก XHR ในหน้า และใช้หลักฐานของรอบนั้นกับผลล่าสุด</p>
+<p><a href="attempts/r8_capture_initial/report.html">รายงานรอบแรกและคำอธิบายต้นเหตุ</a></p>
+<p>รอบ R8 ผ่านการทำงานตั้งแต่เลือกไฟล์ถึงดาวน์โหลด แต่เฟรมสุดท้ายยังเห็นลาย QR ผ่านสติกเกอร์ที่จางลง รอบนี้จึงตรวจเฟรมปลายคลิปซ้ำหลังแก้การปิด QR และตรวจว่าได้ใช้ไฟล์เสียงพากย์เดิมตามใบรับงาน</p>
+<p><a href="before_r9_report.html">ผล R8 ก่อนแก้ QR</a> · <a href="screenshots/independent_qr_last_frame_roi.png">ภาพเฟรมสุดท้ายของ R8</a></p>
+<h2>รุ่นที่ติดตั้งและการตรวจต้นฉบับ</h2>
+<p><a href="logs/exact_staged_r9_tests.log">ผลทดสอบซอร์สชุด deploy R9</a> · <a href="logs/app_release_parity_r9.json">เทียบ SHA ของรุ่น R9</a> · <a href="logs/deploy_release_r9.log">บันทึกการ deploy รุ่น R9</a> · <a href="logs/public_tls_health_r9.json">HTTPS และสถานะปลายทาง R9</a> · <a href="logs/r9_voice_reuse_tests.log">ตรวจซอร์สการใช้เสียงเดิม</a> · <a href="logs/production_reuse_probe.log">ตรวจการใช้เสียงเดิมบนเครื่องจริง</a> · <a href="logs/source_qr_audit_v3.log">ตรวจตำแหน่ง QR จากต้นฉบับ</a></p>
+<h2>ผลจากไฟล์ที่ดาวน์โหลดจริง</h2>
+<p><a href="../../../output/Real/00033/VID_20261129_140916_reels.mp4">คลิปพร้อมส่งในโฟลเดอร์ 00033</a> · <a href="logs/saved_reel_r9.json">หลักฐานการบันทึกและตรวจ SHA-256</a></p>
+<p>วิดีโอ 1080 × 1920 ยาว 12.53 วินาที ระดับเสียง -14.82 LUFS และระดับพีก -4.42 dBTP</p>
+<p>ตรวจจากเฟรมจริงพบคัต 5 จุด ซูมเปลี่ยนใน 6 ช็อต และเอฟเฟกต์ภาพ 3 ครั้ง ซับ 14 ช่วง</p>
+<p>ใช้ TTS 0 ครั้ง ผลถอดเสียงด้วย Whisper ในเครื่องตรงกับบท 91.49% ในระดับอักขระ ยังรอฟังทวนการออกเสียง</p>
+<p>เสียงจากไฟล์ MP4 ก่อนและหลังแก้ QR มี SHA-256 ของ PCM ที่ถอดด้วย FFmpeg ตรงกัน <a href="logs/r9_mala_download_audio_comparison.json">ผลเทียบเสียงจากทั้งสองไฟล์</a></p>
+<p>ตรวจ QR จากไฟล์ผลลัพธ์ 50 เฟรมที่ 4 เฟรมต่อวินาที พบโค้ดที่ถอดได้ 0 ตำแหน่ง <a href="logs/r9_mala__qr_physical.json">ผลตรวจ QR</a></p>
+<h2>การปิด QR ที่เฟรมสุดท้าย</h2>
+<p>ตรวจเทียบ 26 คู่เฟรมจากต้นฉบับและ MP4 เดียวกับที่ดาวน์โหลด สติกเกอร์ปิดทึบถึงเฟรมสุดท้ายที่ 12.500 วินาที <a href="logs/independent_qr_verdict_r9.json">ผลตรวจที่ผูกกับ SHA-256</a></p>
+<p><a href="screenshots/r9_independent_qr_last_frame_roi.png">ภาพเฟรมสุดท้าย</a> · <a href="screenshots/r9_independent_qr_anchor_roi.jpg">ภาพเทียบตำแหน่ง QR หลายช่วง</a></p>
+<p><a href="screenshots/r9_mala__caption_frames.png">ภาพซับฝังในไฟล์ที่ดาวน์โหลดจริง</a></p></body></html>

@@ -1,0 +1,16 @@
+{
+  "verdict": "PASS",
+  "build": "app2-20261201_183013-r8",
+  "expected_cases": [
+    "short",
+    "mala"
+  ],
+  "total": 2,
+  "pass": 2,
+  "checks_passed": 60,
+  "checks_total": 60,
+  "critical_errors": 0,
+  "complete_pct": 100.0,
+  "consistent_pct": 100.0,
+  "verified_at": "2026-12-01T18:51:21.974+07:00"
+}

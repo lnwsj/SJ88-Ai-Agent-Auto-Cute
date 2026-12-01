@@ -1,0 +1,46 @@
+{
+  "verdict": "PASS",
+  "build": "app2-20261201_183013-r9",
+  "expected_cases": [
+    "short",
+    "mala"
+  ],
+  "total": 2,
+  "pass": 2,
+  "checks_passed": 62,
+  "checks_total": 62,
+  "critical_errors": 0,
+  "complete_pct": 100.0,
+  "consistent_pct": 100.0,
+  "verified_at": "2026-12-01T19:04:56.527+07:00",
+  "attempt_history": [
+    {
+      "name": "historical_browser_capture",
+      "verdict": "FAIL",
+      "was_retried": true,
+      "report": "attempts/r8_capture_initial/report.html",
+      "summary": "attempts/r8_capture_initial/summary.json"
+    },
+    {
+      "name": "r8_qr_opacity",
+      "verdict": "FAIL",
+      "was_retried": true,
+      "report": "before_r9_report.html",
+      "summary": "before_r9_summary.json",
+      "qr_evidence": "logs/independent_qr_verdict_r8.json"
+    },
+    {
+      "name": "r9",
+      "verdict": "PASS",
+      "pair_ids": [
+        "r9_short",
+        "r9_mala"
+      ]
+    }
+  ],
+  "technical_review_scope": "Actual browser/API and sampled downloaded media. Human listening remains pending.",
+  "delivery_file": {
+    "file": "../../../output/Real/00033/VID_20261129_140916_reels.mp4",
+    "sha256": "2e99d09275daf61aa0aa5f92447030fb778475216207791bba16d125397d624e"
+  }
+}

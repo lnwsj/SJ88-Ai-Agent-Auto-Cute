@@ -62,7 +62,8 @@ def _kept(value: float, inside: float) -> float:
     return min(max(value, inside), 1.0 - inside)
 
 
-def append_censor_ass(ass_path: Path, *, width: int, height: int, runs: list[list[dict[str, Any]]]) -> dict[str, Any]:
+def append_censor_ass(ass_path: Path, *, width: int, height: int, runs: list[list[dict[str, Any]]],
+                      animate_edges: bool = True) -> dict[str, Any]:
     """Write the sticker rows for output-time `runs` (see `censor_runs`). Returns a small receipt.
 
     Every layer is anchored with `\\an7`: libass puts the *origin* of a `\\p1` drawing on a top-left anchor, while
@@ -88,10 +89,12 @@ def append_censor_ass(ass_path: Path, *, width: int, height: int, runs: list[lis
             # so a target sitting on the frame edge (the pouch swings there) stays covered
             x1, y1 = round(_kept(a["cx"], 0.4 * w1 / width) * width), round(_kept(a["cy"], 0.4 * h1 / height) * height)
             x2, y2 = round(_kept(b["cx"], 0.4 * w2 / width) * width), round(_kept(b["cy"], 0.4 * h2 / height) * height)
-            if k == 0:
+            if animate_edges and k == 0:
                 w1, h1 = round(w1 * 0.25), round(h1 * 0.25)  # pop in
             tilt_a, tilt_b = (-5 if k % 2 else 5), (5 if k % 2 else -5)
-            fade = (r"\fad(70,0)" if k == 0 else "") + (r"\fad(0,70)" if k == len(points) - 2 else "")
+            fade = ""
+            if animate_edges:
+                fade = (r"\fad(70,0)" if k == 0 else "") + (r"\fad(0,70)" if k == len(points) - 2 else "")
             move = rf"\an7\move({x1},{y1},{x2},{y2},0,{start_ms})"
             for colour, body, face in layers:
                 sx1, sy1 = (min(w1, h1),) * 2 if face else (w1, h1)      # 200 units -> this many pixels

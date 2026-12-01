@@ -1,0 +1,16 @@
+{
+  "pair_id": "r9_short",
+  "request_id": "d9e5f0b9-7f3e-4fad-8afa-941acea8406c",
+  "collected_at": "2026-12-01T18:57:46.758+07:00",
+  "timing": {
+    "startTime": 1796126266134.7207,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.569,
+    "responseStart": 602.335,
+    "responseEnd": 603.695
+  }
+}

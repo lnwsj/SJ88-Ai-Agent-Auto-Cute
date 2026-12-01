@@ -1,0 +1,8 @@
+VID_20261129_140916: tracks [31, 72, 17, 21, 18, 22, 23]  frames with a clear detection: 181  UNCOVERED: 4
+   t=18.9s  score 0.76  at (314,602)  size 30x39  tracked samples at t: 1
+   t=19.2s  score 0.61  at (672,1193)  size 79x102  tracked samples at t: 1
+   t=20.7s  score 0.66  at (26,826)  size 50x66  tracked samples at t: 1
+   t=20.8s  score 0.66  at (26,832)  size 50x66  tracked samples at t: 2
+   sheet: C:\Users\SJ8888~1\AppData\Local\Temp\app2_one_upload_20261201_183013\audit_v2\VID_20261129_140916_qraudit.jpg
+
+RESULT: FAIL

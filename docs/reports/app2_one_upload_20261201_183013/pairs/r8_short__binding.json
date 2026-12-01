@@ -1,0 +1,165 @@
+{
+  "pair_id": "r8_short",
+  "test_name": "short",
+  "should_render": false,
+  "target": "https://app2.cutdee.com",
+  "screenshots": [
+    {
+      "file": "screenshots/r8_short__01_open_page.png",
+      "checkpoint": "01_open_page",
+      "description": "เปิดหน้าเว็บและอ่านสถานะความพร้อม",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "5ac0a43b1e2f36b4e84e4a65f65ae91c71408d8f10c67b76f1f65e56ab9f5041",
+      "at": "2026-12-01T18:42:33.375+07:00"
+    },
+    {
+      "file": "screenshots/r8_short__02_input_ready.png",
+      "checkpoint": "02_input_ready",
+      "description": "ปุ่มเลือกคลิปก่อนส่งข้อมูล",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "5ac0a43b1e2f36b4e84e4a65f65ae91c71408d8f10c67b76f1f65e56ab9f5041",
+      "at": "2026-12-01T18:42:33.463+07:00"
+    },
+    {
+      "file": "screenshots/r8_short__03_click_generate.png",
+      "checkpoint": "03_click_generate",
+      "description": "เลือกคลิปครั้งเดียว เว็บเริ่มงานอัตโนมัติ",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "1881e1cce1fdfc2a7b6eaeaf68e0957cf2ee8fa63d47eb720381f07f845f1ce7",
+      "at": "2026-12-01T18:42:33.603+07:00"
+    },
+    {
+      "file": "screenshots/r8_short__diagnostic.png",
+      "checkpoint": "diagnostic",
+      "description": "หน้าจอขณะพบความผิดปกติ",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "ec7d4a27dcdca3b5f2725d3eae5d6aaa53a7c50d725e5059680989d48f9f0230",
+      "at": "2026-12-01T18:42:34.097+07:00"
+    }
+  ],
+  "transactions": [
+    {
+      "request": "api/r8_short/initial_jobs_request.json",
+      "response": "api/r8_short/initial_jobs_response.json",
+      "timing": "api/r8_short/initial_jobs_timing.json",
+      "tag": "initial_jobs",
+      "request_id": "b256079a-1f1e-4d2c-8ed7-b82bdd1cad32",
+      "request_id_match": true
+    },
+    {
+      "request": "api/r8_short/health_request.json",
+      "response": "api/r8_short/health_response.json",
+      "timing": "api/r8_short/health_timing.json",
+      "tag": "health",
+      "request_id": "6f904465-81c1-467f-ae4e-79dd64ae32d9",
+      "request_id_match": true
+    }
+  ],
+  "checks": {
+    "app_identity": true,
+    "worker_ready": true,
+    "trusted_https": true,
+    "initial_ui_restore_http_200": true,
+    "expected_release": true,
+    "one_upload_service_healthy": true,
+    "no_manual_start_form": true,
+    "single_trusted_ui_choice_no_manual_inputs": true,
+    "only_one_client_post_and_no_manual_submit": true,
+    "processing_shows_one_simple_message_only": true,
+    "source_bytes_unchanged": true,
+    "no_browser_script_exceptions": true
+  },
+  "observed_ui": {
+    "build": "app2-20261201_183013-r8",
+    "health": {
+      "app": "sj88-autocute-app2",
+      "build": "app2-20261201_183013-r8",
+      "ok": true,
+      "worker": true,
+      "features": {
+        "original_audio": true,
+        "subtitles": true,
+        "opening_cover": true,
+        "creative": true,
+        "review_draft": true,
+        "auto_upload": true
+      },
+      "limits": {
+        "upload_mib": 256,
+        "seconds": 120,
+        "keep_hours": 24
+      },
+      "queue": {
+        "waiting": 0,
+        "processing": 0
+      }
+    },
+    "https": {
+      "issuer": "Bitdefender Personal CA.Net-Defender",
+      "protocol": "TLS 1.3",
+      "subjectName": "app2.cutdee.com",
+      "validFrom": 1796106662,
+      "validTo": 1803882661
+    },
+    "server_addr": {
+      "ipAddress": "110.164.203.216",
+      "port": 443
+    },
+    "ui_actions": [
+      {
+        "type": "click",
+        "id": "choose-file",
+        "trusted": true
+      },
+      {
+        "type": "input",
+        "id": "file",
+        "trusted": true
+      },
+      {
+        "type": "change",
+        "id": "file",
+        "trusted": true
+      }
+    ],
+    "ui_stage_history": [
+      {
+        "status": "idle",
+        "job_id": null,
+        "text": ""
+      },
+      {
+        "status": "uploading",
+        "job_id": null,
+        "text": "กำลังทำคลิป…"
+      },
+      {
+        "status": "upload_check",
+        "job_id": null,
+        "text": "กำลังทำคลิป…"
+      },
+      {
+        "status": "failed",
+        "job_id": null,
+        "text": "เลือกคลิปตั้งแต่ 6 วินาทีเพื่อทำรีวิวพร้อมเสียงพากย์"
+      }
+    ],
+    "browser_api_posts": [
+      {
+        "path": "/api/uploads/auto",
+        "request_id": "51e5d76d-b138-45fa-ba50-e9a0a09bfab5"
+      }
+    ]
+  },
+  "physical": null,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\app2_one_upload_20261201_183013\\one_upload_qa.py\", line 326, in run\n    http,body=self.capture_selection()\n              ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\app2_one_upload_20261201_183013\\one_upload_qa.py\", line 169, in capture_selection\n    body=self.packet(reply,posted={\"file\":self.file.name,\"size\":self.asset.size,\"sha256\":self.asset.sha256,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Temp\\app2_auto_edit_nntv_20261201_155000\\browser_capture.py\", line 45, in packet\n    body=response.json()\n         ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 677, in json\n    return mapping.from_maybe_impl(self._sync(self._impl_obj.json()))\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_network.py\", line 924, in json\n    return json.loads(await self.text())\n                      ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_network.py\", line 920, in text\n    content = await self.body()\n              ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_network.py\", line 913, in body\n    binary = await self._channel.send(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 69, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 559, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Response.json: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache\n",
+  "started_at": "2026-12-01T18:42:32.760+07:00",
+  "finished_at": "2026-12-01T18:42:34.111+07:00",
+  "browser_errors": [],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 422 ()"
+  ],
+  "complete": false,
+  "consistent": false,
+  "verdict": "FAIL"
+}

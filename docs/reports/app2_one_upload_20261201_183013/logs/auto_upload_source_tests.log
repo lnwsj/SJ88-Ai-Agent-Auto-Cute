@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute
+plugins: anyio-4.13.0, mock-3.15.1
+collecting ... collected 3 items
+
+tests/test_app2_auto_upload.py::test_upload_starts_durable_worker_review_and_reuses_exact_script PASSED [ 33%]
+tests/test_app2_auto_upload.py::test_upload_key_recovers_the_same_owned_job_while_worker_is_offline PASSED [ 66%]
+tests/test_app2_auto_upload.py::test_legacy_database_migrates_with_concurrent_workers_and_reserves_key_once PASSED [100%]
+
+============================== 3 passed in 1.23s ==============================

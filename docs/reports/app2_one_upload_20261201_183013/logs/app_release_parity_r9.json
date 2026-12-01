@@ -1,0 +1,579 @@
+{
+  "release": "app2-20261201_183013-r9",
+  "source_tree": "fb2e8642ac8835dce4fbac2fea8ae4d1f0da7e5a",
+  "files": 114,
+  "exact_bytes": 90,
+  "equal_after_normalizing_crlf": 24,
+  "checks": [
+    {
+      "file": "app2/README.md",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/__init__.py",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/api.py",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/auto_qr.py",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/creative_job.py",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/creative_visual.py",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/deploy/http-acme.conf",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/deploy/https.conf",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/deploy/proxy.conf",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/deploy/renew-app2-nginx.sh",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/deploy/sj88-app2-web.service",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/deploy/sj88-app2-worker.service",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/media.py",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/narration.py",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/requirements.txt",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/review_draft.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "app2/review_workflow.py",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/settings.py",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/static/index.html",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/static/studio.css",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/static/studio.js",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/store.py",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/voice.py",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "app2/worker.py",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "src/sj88_autocute/__init__.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/agent_ops.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/audio_dsp/__init__.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/audio_dsp/denoise.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/audio_dsp/mastering.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/audio_dsp/models/DeepFilterNet3/LICENSE-DeepFilterLib-APACHE",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/audio_dsp/models/DeepFilterNet3/LICENSE-DeepFilterLib-MIT",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/audio_dsp/models/DeepFilterNet3/checkpoints/model_120.ckpt.best",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/audio_dsp/models/DeepFilterNet3/config.ini",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/audio_dsp/original_audio.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/audio_dsp/sfx.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/audio_dsp/speech.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/batch_report.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cli/__init__.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cli/config_builder.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cli/handlers.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cli/handlers_cache.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cli/handlers_jobs.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cli/main.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cli/parser.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/compliance.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/config.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cover/__init__.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cover/ass_common.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cover/censor.py",
+      "exact": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "src/sj88_autocute/cover/cover_ass.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cover/detection.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cover/geometry.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cover/layout.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cover/overlays.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cover/product_fx.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cover/registry.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cover/shapes.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cover/templates_classic.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cover/templates_signature.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cover/templates_v5.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/cover/tracker.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/google_tts_38.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/highlights.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/mcp/__init__.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/mcp/dispatch.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/mcp/server.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/mcp/tools.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/media/__init__.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/media/exposure.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/media/ffmpeg_tools.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/media/ken_burns.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/media/mux.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/media/planners.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/media/render.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/photo_reel.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/__init__.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/automation.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/branch_dub.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/branches.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/burn.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/draft.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/finalize.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/helpers.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/matrix.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/patch.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/photo.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/render.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/restyle.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/settings.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/state.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/translate.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/pipeline/video_job.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/platform_safe.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/qa_verify.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/shot_scorer.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/spoken_hook.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/subtitles/__init__.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/subtitles/alignment.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/subtitles/ass_common.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/subtitles/chunker.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/subtitles/export.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/subtitles/lexicon.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/subtitles/styles.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/subtitles/word_align.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/subtitles/writer.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/text_anim.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/thai_normalizer.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/timeline.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/translator.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/vision_script/__init__.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/vision_script/gemini_client.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/vision_script/prompts.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/vision_script/script_writer.py",
+      "exact": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "src/sj88_autocute/voice_lab.py",
+      "exact": true,
+      "line_endings_only": false
+    }
+  ]
+}

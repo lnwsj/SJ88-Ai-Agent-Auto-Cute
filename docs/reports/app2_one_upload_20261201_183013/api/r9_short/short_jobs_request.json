@@ -1,0 +1,9 @@
+{
+  "pair_id": "r9_short",
+  "request_id": "4c7fc8aa-6fe9-4b04-a520-d7afb2f913f3",
+  "method": "GET",
+  "url": "https://app2.cutdee.com/api/jobs",
+  "data": {
+    "linked_job": null
+  }
+}

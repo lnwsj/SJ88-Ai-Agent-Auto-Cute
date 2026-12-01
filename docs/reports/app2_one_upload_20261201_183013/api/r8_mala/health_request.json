@@ -1,0 +1,9 @@
+{
+  "pair_id": "r8_mala",
+  "request_id": "8297a845-607f-4fb7-9f84-81b641d445c4",
+  "method": "GET",
+  "url": "https://app2.cutdee.com/api/health",
+  "data": {
+    "linked_job": null
+  }
+}

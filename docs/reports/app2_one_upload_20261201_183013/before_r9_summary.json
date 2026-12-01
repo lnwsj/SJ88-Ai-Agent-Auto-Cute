@@ -1,0 +1,34 @@
+{
+  "verdict": "FAIL",
+  "build": "app2-20261201_183013-r8",
+  "expected_cases": [
+    "short",
+    "mala"
+  ],
+  "total": 2,
+  "pass": 1,
+  "checks_passed": 60,
+  "checks_total": 61,
+  "critical_errors": 1,
+  "complete_pct": 100.0,
+  "consistent_pct": 100.0,
+  "verified_at": "2026-12-01T18:52:29.772+07:00",
+  "attempt_history": [
+    {
+      "name": "historical_browser_capture",
+      "verdict": "FAIL",
+      "was_retried": true,
+      "report": "attempts/r8_capture_initial/report.html",
+      "summary": "attempts/r8_capture_initial/summary.json"
+    },
+    {
+      "name": "r8_recheck",
+      "verdict": "FAIL",
+      "pair_ids": [
+        "r8_recheck_short",
+        "r8_recheck_mala"
+      ]
+    }
+  ],
+  "technical_review_scope": "Actual browser/API and sampled downloaded media. Human listening remains pending."
+}

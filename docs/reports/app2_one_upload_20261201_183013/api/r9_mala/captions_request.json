@@ -1,0 +1,9 @@
+{
+  "pair_id": "r9_mala",
+  "request_id": "7f5800cd-9cc4-43fc-a5e3-50ed7c97018e",
+  "method": "GET",
+  "url": "https://app2.cutdee.com/api/jobs/56b59521bffa4ad6b170e7632ccc9835/captions",
+  "data": {
+    "linked_job": "56b59521bffa4ad6b170e7632ccc9835"
+  }
+}

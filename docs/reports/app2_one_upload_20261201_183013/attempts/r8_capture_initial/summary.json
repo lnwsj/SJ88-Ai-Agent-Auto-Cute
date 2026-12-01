@@ -1,0 +1,14 @@
+{
+  "verdict": "FAIL",
+  "attempt": "initial_r8_capture",
+  "build": "app2-20261201_183013-r8",
+  "planned": 2,
+  "pass": 0,
+  "complete_pct": 0,
+  "consistent_pct": 0,
+  "critical_errors": 2,
+  "root_cause_kind": "QA tool runtime",
+  "root_cause": "Chrome inspector evicted the raw XHR response before the paired browser response was copied.",
+  "corrective_action": "Capture the responseType=json body from the real XHR loadend event in the browser and bind it using the response X-Request-ID.",
+  "positive_status": "QA process interrupted during full-size upload before transaction receipt."
+}
