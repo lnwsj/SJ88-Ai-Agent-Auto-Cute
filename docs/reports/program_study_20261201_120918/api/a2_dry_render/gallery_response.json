@@ -1,0 +1,1660 @@
+{
+  "pair_id": "a2_dry_render",
+  "request_id": "186712.95",
+  "request_id_source": "Chromium DevTools Protocol",
+  "url": "http://127.0.0.1:60829/api/batch/auto_1201_121519",
+  "status": 200,
+  "headers": {
+    "content-length": "23443",
+    "content-type": "application/json"
+  },
+  "body": {
+    "batch": "auto_1201_121519",
+    "content_path": "output/auto_1201_121519/content.json",
+    "exists_on_disk": true,
+    "schema_problems": [],
+    "content": {
+      "_about": "Auto-Pilot batch auto_1201_121519 (Gemini API = TTS voice only)",
+      "batch": "auto_1201_121519",
+      "chars_per_sec": 11.3,
+      "extra_tokens": [
+        "ซีฟู้ด",
+        "สุดซอสต์",
+        "เพียวฟู้ดส์",
+        "บีบีคิว",
+        "สูตรข้น",
+        "หมาก",
+        "ซุปภา",
+        "เจี้ยบ",
+        "วาซะบิ",
+        "น้ำซุป",
+        "เข้มข้น",
+        "ตะกร้าเหลือง",
+        "โกเกียว",
+        "ชาบู",
+        "สเต็ก",
+        "ชีสดิป",
+        "เขยะ"
+      ],
+      "pronunciation": {
+        "1993": "หนึ่งเก้าเก้าสาม",
+        "X2": "เอ็กซ์ทู",
+        "QR": "คิวอาร์"
+      },
+      "common_args": [
+        "--preset",
+        "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88_program_study_20261201_120918\\candidate\\presets\\spicy_review.json",
+        "--platform",
+        "tiktok",
+        "--audio-master",
+        "tiktok_punch",
+        "--bgm-mood",
+        "cooking",
+        "--sfx",
+        "--compliance",
+        "tiktok_shop",
+        "--auto-safe-rewrite",
+        "--highlight-keywords",
+        "auto",
+        "--bilingual-sub",
+        "en",
+        "--export-matrix",
+        "tiktok,reels,clean:1:1",
+        "--end-card",
+        "กดตะกร้าเลย!",
+        "--zip",
+        "--anim-speed",
+        "fast",
+        "--no-self-retry"
+      ],
+      "clips": {
+        "study_fixture_2": {
+          "input": "input/study_fixture_2.mp4",
+          "duration": 16.0,
+          "product": "คลิปทดสอบ",
+          "end_card_sub": "คลิปทดสอบ",
+          "phrases": [
+            [
+              "ทำกินที่บ้าน",
+              "Made right at home"
+            ],
+            [
+              "จากเพียวฟู้ดส์",
+              "from Pure Foods"
+            ],
+            [
+              "ตราสูตรข้น",
+              "marked Rich Recipe"
+            ],
+            [
+              "เขย่าซองก่อน",
+              "shake the pouch first"
+            ],
+            [
+              "ก่อนใช้ทุกครั้ง",
+              "before every use"
+            ],
+            [
+              "ให้รสเข้ากัน",
+              "so the flavor blends"
+            ],
+            [
+              "จิ้มได้ทันที",
+              "and dip right away"
+            ],
+            [
+              "เทเท่าไหร่",
+              "pour as much as"
+            ],
+            [
+              "ก็กินพอดี",
+              "as you will eat"
+            ],
+            [
+              "หอมเตะจมูก",
+              "the aroma hits you"
+            ],
+            [
+              "รสเข้มกำลังดี",
+              "rich flavor, just right"
+            ],
+            [
+              "กินกับข้าวสวย",
+              "eat with jasmine rice"
+            ],
+            [
+              "เข้ากันมาก",
+              "a perfect match"
+            ],
+            [
+              "สายปิ้งย่าง",
+              "for grilled meats"
+            ],
+            [
+              "ติดครัวไว้เลย",
+              "keep it in your kitchen"
+            ],
+            [
+              "กดตะกร้าเลย!",
+              "tap the basket now!"
+            ]
+          ],
+          "cover_lines": [
+            "คลิปทดสอบ",
+            "สูตรเข้มข้น หอมน่ากิน",
+            "ทำกินง่าย อร่อยที่บ้าน"
+          ],
+          "callouts": [
+            {
+              "start": 3.3,
+              "end": 7.2,
+              "text": "เข้มข้น หอมน่ากิน"
+            },
+            {
+              "start": 7.8,
+              "end": 12.0,
+              "text": "เทคลุกง่าย เข้าเนื้อไว"
+            }
+          ],
+          "product_boxes": [
+            {
+              "kind": "product",
+              "label": "salient_subject",
+              "box": [
+                0.1625,
+                0.1854,
+                0.8292,
+                0.7629
+              ]
+            }
+          ],
+          "censor": [],
+          "fx": [
+            {
+              "kind": "sparkle",
+              "at": "จากเพียวฟู้ดส์",
+              "dur": 1.4,
+              "count": 9,
+              "seed_at": 2.2,
+              "box": [
+                0.1625,
+                0.1854,
+                0.8292,
+                0.7629
+              ]
+            },
+            {
+              "kind": "shine",
+              "at": "ก็กินพอดี",
+              "dur": 1.3,
+              "count": 8,
+              "seed_at": 7.68,
+              "box": [
+                0.1625,
+                0.1854,
+                0.8292,
+                0.7629
+              ]
+            }
+          ],
+          "sfx": {
+            "remap": {
+              "pop": "boing"
+            },
+            "on_phrase": {
+              "กดตะกร้าเลย!": "ding"
+            },
+            "extra": [
+              [
+                0.18,
+                "swish"
+              ]
+            ]
+          },
+          "social_pack": {
+            "tiktok_caption": "คลิปทดสอบ หอมเข้มข้น ทำกินเองที่บ้านง่ายมาก #รีวิวของกิน #อร่อยบอกต่อ #เพียวฟู้ดส์",
+            "reels_caption": "คลิปทดสอบ ซองเดียวเอาอยู่ รสชาติกลมกล่อมกำลังดี",
+            "youtube_title": "รีวิว คลิปทดสอบ เข้มข้นทำง่ายที่บ้าน #Shorts",
+            "hashtags": [
+              "#รีวิวของกิน",
+              "#อร่อยบอกต่อ",
+              "#ทำอาหารง่ายๆ",
+              "#เพียวฟู้ดส์"
+            ],
+            "pinned_comment_cta": "พิกัดอยู่ในตะกร้าหน้าคลิป กดสั่งได้เลยครับ"
+          },
+          "args": [
+            "--voice",
+            "Zephyr",
+            "--cover-style",
+            "gold_editorial",
+            "--cover-position",
+            "bottom",
+            "--cover-scale",
+            "1.0",
+            "--text-anim",
+            "bounce_drop",
+            "--sub-anim",
+            "slide_up",
+            "--sub-style",
+            "word_bounce",
+            "--transition",
+            "whip",
+            "--look",
+            "appetizing_warm",
+            "--bgm-mood",
+            "cooking",
+            "--motion",
+            "dynamic",
+            "--punch-zoom",
+            "--progress-bar",
+            "--reaction-icons",
+            "--basket-cta",
+            "จิ้มตะกร้าเหลือง!",
+            "--end-card-sec",
+            "2.2",
+            "--zoom-max",
+            "1.26",
+            "--exposure",
+            "auto"
+          ]
+        }
+      }
+    },
+    "clip_statuses": {
+      "study_fixture_2": {
+        "has_manifest": true,
+        "qa_passed": true,
+        "has_cached_voice": true,
+        "voice_wav_url": "/media/output/auto_1201_121519/study_fixture_2/.cache/study_fixture_2/voice_raw.wav",
+        "tts_take": null,
+        "outputs": [
+          {
+            "platform": "tiktok",
+            "aspect": "9:16",
+            "final_mp4": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88_program_study_20261201_120918\\candidate\\output\\auto_1201_121519\\study_fixture_2\\study_fixture_2_edited.mp4",
+            "video_url": "/media/output/auto_1201_121519/study_fixture_2/study_fixture_2_edited.mp4",
+            "srt_url": "/media/output/auto_1201_121519/study_fixture_2/study_fixture_2_subtitles.srt",
+            "duration": 18.17,
+            "qa": {
+              "passed": true,
+              "errors": [],
+              "warnings": [
+                "cover_product_overlap_0.40",
+                "low_tts_asr_similarity_0.07"
+              ],
+              "audio": {
+                "integrated_lufs": -14.5,
+                "true_peak_dbfs": -8.3,
+                "max_volume_db": -8.3,
+                "mean_volume_db": -17.4,
+                "clipping_risk": false,
+                "too_quiet": false
+              },
+              "copy": {
+                "cue_count": 16,
+                "dangling_punctuation_cues": [],
+                "ungrounded_price_promo_tokens": []
+              },
+              "pronunciation_similarity": 0.069,
+              "visual_cover_diff": {
+                "checked": true,
+                "early_second": 1.0,
+                "early_cover_changed_ratio": 0.8116,
+                "cover_visible_early": true,
+                "late_second": 3.55,
+                "late_zone_changed_ratio": 0.0,
+                "cover_cleared_after_intro": true
+              },
+              "qa_sheet": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88_program_study_20261201_120918\\candidate\\output\\auto_1201_121519\\study_fixture_2\\study_fixture_2_qa_sheet.jpg"
+            },
+            "tts": {
+              "provider": "dry_run",
+              "model": "dry-run (no API)",
+              "voice": "Zephyr",
+              "duration_seconds": 16.0,
+              "http": 200,
+              "api_key_slot": null,
+              "target_lang": "th",
+              "pronunciation_similarity": 0.069,
+              "attempt": 1,
+              "dsp": {
+                "duration_seconds": 15.736,
+                "speed": 1.04,
+                "pitch": 0.0,
+                "gain_db": 0.0,
+                "master_preset": "tiktok_punch",
+                "target_lufs": -14.5,
+                "bgm_used": true,
+                "bgm_path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88_program_study_20261201_120918\\candidate\\output\\auto_1201_121519\\study_fixture_2\\.cache\\study_fixture_2\\mood_cooking.wav",
+                "bgm_ducking": true
+              },
+              "normalization_rules": []
+            },
+            "pacing": {
+              "enabled": true,
+              "strategy": "natural_fit",
+              "effective_voice_speed": 1.04,
+              "video_tempo": 1.0,
+              "needs_script_tighten": false,
+              "ratio": 0.983
+            },
+            "cover": {
+              "status": "applied",
+              "style": "gold_editorial",
+              "style_name": "ทองเข้ม · พรีเมียม",
+              "position": "bottom",
+              "scale_factor": 1.0,
+              "duration_mode": "intro_3s",
+              "duration_seconds": 3.0,
+              "animated": true,
+              "text_anim": "bounce_drop",
+              "anim_speed": "fast",
+              "custom": null,
+              "lines": [
+                "คลิปทดสอบ",
+                "สูตรเข้มข้น หอมน่ากิน",
+                "ทำกินง่าย อร่อยที่บ้าน"
+              ],
+              "placement": {
+                "stage": "manual",
+                "strategy": "manual",
+                "platform": "tiktok",
+                "position": "bottom",
+                "top_percent": 44.91,
+                "scale_factor": 1.0,
+                "selected_rect": [
+                  0.05,
+                  0.4491,
+                  0.95,
+                  0.68
+                ],
+                "selected_face_overlap": 0.0,
+                "selected_product_overlap": 0.3999,
+                "selected_sub_overlap": 0.0217,
+                "face_count": 0,
+                "single_frame_faces": 0,
+                "protected_boxes": [
+                  {
+                    "kind": "product",
+                    "label": "salient_subject",
+                    "box": [
+                      0.1625,
+                      0.1854,
+                      0.8292,
+                      0.7629
+                    ]
+                  }
+                ]
+              }
+            },
+            "branding": {
+              "logo_applied": false,
+              "progress_bar": {
+                "applied": true,
+                "height_px": 10,
+                "color": "#FFE84D"
+              },
+              "basket_cta": {
+                "applied": true,
+                "text": "จิ้มตะกร้าเหลือง!",
+                "start": 12.67,
+                "end": 15.79
+              },
+              "end_card": {
+                "applied": true,
+                "cta_text": "กดตะกร้าเลย!",
+                "sub_text": "คลิปทดสอบ",
+                "duration_seconds": 2.2,
+                "total_duration": 18.17
+              },
+              "product_fx": [
+                {
+                  "kind": "sparkle",
+                  "start": 4.314,
+                  "end": 5.7,
+                  "box": [
+                    0.10923309999999997,
+                    0.44053793222656246,
+                    0.89037535,
+                    1.1179347271484374
+                  ],
+                  "box_end": [
+                    0.11691770000000007,
+                    0.11063665449218746,
+                    0.8826984499999999,
+                    0.7747121486328126
+                  ],
+                  "count": 9,
+                  "size": 1.0,
+                  "at": "จากเพียวฟู้ดส์",
+                  "seed_at": 2.2,
+                  "path": [
+                    [
+                      4.3,
+                      [
+                        0.10923309999999997,
+                        0.44053793222656246,
+                        0.89037535,
+                        1.1179347271484374
+                      ]
+                    ],
+                    [
+                      4.4,
+                      [
+                        0.10978200000000005,
+                        0.44062145703124983,
+                        0.8898269999999999,
+                        1.1170667304687498
+                      ]
+                    ],
+                    [
+                      4.5,
+                      [
+                        0.11033090000000007,
+                        0.3382118568359376,
+                        0.8892786500000001,
+                        1.0137056087890626
+                      ]
+                    ],
+                    [
+                      4.6,
+                      [
+                        0.11087979999999997,
+                        0.223297412890625,
+                        0.8887303,
+                        0.897839643359375
+                      ]
+                    ],
+                    [
+                      4.7,
+                      [
+                        0.11142870000000005,
+                        0.10505765644531251,
+                        0.88818195,
+                        0.7786483654296875
+                      ]
+                    ],
+                    [
+                      4.8,
+                      [
+                        0.11197760000000001,
+                        0.016313056250000013,
+                        0.8876336,
+                        0.6889522437500001
+                      ]
+                    ],
+                    [
+                      4.9,
+                      [
+                        0.11252650000000008,
+                        0.01699728417968749,
+                        0.88708525,
+                        0.6886849501953126
+                      ]
+                    ],
+                    [
+                      5.0,
+                      [
+                        0.1130754000000001,
+                        0.017681512109375075,
+                        0.8865369000000001,
+                        0.688417656640625
+                      ]
+                    ],
+                    [
+                      5.1,
+                      [
+                        0.11362430000000001,
+                        0.04195769316406256,
+                        0.88598855,
+                        0.7117423162109375
+                      ]
+                    ],
+                    [
+                      5.2,
+                      [
+                        0.11417320000000003,
+                        0.10784715546874996,
+                        0.8854402000000001,
+                        0.7766802570312501
+                      ]
+                    ],
+                    [
+                      5.3,
+                      [
+                        0.11472210000000005,
+                        0.10840505527343747,
+                        0.8848918499999999,
+                        0.7762866353515625
+                      ]
+                    ],
+                    [
+                      5.4,
+                      [
+                        0.11527100000000007,
+                        0.1667879550781251,
+                        0.8843435,
+                        0.8337180136718751
+                      ]
+                    ],
+                    [
+                      5.5,
+                      [
+                        0.11581990000000003,
+                        0.16726335488281258,
+                        0.8837951500000001,
+                        0.8332418919921876
+                      ]
+                    ],
+                    [
+                      5.6,
+                      [
+                        0.11636880000000005,
+                        0.1677387546875,
+                        0.8832468,
+                        0.8327657703125
+                      ]
+                    ],
+                    [
+                      5.7,
+                      [
+                        0.11691770000000007,
+                        0.11063665449218746,
+                        0.8826984499999999,
+                        0.7747121486328126
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "kind": "shine",
+                  "start": 7.246,
+                  "end": 8.5,
+                  "box": [
+                    0.11466638888888886,
+                    0.13122273437499987,
+                    0.8726997222222221,
+                    0.788579765625
+                  ],
+                  "box_end": [
+                    0.10739722222222226,
+                    0.3302421874999999,
+                    0.8797305555555556,
+                    1.0
+                  ],
+                  "count": 8,
+                  "size": 1.0,
+                  "at": "ก็กินพอดี",
+                  "seed_at": 7.68,
+                  "path": [
+                    [
+                      7.2,
+                      [
+                        0.11466638888888886,
+                        0.13122273437499987,
+                        0.8726997222222221,
+                        0.788579765625
+                      ]
+                    ],
+                    [
+                      7.3,
+                      [
+                        0.11410722222222225,
+                        0.07124781250000001,
+                        0.8732405555555556,
+                        0.72955875
+                      ]
+                    ],
+                    [
+                      7.4,
+                      [
+                        0.11354805555555558,
+                        0.014666328125000017,
+                        0.8737813888888889,
+                        0.673931171875
+                      ]
+                    ],
+                    [
+                      7.5,
+                      [
+                        0.11298888888888886,
+                        0.013240624999999895,
+                        0.8743222222222222,
+                        0.673459375
+                      ]
+                    ],
+                    [
+                      7.6,
+                      [
+                        0.11242972222222225,
+                        0.020749687499999947,
+                        0.8748630555555555,
+                        0.6819223437499999
+                      ]
+                    ],
+                    [
+                      7.7,
+                      [
+                        0.11187055555555564,
+                        0.06675945312500009,
+                        0.8754038888888889,
+                        0.7288860156250001
+                      ]
+                    ],
+                    [
+                      7.8,
+                      [
+                        0.11131138888888892,
+                        0.13082695312499998,
+                        0.8759447222222223,
+                        0.793907421875
+                      ]
+                    ],
+                    [
+                      7.9,
+                      [
+                        0.11075222222222225,
+                        0.17982781249999996,
+                        0.8764855555555556,
+                        0.8438621875000001
+                      ]
+                    ],
+                    [
+                      8.0,
+                      [
+                        0.11019305555555564,
+                        0.24694570312500003,
+                        0.877026388888889,
+                        0.9119339843750001
+                      ]
+                    ],
+                    [
+                      8.1,
+                      [
+                        0.10963388888888892,
+                        0.29446124999999984,
+                        0.8775672222222223,
+                        0.9604034374999999
+                      ]
+                    ],
+                    [
+                      8.2,
+                      [
+                        0.10907472222222225,
+                        0.33310390625,
+                        0.8781080555555556,
+                        1.0
+                      ]
+                    ],
+                    [
+                      8.3,
+                      [
+                        0.10851555555555553,
+                        0.33214999999999995,
+                        0.8786488888888888,
+                        1.0
+                      ]
+                    ],
+                    [
+                      8.4,
+                      [
+                        0.10795638888888887,
+                        0.33119609375,
+                        0.8791897222222222,
+                        1.0
+                      ]
+                    ],
+                    [
+                      8.5,
+                      [
+                        0.10739722222222226,
+                        0.3302421874999999,
+                        0.8797305555555556,
+                        1.0
+                      ]
+                    ]
+                  ]
+                }
+              ],
+              "censor": {
+                "applied": false
+              },
+              "exposure": {
+                "source": "study_fixture_2.mp4",
+                "mean_before": 127.5,
+                "clipped_white": 0.0,
+                "look_factor": 0.89,
+                "look_factor_from": "clip",
+                "mode": "brighten",
+                "mean_after": 148.2,
+                "mean_final_est": 131.9,
+                "filter": "eq=gamma=1.35"
+              }
+            },
+            "visual_callouts": [
+              {
+                "start": 3.3,
+                "end": 7.2,
+                "text": "เข้มข้น หอมน่ากิน"
+              },
+              {
+                "start": 7.8,
+                "end": 12.0,
+                "text": "เทคลุกง่าย เข้าเนื้อไว"
+              }
+            ]
+          },
+          {
+            "platform": "reels",
+            "aspect": "9:16",
+            "final_mp4": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88_program_study_20261201_120918\\candidate\\output\\auto_1201_121519\\study_fixture_2\\study_fixture_2_reels.mp4",
+            "video_url": "/media/output/auto_1201_121519/study_fixture_2/study_fixture_2_reels.mp4",
+            "srt_url": "/media/output/auto_1201_121519/study_fixture_2/study_fixture_2_reels.srt",
+            "duration": 18.17,
+            "qa": {
+              "passed": true,
+              "errors": [],
+              "warnings": [
+                "cover_product_overlap_0.40",
+                "low_tts_asr_similarity_0.07"
+              ],
+              "audio": {
+                "integrated_lufs": -14.5,
+                "true_peak_dbfs": -8.3,
+                "max_volume_db": -8.3,
+                "mean_volume_db": -17.4,
+                "clipping_risk": false,
+                "too_quiet": false
+              },
+              "copy": {
+                "cue_count": 16,
+                "dangling_punctuation_cues": [],
+                "ungrounded_price_promo_tokens": []
+              },
+              "pronunciation_similarity": 0.069,
+              "visual_cover_diff": {
+                "checked": true,
+                "early_second": 1.0,
+                "early_cover_changed_ratio": 0.8116,
+                "cover_visible_early": true,
+                "late_second": 3.55,
+                "late_zone_changed_ratio": 0.0,
+                "cover_cleared_after_intro": true
+              },
+              "qa_sheet": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88_program_study_20261201_120918\\candidate\\output\\auto_1201_121519\\study_fixture_2\\study_fixture_2_reels_qa_sheet.jpg"
+            },
+            "tts": {
+              "voice": "Zephyr",
+              "reused": true
+            },
+            "pacing": null,
+            "cover": {
+              "status": "applied",
+              "style": "gold_editorial",
+              "style_name": "ทองเข้ม · พรีเมียม",
+              "position": "bottom",
+              "scale_factor": 1.0,
+              "duration_mode": "intro_3s",
+              "duration_seconds": 3.0,
+              "animated": true,
+              "text_anim": "bounce_drop",
+              "anim_speed": "fast",
+              "custom": null,
+              "lines": [
+                "คลิปทดสอบ",
+                "สูตรเข้มข้น หอมน่ากิน",
+                "ทำกินง่าย อร่อยที่บ้าน"
+              ],
+              "placement": {
+                "stage": "manual",
+                "strategy": "manual",
+                "platform": "reels",
+                "position": "bottom",
+                "top_percent": 44.91,
+                "scale_factor": 1.0,
+                "selected_rect": [
+                  0.05,
+                  0.4491,
+                  0.95,
+                  0.68
+                ],
+                "selected_face_overlap": 0.0,
+                "selected_product_overlap": 0.3999,
+                "selected_sub_overlap": 0.0217,
+                "face_count": 0,
+                "single_frame_faces": 0,
+                "protected_boxes": [
+                  {
+                    "kind": "product",
+                    "label": "salient_subject",
+                    "box": [
+                      0.1625,
+                      0.1854,
+                      0.8292,
+                      0.7629
+                    ]
+                  }
+                ]
+              }
+            },
+            "branding": {
+              "logo_applied": false,
+              "progress_bar": {
+                "applied": true,
+                "height_px": 10,
+                "color": "#FFE84D"
+              },
+              "basket_cta": {
+                "applied": true,
+                "text": "จิ้มตะกร้าเหลือง!",
+                "start": 12.67,
+                "end": 15.79
+              },
+              "end_card": {
+                "applied": true,
+                "cta_text": "กดตะกร้าเลย!",
+                "sub_text": "คลิปทดสอบ",
+                "duration_seconds": 2.2,
+                "total_duration": 18.17
+              },
+              "product_fx": [
+                {
+                  "kind": "sparkle",
+                  "start": 4.314,
+                  "end": 5.7,
+                  "box": [
+                    0.10923309999999997,
+                    0.44053793222656246,
+                    0.89037535,
+                    1.1179347271484374
+                  ],
+                  "box_end": [
+                    0.11691770000000007,
+                    0.11063665449218746,
+                    0.8826984499999999,
+                    0.7747121486328126
+                  ],
+                  "count": 9,
+                  "size": 1.0,
+                  "at": "จากเพียวฟู้ดส์",
+                  "seed_at": 2.2,
+                  "path": [
+                    [
+                      4.3,
+                      [
+                        0.10923309999999997,
+                        0.44053793222656246,
+                        0.89037535,
+                        1.1179347271484374
+                      ]
+                    ],
+                    [
+                      4.4,
+                      [
+                        0.10978200000000005,
+                        0.44062145703124983,
+                        0.8898269999999999,
+                        1.1170667304687498
+                      ]
+                    ],
+                    [
+                      4.5,
+                      [
+                        0.11033090000000007,
+                        0.3382118568359376,
+                        0.8892786500000001,
+                        1.0137056087890626
+                      ]
+                    ],
+                    [
+                      4.6,
+                      [
+                        0.11087979999999997,
+                        0.223297412890625,
+                        0.8887303,
+                        0.897839643359375
+                      ]
+                    ],
+                    [
+                      4.7,
+                      [
+                        0.11142870000000005,
+                        0.10505765644531251,
+                        0.88818195,
+                        0.7786483654296875
+                      ]
+                    ],
+                    [
+                      4.8,
+                      [
+                        0.11197760000000001,
+                        0.016313056250000013,
+                        0.8876336,
+                        0.6889522437500001
+                      ]
+                    ],
+                    [
+                      4.9,
+                      [
+                        0.11252650000000008,
+                        0.01699728417968749,
+                        0.88708525,
+                        0.6886849501953126
+                      ]
+                    ],
+                    [
+                      5.0,
+                      [
+                        0.1130754000000001,
+                        0.017681512109375075,
+                        0.8865369000000001,
+                        0.688417656640625
+                      ]
+                    ],
+                    [
+                      5.1,
+                      [
+                        0.11362430000000001,
+                        0.04195769316406256,
+                        0.88598855,
+                        0.7117423162109375
+                      ]
+                    ],
+                    [
+                      5.2,
+                      [
+                        0.11417320000000003,
+                        0.10784715546874996,
+                        0.8854402000000001,
+                        0.7766802570312501
+                      ]
+                    ],
+                    [
+                      5.3,
+                      [
+                        0.11472210000000005,
+                        0.10840505527343747,
+                        0.8848918499999999,
+                        0.7762866353515625
+                      ]
+                    ],
+                    [
+                      5.4,
+                      [
+                        0.11527100000000007,
+                        0.1667879550781251,
+                        0.8843435,
+                        0.8337180136718751
+                      ]
+                    ],
+                    [
+                      5.5,
+                      [
+                        0.11581990000000003,
+                        0.16726335488281258,
+                        0.8837951500000001,
+                        0.8332418919921876
+                      ]
+                    ],
+                    [
+                      5.6,
+                      [
+                        0.11636880000000005,
+                        0.1677387546875,
+                        0.8832468,
+                        0.8327657703125
+                      ]
+                    ],
+                    [
+                      5.7,
+                      [
+                        0.11691770000000007,
+                        0.11063665449218746,
+                        0.8826984499999999,
+                        0.7747121486328126
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "kind": "shine",
+                  "start": 7.246,
+                  "end": 8.5,
+                  "box": [
+                    0.11466638888888886,
+                    0.13122273437499987,
+                    0.8726997222222221,
+                    0.788579765625
+                  ],
+                  "box_end": [
+                    0.10739722222222226,
+                    0.3302421874999999,
+                    0.8797305555555556,
+                    1.0
+                  ],
+                  "count": 8,
+                  "size": 1.0,
+                  "at": "ก็กินพอดี",
+                  "seed_at": 7.68,
+                  "path": [
+                    [
+                      7.2,
+                      [
+                        0.11466638888888886,
+                        0.13122273437499987,
+                        0.8726997222222221,
+                        0.788579765625
+                      ]
+                    ],
+                    [
+                      7.3,
+                      [
+                        0.11410722222222225,
+                        0.07124781250000001,
+                        0.8732405555555556,
+                        0.72955875
+                      ]
+                    ],
+                    [
+                      7.4,
+                      [
+                        0.11354805555555558,
+                        0.014666328125000017,
+                        0.8737813888888889,
+                        0.673931171875
+                      ]
+                    ],
+                    [
+                      7.5,
+                      [
+                        0.11298888888888886,
+                        0.013240624999999895,
+                        0.8743222222222222,
+                        0.673459375
+                      ]
+                    ],
+                    [
+                      7.6,
+                      [
+                        0.11242972222222225,
+                        0.020749687499999947,
+                        0.8748630555555555,
+                        0.6819223437499999
+                      ]
+                    ],
+                    [
+                      7.7,
+                      [
+                        0.11187055555555564,
+                        0.06675945312500009,
+                        0.8754038888888889,
+                        0.7288860156250001
+                      ]
+                    ],
+                    [
+                      7.8,
+                      [
+                        0.11131138888888892,
+                        0.13082695312499998,
+                        0.8759447222222223,
+                        0.793907421875
+                      ]
+                    ],
+                    [
+                      7.9,
+                      [
+                        0.11075222222222225,
+                        0.17982781249999996,
+                        0.8764855555555556,
+                        0.8438621875000001
+                      ]
+                    ],
+                    [
+                      8.0,
+                      [
+                        0.11019305555555564,
+                        0.24694570312500003,
+                        0.877026388888889,
+                        0.9119339843750001
+                      ]
+                    ],
+                    [
+                      8.1,
+                      [
+                        0.10963388888888892,
+                        0.29446124999999984,
+                        0.8775672222222223,
+                        0.9604034374999999
+                      ]
+                    ],
+                    [
+                      8.2,
+                      [
+                        0.10907472222222225,
+                        0.33310390625,
+                        0.8781080555555556,
+                        1.0
+                      ]
+                    ],
+                    [
+                      8.3,
+                      [
+                        0.10851555555555553,
+                        0.33214999999999995,
+                        0.8786488888888888,
+                        1.0
+                      ]
+                    ],
+                    [
+                      8.4,
+                      [
+                        0.10795638888888887,
+                        0.33119609375,
+                        0.8791897222222222,
+                        1.0
+                      ]
+                    ],
+                    [
+                      8.5,
+                      [
+                        0.10739722222222226,
+                        0.3302421874999999,
+                        0.8797305555555556,
+                        1.0
+                      ]
+                    ]
+                  ]
+                }
+              ],
+              "censor": {
+                "applied": false
+              },
+              "exposure": {
+                "source": "study_fixture_2.mp4",
+                "mean_before": 127.5,
+                "clipped_white": 0.0,
+                "look_factor": 0.89,
+                "look_factor_from": "clip",
+                "mode": "brighten",
+                "mean_after": 148.2,
+                "mean_final_est": 131.9,
+                "filter": "eq=gamma=1.35"
+              }
+            },
+            "visual_callouts": [
+              {
+                "start": 3.3,
+                "end": 7.2,
+                "text": "เข้มข้น หอมน่ากิน"
+              },
+              {
+                "start": 7.8,
+                "end": 12.0,
+                "text": "เทคลุกง่าย เข้าเนื้อไว"
+              }
+            ]
+          },
+          {
+            "platform": "clean",
+            "aspect": "1:1",
+            "final_mp4": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88_program_study_20261201_120918\\candidate\\output\\auto_1201_121519\\study_fixture_2\\study_fixture_2_clean_1x1.mp4",
+            "video_url": "/media/output/auto_1201_121519/study_fixture_2/study_fixture_2_clean_1x1.mp4",
+            "srt_url": "/media/output/auto_1201_121519/study_fixture_2/study_fixture_2_clean_1x1.srt",
+            "duration": 18.17,
+            "qa": {
+              "passed": true,
+              "errors": [],
+              "warnings": [
+                "cover_product_overlap_0.33",
+                "low_tts_asr_similarity_0.07"
+              ],
+              "audio": {
+                "integrated_lufs": -14.5,
+                "true_peak_dbfs": -8.3,
+                "max_volume_db": -8.3,
+                "mean_volume_db": -17.4,
+                "clipping_risk": false,
+                "too_quiet": false
+              },
+              "copy": {
+                "cue_count": 16,
+                "dangling_punctuation_cues": [],
+                "ungrounded_price_promo_tokens": []
+              },
+              "pronunciation_similarity": 0.069,
+              "visual_cover_diff": {
+                "checked": true,
+                "early_second": 1.0,
+                "early_cover_changed_ratio": 0.818,
+                "cover_visible_early": true,
+                "late_second": 3.55,
+                "late_zone_changed_ratio": 0.0,
+                "cover_cleared_after_intro": true
+              },
+              "qa_sheet": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88_program_study_20261201_120918\\candidate\\output\\auto_1201_121519\\study_fixture_2\\study_fixture_2_clean_1x1_qa_sheet.jpg"
+            },
+            "tts": {
+              "voice": "Zephyr",
+              "reused": true
+            },
+            "pacing": null,
+            "cover": {
+              "status": "applied",
+              "style": "gold_editorial",
+              "style_name": "ทองเข้ม · พรีเมียม",
+              "position": "bottom",
+              "scale_factor": 1.0,
+              "duration_mode": "intro_3s",
+              "duration_seconds": 3.0,
+              "animated": true,
+              "text_anim": "bounce_drop",
+              "anim_speed": "fast",
+              "custom": null,
+              "lines": [
+                "คลิปทดสอบ",
+                "สูตรเข้มข้น หอมน่ากิน",
+                "ทำกินง่าย อร่อยที่บ้าน"
+              ],
+              "placement": {
+                "stage": "manual",
+                "strategy": "manual",
+                "platform": "clean",
+                "position": "bottom",
+                "top_percent": 44.0,
+                "scale_factor": 1.0,
+                "selected_rect": [
+                  0.2369,
+                  0.44,
+                  0.7631,
+                  0.68
+                ],
+                "selected_face_overlap": 0.0,
+                "selected_product_overlap": 0.328,
+                "selected_sub_overlap": 0.0208,
+                "face_count": 0,
+                "single_frame_faces": 0,
+                "protected_boxes": [
+                  {
+                    "kind": "product",
+                    "label": "salient_subject",
+                    "box": [
+                      0.1625,
+                      0.1854,
+                      0.8292,
+                      0.7629
+                    ]
+                  }
+                ]
+              }
+            },
+            "branding": {
+              "logo_applied": false,
+              "progress_bar": {
+                "applied": true,
+                "height_px": 10,
+                "color": "#FFE84D"
+              },
+              "basket_cta": {
+                "applied": true,
+                "text": "จิ้มตะกร้าเหลือง!",
+                "start": 12.67,
+                "end": 15.79
+              },
+              "end_card": {
+                "applied": true,
+                "cta_text": "กดตะกร้าเลย!",
+                "sub_text": "คลิปทดสอบ",
+                "duration_seconds": 2.2,
+                "total_duration": 18.17
+              },
+              "product_fx": [
+                {
+                  "kind": "sparkle",
+                  "start": 4.314,
+                  "end": 5.7,
+                  "box": [
+                    0.10923309999999997,
+                    0.4244129039583334,
+                    0.89037535,
+                    1.6286738727083336
+                  ],
+                  "box_end": [
+                    0.11691770000000007,
+                    -0.16267064312500007,
+                    0.8826984499999999,
+                    1.017908013125
+                  ],
+                  "count": 9,
+                  "size": 1.0,
+                  "at": "จากเพียวฟู้ดส์",
+                  "seed_at": 2.2,
+                  "path": [
+                    [
+                      4.3,
+                      [
+                        0.10923309999999997,
+                        0.4244129039583334,
+                        0.89037535,
+                        1.6286738727083336
+                      ]
+                    ],
+                    [
+                      4.4,
+                      [
+                        0.10978200000000005,
+                        0.42451907916666665,
+                        0.8898269999999999,
+                        1.6270884541666666
+                      ]
+                    ],
+                    [
+                      4.5,
+                      [
+                        0.11033090000000007,
+                        0.2424152543750001,
+                        0.8892786500000001,
+                        1.443293035625
+                      ]
+                    ],
+                    [
+                      4.6,
+                      [
+                        0.11087979999999997,
+                        0.03808059624999982,
+                        0.8887303,
+                        1.23726678375
+                      ]
+                    ],
+                    [
+                      4.7,
+                      [
+                        0.11142870000000005,
+                        -0.17216572854166667,
+                        0.88818195,
+                        1.0253288652083332
+                      ]
+                    ],
+                    [
+                      4.8,
+                      [
+                        0.11197760000000001,
+                        -0.3299762200000001,
+                        0.8876336,
+                        0.8658267800000001
+                      ]
+                    ],
+                    [
+                      4.9,
+                      [
+                        0.11252650000000008,
+                        -0.3288021281250001,
+                        0.88708525,
+                        0.8653092781250001
+                      ]
+                    ],
+                    [
+                      5.0,
+                      [
+                        0.1130754000000001,
+                        -0.32762803625,
+                        0.8865369000000001,
+                        0.8647917762500001
+                      ]
+                    ],
+                    [
+                      5.1,
+                      [
+                        0.11362430000000001,
+                        -0.284512694375,
+                        0.88598855,
+                        0.9062155243750001
+                      ]
+                    ],
+                    [
+                      5.2,
+                      [
+                        0.11417320000000003,
+                        -0.16741818583333345,
+                        0.8854402000000001,
+                        1.0216184391666667
+                      ]
+                    ],
+                    [
+                      5.3,
+                      [
+                        0.11472210000000005,
+                        -0.16646867729166676,
+                        0.8848918499999999,
+                        1.0208763539583332
+                      ]
+                    ],
+                    [
+                      5.4,
+                      [
+                        0.11527100000000007,
+                        -0.06271916874999994,
+                        0.8843435,
+                        1.1229342687500001
+                      ]
+                    ],
+                    [
+                      5.5,
+                      [
+                        0.11581990000000003,
+                        -0.06191632687500004,
+                        0.8837951500000001,
+                        1.122045516875
+                      ]
+                    ],
+                    [
+                      5.6,
+                      [
+                        0.11636880000000005,
+                        -0.06111348500000002,
+                        0.8832468,
+                        1.1211567649999998
+                      ]
+                    ],
+                    [
+                      5.7,
+                      [
+                        0.11691770000000007,
+                        -0.16267064312500007,
+                        0.8826984499999999,
+                        1.017908013125
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "kind": "shine",
+                  "start": 7.246,
+                  "end": 8.5,
+                  "box": [
+                    0.11466638888888886,
+                    -0.050154112222222325,
+                    0.8726997222222221,
+                    1.1184806099999998
+                  ],
+                  "box_end": [
+                    0.10739722222222226,
+                    0.3129837555555556,
+                    0.8797305555555556,
+                    1.5036643111111112
+                  ],
+                  "count": 8,
+                  "size": 1.0,
+                  "at": "ก็กินพอดี",
+                  "seed_at": 7.68,
+                  "path": [
+                    [
+                      7.2,
+                      [
+                        0.11466638888888886,
+                        -0.050154112222222325,
+                        0.8726997222222221,
+                        1.1184806099999998
+                      ]
+                    ],
+                    [
+                      7.3,
+                      [
+                        0.11410722222222225,
+                        -0.15605884888888882,
+                        0.8732405555555556,
+                        1.0142717066666667
+                      ]
+                    ],
+                    [
+                      7.4,
+                      [
+                        0.11354805555555558,
+                        -0.2559308077777777,
+                        0.8737813888888889,
+                        0.9160955811111109
+                      ]
+                    ],
+                    [
+                      7.5,
+                      [
+                        0.11298888888888886,
+                        -0.2577480444444446,
+                        0.8743222222222222,
+                        0.9159741777777777
+                      ]
+                    ],
+                    [
+                      7.6,
+                      [
+                        0.11242972222222225,
+                        -0.2436812533333334,
+                        0.8748630555555555,
+                        0.9317368022222221
+                      ]
+                    ],
+                    [
+                      7.7,
+                      [
+                        0.11187055555555564,
+                        -0.16116876777777767,
+                        0.8754038888888889,
+                        1.0159451211111112
+                      ]
+                    ],
+                    [
+                      7.8,
+                      [
+                        0.11131138888888892,
+                        -0.04655364333333334,
+                        0.8759447222222223,
+                        1.132256078888889
+                      ]
+                    ],
+                    [
+                      7.9,
+                      [
+                        0.11075222222222225,
+                        0.041276342222222207,
+                        0.8764855555555556,
+                        1.2217818977777777
+                      ]
+                    ],
+                    [
+                      8.0,
+                      [
+                        0.11019305555555564,
+                        0.16131438333333348,
+                        0.877026388888889,
+                        1.3435157722222222
+                      ]
+                    ],
+                    [
+                      8.1,
+                      [
+                        0.10963388888888892,
+                        0.24650381333333327,
+                        0.8775672222222223,
+                        1.4304010355555554
+                      ]
+                    ],
+                    [
+                      8.2,
+                      [
+                        0.10907472222222225,
+                        0.3159192155555557,
+                        0.8781080555555556,
+                        1.5015122711111113
+                      ]
+                    ],
+                    [
+                      8.3,
+                      [
+                        0.10851555555555553,
+                        0.3149407288888889,
+                        0.8786488888888888,
+                        1.5022296177777776
+                      ]
+                    ],
+                    [
+                      8.4,
+                      [
+                        0.10795638888888887,
+                        0.31396224222222224,
+                        0.8791897222222222,
+                        1.5029469644444444
+                      ]
+                    ],
+                    [
+                      8.5,
+                      [
+                        0.10739722222222226,
+                        0.3129837555555556,
+                        0.8797305555555556,
+                        1.5036643111111112
+                      ]
+                    ]
+                  ]
+                }
+              ],
+              "censor": {
+                "applied": false
+              },
+              "exposure": {
+                "source": "study_fixture_2.mp4",
+                "mean_before": 127.5,
+                "clipped_white": 0.0,
+                "look_factor": 0.89,
+                "look_factor_from": "clip",
+                "mode": "brighten",
+                "mean_after": 148.2,
+                "mean_final_est": 131.9,
+                "filter": "eq=gamma=1.35"
+              }
+            },
+            "visual_callouts": [
+              {
+                "start": 3.3,
+                "end": 7.2,
+                "text": "เข้มข้น หอมน่ากิน"
+              },
+              {
+                "start": 7.8,
+                "end": 12.0,
+                "text": "เทคลุกง่าย เข้าเนื้อไว"
+              }
+            ]
+          }
+        ],
+        "qa_sheet_url": "/media/output/auto_1201_121519/study_fixture_2/study_fixture_2_qa_sheet.jpg",
+        "cover_preview_url": "",
+        "verify_sheets": {
+          "moments": "/media/output/_frames/verify/study_fixture_2_moments.jpg",
+          "sub_sync": "/media/output/_frames/verify/study_fixture_2_sub_sync.jpg",
+          "fx": "/media/output/_frames/verify/study_fixture_2_fx.jpg"
+        },
+        "zip_url": "/media/output/auto_1201_121519/study_fixture_2/study_fixture_2_deliverables.zip"
+      }
+    }
+  }
+}

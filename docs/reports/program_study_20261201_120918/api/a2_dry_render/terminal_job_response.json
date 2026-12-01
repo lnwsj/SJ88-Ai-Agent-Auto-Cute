@@ -1,0 +1,63 @@
+{
+  "pair_id": "a2_dry_render",
+  "request_id": "186712.93",
+  "request_id_source": "Chromium DevTools Protocol",
+  "url": "http://127.0.0.1:60829/api/jobs/702ac6bfc5?since=55",
+  "status": 200,
+  "headers": {
+    "content-length": "2840",
+    "content-type": "application/json"
+  },
+  "body": {
+    "id": "702ac6bfc5",
+    "kind": "autopilot",
+    "title": "🚀 Auto-Pilot (โหมดซ้อมตัดต่อฟรี (0 API)) · 1 คลิป",
+    "cmd_display": "Auto-Pilot Pipeline (auto_1201_121519: study_fixture_2)",
+    "status": "completed",
+    "started_at": "2026-12-01T12:15:21+07:00",
+    "ended_at": "2026-12-01T12:16:43+07:00",
+    "exit_code": 0,
+    "meta": {
+      "batch": "auto_1201_121519",
+      "stems": [
+        "study_fixture_2"
+      ],
+      "mode": "dry",
+      "real_folder": "00001",
+      "delivered": [
+        {
+          "stem": "study_fixture_2",
+          "dest": "output/Real/00001/study_fixture_2_reels.mp4",
+          "url": "/media/output/Real/00001/study_fixture_2_reels.mp4",
+          "sha256": "447683739b86d6a7"
+        }
+      ]
+    },
+    "total_logs": 78,
+    "logs": [
+      "",
+      "===== study_fixture_2  |  คลิปทดสอบ  |  16 phrases",
+      "  - tiktok 9:16 18.2s | cues 16/16 exact 16 min 0.08s | QA passed=True warn=['cover_product_overlap_0.40', 'low_tts_asr_similarity_0.07'] | LUFS -14.5 | cover gold_editorial 44.91% x1.0 ov 0.40 | callouts 2 | voice x1.04 tempo 1.0 | fx 2/2 | light out 109 src 128 brighten eq=gamma=1.35",
+      "  - reels 9:16 18.2s | cues 16/16 exact 16 min 0.08s | QA passed=True warn=['cover_product_overlap_0.40', 'low_tts_asr_similarity_0.07'] | LUFS -14.5 | cover gold_editorial 44.91% x1.0 ov 0.40 | callouts 2 | fx 2/2",
+      "  - clean 1:1 18.2s | cues 16/16 exact 16 min 0.08s | QA passed=True warn=['cover_product_overlap_0.33', 'low_tts_asr_similarity_0.07'] | LUFS -14.5 | cover gold_editorial 44.0% x1.0 ov 0.33 | callouts 2 | fx 2/2",
+      "  - TTS: dry_run dry-run (no API) voice Zephyr slot#None 16.0s  similarity 0.069",
+      "  - sheet: C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88_program_study_20261201_120918\\candidate\\output\\_frames\\verify\\study_fixture_2_moments.jpg",
+      "  - sheet: C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88_program_study_20261201_120918\\candidate\\output\\_frames\\verify\\study_fixture_2_fx.jpg",
+      "  - sheet: C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88_program_study_20261201_120918\\candidate\\output\\_frames\\verify\\study_fixture_2_sub_sync.jpg",
+      "  FAIL: tiktok: darker than its exposure target: output luma 109 vs target 132 (source 128)",
+      "  warn: tiktok: shortest cue 0.08s",
+      "  warn: tiktok: cover covers 40% of a product box",
+      "  warn: tiktok: low TTS/ASR similarity 0.069",
+      "  warn: reels: shortest cue 0.08s",
+      "  warn: reels: cover covers 40% of a product box",
+      "  warn: clean: shortest cue 0.08s",
+      "  warn: clean: cover covers 33% of a product box",
+      "  warn: voice provider is dry_run (not a TTS 3.8 take)",
+      "",
+      "RESULT: FAIL",
+      "\n==================== ขั้นที่ 4/4: จัดส่งไฟล์ Reels เข้า output/Real/ ====================",
+      "✅ ส่งมอบ output/Real/00001/study_fixture_2_reels.mp4 (SHA256: 447683739b86d6a7...)",
+      "\n🎉 เสร็จสมบูรณ์ทั้งหมด! ไฟล์พร้อมใช้งานที่ output/Real/00001/"
+    ]
+  }
+}

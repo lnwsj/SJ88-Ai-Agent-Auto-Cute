@@ -1,0 +1,18 @@
+{
+  "pair_id": "a3_invalid_upload",
+  "request_id": "193800.18",
+  "captured_at": "2026-12-01T12:17:16.014+07:00",
+  "elapsed_to_headers_ms": 40.926,
+  "elapsed_to_finished_ms": 44.659,
+  "playwright": {
+    "startTime": 1796102235968.036,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.33,
+    "responseStart": 36.838,
+    "responseEnd": 44.658
+  }
+}

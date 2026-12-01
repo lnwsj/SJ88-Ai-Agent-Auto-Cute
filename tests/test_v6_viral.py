@@ -1,6 +1,7 @@
 """SJ88 AutoCute v6 Viral Edition tests: Hormozi pill, icons, basket CTA, progress bar, SFX and looks."""
 from __future__ import annotations
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -13,6 +14,17 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 # ---------------------------------------------------------------------------
 # SJ88 AutoCute v6 Viral Edition Tests (All 5 New Viral Retention Upgrades)
 # ---------------------------------------------------------------------------
+
+def test_cli_help_displays_progress_bar_percentage() -> None:
+    result = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "scripts" / "autocute.py"), "--help"],
+        capture_output=True,
+        encoding="utf-8",
+        check=True,
+    )
+    assert "--progress-bar" in result.stdout
+    assert "0->100%" in result.stdout
+
 
 def test_v6_viral_hormozi_pill_icons_basket_cta_progress_bar_sfx_and_looks(tmp_path: Path):
     import wave

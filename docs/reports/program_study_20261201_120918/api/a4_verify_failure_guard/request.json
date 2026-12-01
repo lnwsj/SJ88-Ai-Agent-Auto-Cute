@@ -1,0 +1,18 @@
+{
+  "pair_id": "a4_verify_failure_guard",
+  "request_id": "186696.10",
+  "request_id_source": "Chromium DevTools Protocol",
+  "method": "POST",
+  "url": "http://127.0.0.1:63567/api/autopilot/upload-and-run",
+  "headers": {
+    "content-type": "multipart/form-data; boundary=----WebKitFormBoundaryvWNZy2f8N6o7aN7Z"
+  },
+  "fields": {
+    "existing_inputs": "input/study_fixture_4.mp4",
+    "product_hint": "คลิปทดสอบ",
+    "mode": "dry",
+    "auto_qr": "false"
+  },
+  "files": [],
+  "body_sha256": "847e0ca2ac6c2fb0b1db28a1be314ced1e4596143075165aa58b85152737fa7f"
+}

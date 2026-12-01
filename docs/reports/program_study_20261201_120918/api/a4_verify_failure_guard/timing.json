@@ -1,0 +1,18 @@
+{
+  "pair_id": "a4_verify_failure_guard",
+  "request_id": "186696.10",
+  "captured_at": "2026-12-01T12:20:40.900+07:00",
+  "elapsed_to_headers_ms": 1923.845,
+  "elapsed_to_finished_ms": 1923.393,
+  "playwright": {
+    "startTime": 1796102438966.699,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.291,
+    "responseStart": 1916.841,
+    "responseEnd": 1923.392
+  }
+}

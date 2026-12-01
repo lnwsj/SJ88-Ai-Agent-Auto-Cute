@@ -1,0 +1,19 @@
+{
+  "project": "SJ88-Ai-Agent-Auto-Cute",
+  "actor": "ai-full-dev-bot",
+  "site": "voice8.cutdee.com",
+  "preflight": {
+    "method": "POST",
+    "path": "/api/activities",
+    "http": 201,
+    "id": 20390,
+    "phase": "start"
+  },
+  "in_progress": {
+    "method": "POST",
+    "path": "/api/activities",
+    "http": 201,
+    "id": 20391,
+    "phase": "study and verification"
+  }
+}

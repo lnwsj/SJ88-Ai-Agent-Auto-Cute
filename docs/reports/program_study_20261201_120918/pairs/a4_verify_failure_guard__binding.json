@@ -1,0 +1,136 @@
+{
+  "pair_id": "a4_verify_failure_guard",
+  "started_at": "2026-12-01T12:20:37.945+07:00",
+  "finished_at": "2026-12-01T12:22:14.202+07:00",
+  "snapshot": "guard_trial",
+  "screenshots": [
+    {
+      "checkpoint": "01_open_page",
+      "file": "screenshots/a4_verify_failure_guard__01_open_page.png",
+      "sha256": "b67ff15837c9bd6fa3f96ad444ad2d4bc9320a91e5c3c65aeeeb9f124d4de435",
+      "captured_at": "2026-12-01T12:20:38.624+07:00",
+      "observed_ui": "เปิดหน้า Studio บน localhost",
+      "url": "http://127.0.0.1:63567/"
+    },
+    {
+      "checkpoint": "02_input_ready",
+      "file": "screenshots/a4_verify_failure_guard__02_input_ready.png",
+      "sha256": "b0e394cd4526576cbaecc42e279695508f06a822e51da68fada50804d3ad3eac",
+      "captured_at": "2026-12-01T12:20:38.909+07:00",
+      "observed_ui": "เลือก study_fixture_4.mp4 และโหมดซ้อมตัดต่อ",
+      "url": "http://127.0.0.1:63567/"
+    },
+    {
+      "checkpoint": "03_click_generate",
+      "file": "screenshots/a4_verify_failure_guard__03_click_generate.png",
+      "sha256": "d77e47ef0098172d21d7513cac548b584426c96cc2ae844558f266f03df95a3f",
+      "captured_at": "2026-12-01T12:20:41.015+07:00",
+      "observed_ui": "ส่งคำสั่งซ้อมและเห็น progress ของ job 40a314e7e9",
+      "url": "http://127.0.0.1:63567/"
+    },
+    {
+      "checkpoint": "04_result_state",
+      "file": "screenshots/a4_verify_failure_guard__04_result_state.png",
+      "sha256": "c22f4f92d9f34c21bf527084d455989dc4d714ea8c675277628e929bcbac829e",
+      "captured_at": "2026-12-01T12:22:14.020+07:00",
+      "observed_ui": "พบข้อผิดพลาด",
+      "url": "http://127.0.0.1:63567/"
+    },
+    {
+      "checkpoint": "05_audio_ready_or_error",
+      "file": "screenshots/a4_verify_failure_guard__05_audio_ready_or_error.png",
+      "sha256": "c22f4f92d9f34c21bf527084d455989dc4d714ea8c675277628e929bcbac829e",
+      "captured_at": "2026-12-01T12:22:14.150+07:00",
+      "observed_ui": "Verify ล้มเหลว UI แสดงข้อผิดพลาดและจัดส่งไม่ได้",
+      "url": "http://127.0.0.1:63567/"
+    }
+  ],
+  "transactions": [
+    {
+      "request_id": "186696.10",
+      "request": "api/a4_verify_failure_guard/request.json",
+      "response": "api/a4_verify_failure_guard/response.json",
+      "timing": "api/a4_verify_failure_guard/timing.json",
+      "request_id_match": true,
+      "url_status_match": true,
+      "resource_type": "fetch",
+      "tag": "submission"
+    },
+    {
+      "request_id": "186696.102",
+      "request": "api/a4_verify_failure_guard/terminal_job_request.json",
+      "response": "api/a4_verify_failure_guard/terminal_job_response.json",
+      "timing": "api/a4_verify_failure_guard/terminal_job_timing.json",
+      "request_id_match": true,
+      "url_status_match": true,
+      "resource_type": "fetch",
+      "tag": "terminal_job"
+    }
+  ],
+  "request_id_match": true,
+  "mode_match": true,
+  "text_sha256_match": true,
+  "complete": true,
+  "consistent": true,
+  "checks": {
+    "primary_request_id_match": true,
+    "request_journey_matches": true,
+    "mode_match": true,
+    "text_sha256_match": true,
+    "qr_toggle_matches": true,
+    "start_http_200": true,
+    "selected_input_matches": true,
+    "job_id_binding": true,
+    "job_mode_and_stem": true,
+    "job_failed": true,
+    "offline_check_pass": true,
+    "stock_render_finished": true,
+    "qa_verification_failed": true,
+    "qa_failure_visible": true,
+    "delivery_gate_closed": true,
+    "delivery_step_not_started": true,
+    "source_bytes_preserved": true,
+    "browser_no_uncaught_exception": true
+  },
+  "ui_and_media": {
+    "mode": "dry",
+    "product_hint": "คลิปทดสอบ",
+    "auto_qr": false,
+    "request_mode": "dry",
+    "request_product_hint": "คลิปทดสอบ",
+    "ui_text_sha256": "5599063b139a715facb831d3d31d923e16f47801e0431154ed215dfbe1636e1e",
+    "request_text_sha256": "5599063b139a715facb831d3d31d923e16f47801e0431154ed215dfbe1636e1e",
+    "job_id": "40a314e7e9",
+    "batch": "auto_1201_122038",
+    "ui_terminal": "พบข้อผิดพลาด",
+    "terminal_status": "failed",
+    "qa_failure": "FAIL: tiktok: darker than its exposure target: output luma 109 vs target 132 (source 128)",
+    "saved_render_ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "18.166667",
+        "size": "23350756"
+      }
+    },
+    "delivery_count": 0
+  },
+  "failure": null,
+  "browser_exceptions": [],
+  "blocked_external_domains": [],
+  "verdict": "PASS"
+}

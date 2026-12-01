@@ -1,0 +1,92 @@
+{
+  "pair_id": "a2_invalid_upload",
+  "started_at": "2026-12-01T12:15:17.605+07:00",
+  "finished_at": "2026-12-01T12:15:18.963+07:00",
+  "snapshot": "candidate",
+  "screenshots": [
+    {
+      "checkpoint": "01_open_page",
+      "file": "screenshots/a2_invalid_upload__01_open_page.png",
+      "sha256": "4e58a8a80d7f5d05baa477b872b070e7c0db84d6dd80fe9f1ebb6d73e2b71d68",
+      "captured_at": "2026-12-01T12:15:18.266+07:00",
+      "observed_ui": "เปิดหน้า Studio บน localhost",
+      "url": "http://127.0.0.1:60829/"
+    },
+    {
+      "checkpoint": "02_input_ready",
+      "file": "screenshots/a2_invalid_upload__02_input_ready.png",
+      "sha256": "56e1d5f2cc47914b8180ea737ddb3aee2b58093c558f0a62f8d1e92b71db0cfc",
+      "captured_at": "2026-12-01T12:15:18.454+07:00",
+      "observed_ui": "ตั้งโหมดซ้อมและข้อความทดสอบก่อนเลือกไฟล์ที่ไม่ใช่วิดีโอ",
+      "url": "http://127.0.0.1:60829/"
+    },
+    {
+      "checkpoint": "03_click_generate",
+      "file": "screenshots/a2_invalid_upload__03_click_generate.png",
+      "sha256": "95ea99c41045af1ccab54475dc0d6d6bcd51bf136544374f99e020027b971c0d",
+      "captured_at": "2026-12-01T12:15:18.637+07:00",
+      "observed_ui": "คลิกปุ่มเลือกไฟล์เพื่อเริ่มกระบวนการอัปโหลด",
+      "url": "http://127.0.0.1:60829/"
+    },
+    {
+      "checkpoint": "04_result_state",
+      "file": "screenshots/a2_invalid_upload__04_result_state.png",
+      "sha256": "8b1f87afffe0ed46bf8a71ce05cc3f05a069a094b8bda44c442b01c6ffb971a5",
+      "captured_at": "2026-12-01T12:15:18.825+07:00",
+      "observed_ui": "แสดงข้อความปฏิเสธไฟล์จริงจาก HTTP 400",
+      "url": "http://127.0.0.1:60829/"
+    },
+    {
+      "checkpoint": "05_audio_ready_or_error",
+      "file": "screenshots/a2_invalid_upload__05_audio_ready_or_error.png",
+      "sha256": "8b1f87afffe0ed46bf8a71ce05cc3f05a069a094b8bda44c442b01c6ffb971a5",
+      "captured_at": "2026-12-01T12:15:18.945+07:00",
+      "observed_ui": "ข้อความผิดพลาดปรากฏและไม่มีการเริ่ม job",
+      "url": "http://127.0.0.1:60829/"
+    }
+  ],
+  "transactions": [
+    {
+      "request_id": "80556.10",
+      "request": "api/a2_invalid_upload/request.json",
+      "response": "api/a2_invalid_upload/response.json",
+      "timing": "api/a2_invalid_upload/timing.json",
+      "request_id_match": true,
+      "url_status_match": true,
+      "resource_type": "fetch",
+      "tag": "submission"
+    }
+  ],
+  "request_id_match": true,
+  "mode_match": true,
+  "text_sha256_match": true,
+  "complete": true,
+  "consistent": true,
+  "checks": {
+    "primary_request_id_match": true,
+    "request_journey_matches": true,
+    "mode_match": true,
+    "text_sha256_match": true,
+    "qr_toggle_matches": true,
+    "http_400": true,
+    "file_bytes_match": false,
+    "error_matches_api": true,
+    "no_job_progress": true,
+    "upload_not_written": true,
+    "browser_no_uncaught_exception": true
+  },
+  "ui_and_media": {
+    "mode": "dry",
+    "product_hint": "ไฟล์ทดสอบผิดชนิด",
+    "auto_qr": false,
+    "request_mode": "dry",
+    "request_product_hint": "ไฟล์ทดสอบผิดชนิด",
+    "ui_text_sha256": "d4661253d4c176a1b6c77ead116e82f1594bfb8ea5a761a7c57adbea66545508",
+    "request_text_sha256": "d4661253d4c176a1b6c77ead116e82f1594bfb8ea5a761a7c57adbea66545508",
+    "ui_error": "กรุณาเลือกหรือลากไฟล์วิดีโอมาวางอย่างน้อย 1 คลิป"
+  },
+  "failure": null,
+  "browser_exceptions": [],
+  "blocked_external_domains": [],
+  "verdict": "FAIL"
+}

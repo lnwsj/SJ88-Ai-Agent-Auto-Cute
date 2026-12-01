@@ -1,0 +1,2 @@
+Attempt 2 invalid upload: FAIL because CDP exposes the name of a multipart File but omits the binary payload. The application returned the expected 400 and its toast matched the API detail.
+Corrective action: hash the selected File in the real browser and match its name to the multipart part. Keep the source of that hash explicit. No product code changed.

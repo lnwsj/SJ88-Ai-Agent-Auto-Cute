@@ -1,0 +1,55 @@
+{
+  "project": "SJ88-Ai-Agent-Auto-Cute",
+  "generated_at": "2026-12-01T12:41:59+07:00",
+  "timezone": "Asia/Bangkok",
+  "source_head": "06f655a01049960aa21aaae6a0d2d1779c60cb73",
+  "verdict": "FAIL",
+  "pair_completeness_percent": 100.0,
+  "pair_consistency_percent": 100.0,
+  "checks_passed": 46,
+  "checks_total": 48,
+  "critical_errors": 1,
+  "paired_cases": 4,
+  "paired_cases_passed": 3,
+  "paired_attempts_saved": 6,
+  "screenshots_verified": 30,
+  "api_files_verified": 27,
+  "source_suites": {
+    "head": {
+      "suite": "head",
+      "exit_code": 0,
+      "seconds": 63.5,
+      "result_line": "99 passed, 1 warning in 60.03s (0:01:00)"
+    },
+    "candidate": {
+      "suite": "candidate",
+      "exit_code": 0,
+      "seconds": 67.317,
+      "result_line": "107 passed, 1 warning in 64.71s (0:01:04)"
+    },
+    "fixed": {
+      "suite": "fixed",
+      "exit_code": 0,
+      "seconds": 51.866,
+      "result_line": "100 passed in 48.78s"
+    }
+  },
+  "fixture_sha256": "9e4351777380b1841b38780d9ba21f99ee90c31914978beb42e871ff74810a86",
+  "required_artifacts_exist": true,
+  "verdicts": {
+    "tracked_cli_help": "PASS",
+    "webapp_non_video_validation": "PASS",
+    "original_local_webapp_delivery_gate": "FAIL",
+    "sandbox_webapp_worker_guard": "PASS",
+    "webapp_integration": "BLOCKED_UNTRACKED_PROTOTYPE"
+  },
+  "webapp_integration_blocker": "The WebApp is untracked in this branch. Shipping the tested worker guard requires a WebApp integration scope.",
+  "not_evaluated": [
+    "Voice8 production",
+    "Real Google TTS voice and pronunciation",
+    "Real QR coverage",
+    "Production footage",
+    "WebApp release"
+  ],
+  "artifact_audit": "logs/artifact_audit.json"
+}

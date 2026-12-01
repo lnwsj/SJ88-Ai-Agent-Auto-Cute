@@ -1,0 +1,12 @@
+Snapshot: head
+Command: py -3.11 -m pytest -q -ra -p no:cacheprovider
+
+........................................................................ [ 72%]
+...........................                                              [100%]
+============================== warnings summary ===============================
+tests\test_4k_toolkit.py:242
+  C:\Users\SJ8888~1\AppData\Local\Temp\sj88_program_study_20261201_120918\head\tests\test_4k_toolkit.py:242: DeprecationWarning: invalid escape sequence '\m'
+    xs = [int(row.split("\move(")[1].split(",")[0]) for row in rows]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+99 passed, 1 warning in 60.03s (0:01:00)

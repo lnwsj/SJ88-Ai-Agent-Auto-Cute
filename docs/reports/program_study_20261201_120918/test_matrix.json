@@ -1,0 +1,106 @@
+{
+  "project": "SJ88-Ai-Agent-Auto-Cute",
+  "timezone": "Asia/Bangkok",
+  "source_head": "06f655a01049960aa21aaae6a0d2d1779c60cb73",
+  "snapshots": {
+    "head": "Original branch HEAD",
+    "fixed": "HEAD plus tracked CLI fix and regression test",
+    "candidate": "HEAD plus pre-existing local files, without ignored media or credentials",
+    "guard_trial": "Candidate plus verify-exit guard applied only in an isolated copy"
+  },
+  "selected_pairs": [
+    {
+      "pair_id": "cli_help_fixed",
+      "testcase": "เรียก CLI help หลังแก้",
+      "verdict": "PASS",
+      "checks_passed": 7,
+      "checks_total": 7,
+      "binding": "pairs/cli_help_fixed__binding.json"
+    },
+    {
+      "pair_id": "a3_invalid_upload",
+      "testcase": "ปฏิเสธไฟล์ผิดชนิด รอบตรวจ File API",
+      "verdict": "PASS",
+      "checks_passed": 12,
+      "checks_total": 12,
+      "binding": "pairs/a3_invalid_upload__binding.json"
+    },
+    {
+      "pair_id": "a2_dry_render",
+      "testcase": "WebApp ฉบับเดิมเมื่อ Verify ล้มเหลว",
+      "verdict": "FAIL",
+      "checks_passed": 9,
+      "checks_total": 11,
+      "binding": "pairs/a2_dry_render__binding.json"
+    },
+    {
+      "pair_id": "a4_verify_failure_guard",
+      "testcase": "WebApp สำเนาทดลองหยุดส่งมอบเมื่อ Verify ล้มเหลว",
+      "verdict": "PASS",
+      "checks_passed": 18,
+      "checks_total": 18,
+      "binding": "pairs/a4_verify_failure_guard__binding.json"
+    }
+  ],
+  "attempt_history": [
+    {
+      "id": "a1",
+      "verdict": "FAIL",
+      "category": "test_configuration",
+      "source": "logs/harness_a1.log",
+      "cause": "Playwright rejected a builtin list callback. No browser testcase started.",
+      "action": "Use a Python function as the response listener and retry."
+    },
+    {
+      "id": "a2_invalid_upload",
+      "verdict": "FAIL",
+      "category": "evidence_capture",
+      "source": "pairs/a2_invalid_upload__binding.json",
+      "cause": "DevTools omitted the multipart file bytes, although HTTP 400 and its UI toast matched.",
+      "action": "Hash the selected File in the browser and compare its filename to the multipart part."
+    },
+    {
+      "id": "a3_invalid_upload",
+      "verdict": "PASS",
+      "category": "expected_validation",
+      "source": "pairs/a3_invalid_upload__binding.json"
+    },
+    {
+      "id": "cli_help_head",
+      "verdict": "FAIL",
+      "category": "code",
+      "source": "pairs/cli_help_head__binding.json",
+      "cause": "Argparse tried to expand an unescaped progress-bar percentage.",
+      "action": "Escape the literal percentage, add a regression check and rerun the CLI entry point."
+    },
+    {
+      "id": "cli_help_fixed",
+      "verdict": "PASS",
+      "category": "regression",
+      "source": "pairs/cli_help_fixed__binding.json"
+    },
+    {
+      "id": "a2_dry_render",
+      "verdict": "FAIL",
+      "category": "code",
+      "source": "pairs/a2_dry_render__binding.json",
+      "cause": "The WebApp ignored the verification subprocess exit code, marked the job completed and copied the Reels output.",
+      "action": "Gate worker delivery on the verifier exit code in an isolated copy and repeat on identical source bytes.",
+      "capture_note": "The helper stalled waiting for the video range body. The saved screenshots, API triplets, actual delivered file and HTTP server log were checked."
+    },
+    {
+      "id": "a4_verify_failure_guard",
+      "verdict": "PASS",
+      "category": "sandbox_trial",
+      "source": "pairs/a4_verify_failure_guard__binding.json",
+      "scope": "The worker fails and delivery stays empty when verification fails. Trial change is in the sandbox."
+    }
+  ],
+  "outside_validation": [
+    "Voice8 production",
+    "Real Google TTS voice and pronunciation",
+    "Real QR coverage",
+    "Production footage",
+    "WebApp release"
+  ]
+}

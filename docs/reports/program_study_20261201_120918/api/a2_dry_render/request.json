@@ -1,0 +1,18 @@
+{
+  "pair_id": "a2_dry_render",
+  "request_id": "186712.10",
+  "request_id_source": "Chromium DevTools Protocol",
+  "method": "POST",
+  "url": "http://127.0.0.1:60829/api/autopilot/upload-and-run",
+  "headers": {
+    "content-type": "multipart/form-data; boundary=----WebKitFormBoundaryEOOoYnCZZnAQnJvV"
+  },
+  "fields": {
+    "existing_inputs": "input/study_fixture_2.mp4",
+    "product_hint": "คลิปทดสอบ",
+    "mode": "dry",
+    "auto_qr": "false"
+  },
+  "files": [],
+  "body_sha256": "96bad57a7bc1c3ffa314ad08f74bc8d5020fcb83dbe2a141a4146eef2bf928ce"
+}

@@ -1,0 +1,18 @@
+{
+  "pair_id": "a2_invalid_upload",
+  "request_id": "80556.10",
+  "captured_at": "2026-12-01T12:15:18.689+07:00",
+  "elapsed_to_headers_ms": 34.485,
+  "elapsed_to_finished_ms": 33.942,
+  "playwright": {
+    "startTime": 1796102118651.9158,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.353,
+    "responseStart": 29.872,
+    "responseEnd": 33.942
+  }
+}

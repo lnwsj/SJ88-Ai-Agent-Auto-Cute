@@ -1,0 +1,18 @@
+{
+  "pair_id": "a2_dry_render",
+  "request_id": "186712.10",
+  "captured_at": "2026-12-01T12:15:21.265+07:00",
+  "elapsed_to_headers_ms": 1569.015,
+  "elapsed_to_finished_ms": 1568.776,
+  "playwright": {
+    "startTime": 1796102119683.943,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.186,
+    "responseStart": 1562.054,
+    "responseEnd": 1568.776
+  }
+}

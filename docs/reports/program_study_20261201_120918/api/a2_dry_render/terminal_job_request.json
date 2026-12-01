@@ -1,0 +1,13 @@
+{
+  "pair_id": "a2_dry_render",
+  "request_id": "186712.93",
+  "request_id_source": "Chromium DevTools Protocol",
+  "method": "GET",
+  "url": "http://127.0.0.1:60829/api/jobs/702ac6bfc5?since=55",
+  "headers": {
+    "content-type": "application/json"
+  },
+  "fields": {},
+  "files": [],
+  "body_sha256": null
+}

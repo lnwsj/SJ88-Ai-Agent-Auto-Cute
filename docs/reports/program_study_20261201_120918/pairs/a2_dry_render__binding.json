@@ -1,0 +1,114 @@
+{
+  "pair_id": "a2_dry_render",
+  "snapshot": "candidate",
+  "screenshots": [
+    {
+      "checkpoint": "01_open_page",
+      "file": "screenshots/a2_dry_render__01_open_page.png",
+      "sha256": "4e58a8a80d7f5d05baa477b872b070e7c0db84d6dd80fe9f1ebb6d73e2b71d68",
+      "captured_at": "2026-12-01T12:15:19.355+07:00",
+      "observed_ui": "Studio localhost เปิดด้วย source snapshot ฉบับ local",
+      "url": "http://127.0.0.1:60829/"
+    },
+    {
+      "checkpoint": "02_input_ready",
+      "file": "screenshots/a2_dry_render__02_input_ready.png",
+      "sha256": "1893c6dc4b425101eb78674d3dcaf948c3712f25f33298a88668ac6563b93915",
+      "captured_at": "2026-12-01T12:15:19.620+07:00",
+      "observed_ui": "เลือก synthetic clip และโหมดซ้อม พร้อมข้อความ คลิปทดสอบ",
+      "url": "http://127.0.0.1:60829/"
+    },
+    {
+      "checkpoint": "03_click_generate",
+      "file": "screenshots/a2_dry_render__03_click_generate.png",
+      "sha256": "01e41653835860c3854f224c58f6c7b5beb68e521238d9fdf696907712ba8c28",
+      "captured_at": "2026-12-01T12:15:21.389+07:00",
+      "observed_ui": "เริ่มงานและแสดง progress",
+      "url": "http://127.0.0.1:60829/"
+    },
+    {
+      "checkpoint": "04_result_state",
+      "file": "screenshots/a2_dry_render__04_result_state.png",
+      "sha256": "f74e263c39d669fbd19dfa19fb7f6883ef8bf56fd858f1fa5f2192e03fc57e2c",
+      "captured_at": "2026-12-01T12:16:45.337+07:00",
+      "observed_ui": "UI แสดงเสร็จสมบูรณ์ 100% ข้าง log RESULT: FAIL และการส่งมอบ",
+      "url": "http://127.0.0.1:60829/"
+    },
+    {
+      "checkpoint": "05_audio_ready_or_error",
+      "file": "screenshots/a2_dry_render__05_audio_ready_or_error.png",
+      "sha256": "2cd4fde443640f235d8fb3f0bb170261bee1f2ac0fa7e7dd3ad58f58cf5abb54",
+      "captured_at": "2026-12-01T12:16:46.250+07:00",
+      "observed_ui": "ตัวเล่น Reels แสดงเฟรมของคลิปสังเคราะห์และปุ่มดาวน์โหลด",
+      "url": "http://127.0.0.1:60829/"
+    }
+  ],
+  "transactions": [
+    {
+      "tag": "submission",
+      "request_id": "186712.10",
+      "request_id_match": true,
+      "url_status_match": true,
+      "request": "api/a2_dry_render/request.json",
+      "response": "api/a2_dry_render/response.json",
+      "timing": "api/a2_dry_render/timing.json"
+    },
+    {
+      "tag": "terminal_job",
+      "request_id": "186712.93",
+      "request_id_match": true,
+      "url_status_match": true,
+      "request": "api/a2_dry_render/terminal_job_request.json",
+      "response": "api/a2_dry_render/terminal_job_response.json",
+      "timing": "api/a2_dry_render/terminal_job_timing.json"
+    },
+    {
+      "tag": "gallery",
+      "request_id": "186712.95",
+      "request_id_match": true,
+      "url_status_match": true,
+      "request": "api/a2_dry_render/gallery_request.json",
+      "response": "api/a2_dry_render/gallery_response.json",
+      "timing": "api/a2_dry_render/gallery_timing.json"
+    }
+  ],
+  "request_id_match": true,
+  "mode_match": true,
+  "text_sha256_match": true,
+  "ui_text_sha256": "5599063b139a715facb831d3d31d923e16f47801e0431154ed215dfbe1636e1e",
+  "request_text_sha256": "5599063b139a715facb831d3d31d923e16f47801e0431154ed215dfbe1636e1e",
+  "complete": true,
+  "consistent": true,
+  "checks": {
+    "primary_request_id_match": true,
+    "mode_match": true,
+    "text_sha256_match": true,
+    "job_id_binding": true,
+    "gallery_binds_batch_and_clip": true,
+    "offline_check_pass": true,
+    "manifest_qa_all_exports": true,
+    "saved_file_hash_match": true,
+    "media_video_and_audio": true,
+    "verifier_pass": false,
+    "no_delivery_when_verification_fails": false
+  },
+  "verdict": "FAIL",
+  "critical_errors": 1,
+  "ui_and_media": {
+    "mode": "dry",
+    "job_id": "702ac6bfc5",
+    "batch": "auto_1201_121519",
+    "terminal_status": "completed",
+    "ui_terminal": "เสร็จสมบูรณ์ 100%",
+    "verifier": "RESULT: FAIL",
+    "saved_file": "output/Real/00001/study_fixture_2_reels.mp4",
+    "media_evidence": "logs/a2_dry_render_media.json",
+    "contact_sheets": [
+      "screenshots/a2_dry_render__qa_sheet.jpg",
+      "screenshots/a2_dry_render__moments.jpg",
+      "screenshots/a2_dry_render__sub_sync.jpg"
+    ]
+  },
+  "capture_limit": "The browser recorded all five checkpoints and three JSON transactions. The media response body did not finish before the capture helper was stopped. Its HTTP 206 appears in the server log. Screenshots and saved media were inspected separately.",
+  "critical_reason": "The existing WebApp ran the delivery step and marked the job completed after tts_only_verify reported a fatal exposure check."
+}

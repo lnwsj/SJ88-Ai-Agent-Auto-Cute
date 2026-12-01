@@ -1,0 +1,24 @@
+{
+  "pair_id": "a2_invalid_upload",
+  "request_id": "80556.10",
+  "request_id_source": "Chromium DevTools Protocol",
+  "method": "POST",
+  "url": "http://127.0.0.1:60829/api/autopilot/upload-and-run",
+  "headers": {
+    "content-type": "multipart/form-data; boundary=----WebKitFormBoundaryTffXLW0UDLz2UqIA"
+  },
+  "fields": {
+    "product_hint": "ไฟล์ทดสอบผิดชนิด",
+    "mode": "dry",
+    "auto_qr": "false"
+  },
+  "files": [
+    {
+      "field": "files",
+      "filename": "invalid_upload.txt",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "body_sha256": "d324996f3f570231513f1f05b81fdec0d5374c86143dde19329d208857f57c0c"
+}

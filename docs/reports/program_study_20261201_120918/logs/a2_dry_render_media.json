@@ -1,0 +1,142 @@
+{
+  "path_in_isolated_copy": "output/Real/00001/study_fixture_2_reels.mp4",
+  "api_sha256_prefix": "447683739b86d6a7",
+  "saved_sha256": "447683739b86d6a732746574cec2b9ca2ed9c5e96a7de6eda9610657b2f66e6e",
+  "rendered_sha256": "447683739b86d6a732746574cec2b9ca2ed9c5e96a7de6eda9610657b2f66e6e",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    ],
+    "format": {
+      "duration": "18.166667",
+      "size": "23350756"
+    }
+  },
+  "exports": {
+    "tiktok": {
+      "path": "study_fixture_2_edited.mp4",
+      "sha256": "5a13559e64ad3095059e89454d5346c9ee3e4901ce63f0558d7dfece6c9e5290",
+      "duration": 18.17,
+      "qa": {
+        "passed": true,
+        "errors": [],
+        "warnings": [
+          "cover_product_overlap_0.40",
+          "low_tts_asr_similarity_0.07"
+        ],
+        "audio": {
+          "integrated_lufs": -14.5,
+          "true_peak_dbfs": -8.3,
+          "max_volume_db": -8.3,
+          "mean_volume_db": -17.4,
+          "clipping_risk": false,
+          "too_quiet": false
+        },
+        "copy": {
+          "cue_count": 16,
+          "dangling_punctuation_cues": [],
+          "ungrounded_price_promo_tokens": []
+        },
+        "pronunciation_similarity": 0.069,
+        "visual_cover_diff": {
+          "checked": true,
+          "early_second": 1.0,
+          "early_cover_changed_ratio": 0.8116,
+          "cover_visible_early": true,
+          "late_second": 3.55,
+          "late_zone_changed_ratio": 0.0,
+          "cover_cleared_after_intro": true
+        },
+        "qa_sheet": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88_program_study_20261201_120918\\candidate\\output\\auto_1201_121519\\study_fixture_2\\study_fixture_2_qa_sheet.jpg"
+      }
+    },
+    "reels": {
+      "path": "study_fixture_2_reels.mp4",
+      "sha256": "447683739b86d6a732746574cec2b9ca2ed9c5e96a7de6eda9610657b2f66e6e",
+      "duration": 18.17,
+      "qa": {
+        "passed": true,
+        "errors": [],
+        "warnings": [
+          "cover_product_overlap_0.40",
+          "low_tts_asr_similarity_0.07"
+        ],
+        "audio": {
+          "integrated_lufs": -14.5,
+          "true_peak_dbfs": -8.3,
+          "max_volume_db": -8.3,
+          "mean_volume_db": -17.4,
+          "clipping_risk": false,
+          "too_quiet": false
+        },
+        "copy": {
+          "cue_count": 16,
+          "dangling_punctuation_cues": [],
+          "ungrounded_price_promo_tokens": []
+        },
+        "pronunciation_similarity": 0.069,
+        "visual_cover_diff": {
+          "checked": true,
+          "early_second": 1.0,
+          "early_cover_changed_ratio": 0.8116,
+          "cover_visible_early": true,
+          "late_second": 3.55,
+          "late_zone_changed_ratio": 0.0,
+          "cover_cleared_after_intro": true
+        },
+        "qa_sheet": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88_program_study_20261201_120918\\candidate\\output\\auto_1201_121519\\study_fixture_2\\study_fixture_2_reels_qa_sheet.jpg"
+      }
+    },
+    "clean": {
+      "path": "study_fixture_2_clean_1x1.mp4",
+      "sha256": "22853b765c8bcb5962badf1adc1030601d616c72ca7d7adc0d846fbc0b02018b",
+      "duration": 18.17,
+      "qa": {
+        "passed": true,
+        "errors": [],
+        "warnings": [
+          "cover_product_overlap_0.33",
+          "low_tts_asr_similarity_0.07"
+        ],
+        "audio": {
+          "integrated_lufs": -14.5,
+          "true_peak_dbfs": -8.3,
+          "max_volume_db": -8.3,
+          "mean_volume_db": -17.4,
+          "clipping_risk": false,
+          "too_quiet": false
+        },
+        "copy": {
+          "cue_count": 16,
+          "dangling_punctuation_cues": [],
+          "ungrounded_price_promo_tokens": []
+        },
+        "pronunciation_similarity": 0.069,
+        "visual_cover_diff": {
+          "checked": true,
+          "early_second": 1.0,
+          "early_cover_changed_ratio": 0.818,
+          "cover_visible_early": true,
+          "late_second": 3.55,
+          "late_zone_changed_ratio": 0.0,
+          "cover_cleared_after_intro": true
+        },
+        "qa_sheet": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88_program_study_20261201_120918\\candidate\\output\\auto_1201_121519\\study_fixture_2\\study_fixture_2_clean_1x1_qa_sheet.jpg"
+      }
+    }
+  },
+  "scope": "Technically playable fixture delivered by the original WebApp despite verifier failure."
+}

@@ -1,0 +1,19 @@
+{
+  "pair_id": "cli_help_fixed",
+  "request_id": "64e78820-f4fe-4280-a77e-6d1fdcf21b2e",
+  "started_at": "2026-12-01T12:19:46.984+07:00",
+  "captured_at": "2026-12-01T12:19:47.557+07:00",
+  "subprocess_ms": 240.935,
+  "elapsed_ms": 418.891,
+  "browser_request_timing": {
+    "startTime": 1796102387178.772,
+    "domainLookupStart": 0.077,
+    "domainLookupEnd": 0.2,
+    "connectStart": 0.2,
+    "secureConnectionStart": -1,
+    "connectEnd": 0.864,
+    "requestStart": 0.931,
+    "responseStart": 242.497,
+    "responseEnd": 243.166
+  }
+}

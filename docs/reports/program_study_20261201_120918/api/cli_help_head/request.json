@@ -1,0 +1,11 @@
+{
+  "pair_id": "cli_help_head",
+  "request_id": "36321dee-4a0c-4852-8416-a272059a74b8",
+  "method": "POST",
+  "url": "http://127.0.0.1:63148/api/cli-help",
+  "body": {
+    "mode": "head",
+    "command": "py -3.11 scripts/autocute.py --help",
+    "request_id": "36321dee-4a0c-4852-8416-a272059a74b8"
+  }
+}

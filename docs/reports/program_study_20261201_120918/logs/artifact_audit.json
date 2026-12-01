@@ -1,0 +1,22 @@
+{
+  "local_links_checked": 283,
+  "text_artifacts_reviewed_for_secret_patterns": 65,
+  "preexisting_files_sha256_preserved": 20,
+  "html_render": [
+    {
+      "viewport": "1440x1050",
+      "width": 1440,
+      "no_horizontal_overflow": true,
+      "loaded_images": 6,
+      "status": 200
+    },
+    {
+      "viewport": "414x896",
+      "width": 414,
+      "no_horizontal_overflow": true,
+      "loaded_images": 6,
+      "status": 200
+    }
+  ],
+  "visual_review": "A2 result and playback; A3 invalid file toast; A4 gate failure; post-fix CLI help; A2 QA, moments and subtitle sheets."
+}

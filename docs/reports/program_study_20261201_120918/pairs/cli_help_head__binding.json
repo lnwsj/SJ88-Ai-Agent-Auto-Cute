@@ -1,0 +1,77 @@
+{
+  "pair_id": "cli_help_head",
+  "started_at": "2026-12-01T12:19:46.182+07:00",
+  "finished_at": "2026-12-01T12:19:46.894+07:00",
+  "snapshot": "head",
+  "surface": "Loopback verification harness invoking the real CLI entry point",
+  "screenshots": [
+    {
+      "checkpoint": "01_open_page",
+      "file": "screenshots/cli_help_head__01_open_page.png",
+      "sha256": "439081acf2191db44afa9725eefd3a247a228ba22e55629ea57282dddab7903c",
+      "captured_at": "2026-12-01T12:19:46.415+07:00",
+      "observed_ui": "เปิดหน้าตรวจคำสั่ง CLI",
+      "url": "http://127.0.0.1:63148/"
+    },
+    {
+      "checkpoint": "02_input_ready",
+      "file": "screenshots/cli_help_head__02_input_ready.png",
+      "sha256": "439081acf2191db44afa9725eefd3a247a228ba22e55629ea57282dddab7903c",
+      "captured_at": "2026-12-01T12:19:46.474+07:00",
+      "observed_ui": "เลือกสำเนา head และตรวจคำสั่งจากช่องอ่านอย่างเดียว",
+      "url": "http://127.0.0.1:63148/"
+    },
+    {
+      "checkpoint": "03_click_generate",
+      "file": "screenshots/cli_help_head__03_click_generate.png",
+      "sha256": "bebbbf295be1eb9e0d46079ad5db8a173aac28f796a7bc55e2d95042990a608c",
+      "captured_at": "2026-12-01T12:19:46.567+07:00",
+      "observed_ui": "คลิกเรียกโปรเซส CLI",
+      "url": "http://127.0.0.1:63148/"
+    },
+    {
+      "checkpoint": "04_result_state",
+      "file": "screenshots/cli_help_head__04_result_state.png",
+      "sha256": "d636cc32bc3e4430d4a2947f3579344ad538ed275553ac2482e1485765131c7d",
+      "captured_at": "2026-12-01T12:19:46.829+07:00",
+      "observed_ui": "CLI exit 1 • 36321dee-4a0c-4852-8416-a272059a74b8",
+      "url": "http://127.0.0.1:63148/"
+    },
+    {
+      "checkpoint": "05_audio_ready_or_error",
+      "file": "screenshots/cli_help_head__05_audio_ready_or_error.png",
+      "sha256": "d636cc32bc3e4430d4a2947f3579344ad538ed275553ac2482e1485765131c7d",
+      "captured_at": "2026-12-01T12:19:46.890+07:00",
+      "observed_ui": "CLI แสดงผลข้อความตรวจสอบ (ไม่มีเสียงในกรณี CLI help)",
+      "url": "http://127.0.0.1:63148/"
+    }
+  ],
+  "transactions": [
+    {
+      "request_id": "36321dee-4a0c-4852-8416-a272059a74b8",
+      "request_id_match": true,
+      "url_status_match": true,
+      "request": "api/cli_help_head/request.json",
+      "response": "api/cli_help_head/response.json",
+      "timing": "api/cli_help_head/timing.json"
+    }
+  ],
+  "request_id_match": true,
+  "mode_match": true,
+  "text_sha256_match": true,
+  "ui_text_sha256": "db5778e7e86a799197a260f94e5ed1c3c62f243885bce1bbe190b546edd1da2d",
+  "request_text_sha256": "db5778e7e86a799197a260f94e5ed1c3c62f243885bce1bbe190b546edd1da2d",
+  "complete": true,
+  "consistent": true,
+  "checks": {
+    "request_id_matches_ui_and_response": true,
+    "mode_match": true,
+    "text_sha256_match": true,
+    "http_200": true,
+    "cli_exit_0": false,
+    "literal_progress_percent_in_ui": false,
+    "cli_stderr_empty": false
+  },
+  "ui_terminal": "CLI exit 1 • 36321dee-4a0c-4852-8416-a272059a74b8",
+  "verdict": "FAIL"
+}

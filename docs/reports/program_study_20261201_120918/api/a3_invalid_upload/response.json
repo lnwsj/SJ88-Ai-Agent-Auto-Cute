@@ -1,0 +1,14 @@
+{
+  "pair_id": "a3_invalid_upload",
+  "request_id": "193800.18",
+  "request_id_source": "Chromium DevTools Protocol",
+  "url": "http://127.0.0.1:62150/api/autopilot/upload-and-run",
+  "status": 400,
+  "headers": {
+    "content-length": "151",
+    "content-type": "application/json"
+  },
+  "body": {
+    "detail": "กรุณาเลือกหรือลากไฟล์วิดีโอมาวางอย่างน้อย 1 คลิป"
+  }
+}

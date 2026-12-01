@@ -1,0 +1,3 @@
+Attempt 1: FAIL (runner configuration, zero UI/API cases started).
+Chrome and loopback server started. Playwright rejected the builtin list.append callback for page.on('response') with AttributeError: 'builtin_function_or_method' object has no attribute '_pw_impl_instance_'.
+Corrective action: wrap the listener in a Python function and rerun both browser/API cases.

@@ -1,0 +1,81 @@
+กำลังวิเคราะห์วิดีโอ 4K, สแกน QR Code และแต่งบทพากย์อัตโนมัติ...
+
+==================== ขั้นที่ 1/4: ตรวจบทพากย์ ซับ 2 ภาษา และกฎโฆษณาอัตโนมัติ (0 API) ====================
+
+===== study_fixture_4  |  คลิปทดสอบ  |  clip 16.00s  |  16 phrases, 188 chars (natural-fit window 173–188)
+   cues: 16 (phrases 16)  mixed=0  untranslated=0
+   compliance[tiktok_shop]: passed=True blockers=0 warnings=0
+   TTS text (203 chars): ทำกินที่บ้าน จากเพียวฟู้ดส์ ตราสูตรข้น เขย่าซองก่อน ก่อนใช้ทุกครั้ง ให้รสเข้ากัน จิ้มได้ทันที เทเท่าไหร่ ก็กินพอดี หอมเตะจมูก รสเข้มกำลังดี กินกับข้าวสวย เข้ากันมาก สายปิ้งย่าง ติดครัวไว้เลย กดตะกร้าเลย!
+   sfx plan: remap={'pop': 'boing'} on_phrase=['กดตะกร้าเลย!'] extra=1
+   fx[0] sparkle at 'จากเพียวฟู้ดส์'        dur 1.4s  box [0.16, 0.19, 0.83, 0.76]
+   fx[1] shine   at 'ก็กินพอดี'             dur 1.3s  box [0.16, 0.19, 0.83, 0.76]
+   zoom-max 1.26  |  exposure auto
+   cover lines: ['คลิปทดสอบ', 'สูตรเข้มข้น หอมน่ากิน', 'ทำกินง่าย อร่อยที่บ้าน']  |  callouts: ['เข้มข้น หอมน่ากิน', 'เทคลุกง่าย เข้าเนื้อไว']  |  boxes: 1
+
+SUMMARY: 1 clip(s)  hard problems=0  warnings=0
+
+==================== ขั้นที่ 2/4: เรนเดอร์วิดีโอ + ซับ 2 ภาษา + ปกอนิเมชั่น + ปรับแสง 4K ====================
+
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 587/587 [00:00<00:00, 6185.48it/s]
+=========== study_fixture_4  12:20:49  gold_editorial / bounce_drop / word_bounce / whip
+[1/1] Extracting frames for Vision & ROI analysis...
+[1/1] Running compliance guard & auto-safe rewrite (tiktok_shop)...
+[1/1] Synthesizing Google TTS 3.8 (Zephyr, lang=th)...
+[tts] study_fixture_4: reusing dry_run audio (16.0s, 0 API)
+[1/1] Aligning words with Whisper (th)...
+[transformers] A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.gener
+[transformers] A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> will take precedence. Please check the docstring of <class 'tran
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to forc
+[align] study_fixture_4: whisper-large 3 word anchors (study_fixture_4_voice.wav)
+[1/1] Cutting video beat-synced (motion=dynamic, tr=whip, tempo=1.00x)...
+[1/1] Muxing edited video + mastered voice (15.736s)...
+[1/1] Burning adaptive overlays (platform=tiktok)...
+[1/1] Running automated QA Gate & Contact Sheet...
+[matrix] Exporting study_fixture_4_reels.mp4 (platform=reels, aspect=9:16 1080x1920, 0 extra TTS)...
+[restyle] Re-burning study_fixture_4_reels.mp4 from cache (0 TTS / 0 Whisper calls)...
+[matrix] Exporting study_fixture_4_clean_1x1.mp4 (platform=clean, aspect=1:1 1080x1080, 0 extra TTS)...
+OK [render] — เสร็จใน 72.75s (3 คลิป)
+  MP4:     [sandbox]\output\auto_1201_122038\study_fixture_4\study_fixture_4_edited.mp4 (beat, 5 shots, platform=tiktok, aspect=9:16)
+  Audio:   [sandbox]\output\auto_1201_122038\study_fixture_4\study_fixture_4_voice.wav (Zephyr, master=tiktok_punch, pacing=natural_fit, sfx=True)
+  Comply:  profile=tiktok_shop passed=True blockers=0 warnings=0
+  Timeline:[sandbox]\output\auto_1201_122038\study_fixture_4\study_fixture_4_timeline.json
+  CTA:     กดตะกร้าเลย! (2.2s)
+  QA:      passed=True sim=0.069 LUFS=-14.5 warnings=['cover_product_overlap_0.40', 'low_tts_asr_similarity_0.07'] sheet=[sandbox]\output\auto_1201_122038\study_fixture_4\study_fixture_4_qa_sheet.jpg
+  MP4:     [sandbox]\output\auto_1201_122038\study_fixture_4\study_fixture_4_reels.mp4 (matrix_beat, 5 shots, platform=reels, aspect=9:16)
+  Audio:   [sandbox]\output\auto_1201_122038\study_fixture_4\study_fixture_4_voice.wav (Zephyr, master=tiktok_punch, pacing=reused, sfx=False)
+  CTA:     กดตะกร้าเลย! (2.2s)
+  QA:      passed=True sim=0.069 LUFS=-14.5 warnings=['cover_product_overlap_0.40', 'low_tts_asr_similarity_0.07'] sheet=[sandbox]\output\auto_1201_122038\study_fixture_4\study_fixture_4_reels_qa_sheet.jpg
+  MP4:     [sandbox]\output\auto_1201_122038\study_fixture_4\study_fixture_4_clean_1x1.mp4 (matrix_beat, 5 shots, platform=clean, aspect=1:1)
+  Audio:   [sandbox]\output\auto_1201_122038\study_fixture_4\study_fixture_4_voice.wav (Zephyr, master=tiktok_punch, pacing=reused, sfx=False)
+  CTA:     กดตะกร้าเลย! (2.2s)
+  QA:      passed=True sim=0.069 LUFS=-14.5 warnings=['cover_product_overlap_0.33', 'low_tts_asr_similarity_0.07'] sheet=[sandbox]\output\auto_1201_122038\study_fixture_4\study_fixture_4_clean_1x1_qa_sheet.jpg
+  Gallery: [sandbox]\output\auto_1201_122038\study_fixture_4\report.html
+  ZIP:     [sandbox]\output\auto_1201_122038\study_fixture_4\study_fixture_4_deliverables.zip
+  Manifest: [sandbox]\output\auto_1201_122038\study_fixture_4\manifest.json
+[tts-only] done study_fixture_4; stats so far: {"gemini_text_attempts": 0, "tts_calls": 0, "tts_reused": 1, "tts_cache_hits": 0, "cue_translations": 48, "untranslated_cues": 0, "tighten_calls": 0, "sfx_events": 12}
+ALL DONE 12:22:03 failures=0 stats={"gemini_text_attempts": 0, "tts_calls": 0, "tts_reused": 1, "tts_cache_hits": 0, "cue_translations": 48, "untranslated_cues": 0, "tighten_calls": 0, "sfx_events": 12}
+
+==================== ขั้นที่ 3/4: ตรวจคุณภาพ QA + สร้างแผ่นภาพตรวจซับและเอฟเฟกต์ ====================
+
+===== study_fixture_4  |  คลิปทดสอบ  |  16 phrases
+  - tiktok 9:16 18.2s | cues 16/16 exact 16 min 0.08s | QA passed=True warn=['cover_product_overlap_0.40', 'low_tts_asr_similarity_0.07'] | LUFS -14.5 | cover gold_editorial 44.91% x1.0 ov 0.40 | callouts 2 | voice x1.04 tempo 1.0 | fx 2/2 | light out 109 src 128 brighten eq=gamma=1.35
+  - reels 9:16 18.2s | cues 16/16 exact 16 min 0.08s | QA passed=True warn=['cover_product_overlap_0.40', 'low_tts_asr_similarity_0.07'] | LUFS -14.5 | cover gold_editorial 44.91% x1.0 ov 0.40 | callouts 2 | fx 2/2
+  - clean 1:1 18.2s | cues 16/16 exact 16 min 0.08s | QA passed=True warn=['cover_product_overlap_0.33', 'low_tts_asr_similarity_0.07'] | LUFS -14.5 | cover gold_editorial 44.0% x1.0 ov 0.33 | callouts 2 | fx 2/2
+  - TTS: dry_run dry-run (no API) voice Zephyr slot#None 16.0s  similarity 0.069
+  - sheet: [sandbox]\output\_frames\verify\study_fixture_4_moments.jpg
+  - sheet: [sandbox]\output\_frames\verify\study_fixture_4_fx.jpg
+  - sheet: [sandbox]\output\_frames\verify\study_fixture_4_sub_sync.jpg
+  FAIL: tiktok: darker than its exposure target: output luma 109 vs target 132 (source 128)
+  warn: tiktok: shortest cue 0.08s
+  warn: tiktok: cover covers 40% of a product box
+  warn: tiktok: low TTS/ASR similarity 0.069
+  warn: reels: shortest cue 0.08s
+  warn: reels: cover covers 40% of a product box
+  warn: clean: shortest cue 0.08s
+  warn: clean: cover covers 33% of a product box
+  warn: voice provider is dry_run (not a TTS 3.8 take)
+
+RESULT: FAIL
+
+❌ [Auto-Pilot Error] QA verification failed (tts_only_verify.py)

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>รายงานศึกษา SJ88 AutoCute</title><style>
+:root{color-scheme:light;--ink:#13283c;--link:#075585;--line:#c9d8e3}
+*{box-sizing:border-box}body{margin:0;background:#edf3f6;color:var(--ink);font:16px/1.72 "Segoe UI",Tahoma,sans-serif}
+main{max-width:1080px;margin:32px auto;padding:clamp(20px,4vw,46px);background:white;border:1px solid var(--line);border-radius:12px}
+h1,h2,h3{line-height:1.4;letter-spacing:-.015em}h1{font-size:clamp(24px,4vw,38px);margin-top:0}
+h2{margin-top:2.3rem;padding-bottom:.45rem;border-bottom:1px solid var(--line)}h3{margin-top:1.75rem}
+a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:3px solid #ed862a;outline-offset:3px}
+table{border-collapse:collapse;width:100%;margin:1.15rem 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}th{background:#e7f1f6}
+strong{color:#213c56}code{font-size:.92em;background:#edf3f6;padding:1px 4px;overflow-wrap:anywhere;border-radius:3px}
+img{width:min(100%,860px);height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+@media(max-width:700px){main{margin:0;border-radius:0}td,th{min-width:110px}}
+</style></head><body><main><h1>รายงานศึกษาโปรแกรม SJ88-Ai-Agent-Auto-Cute</h1>
+<table>
+<thead>
+<tr>
+<th>ข้อมูล</th>
+<th>ค่า</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project ID และชื่อ</td>
+<td>SJ88-Ai-Agent-Auto-Cute</td>
+</tr>
+<tr>
+<td>Repo Root</td>
+<td><code>C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute</code></td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Windows local และ Chrome บน loopback</td>
+</tr>
+<tr>
+<td>Source revision</td>
+<td><code>06f655a01049960aa21aaae6a0d2d1779c60cb73</code> บน <code>refactor/max-400-lines-per-file</code></td>
+</tr>
+<tr>
+<td>Current Version</td>
+<td>v6 Viral Edition ตาม README · MCP 5.0.0</td>
+</tr>
+<tr>
+<td>API ที่ตรวจ</td>
+<td>Local Studio บนพอร์ตชั่วคราว · Local CLI verification harness · MCP stdio</td>
+</tr>
+<tr>
+<td>Project Rules</td>
+<td><a href="../../../AGENTS.md">AGENTS.md</a></td>
+</tr>
+<tr>
+<td>รูปแบบบันทึก</td>
+<td><a href="https://www.notion.so/3435a17a475f818bae05c4dca1bb6aba">Second Brain Operating Rules</a></td>
+</tr>
+<tr>
+<td>Last Updated</td>
+<td>2026-12-01 · Asia/Bangkok</td>
+</tr>
+</tbody>
+</table>
+<h2>ผลตรวจ</h2>
+<p><strong>FAIL สำหรับผลรวม UI/API</strong> เพราะ WebApp ฉบับเดิมส่งไฟล์หลัง Verify ล้มเหลว ข้อผิดพลาดของ <code>--help</code> ได้รับการแก้ใน source ที่อยู่ในขอบเขตส่งมอบ <a href="../../PROGRAM_STUDY.md">สรุปการศึกษา</a> · <a href="summary.json">ค่าตรวจรับ</a> · <a href="test_matrix.json">test matrix</a></p>
+<table>
+<thead>
+<tr>
+<th>เกณฑ์</th>
+<th>ผล</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>คู่ที่มีหลักฐานครบ</td>
+<td>4/4 · 100%</td>
+</tr>
+<tr>
+<td>คู่ที่มีหลักฐานตรงกัน</td>
+<td>4/4 · 100%</td>
+</tr>
+<tr>
+<td>Checks ที่ผ่าน</td>
+<td>46/48</td>
+</tr>
+<tr>
+<td>Critical errors</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Testcases ผ่าน</td>
+<td>3/4</td>
+</tr>
+</tbody>
+</table>
+<h2>วิเคราะห์และวางแผน</h2>
+<p>สำรวจ CLI, pipeline, TTS-only skill, QA, cache, MCP และ WebApp ใน working copy ใช้ Git archive และสำเนา local แยกเพื่อทดสอบตาม revision ที่ยืนยันกับ remote <a href="logs/source_snapshot.json">snapshot</a> · <a href="logs/git_baseline.log">Git ตั้งต้น</a></p>
+<p>ทดสอบไฟล์อัปโหลดผิดชนิดและ dry-run ด้วยคลิปสังเคราะห์ สำเนามีคีย์ TTS 0 สล็อตและจำกัด browser traffic ไว้ที่ loopback ใช้ fixture เดียวกันเมื่อทดลองเงื่อนไขหยุดส่งมอบ หน้าตรวจ CLI ใช้ API บน localhost เรียก <code>scripts/autocute.py --help</code> จริง <a href="logs/fixture_a2.json">fixture เดิม</a> · <a href="logs/fixture_a4.json">fixture รอบซ้ำ</a> · <a href="logs/doctor_offline.log">doctor</a></p>
+<h2>ทดสอบ UI และ API</h2>
+<table>
+<thead>
+<tr>
+<th>กรณี</th>
+<th>สำเนาที่ตรวจ</th>
+<th>ผล</th>
+<th>Checks</th>
+<th>หลักฐานคู่</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>เรียก CLI help หลังแก้</td>
+<td>fixed</td>
+<td>PASS</td>
+<td>7/7</td>
+<td><a href="pairs/cli_help_fixed__binding.json">binding</a></td>
+</tr>
+<tr>
+<td>ปฏิเสธไฟล์ผิดชนิด รอบตรวจ File API</td>
+<td>candidate</td>
+<td>PASS</td>
+<td>12/12</td>
+<td><a href="pairs/a3_invalid_upload__binding.json">binding</a></td>
+</tr>
+<tr>
+<td>WebApp ฉบับเดิมเมื่อ Verify ล้มเหลว</td>
+<td>candidate</td>
+<td>FAIL</td>
+<td>9/11</td>
+<td><a href="pairs/a2_dry_render__binding.json">binding</a></td>
+</tr>
+<tr>
+<td>WebApp สำเนาทดลองหยุดส่งมอบเมื่อ Verify ล้มเหลว</td>
+<td>guard_trial</td>
+<td>PASS</td>
+<td>18/18</td>
+<td><a href="pairs/a4_verify_failure_guard__binding.json">binding</a></td>
+</tr>
+</tbody>
+</table>
+<p>จับ <code>request_id</code> ของ WebApp จาก Chromium DevTools Protocol และใช้ <code>job.id</code> จับคู่ response เริ่มต้นกับสถานะสุดท้าย หน้าตรวจ CLI ส่งและคืน <code>request_id</code> ผ่าน API ของตัวตรวจ โหมดและ SHA-256 ของข้อความใน UI ตรงกับ request ของทุกคู่ในตาราง <a href="pairs/cli_help_fixed__binding.json">คู่ CLI</a> · <a href="pairs/a2_dry_render__binding.json">คู่ WebApp</a></p>
+<h2>ข้อผิดพลาดและการทดสอบซ้ำ</h2>
+<h3>CLI help</h3>
+<p>Argparse ขยาย <code>%</code> ใน help string จึงเกิด <code>ValueError</code> ที่ <code>--progress-bar</code> แก้เป็น <code>%%</code> ใน source แล้วทดสอบว่าคำสั่งออกด้วยรหัส 0 และ UI ยังแสดง <code>0-&gt;100%</code> <a href="logs/cli_help_before.log">ก่อนแก้</a> · <a href="logs/cli_help_after.log">หลังแก้</a></p>
+<h3>WebApp ส่งมอบแม้ Verify ล้มเหลว</h3>
+<p>Worker อ่าน exit code ของ Check และ Render แต่ข้าม exit code ของ Verify ฟุตเทจสังเคราะห์รายงานความสว่าง 109 เทียบเป้า 132 และ <code>RESULT: FAIL</code> ตัว worker ยังบันทึก <code>completed</code> และส่ง <code>output/Real/00001/study_fixture_2_reels.mp4</code> ในสำเนาทดสอบ MP4 ที่ส่งจริงยาว 18.166667 วินาที ขนาด 1080×1920 มี H.264 และ AAC โดย SHA-256 ตรงกับไฟล์จากขั้น render <a href="logs/a2_dry_render_job.log">log</a> · <a href="api/a2_dry_render/terminal_job_response.json">สถานะ API</a> · <a href="logs/a2_dry_render_media.json">ffprobe และ SHA-256</a></p>
+<p>ทดลองให้ worker หยุดเมื่อ Verify คืนรหัสต่างจากศูนย์ ผลซ้ำจากคลิป SHA-256 เดียวกันรายงาน Verify FAIL ตามเกณฑ์แสง จากนั้น API คืน job <code>failed</code> และ <code>delivered=[]</code> โดยไม่มีไฟล์เข้า <code>output/Real/</code> เงื่อนไขหยุดส่งมอบจึงผ่านในสำเนาแยก <a href="logs/webapp_verify_guard_trial.log">diff ที่ทดสอบ</a> · <a href="logs/a4_verify_failure_guard_job.log">log รอบซ้ำ</a> · <a href="api/a4_verify_failure_guard/terminal_job_response.json">สถานะ API รอบซ้ำ</a></p>
+<p><strong>WebApp ฉบับเดิม FAIL และการรวมทางแก้ BLOCKED</strong> ไฟล์ WebApp ยังอยู่ใน working copy นอก Git branch นี้ เมื่อจัด scope สำหรับนำ WebApp เข้า Git แล้ว งานที่เหลือคือให้ผล Verify คุม worker, Gallery และการส่งมอบ และทดสอบซ้ำทั้งกรณี Verify ผ่านและไม่ผ่าน Gallery ฉบับที่ศึกษาอ้าง QA ของ manifest สำหรับป้ายพร้อมโพสต์ <a href="screenshots/a2_dry_render__05_audio_ready_or_error.png">ภาพ Gallery</a> · <a href="logs/source_snapshot.json">source snapshot</a></p>
+<h3>ตัวจับหลักฐาน</h3>
+<ul>
+<li>รอบแรกหยุดก่อน testcase เพราะ Playwright ไม่รับ callback แบบ builtin แก้ให้ callback เป็นฟังก์ชัน Python แล้วเริ่มใหม่ <a href="logs/harness_a1.log">log รอบแรก</a></li>
+<li>รอบอัปโหลดแรกมี HTTP 400 และ toast ตรงกัน แต่ CDP เก็บได้เฉพาะชื่อไฟล์ใน multipart รอบซ้ำใช้ Browser File API วัด SHA-256 และเทียบชื่อกับ multipart <a href="pairs/a2_invalid_upload__binding.json">รอบแรก</a> · <a href="pairs/a3_invalid_upload__binding.json">รอบซ้ำ</a></li>
+<li>ตัวจับรอบ dry-run ค้างระหว่างรอให้การอ่านวิดีโอแบบ Range จบ ภาพห้าจุดและ API JSON สามชุดถูกบันทึกก่อนค้าง ตรวจภาพกับไฟล์ที่บันทึกจริงและใช้ access log เป็นหลักฐาน HTTP 206 <a href="pairs/a2_dry_render__binding.json">binding</a> · <a href="logs/webapp_a2.log">access log</a></li>
+</ul>
+<h2>ผลตรวจ source และเครื่องมือ</h2>
+<table>
+<thead>
+<tr>
+<th>สำเนา</th>
+<th>Pytest</th>
+<th>หลักฐาน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HEAD เดิม</td>
+<td>99 passed</td>
+<td><a href="logs/pytest_head.log">log</a></td>
+</tr>
+<tr>
+<td>Working copy เดิมพร้อม WebApp</td>
+<td>107 passed</td>
+<td><a href="logs/pytest_candidate.log">log</a></td>
+</tr>
+<tr>
+<td>HEAD พร้อมแก้ CLI help และ regression test</td>
+<td>100 passed</td>
+<td><a href="logs/pytest_fixed.log">log</a></td>
+</tr>
+</tbody>
+</table>
+<p>ตรวจ MCP แบบ stdio ได้ protocol <code>2024-11-05</code> และเครื่องมือ 9 รายการ พร้อมเรียก compliance แบบ offline ส่วน <code>doctor</code> พบ FFmpeg/NVENC, CUDA, ฟอนต์ไทยและคีย์ 0 สล็อตตามการตั้งสำเนาทดสอบ <a href="logs/mcp_stdio.log">MCP transcript</a> · <a href="logs/doctor_offline.log">doctor log</a></p>
+<p>ภาพตรวจซับของคลิปสังเคราะห์แสดงคิวบนภาพต่างจากป้ายเวลาในแผ่นที่ 4.29 และ 12.66 วินาที แม้ Verify จะนับ cues ได้ 16/16 ประเด็นนี้เป็นข้อสังเกตจากภาพ ต้องตรวจ timing และ ASR กับเสียงพูดจริงก่อนใช้ตัดสินความตรงของซับ <a href="screenshots/a2_dry_render__sub_sync.jpg">แผ่นตรวจซับ</a></p>
+<p>การยอมรับเสียง TTS จริง ฟุตเทจส่งมอบจริง QR ของงานจริง และ Voice8 production ยังไม่มีผลตรวจสำหรับรอบนี้</p>
+<h2>บันทึกงาน</h2>
+<p>AI Full Dev รับรายการเริ่มต้น <code>20390</code> และระหว่างงาน <code>20391</code> แล้ว การอ่านกลับ SHA ของ remote และการปิดงานใช้ผลจากหลัง push <a href="logs/tracker_receipts.json">ใบตอบรับเริ่มและระหว่างงาน</a></p>
+<h2>ภาพและหลักฐานแยกตามคู่</h2>
+<h3>เรียก CLI help หลังแก้</h3>
+<p><strong>PASS</strong> · <a href="pairs/cli_help_fixed__binding.json">รายละเอียด binding</a></p>
+<p><img alt="เรียก CLI help หลังแก้" src="screenshots/cli_help_fixed__04_result_state.png" /></p>
+<p>จุดบันทึกภาพ · <a href="screenshots/cli_help_fixed__01_open_page.png">01_open_page</a> · <a href="screenshots/cli_help_fixed__02_input_ready.png">02_input_ready</a> · <a href="screenshots/cli_help_fixed__03_click_generate.png">03_click_generate</a> · <a href="screenshots/cli_help_fixed__04_result_state.png">04_result_state</a> · <a href="screenshots/cli_help_fixed__05_audio_ready_or_error.png">05_audio_ready_or_error</a></p>
+<p>cli_help · <a href="api/cli_help_fixed/request.json">request</a> · <a href="api/cli_help_fixed/response.json">response</a> · <a href="api/cli_help_fixed/timing.json">timing</a></p>
+<h3>ปฏิเสธไฟล์ผิดชนิด รอบตรวจ File API</h3>
+<p><strong>PASS</strong> · <a href="pairs/a3_invalid_upload__binding.json">รายละเอียด binding</a></p>
+<p><img alt="ปฏิเสธไฟล์ผิดชนิด รอบตรวจ File API" src="screenshots/a3_invalid_upload__05_audio_ready_or_error.png" /></p>
+<p>จุดบันทึกภาพ · <a href="screenshots/a3_invalid_upload__01_open_page.png">01_open_page</a> · <a href="screenshots/a3_invalid_upload__02_input_ready.png">02_input_ready</a> · <a href="screenshots/a3_invalid_upload__03_click_generate.png">03_click_generate</a> · <a href="screenshots/a3_invalid_upload__04_result_state.png">04_result_state</a> · <a href="screenshots/a3_invalid_upload__05_audio_ready_or_error.png">05_audio_ready_or_error</a></p>
+<p>submission · <a href="api/a3_invalid_upload/request.json">request</a> · <a href="api/a3_invalid_upload/response.json">response</a> · <a href="api/a3_invalid_upload/timing.json">timing</a></p>
+<h3>WebApp ฉบับเดิมเมื่อ Verify ล้มเหลว</h3>
+<p><strong>FAIL</strong> · <a href="pairs/a2_dry_render__binding.json">รายละเอียด binding</a></p>
+<p><img alt="WebApp ฉบับเดิมเมื่อ Verify ล้มเหลว" src="screenshots/a2_dry_render__04_result_state.png" /></p>
+<p>จุดบันทึกภาพ · <a href="screenshots/a2_dry_render__01_open_page.png">01_open_page</a> · <a href="screenshots/a2_dry_render__02_input_ready.png">02_input_ready</a> · <a href="screenshots/a2_dry_render__03_click_generate.png">03_click_generate</a> · <a href="screenshots/a2_dry_render__04_result_state.png">04_result_state</a> · <a href="screenshots/a2_dry_render__05_audio_ready_or_error.png">05_audio_ready_or_error</a></p>
+<p>submission · <a href="api/a2_dry_render/request.json">request</a> · <a href="api/a2_dry_render/response.json">response</a> · <a href="api/a2_dry_render/timing.json">timing</a></p>
+<p>terminal_job · <a href="api/a2_dry_render/terminal_job_request.json">request</a> · <a href="api/a2_dry_render/terminal_job_response.json">response</a> · <a href="api/a2_dry_render/terminal_job_timing.json">timing</a></p>
+<p>gallery · <a href="api/a2_dry_render/gallery_request.json">request</a> · <a href="api/a2_dry_render/gallery_response.json">response</a> · <a href="api/a2_dry_render/gallery_timing.json">timing</a></p>
+<p>ภาพจากตัวเรนเดอร์ · <a href="screenshots/a2_dry_render__qa_sheet.jpg">qa_sheet</a> · <a href="screenshots/a2_dry_render__moments.jpg">moments</a> · <a href="screenshots/a2_dry_render__sub_sync.jpg">sub_sync</a></p>
+<h3>WebApp สำเนาทดลองหยุดส่งมอบเมื่อ Verify ล้มเหลว</h3>
+<p><strong>PASS</strong> · <a href="pairs/a4_verify_failure_guard__binding.json">รายละเอียด binding</a></p>
+<p><img alt="WebApp สำเนาทดลองหยุดส่งมอบเมื่อ Verify ล้มเหลว" src="screenshots/a4_verify_failure_guard__04_result_state.png" /></p>
+<p>จุดบันทึกภาพ · <a href="screenshots/a4_verify_failure_guard__01_open_page.png">01_open_page</a> · <a href="screenshots/a4_verify_failure_guard__02_input_ready.png">02_input_ready</a> · <a href="screenshots/a4_verify_failure_guard__03_click_generate.png">03_click_generate</a> · <a href="screenshots/a4_verify_failure_guard__04_result_state.png">04_result_state</a> · <a href="screenshots/a4_verify_failure_guard__05_audio_ready_or_error.png">05_audio_ready_or_error</a></p>
+<p>submission · <a href="api/a4_verify_failure_guard/request.json">request</a> · <a href="api/a4_verify_failure_guard/response.json">response</a> · <a href="api/a4_verify_failure_guard/timing.json">timing</a></p>
+<p>terminal_job · <a href="api/a4_verify_failure_guard/terminal_job_request.json">request</a> · <a href="api/a4_verify_failure_guard/terminal_job_response.json">response</a> · <a href="api/a4_verify_failure_guard/terminal_job_timing.json">timing</a></p>
+<h3>เรียก CLI help ก่อนแก้</h3>
+<p><strong>FAIL</strong> · <a href="pairs/cli_help_head__binding.json">รายละเอียด binding</a></p>
+<p><img alt="เรียก CLI help ก่อนแก้" src="screenshots/cli_help_head__04_result_state.png" /></p>
+<p>จุดบันทึกภาพ · <a href="screenshots/cli_help_head__01_open_page.png">01_open_page</a> · <a href="screenshots/cli_help_head__02_input_ready.png">02_input_ready</a> · <a href="screenshots/cli_help_head__03_click_generate.png">03_click_generate</a> · <a href="screenshots/cli_help_head__04_result_state.png">04_result_state</a> · <a href="screenshots/cli_help_head__05_audio_ready_or_error.png">05_audio_ready_or_error</a></p>
+<p>cli_help · <a href="api/cli_help_head/request.json">request</a> · <a href="api/cli_help_head/response.json">response</a> · <a href="api/cli_help_head/timing.json">timing</a></p>
+<h3>ปฏิเสธไฟล์ผิดชนิด รอบจับไบต์จาก CDP</h3>
+<p><strong>FAIL</strong> · <a href="pairs/a2_invalid_upload__binding.json">รายละเอียด binding</a></p>
+<p><img alt="ปฏิเสธไฟล์ผิดชนิด รอบจับไบต์จาก CDP" src="screenshots/a2_invalid_upload__04_result_state.png" /></p>
+<p>จุดบันทึกภาพ · <a href="screenshots/a2_invalid_upload__01_open_page.png">01_open_page</a> · <a href="screenshots/a2_invalid_upload__02_input_ready.png">02_input_ready</a> · <a href="screenshots/a2_invalid_upload__03_click_generate.png">03_click_generate</a> · <a href="screenshots/a2_invalid_upload__04_result_state.png">04_result_state</a> · <a href="screenshots/a2_invalid_upload__05_audio_ready_or_error.png">05_audio_ready_or_error</a></p>
+<p>submission · <a href="api/a2_invalid_upload/request.json">request</a> · <a href="api/a2_invalid_upload/response.json">response</a> · <a href="api/a2_invalid_upload/timing.json">timing</a></p></main></body></html>

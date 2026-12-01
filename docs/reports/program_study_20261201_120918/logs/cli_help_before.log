@@ -1,0 +1,54 @@
+Snapshot: head
+Command: cli_help_before
+Exit code: 1
+
+Traceback (most recent call last):
+  File "[head]\scripts\autocute.py", line 44, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\sj88888888\AppData\Local\Temp\sj88_program_study_20261201_120918\head\src\sj88_autocute\cli\main.py", line 29, in main
+    args = _build_parser().parse_args(argv)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 1874, in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 1907, in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 2128, in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 2068, in consume_optional
+    take_action(action, args, option_string)
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 1983, in take_action
+    action(self, namespace, argument_values, option_string)
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 1122, in __call__
+    parser.print_help()
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 2611, in print_help
+    self._print_message(self.format_help(), file)
+                        ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 2595, in format_help
+    return formatter.format_help()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 287, in format_help
+    help = self._root_section.format_help()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 217, in format_help
+    item_help = join([func(*args) for func, args in self.items])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 217, in <listcomp>
+    item_help = join([func(*args) for func, args in self.items])
+                      ^^^^^^^^^^^
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 217, in format_help
+    item_help = join([func(*args) for func, args in self.items])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 217, in <listcomp>
+    item_help = join([func(*args) for func, args in self.items])
+                      ^^^^^^^^^^^
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 546, in _format_action
+    help_text = self._expand_help(action)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 643, in _expand_help
+    return self._get_help_string(action) % params
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+ValueError: unsupported format character '?' (0xe14) at index 35

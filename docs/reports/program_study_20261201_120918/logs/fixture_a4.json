@@ -1,0 +1,41 @@
+{
+  "purpose": "Synthetic moving bars for local dry-run. No review footage and no spoken voice.",
+  "command": [
+    "ffmpeg",
+    "-y",
+    "-v",
+    "error",
+    "-f",
+    "lavfi",
+    "-i",
+    "testsrc2=size=360x640:rate=24:duration=16",
+    "-c:v",
+    "libx264",
+    "-threads",
+    "2",
+    "-preset",
+    "fast",
+    "-pix_fmt",
+    "yuv420p",
+    "-movflags",
+    "+faststart",
+    "input/study_fixture_4.mp4"
+  ],
+  "sha256": "9e4351777380b1841b38780d9ba21f99ee90c31914978beb42e871ff74810a86",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 360,
+        "height": 640
+      }
+    ],
+    "format": {
+      "duration": "16.000000",
+      "size": "1564477"
+    }
+  }
+}

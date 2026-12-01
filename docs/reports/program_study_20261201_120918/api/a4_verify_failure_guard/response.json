@@ -1,0 +1,38 @@
+{
+  "pair_id": "a4_verify_failure_guard",
+  "request_id": "186696.10",
+  "request_id_source": "Chromium DevTools Protocol",
+  "url": "http://127.0.0.1:63567/api/autopilot/upload-and-run",
+  "status": 200,
+  "headers": {
+    "content-length": "501",
+    "content-type": "application/json"
+  },
+  "body": {
+    "ok": true,
+    "batch": "auto_1201_122038",
+    "stems": [
+      "study_fixture_4"
+    ],
+    "job": {
+      "id": "40a314e7e9",
+      "kind": "autopilot",
+      "title": "🚀 Auto-Pilot (โหมดซ้อมตัดต่อฟรี (0 API)) · 1 คลิป",
+      "cmd_display": "Auto-Pilot Pipeline (auto_1201_122038: study_fixture_4)",
+      "status": "running",
+      "started_at": "2026-12-01T12:20:40+07:00",
+      "ended_at": null,
+      "exit_code": null,
+      "logs": [],
+      "meta": {
+        "batch": "auto_1201_122038",
+        "stems": [
+          "study_fixture_4"
+        ],
+        "mode": "dry",
+        "real_folder": "",
+        "delivered": []
+      }
+    }
+  }
+}

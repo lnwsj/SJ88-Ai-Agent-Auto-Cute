@@ -1,0 +1,11 @@
+Sandbox-only change. The original untracked WebApp source is excluded from the delivery commit.
+
+--- candidate/WebApp/app.py
++++ guard_trial/WebApp/app.py
+@@ -1405 +1405 @@
+-            _run_cmd(
++            verify_code = _run_cmd(
+@@ -1418,0 +1419,3 @@
++
++            if verify_code != 0:
++                raise RuntimeError("QA verification failed (tts_only_verify.py)")

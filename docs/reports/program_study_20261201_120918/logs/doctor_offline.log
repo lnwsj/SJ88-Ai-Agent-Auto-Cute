@@ -1,0 +1,11 @@
+Snapshot: fixed
+Command: doctor_offline
+Exit code: 1
+
+SJ88 AutoCute v4 Doctor — ready=False issues=['no_google_api_keys_configured']
+  Python:   3.11.9  packages={'httpx': True, 'cv2': True, 'numpy': True, 'PIL': True, 'pythainlp': True, 'faster_whisper': True, 'torch': True}
+  FFmpeg:   nvenc=True  path=C:\Users\sj88888888\AppData\Local\AutoPicToVDO\ffmpeg\9.0.1\bin\ffmpeg.EXE
+  Compute:  cuda=True (NVIDIA GeForce RTX 4060)  whisper_cache=['models--Systran--faster-whisper-small', 'models--nectec--Pathumma-whisper-th-large-v3', 'models--openai--whisper-large-v3-turbo']
+  Font:     Bai Jamjuree (ttf=True)
+  API Keys: 0 slots []  ping={'checked': False}
+  Storage:  130.86 GB free  logged_runs=0

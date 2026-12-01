@@ -112,7 +112,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--look", choices=sorted(COLOR_LOOK_PRESETS.keys()), default="standard", help="โทนสีเกรดภาพ: standard, appetizing_warm, viral_vivid, clean_beauty, tech_punch, film_moody, teal_orange")
     p.add_argument("--hook-framework", choices=sorted(HOOK_FRAMEWORKS.keys()), default="auto", help="สูตรเปิดคลิปหยุดนิ้ว: auto, pain_to_payoff, curiosity_gap, challenge, secret_hack, pov_story")
     p.add_argument("--loop-ending", action="store_true", help="เขียนบทท้ายคลิปเชื่อมวนกลับประโยคเปิดแบบ Infinite Loop")
-    p.add_argument("--progress-bar", action="store_true", help="เพิ่มแถบ Progress Bar วิ่ง 0->100% ดึงคนดูจนจบคลิป")
+    p.add_argument("--progress-bar", action="store_true", help="เพิ่มแถบ Progress Bar วิ่ง 0->100%% ดึงคนดูจนจบคลิป")
     p.add_argument("--basket-cta", default="", help="ป้ายชี้ตะกร้าเหลืองมุมซ้ายล่างพร้อมลูกศรเด้งช่วง 3 วิท้าย (เช่น กดตะกร้าเหลือง!)")
     p.add_argument("--reaction-icons", action="store_true", help="เพิ่มไอคอนเวกเตอร์ (ไฟ/ดาว/สายฟ้า) เด้งข้างคำขายบนซับ")
     p.add_argument("--transition", choices=["cut", "fade", "whip", "zoom"], default="cut", help="ทรานซิชันระหว่างช็อต")
