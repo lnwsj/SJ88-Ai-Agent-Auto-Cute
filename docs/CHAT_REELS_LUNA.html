@@ -1,0 +1,795 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>คู่มือตัด Reels ผ่านแชท · SJ88</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:#fbfaf6;color:#202a23;font:16px/1.7 "Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif}header{background:#243d33;color:#fff;padding:34px max(24px,calc((100vw - 1160px)/2))}header h1{font-size:clamp(27px,3.7vw,44px);margin:0}header p{margin:5px 0 0;color:#e4eee2}.layout{max-width:1200px;margin:auto;padding:28px 20px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:42px}nav{position:sticky;top:18px;align-self:start;background:#f0eee6;padding:12px 16px;border-radius:8px}nav a{display:block;padding:7px 0}a{color:#22593e;text-underline-offset:3px}main{min-width:0}section{border-bottom:2px solid #cbd7c6;padding-bottom:33px;margin-bottom:36px}h1,h2,h3{line-height:1.4;color:#263d30}header h1{color:white}section h1{font-size:29px}h2{font-size:21px;margin-top:32px}h3{font-size:18px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:440px}td,th{vertical-align:top;text-align:left;padding:9px 12px;border:1px solid #d7dcd1}th{background:#e6eadb}pre{max-width:100%;overflow:auto;border:1px solid #d5d6c6;background:#f0efe7;padding:14px;border-radius:6px;line-height:1.5}code{font:0.91em/1.55 Consolas,"Leelawadee UI",monospace;overflow-wrap:anywhere}pre code{overflow-wrap:normal}blockquote{margin:15px 0;padding:2px 15px;border-left:4px solid #467451;background:#eef3e7}li{margin:.32em 0}@media(max-width:770px){.layout{display:block;padding:18px 14px}nav{position:static;margin-bottom:24px;display:flex;flex-wrap:wrap;gap:0 16px}header{padding:24px 15px}table{font-size:14px}}@media print{nav{display:none}.layout{display:block}pre{white-space:pre-wrap}header{background:white;color:black}header h1,header p{color:black}body{font-size:12px}h2{break-after:avoid}}</style>
+<header><h1>คู่มือตัด Reels ผ่านแชท</h1><p>สั่งงานด้วยพาธเดียว ตั้งแต่ขอดูบท ไปจนถึงเปิดไฟล์ MP4 ที่ส่งมอบ</p></header><div class="layout"><nav aria-label="สารบัญ"><a href="#start">เลือกงานตามคำสั่ง</a><a href="#runbook">ลงมือทำใน PowerShell</a><a href="#directing">เขียนบทและกำกับภาพ</a><a href="#verification">ตรวจและแก้ก่อนส่ง</a><a href="#example">ตัวอย่าง content.json ทั้งไฟล์</a></nav><main><section id="start"><h1>ตัด Reels จากแชท</h1>
+<p>ผู้ใช้ให้พาธหรือแนบคลิปครั้งเดียว งานของเอเจนต์คือส่งลิงก์ MP4 ที่เปิดได้ในเครื่อง ส่งความคืบหน้าเฉพาะตอนมีผลจริงหรือมีเรื่องที่ผู้ใช้ต้องตัดสินใจ</p>
+<p><strong>เริ่มที่ <a href="#runbook">คู่มือลงมือทำ</a></strong> คัดลอกคำสั่ง PowerShell ตามลำดับ ซึ่งเรียกเครื่องมือของ <a href="../.agents/skills/sj88-auto-cute/SKILL.md">สกิลตัดต่อหลัก</a> ใช้ <code>scripts/</code> ของสกิลนี้ช่วยผูกไฟล์กับเทกเสียงและไฟล์ที่ส่งมอบ เก็บวิดีโอ เฟรม บท และการตัดต่อใน workspace นี้ Google รับเฉพาะข้อความที่อนุมัติสำหรับสร้างเสียง</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>คำที่ผู้ใช้สั่ง</th>
+<th>วิธีทำ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“ทำจริงที่โฟลเดอร์นี้”, “วันใหม่”, “ของใหม่”, “ทำผ่านแชท”</td>
+<td>สร้าง batch ใหม่จากพาธที่ระบุ อ่านเฟรมทุกไฟล์ เขียนบทใหม่ต่อคลิป แล้วใช้โหมด <code>new</code></td>
+</tr>
+<tr>
+<td>“ทำให้น่ากิน”, “รีวิวสินค้า”</td>
+<td>เปิด <a href="#directing">คู่มือเขียนบทและกำกับภาพ</a> เลือกหนึ่งเหตุผลที่คนอยากกิน จัดภาพให้เห็นตอนที่เสียงพูดถึง</td>
+</tr>
+<tr>
+<td>“ขอดูบทก่อน”, “ยังไม่ใช้โควตา”</td>
+<td>ทำถึง <code>chat_batch.py script</code> และส่งบทไทยพร้อมคำแปลให้ตรวจ เมื่อมีเพียงภาพนิ่งฉลาก ให้อิงชนิดสินค้า/รสที่อ่านได้และเขียนเป็นคำชวนกิน งานขั้นนี้ยังไม่ต้องทำปก ป้าย FX หรือเสียง</td>
+</tr>
+<tr>
+<td>“พากย์ AI ใหม่” แม้ในภาพมีคนพูด</td>
+<td>ใช้ <code>audio-mode ai</code> กับ <code>mix replace</code> ทุกคลิปที่อยู่ในคำสั่ง</td>
+</tr>
+<tr>
+<td>“เก็บเสียงคนพูดจริง”</td>
+<td>ใช้ทางเดิน <code>audio: speech</code> ในสกิลหลัก มี VAD, DeepFilterNet3 และซับตามคำพูดจริง</td>
+</tr>
+<tr>
+<td>“แก้ซูม ปก เอฟเฟกต์ ซับ” ของรอบเดิม</td>
+<td>เปิด batch เดิม แก้ภาพ แล้วใช้ <code>reuse</code> ซึ่งปิด HTTP และตรวจลายนิ้วมือเสียงก่อนเรนเดอร์</td>
+</tr>
+<tr>
+<td>“ดูผล/ตรวจไฟล์เดิม”</td>
+<td>อ่านไฟล์และตรวจตามขอบเขตที่ขอ การเริ่มเทกใหม่เป็นคนละคำสั่ง</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>ยืนยันพาธและเก็บรายการต้นฉบับด้วย <code>chat_batch.py start</code> หนึ่ง stem คือชื่อไฟล์ตัดนามสกุล หนึ่งต้นฉบับได้หนึ่ง Reel</li>
+<li>เปิดภาพรวม ภาพเปิด ฉลาก และเฟรมตอนกินจริง เขียนข้อสังเกตพร้อมเวลา ถ้าข้อมูลสำคัญบนฉลากอ่านไม่ได้ ให้ขยายดูหรือถามเฉพาะสิ่งที่ขาด</li>
+<li>เติม <code>content.json</code> ตาม <a href="#directing">พจนานุกรมและตัวอย่างจริง</a> รัน <code>chat_batch.py check</code> แก้จนได้ <code>hard problems=0</code> และดูคำเตือนเรื่องความยาวบทก่อนใช้โควตา</li>
+<li>ทำคลิปแรกด้วย <code>voice_take.py --mode new</code> ตรวจเสียงจากใบรับและภาพจากไฟล์จริง จับเวลาป้ายกับ SRT ของเทกนี้ด้วย <code>retime</code> แล้วเก็บภาพด้วย <code>reuse</code> ทำคลิปที่เหลือด้วยวิธีเดียวกัน</li>
+<li>รัน <code>delivery.py verify</code> ทีละคลิป เปิดภาพ QA ปก เอฟเฟกต์ และซับ ดูเฟรมหลังตัดที่มีคนชิม แล้วใช้ <code>delivery.py save</code> กับ SHA ของ Reel ที่ตรวจแล้ว สองคำสั่งนี้อยู่ใน <a href="#runbook">คู่มือลงมือทำ</a></li>
+<li>รัน <code>report.py</code> ตามขั้น 8 แล้วส่งลิงก์ MP4 และรายงานตาม <a href="#verification">คู่มือตรวจและแก้งาน</a> แยกผลตรวจสื่อ ผลคู่ UI/API และการยืนยันคำอ่านด้วยหู</li>
+</ol>
+<p>สิ่งที่ทำให้เริ่มงานผิดรอบได้ง่ายคือการใช้ชื่อสินค้า ชื่อไฟล์ หรือวันที่แทนการตรวจ SHA-256 และภาพจริงของคลิปรอบนี้ ใช้ <a href="#example">ตัวอย่าง dip2</a> เพื่อดูหน้าตาข้อมูลเท่านั้น</p></section><section id="runbook"><h1>จากโฟลเดอร์ที่ผู้ใช้ระบุถึง MP4 ที่เปิดได้</h1>
+<p>สำหรับเอเจนต์ที่เปิด workspace ของ <code>SJ88-Ai-Agent-Auto-Cute</code> บน Windows ใช้ PowerShell และ Python 3.11 คำว่า “จากแชท” หมายถึงแชทเรียกคำสั่งในเครื่อง นำวิดีโอจากดิสก์และส่งลิงก์ไฟล์ในแชท ตัวสร้างเสียงรับบทภาษาไทยผ่าน TTS เพียงขั้นเดียว</p>
+<h2 id="runbook-1">1. ตั้งชื่อสิ่งที่กำลังทำ</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>คำในคู่มือ</th>
+<th>หมายถึง</th>
+<th>ตัวอย่าง</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ต้นฉบับ</td>
+<td>วิดีโอที่ถ่ายจริงในพาธที่ผู้ใช้ให้ เก็บไว้อ่าน</td>
+<td><code>input/nntv/dip2/VID_20261130_203532.mp4</code></td>
+</tr>
+<tr>
+<td>stem</td>
+<td>ชื่อไฟล์โดยเอาเฉพาะนามสกุลสุดท้ายออก</td>
+<td><code>VID_20261130_203532</code></td>
+</tr>
+<tr>
+<td>batch</td>
+<td>โฟลเดอร์งานหนึ่งครั้ง เก็บบท เทก และไฟล์แต่ละคลิป</td>
+<td>โฟลเดอร์ใหม่ภายใต้ <code>output</code></td>
+</tr>
+<tr>
+<td>take หรือเทก</td>
+<td>เสียงพากย์หนึ่งครั้งของบทหนึ่งคลิป</td>
+<td><code>voice_raw.wav</code> พร้อม <code>tts_take.json</code></td>
+</tr>
+<tr>
+<td>เวลาต้นฉบับ</td>
+<td>วินาทีที่ตำแหน่งนั้นเกิดขึ้นในวิดีโอก่อนตัด</td>
+<td>ใช้อ่านฉลาก หาเฟรมและปักจุด QR</td>
+</tr>
+<tr>
+<td>เวลาหลังตัด</td>
+<td>วินาทีที่คนดูเห็นหรือได้ยินใน Reel</td>
+<td>ใช้กับป้ายข้อความ ซับ เอฟเฟกต์ เสียงเสริม</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td>ลายนิ้วมือจากไบต์จริง 64 ตัวอักษร</td>
+<td>ถ้าบิตในไฟล์เปลี่ยน ให้ตรวจงานรุ่นนั้นใหม่</td>
+</tr>
+</tbody>
+</table></div>
+<p>คำสั่งตัวอย่างสำหรับผู้ใช้มีเพียงบรรทัดเดียว</p>
+<blockquote>
+<p>ใช้ $sj88-chat-reels ตัดวิดีโอในโฟลเดอร์ที่ให้เป็นรีวิวน่ากิน พากย์ AI ไทยใหม่ ใส่ซูม ตัดสลับและเอฟเฟกต์ ส่ง MP4 ในแชท</p>
+</blockquote>
+<p>หากผู้ใช้ให้พาธชัดแล้ว เอเจนต์ใช้พาธนั้นเอง กรณีแชทเข้าถึงไฟล์แนบได้ ให้ใช้พาธที่ระบบให้กับไฟล์แนบนั้น เมื่อขอให้ทำจนจบ เอเจนต์ตรวจบทและทำต่อจนส่ง MP4 ได้เลย เมื่อระบุว่า “ขอดูบทก่อน” ให้ส่งบทแล้วรอคำสั่งทำเสียง งานที่ขอให้ดูผลเก่าหรืออ่านคู่มืออย่างเดียวจบได้ด้วยการตรวจไฟล์เดิม</p>
+<p>เครื่องใหม่ให้เริ่มจาก <a href="../README.md">วิธีติดตั้งเครื่องมือตัดต่อของโครงการ</a> แล้วตรวจว่า <code>py -3.11 --version</code>, <code>ffmpeg -version</code> และ <code>ffprobe -version</code> ใช้ได้ใน PowerShell เดียวกัน สกิลนี้ใช้ <code>filelock</code> ป้องกันสองงานเขียนทับกัน และใช้ Python Playwright กับ Google Chrome เมื่อตรวจไฟล์ปลายทาง ถ้า Python แจ้งว่าขาดแพ็กเกจเหล่านี้ ติดตั้งด้วย <code>py -3.11 -m pip install filelock playwright</code> บนเครื่องที่ไม่มี Chrome ให้ติดตั้ง Chrome ก่อนตรวจรายงาน ส่วน <code>Markdown</code> และ <code>beautifulsoup4</code> ใช้เฉพาะผู้ดูแลที่ต้องการสร้างคู่มือ HTML ซ้ำ เปิดคู่มือที่ให้มาได้ทันทีโดยดับเบิลคลิกไฟล์</p>
+<h2 id="runbook-2">2. เปิดงานใหม่หรือกลับไปทำงานเดิม</h2>
+<p>เริ่มในราก repo ใช้ชื่อ batch ใหม่ทุกครั้งที่สั่ง “วันใหม่” หรือ “ถ่ายใหม่” เปลี่ยนบรรทัด <code>$Source</code> ให้ตรงกับคำขอจริง คำสั่งนี้รันเมื่อเริ่มงานครั้งเดียว</p>
+<pre><code class="language-powershell">$Root = (git rev-parse --show-toplevel).Trim()
+Set-Location -LiteralPath $Root
+$Tool = Join-Path $Root '.agents/skills/sj88-chat-reels/scripts'
+$Engine = Join-Path $Root '.agents/skills/sj88-auto-cute/scripts'
+$env:PYTHONUTF8 = '1'
+$Source = (Resolve-Path -LiteralPath 'input/nntv/dip2').Path
+$Batch = Join-Path $Root ('output/chat_' + (Get-Date -Format 'yyyyMMdd_HHmmss') + '_' + [guid]::NewGuid().ToString('N').Substring(0,6))
+py -3.11 "$Tool/chat_batch.py" start --input "$Source" --batch "$Batch"
+if ($LASTEXITCODE -ne 0) { throw 'เปิด batch ไม่สำเร็จ ให้ดูบรรทัด STOP' }
+$Batch
+</code></pre>
+<p>ผลที่ต้องเห็นคือ <code>PREPARED N sources</code> กับพาธเต็ม บันทึกพาธนี้ไว้ในงาน ปกติอ่านไฟล์ชั้นที่ระบุ รวมโฟลเดอร์ลูกด้วย <code>--recursive</code> เมื่อคำขอครอบคลุมโฟลเดอร์ลูก หากชื่อ stem ซ้ำจะหยุด ให้ทำคนละ batch สำหรับไฟล์ที่ชื่อชนกัน สกิลรองรับ MP4, MOV, M4V, WebM และ MKV</p>
+<p>ถ้าคำสั่งถัดไปรันคนละหน้าต่างหรือคนละ tool call ให้ตั้ง <code>$Root</code>, <code>$Tool</code>, <code>$Engine</code> และ <code>$env:PYTHONUTF8</code> อีกครั้ง แล้วใช้พาธ batch ที่พิมพ์จากงานนี้ เช่น กำหนด <code>$Batch</code> เป็นสตริงพาธเต็มเดิม อย่าเลือกโฟลเดอร์ด้วยคำว่า “ล่าสุด” อย่างเดียว ในขั้นถัดไป <code>$Stems</code> เป็นอาร์เรย์แม้มีต้นฉบับเพียงไฟล์เดียว</p>
+<pre><code class="language-powershell">$Inventory = Get-Content -LiteralPath "$Batch/sources.json" -Encoding utf8 -Raw | ConvertFrom-Json
+$Stems = @($Inventory.clips.PSObject.Properties.Name)
+$Stem = $Stems[0]
+$Inventory.clips.PSObject.Properties | ForEach-Object {
+    [pscustomobject]@{ Stem=$_.Name; File=$_.Value.input; Seconds=$_.Value.duration; SHA256=$_.Value.source_sha256 }
+}
+py -3.11 scripts/autocute.py doctor
+py -3.11 "$Engine/tts_only_keys.py"
+</code></pre>
+<p><code>sources.json</code> เป็นบัญชีต้นฉบับ ส่วน <code>content.json</code> เป็นไฟล์ที่แก้บท การเตรียมงานไม่สร้างเสียง ตรวจเครื่องจาก <code>doctor</code> และดูจำนวนสล็อตจากคำสั่งสุดท้าย การตรวจสล็อตแบบนี้ใช้ 0 คำขอ ถ้าจำนวนเป็นศูนย์ยังทำงานภาพและเขียนบทได้ เมื่อถึงงานพากย์ต้องมีคีย์ใน <code>.env</code> ที่ถูกละเว้นจาก Git โควตาฟรีที่เคยบันทึกใน repo คือ 10 คำขอต่อคีย์ต่อวัน สถานะจริงมาจากคำตอบของบริการ หลีกเลี่ยง <code>--ping</code> ระหว่างเตรียมงานเพราะการ ping สร้างเสียงจริงต่อคีย์</p>
+<h2 id="runbook-3">3. ดูฟุตเทจทุกไฟล์</h2>
+<pre><code class="language-powershell">foreach ($Name in $Stems) {
+    $Clip = $Inventory.clips.PSObject.Properties[$Name].Value
+    $Dir = Join-Path $Batch "frames/$Name"
+    py -3.11 "$Engine/tts_only_frames.py" --input "$($Clip.input)" --out "$Dir"
+    if ($LASTEXITCODE -ne 0) { throw "อ่านเฟรมไม่ได้ $Name" }
+}
+</code></pre>
+<p>เปิด <code>frames/&lt;stem&gt;/sheet_1.jpg</code>, แผ่นถัดไปทั้งหมด และภาพใน <code>opening/</code> ด้วยเครื่องมือดูภาพของแชท หาเวลาอ่านฉลากกับจังหวะสำคัญ เช่น ตัก จุ่ม ดึงให้ซอสไหล กัด หรือชูซอง ตัวอย่างการขยายเฉพาะคลิปที่กำลังทำอยู่ ใช้เวลาในช่วงความยาวของคลิปนั้น</p>
+<pre><code class="language-powershell">$Clip = $Inventory.clips.PSObject.Properties[$Stem].Value
+$Dir = Join-Path $Batch "frames/$Stem"
+py -3.11 "$Engine/tts_only_frames.py" --input "$($Clip.input)" --out "$Dir" --at 1.2 --grid --name label_grid
+</code></pre>
+<p>อ่านขนาดภาพจาก <code>full frame px</code> พารามิเตอร์ <code>--crop X1 Y1 X2 Y2</code> ของเครื่องมือขยายภาพใช้พิกเซลของภาพเต็มที่หมุนถูกทางแล้ว ส่วน <code>product_boxes</code> ในเนื้อหาใช้สัดส่วน 0 ถึง 1 จดว่าเห็นข้อความใด ณ วินาทีไหน ถ้าสองไฟล์ถ่ายสินค้าเดียวกันแต่คนละวัน ให้เปิดภาพของทั้งสองไฟล์</p>
+<h2 id="runbook-4">4. เขียนเนื้อหาและตรวจแบบไม่ใช้โควตา</h2>
+<p><strong>เมื่อผู้ใช้ขอดูบทก่อน</strong> กรอกเพียง <code>product</code>, <code>shot_notes</code> และ <code>phrases</code> ใส่ <code>extra_tokens</code> หากจำเป็น ใช้คำสั่งต่อไปแล้วส่งข้อความไทยจากช่อง <code>thai</code> พร้อมคู่แปลตามที่ขอ จบงานรอบขอดูบทตรงนี้ ผู้ใช้ให้สัญญาณทำเสียงเมื่อไรจึงกลับมาเตรียมปกและงานภาพขั้นถัดไป</p>
+<p>ถ้าเริ่มจากหน้าว่าง วิธีที่ง่ายคือเขียนบทไทยที่ฟังลื่นต่อกันก่อน เซฟข้อความล้วน UTF-8 ที่ <code>$Batch/&lt;stem&gt;.th.txt</code> แล้วรัน <code>py -3.11 "$Tool/chat_batch.py" cues --batch "$Batch" --stem "$Stem" --text-file "$Batch/$Stem.th.txt"</code> เปิดไฟล์ <code>evidence/scripts/&lt;stem&gt;.suggested.json</code> ตัวโปรแกรมแบ่งตามตัวตัดซับจริง เอเจนต์เติมคำแปลอังกฤษทุกช่อง แล้วนำเฉพาะค่า <code>phrases</code> มาใส่ <code>content.json</code> ถ้าเคยเขียนวลีไว้แล้วและถูกตัดกลางคำ รัน <code>cues</code> โดยละ <code>--text-file</code> ได้ ข้อความเดิมและฉลากยังอยู่ครบ</p>
+<pre><code class="language-powershell">py -3.11 "$Tool/chat_batch.py" script --batch "$Batch" --stem "$Stem"
+if ($LASTEXITCODE -ne 0) { throw 'แก้วลีตามที่ตัวตรวจแจ้ง' }
+Get-Content -LiteralPath "$Batch/evidence/scripts/$Stem.json" -Encoding utf8 -Raw
+</code></pre>
+<p><code>SCRIPT READY</code> หมายถึงซับแบ่งวลีได้ ตรวจคำในบทแล้ว และความยาวพอดีกับคลิป เมื่อขึ้น <code>Full script is … target …</code> ให้อ่านจำนวนที่ยังขาดหรือเกิน เติมคำแนะนำการจัดเสิร์ฟ การแบ่งกิน หรือคำชวนเลือกวิธีกินที่ยึดกับสินค้านั้น แล้วตรวจซ้ำจนขึ้น <code>SCRIPT READY</code> ใช้ <code>--short-preview</code> เฉพาะเมื่อผู้ใช้ขอเพียงฮุกหรือตัวอย่างสั้น ผลจะขึ้น <code>SHORT PREVIEW</code> หากฟุตเทจทั้งคลิปเป็นฉลากนิ่งที่อ่านชื่อและรสได้ ทำบทชวนกินจากฉลากได้ทันที ชื่อฝรั่งที่ยังไม่ทราบคำอ่านให้รักษาตัวสะกดในช่องสินค้าและใช้คำไทยเรียกชนิดสินค้าในบท หรือแจ้งจุดให้ผู้ใช้ยืนยัน เมื่อขอภาพ “คนกัดจริง” เพิ่มภายหลังจึงค่อยแจ้งว่าต้องใช้ช็อตนั้น</p>
+<p>แก้เฉพาะข้อมูลสร้างสรรค์ใน <code>$Batch/content.json</code> รักษา <code>input</code>, <code>source_sha256</code>, <code>duration</code> และชื่อคีย์ของคลิปที่เครื่องมือเตรียมให้ อ่าน <a href="#directing">ตัวอย่างและคำอธิบายแต่ละช่อง</a> ตัวอย่างเต็มเป็น JSON ที่เปิดอ่านได้ บันทึกไฟล์ใช้งานเป็น UTF-8 ไม่มี BOM</p>
+<pre><code class="language-powershell">py -3.11 "$Tool/chat_batch.py" check --batch "$Batch" --stem "$Stem"
+if ($LASTEXITCODE -ne 0) { throw "อ่านบรรทัด STOP ถ้ามี $Batch/evidence/check-$Stem.log ให้เปิดดูวลีที่ต้องแก้" }
+</code></pre>
+<p>ตรวจคลิปแรกได้ระหว่างที่คลิปอื่นยังกรอกไม่ครบ เมื่อเขียนครบแล้วรัน <code>py -3.11 "$Tool/chat_batch.py" check --batch "$Batch"</code> ให้เห็น <code>hard problems=0</code> และอ่านจำนวนคำเตือน เปิด log ดู <code>mixed=0</code>, <code>untranslated=0</code>, จำนวน cues เท่ากับจำนวนคู่ภาษา และช่วงความยาวที่เครื่องมือคำนวณจากความยาวของคลิปนั้น คำเตือนว่าบทจะถูกเร่งมักแก้ด้วยการตัดคำฟุ่มเฟือยหรือเขียนวลีใหม่ เครื่องมือพิมพ์ <code>CHECKED</code> เมื่อผ่านขั้นตรวจบท ผลนี้ยังไม่มี MP4</p>
+<h2 id="runbook-5">5. ลงเสียงใหม่หนึ่งคลิป</h2>
+<pre><code class="language-powershell">py -3.11 "$Tool/voice_take.py" --batch "$Batch" --stem "$Stem" --mode new
+if ($LASTEXITCODE -ne 0) { throw "หยุดที่ $Stem อ่านใบรับและ log ก่อนขอเทกซ้ำ" }
+</code></pre>
+<p>ต้องเห็น <code>RENDERED</code> พร้อมที่อยู่ใบรับ <code>evidence/api/&lt;pair_id&gt;/</code> เก็บ request, response และ timing ที่ตัดคีย์ออก แต่ละความพยายามอยู่ใต้ <code>attempts/&lt;request_id&gt;/</code> ต้นฉบับไม่ถูกส่งไปบริการพากย์ ค่า <code>source_sha256</code> ในใบรับเป็นข้อมูลที่จดในเครื่อง ตรวจ MP4 จาก <code>$Batch/&lt;stem&gt;/manifest.json</code> เลือก <code>platform == reels</code> แล้วดู <code>final_mp4</code> ตรวจ <code>.cache/&lt;stem&gt;/voice_raw.wav</code> กับ <code>tts_take.json</code> ก่อนเริ่มอีกคลิป ถ้ารัน 14 งาน ให้ทำเสียงแรกและเปิดผลก่อน แล้ววนไฟล์ที่ยังเหลือทีละไฟล์</p>
+<p>กรณีแก้เฉพาะภาพ หรืองานล้มหลังได้รับ WAV แล้ว ใช้ <code>--mode reuse</code> เมื่อแหล่งที่มา บทที่ออกเสียง ผู้พากย์ สไตล์และแฮช WAV ตรงกัน โหมดนี้ปิด HTTP ที่ตัวส่ง ถ้าบันทึกไม่ครบจะหยุด สามารถกู้หลักฐานที่ยืนยันได้ตาม <a href="#verification">ตารางแก้ปัญหา</a> หากตั้งใจเปลี่ยนบทพูดหรือเสียง ให้เตรียม batch ของเทกใหม่จากต้นฉบับเดียวกัน เก็บเทกเก่าไว้ตรวจย้อนหลัง</p>
+<h2 id="runbook-6">6. จับเวลาป้ายและตรวจภาพที่ตัดแล้ว</h2>
+<pre><code class="language-powershell">py -3.11 "$Tool/chat_batch.py" retime --batch "$Batch" --stem "$Stem"
+if ($LASTEXITCODE -ne 0) { throw 'อ่านชื่อวลีหรือระยะห่างของป้ายแล้วแก้ก่อน' }
+</code></pre>
+<p><code>RETIMED</code> หมายถึงแก้เวลาป้ายใน content แล้ว และมีสำเนาบทก่อนแก้ใน <code>evidence</code> ให้รันคำสั่งต่อไป <code>CURRENT</code> หมายถึงป้ายตรงอยู่แล้ว ข้ามการเผาภาพรอบนี้ได้ถ้าไม่ได้แก้ภาพอย่างอื่น</p>
+<pre><code class="language-powershell">py -3.11 "$Tool/voice_take.py" --batch "$Batch" --stem "$Stem" --mode reuse
+if ($LASTEXITCODE -ne 0) { throw 'ตรวจเทกที่บันทึกไว้และสิ่งที่เพิ่งแก้' }
+</code></pre>
+<p>ดูเฟรมตอนเริ่ม กลาง และท้ายของเอฟเฟกต์หลังซูมทุกครั้ง กล่องที่พอดีกับถ้วยในต้นฉบับอาจไปอยู่บนนิ้วเมื่อครอปแนวตั้ง เปิดทั้งตอนปกขึ้นและตอนชิม วิธีอ่านไฟล์ไทม์ไลน์และเลือกตำแหน่งใน <a href="#directing">คู่มือกำกับภาพ</a></p>
+<h2 id="runbook-7">7. ตรวจปลายทางและเก็บไฟล์</h2>
+<pre><code class="language-powershell">py -3.11 "$Tool/delivery.py" verify --batch "$Batch" --stem "$Stem"
+if ($LASTEXITCODE -ne 0) { throw 'เปิด verify.log ของความพยายามนี้ แก้ก่อนส่ง' }
+$Receipt = Get-Content -LiteralPath "$Batch/evidence/verify/$Stem/latest.json" -Encoding utf8 -Raw | ConvertFrom-Json
+$Receipt.path
+$Receipt.attempt
+$Receipt.files.reels
+</code></pre>
+<p>เปิด MP4 ที่ <code>$Receipt.path</code> และแผ่นภาพใน <code>$Receipt.attempt/frames</code> ดูจุดตาม <a href="#verification">เกณฑ์ตรวจ</a> ถ้าต้องแก้ให้ย้อนขั้นที่ตรงกับสาเหตุ แล้ว <code>verify</code> ใหม่ เมื่อภาพที่ตรวจตรงกับ SHA ในใบรับจึงเก็บเข้าคลัง</p>
+<pre><code class="language-powershell">py -3.11 "$Tool/delivery.py" save --batch "$Batch" --stem "$Stem" --reviewed-sha "$($Receipt.files.reels)"
+if ($LASTEXITCODE -ne 0) { throw 'ตรวจว่าเป็น SHA ของชุดภาพที่เพิ่งดู' }
+</code></pre>
+<p>ได้ไฟล์เดียวกันใน <code>$Batch/Reels/</code> สำหรับเปิดทั้งชุด และ <code>output/Real/&lt;เลขห้าหลัก&gt;/</code> สำหรับคลังถาวร เก็บที่อยู่จริงและ SHA ใน <code>$Batch/evidence/saved/&lt;stem&gt;.json</code> หากทำต่อหลังปิดแชท เปิดบัญชีต้นฉบับและใบรับแต่ละ stem ก่อนเลือกขั้นค้าง จำนวนที่ส่งต้องเท่ากับจำนวนที่ขอ หรือระบุชื่อคลิปและสาเหตุที่ยังค้าง ส่งโฟลเดอร์รวม คลิปตัวอย่างที่เห็นจุดขายชัด และรายงานหลักฐานในข้อความเดียว</p>
+<h2 id="runbook-8">8. สร้างรายงานพร้อมภาพและใบรับ</h2>
+<pre><code class="language-powershell">$Report = Join-Path $Root ('docs/reports/chat_reels_' + (Get-Date -Format 'yyyyMMdd_HHmmss') + '_' + [guid]::NewGuid().ToString('N').Substring(0,6))
+py -3.11 "$Tool/report.py" --batch "$Batch" --out "$Report"
+if ($LASTEXITCODE -ne 0) { Write-Output "ตรวจรายการที่ขาดใน $Report/report.html" }
+</code></pre>
+<p>ใช้ Python Playwright กับ Chrome บนเครื่องเพื่อเปิดไฟล์ที่บันทึกไว้ในคลัง เบราว์เซอร์ของรายงานปิดการเข้าถึง HTTP ภายนอก อ่าน <code>report.html</code> กับ <code>summary.json</code> ยอดต้องตรงกับรายการต้นฉบับ รายงานใหม่ใช้โฟลเดอร์ว่างคนละชื่อ ถ้าติดอุปสรรคจริง เพิ่ม <code>--blocked "สาเหตุที่พิสูจน์ได้ และขั้นถัดไป"</code> จะได้รายงานสำหรับไฟล์ที่ทำได้และชื่อที่ค้าง เมื่อติดตรง Chrome ให้เปิด log และติดตั้ง dependency ของการตรวจในเครื่องตามสภาพแวดล้อมจริง สคริปต์ไม่อัปโหลด MP4</p>
+<p>ขณะเปิดโครงการ อ่าน AGENTS.md และใช้ชื่อโปรเจกต์ที่ตรวจจาก repo ใน AI Full Dev บันทึกก่อนเริ่ม ระหว่างทำ และปิดงานด้วยพาธรายงานจริง เก็บ token ในช่องทางที่เครื่องจัดไว้ บท ไฟล์วิดีโอ และคีย์ไม่ต้องอยู่ในข้อความติดตามงาน</p></section><section id="directing"><h1>เขียนให้คนอยากชิม แล้วตัดภาพให้คนเห็นสิ่งที่พูด</h1>
+<h2 id="directing-1">อ่านหนึ่งคลิปให้พอก่อนเขียน</h2>
+<p>จดลง <code>shot_notes</code> ด้วยภาษาของตัวเอง ได้แก่ ช่วงเวลา การกระทำที่เห็น คำที่อ่านได้บนฉลาก และจุดที่จะใช้ตัด ตัวอย่างชนิดของบันทึกคือ “ต้นคลิปซอสไหลลงถ้วย กลางคลิปเห็นชิ้นมันฝรั่ง ปลายคลิปยกซองขึ้นใกล้หน้า” เวลาและข้อสังเกตของคลิปถัดไปต้องมาจากคลิปถัดไปเอง</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>หลักฐาน</th>
+<th>ใช้เขียนอะไรได้</th>
+<th>ตัวอย่างการตัดสินใจ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>เห็นชื่อบนหน้าซองชัดหลายเฟรม</td>
+<td>ชื่อสินค้าและแบรนด์ตามฉลาก</td>
+<td>บันทึกคำตามที่อ่านได้ เพิ่มคำไทยที่ต้องแบ่งซับให้ถูกใน <code>extra_tokens</code></td>
+</tr>
+<tr>
+<td>เห็นซอสเกาะปลายมันฝรั่งตอนยก</td>
+<td>ใช้ภาพเป็นหลักฐานเรื่องเนื้อสัมผัส</td>
+<td>“ลองจิ้มแค่ปลาย ให้ชีสเคลือบตรงลอน”</td>
+</tr>
+<tr>
+<td>เห็นคนกัดและยกนิ้ว</td>
+<td>วางจังหวะภาพตอนชิม</td>
+<td>ตัดให้เห็นปาก มือ และชิ้นอาหารพร้อมกันสักช่วง</td>
+</tr>
+<tr>
+<td>อยากแนะนำอีกเมนู</td>
+<td>เขียนเป็นคำชวนเมื่อเป็นการจับคู่ที่สมเหตุผล</td>
+<td>“ถ้ามีของทอด ลองแบ่งชีสใส่ถ้วยเล็กไว้จิ้ม”</td>
+</tr>
+<tr>
+<td>ฉลากส่วนราคา ส่วนผสม น้ำหนัก หรือคำอ้างสุขภาพอ่านไม่ออก</td>
+<td>ขยายฉลากอีกเฟรมหรืองดรายละเอียดนั้น</td>
+<td>ถ้าชื่อหรือรสที่กำหนดตัวสินค้าอ่านไม่ออกและมีผลต่อบท ให้ถามเฉพาะชื่อนั้น</td>
+</tr>
+</tbody>
+</table></div>
+<p>คำว่า “รีวิวให้น่ากิน” ต้องให้คนดูมีเหตุผลจะลอง ตัวอย่างที่พลาดคือ “เห็นมือหยิบซองสีส้มแล้วบีบลงถ้วยสีขาว” ข้อมูลนี้ใช้เป็นโน้ตของคนตัด ส่วนบทที่พูดได้คือ “จิ้มแค่ปลาย ให้ชีสเคลือบ ยังได้เคี้ยวขอบกรอบ ๆ พร้อมรสชีสในคำเดียว” คนฟังเข้าใจวิธีกินและสิ่งที่กำลังชวนให้ลอง ระวังการแต่งประสบการณ์ส่วนตัว เช่น อ้างว่าชิมเองหรือยืนยันรสเผ็ด หวาน หรือความเค็มทั้งที่หลักฐานยืนยันไม่ได้</p>
+<p>ก่อนส่งร่าง อ่านช่อง <code>thai</code> ต่อกันโดยมองข้ามรอยต่อซับ ถ้าคำอย่าง “ฉลากระบุ” ไปติดกับคำแนะนำเสิร์ฟ คนฟังจะเข้าใจว่าคำแนะนำนั้นพิมพ์บนซอง ให้เอาคำเกริ่นออก แล้วเขียนคำชวนให้สมบูรณ์ เช่น “รสนี้ลองวางคู่ชาร้อนสักแก้ว” ทวนแต่ละ cue ด้วย ถ้าคำ “โปรด” อยู่ข้ามจาก “แก้วโปรด” หรือคำ “วัน” หลุดจาก “ระหว่างวัน” ให้เปลี่ยนสำนวนและใช้ <code>cues</code> แบ่งอีกครั้ง ผล <code>SCRIPT READY</code> เป็นผลตรวจทางเทคนิค ผู้เขียนยังเป็นคนทำให้ประโยคฟังเป็นรีวิวจริง</p>
+<p><strong>ถ้ามีเพียงฉลากนิ่ง</strong> เช่น ซองเขียนว่าข้าวเกรียบรสงา ให้อิงชื่อและรสบนฉลาก เสนอการแบ่งใส่ถ้วยวางคู่เครื่องดื่มเป็นคำชวนได้ แม้ไม่มีคนถือถ้วยในภาพ เขียน <code>shot_notes</code> ว่าเห็นฉลากนิ่งทั้งคลิป เฉพาะงานที่สั่งผลิตภาพต่อจึงสร้างความหลากหลายจากภาพกว้างซอง ครอปชื่อรส และคำบนปก ดูว่าระยะซูมยังอ่านฉลากชัด อย่าเล่าการกัดหรืออาหารเทลงจานเป็นเหตุการณ์ที่เกิดขึ้นหากฟุตเทจไม่มีช็อตนั้น</p>
+<h2 id="directing-2">เรียงเรื่องสั้นหนึ่งประเด็นต่อคลิป</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ช่วง</th>
+<th>ถามตัวเอง</th>
+<th>วิธีเลือกภาพ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>เปิดราว 0–3 วินาที</td>
+<td>อะไรทำให้คนอยากดูคำถัดไป</td>
+<td>เลือกจังหวะที่เห็นเนื้อสัมผัส การจิ้ม หรือคำถามเกี่ยวกับวิธีกิน</td>
+</tr>
+<tr>
+<td>พูดถึงสินค้า</td>
+<td>คนดูรู้แล้วหรือยังว่าถ้วยนี้คืออะไร</td>
+<td>พูดชื่อให้ตรงฉลาก แล้วตัดไปซองตอนชื่อแบรนด์เมื่อมีช็อตนั้น</td>
+</tr>
+<tr>
+<td>ให้เหตุผล</td>
+<td>ถ้าจิ้มบางกับจุ่มลึก ภาพให้เห็นต่างกันอย่างไร</td>
+<td>สลับระยะกว้างกับรายละเอียดของคำที่กำลังชวนกิน</td>
+</tr>
+<tr>
+<td>ปิด</td>
+<td>คนดูรู้ว่าลองอย่างไรต่อ</td>
+<td>CTA สั้นพอดีเวลา เช่น “อยากลองบ้าง กดตะกร้าเลย” เมื่อตรงกับช่องทางขายที่ขอ</td>
+</tr>
+</tbody>
+</table></div>
+<p>หลายคลิปสินค้าเดียวกันใช้จุดขายคนละมุมได้ เช่น คลิปทอดเน้นจังหวะยกของร้อน คลิปถ้วยเน้นซอสเคลือบปลาย คลิปคนชิมเน้นชวนลองสองคำ การสลับชื่อไฟล์แล้วใช้บทเดิมทำให้เสียงไม่ตรงเหตุการณ์</p>
+<p>ถ้าบทสั้น ให้แต่ละช่วงถัดไปเพิ่มความคิดใหม่ เช่น เปิดด้วยโอกาสกิน ตามด้วยชื่อสินค้าหรือรสที่อ่านได้ ชวนเลือกวิธีเสิร์ฟหนึ่งแบบ อธิบายวิธีแบ่งสำหรับเพื่อน แล้วปิดด้วยคำชวนสั้น ๆ อ่านบทไทยต่อกันหนึ่งรอบ ถ้าตัดย่อหน้าครึ่งหลังแล้วความหมายไม่หาย ให้เขียนครึ่งหลังใหม่ ตัวตรวจจับการนำสาม cue ติดต่อกันมาใช้ซ้ำ และจะหยุดเมื่อเสียงพากย์ไทยยังมีตัวสะกดละตินที่ไม่ได้แปลงเป็นเสียงอ่าน ก่อนเขียนคำอ่านให้ยึดข้อมูลที่ยืนยันได้ ชื่อบนฉลากยังอยู่ในภาพ บทหรือแคปชันภาษาอังกฤษได้</p>
+<h2 id="directing-3">กรอก content.json</h2>
+<p>ไฟล์นี้เป็น object ที่มี <code>clips</code> ซึ่งใช้ชื่อ stem เป็นคีย์ เปิด <a href="#example">ตัวอย่างเต็มของคลิปบีบชีสลงถ้วย</a> เพื่อดู JSON ที่ผ่านตัวตรวจจริง ตัวอย่างเก็บข้อความจริงของงานเก่า งานใหม่เริ่มจากโครงว่างที่ <code>start</code> สร้างให้</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ฟิลด์</th>
+<th>รูปแบบและวิธีกรอก</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input</code>, <code>source_sha256</code>, <code>duration</code></td>
+<td>ใช้ค่าที่โปรแกรมอ่านจากไฟล์จริง การเปลี่ยนชื่อหรือพาธเองจะทำให้ขั้นตรวจแหล่งที่มาหยุด</td>
+</tr>
+<tr>
+<td><code>product</code>, <code>end_card_sub</code></td>
+<td>ชื่อบนฉลากที่ยืนยันแล้ว และข้อความสั้นใต้ป้ายท้าย</td>
+</tr>
+<tr>
+<td><code>shot_notes</code></td>
+<td>บันทึกเฟรมและเวลาในต้นฉบับ เขียนได้ว่าเห็นอะไร คำนี้ไม่ถูกอ่านเป็นเสียงพากย์</td>
+</tr>
+<tr>
+<td><code>phrases</code></td>
+<td>อาร์เรย์คู่ <code>["คำไทย", "English"]</code> ตามลำดับที่พูด ตัวเรนเดอร์ประกอบภาษาไทยเป็นบทยาวและส่ง TTS ครั้งเดียวต่อเทก ภาษาอังกฤษแสดงเป็นซับ</td>
+</tr>
+<tr>
+<td><code>extra_tokens</code></td>
+<td>รายการคำไทยระดับ batch ที่ตัวตัดคำควรรู้ เช่น ชื่อแบรนด์ ทวนผล <code>tokens</code> และจำนวน cues หลังเพิ่ม</td>
+</tr>
+<tr>
+<td><code>pronunciation</code></td>
+<td>พจนานุกรมการอ่านระดับ batch ใช้เมื่อรู้คำอ่านและเห็นผลจาก <code>TTS text</code> ใน log การแก้ที่เปลี่ยนเสียงอ่านต้องสร้างเทกใหม่</td>
+</tr>
+<tr>
+<td><code>tts_style</code> และ <code>--voice</code></td>
+<td>ระบุลักษณะการพูด เช่น น้ำเสียงอบอุ่น พูดเป็นประโยคต่อเนื่อง อ่านชื่อชัด <code>Zephyr</code> เป็นค่าเริ่มต้นของสูตร ผู้ใช้ระบุเสียงอื่นให้ใช้เสียงที่รองรับตามที่ขอ</td>
+</tr>
+<tr>
+<td><code>cover_lines</code></td>
+<td>ปกสามบรรทัด แต่ละบรรทัดประมาณไม่เกิน 22 ตัวอักษร อ่านรู้เรื่องตั้งแต่เฟรมแรก</td>
+</tr>
+<tr>
+<td><code>callouts</code></td>
+<td>ป้ายสั้น 3–4 อัน ใส่ข้อความ เวลาเริ่ม/จบหลังตัด และ <code>anchor</code> ซึ่งสะกดตรงกับวลีไทยทั้งวลี หากวลีซ้ำให้ระบุ <code>occurrence: 2</code> สำหรับครั้งที่สอง</td>
+</tr>
+<tr>
+<td><code>product_boxes</code></td>
+<td>กรอบตำแหน่งสินค้าหรือส่วนอาหารที่ต้องเห็นในภาพเปิด เช่น ซองหนึ่งกรอบ ถ้วยหนึ่งกรอบ ใช้ <code>kind</code>, <code>label</code> และ <code>box</code></td>
+</tr>
+<tr>
+<td><code>fx</code></td>
+<td>แสงหรือประกายบนอาหาร เช่น <code>shine</code>, <code>sparkle</code>; <code>at</code> คือวลีในบท หรือใช้ <code>start</code> เป็นวินาทีของไฟล์หลังตัด ระบุ <code>dur</code>, <code>box</code> และ <code>count</code> ตามภาพจริง</td>
+</tr>
+<tr>
+<td><code>sfx</code></td>
+<td>เสียงเสริม <code>on_phrase</code> ผูกกับคำที่พูด และ <code>extra</code> เป็นคู่ [วินาทีหลังตัด, ชนิดเสียง] เพลง/เสียงเสริมมาจากค่ามาตรฐานของเครื่องตัดด้วย</td>
+</tr>
+<tr>
+<td><code>social_pack</code></td>
+<td>เขียน <code>reels_caption</code>, <code>tiktok_caption</code>, <code>youtube_title</code>, <code>hashtags</code> ให้ตรงเรื่อง คลิปที่เน้นวิธีจิ้มควรได้แคปชันเรื่องวิธีจิ้ม</td>
+</tr>
+<tr>
+<td><code>censor</code></td>
+<td>ใส่เมื่ออ่านภาพพบ QR เบอร์โทร หรือโลโก้ที่ต้องปิด ใช้เวลาและกรอบในต้นฉบับ วิธีตรวจอยู่ใน <a href="#verification">คู่มือตรวจ</a></td>
+</tr>
+<tr>
+<td><code>args</code></td>
+<td>อาร์เรย์ของ flag และค่าทีละสมาชิก ดูตัวอย่างเต็ม ระวังการใส่ flag ซ้ำกับค่าที่ต้องการ สูตร 4K ใช้ <code>--zoom-max 1.9</code> และ <code>--exposure auto</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="directing-4">ทำซับให้อ่านทัน</h3>
+<p>หนึ่งคู่ภาษาคือหนึ่งวลีที่อ่านจบได้ในลมหายใจสั้น ๆ ตัวตัดซับใช้พจนานุกรมภาษาไทย จึงนับคำจากช่องว่างด้วยตาไม่ได้ หลักเริ่มต้นคือวลีละ 2–3 คำ วลี 2 คำยาวอย่างน้อย 7 ตัวอักษร วลี 3 คำไม่เกิน 15 ตัวอักษร เช็กกับผล tokenizer จริง เลี่ยงจบวลีด้วยคำเชื่อมที่ต้องลากไปวลีหน้า เช่น “กับ” “ของ” “และ” เขียนอังกฤษให้สื่อความหมายของวลีไทยในจังหวะเดียวกัน</p>
+<p>ตัวอย่างสี่ cue ที่ต่อเป็นประโยคชวนกินได้จริง</p>
+<pre><code class="language-json">[
+  ["หยิบมันทอด", "Grab a fry,"],
+  ["จุ่มแค่ปลาย", "dip just the tip,"],
+  ["ให้ชีสเคลือบ", "and coat it in cheese."],
+  ["ยังได้เคี้ยว", "You still get"]
+]
+</code></pre>
+<p>นี่เป็นส่วนหนึ่งของบท จำนวนวลีทั้งคลิปขึ้นกับเวลา อ่านช่วง <code>natural-fit window</code> ที่ตัวตรวจพิมพ์ ถ้าเร็วให้ลดคำที่ย้ำประเด็น ถ้าสั้นให้เพิ่มรายละเอียดที่ช่วยให้คนกินตามได้ แล้วตรวจใหม่ ดูคำอังกฤษที่รวมกันเป็นประโยคทั้งก่อนและหลังการตัดวลี</p>
+<p><strong>ถ้าเครื่องรวมสองบรรทัดเข้าด้วยกัน</strong> ให้อ่าน <code>Written</code> เทียบ <code>Chunked</code> แล้วดูบรรทัด tokens เฉพาะวลีที่ผิด ตัวอย่าง <code>ลองชีสดิป</code> ควรมีคำ “ลอง | ชีสดิป” เก็บเพียง <code>ชีสดิป</code> ใน <code>extra_tokens</code> การเพิ่ม <code>ลองชีสดิป</code> ทั้งบรรทัดจะทำให้เหลือหนึ่ง token และตัวซับจะดึงคำถัดไปมารวม วิธีแก้คือเอาประโยคเต็มออกจากพจนานุกรม ลองตรวจอีกครั้ง แล้วแก้เฉพาะวลีที่ยังผิด หากชื่อติดกันเป็นคำเดียวจริง ให้เพิ่มคำกริยาหรือคำขยายที่มีความหมาย อ่าน <code>Written</code> และ <code>Chunked</code> ให้ตรงกันทุกบรรทัดก่อนขอเสียง</p>
+<h3 id="directing-5">วัดตำแหน่งและเลือกจังหวะ</h3>
+<p><code>[x1,y1,x2,y2]</code> คือซ้าย บน ขวา ล่าง จากมุมซ้ายบนของภาพที่เปิดถูกทิศ ฝั่งขวาและล่างต้องมีค่ามากกว่าฝั่งซ้ายและบน ตัวอย่างสมมติ ภาพ 1080×1920 มุมสองจุด (270,960) และ (810,1440) กลายเป็น <code>[0.25,0.50,0.75,0.75]</code> ใช้ตัวเลขของภาพตัวเอง</p>
+<ul>
+<li>วัดกรอบปกและสินค้าในภาพเปิดหลายเฟรม กรณีมีคนในภาพ รักษาตา ปาก และชื่อสินค้าให้เห็น เริ่มจาก <code>--cover-position bottom</code>; ภาพระยะใกล้ลอง <code>--cover-scale 0.72</code> ถึง <code>0.78</code> แล้วดูเฟรม 0.3 และ 1.2 วินาที ปรับได้ตามพื้นที่จริง</li>
+<li>กรอบ QR วัดบนภาพต้นฉบับ ส่วนกรอบ FX วัดบนภาพแนวตั้งหลังตัด ณ เวลาของเอฟเฟกต์ ปกหรือคำบรรยายอาจบัง แม้ว่าตัวตรวจจะรายงานเอฟเฟกต์ครบ</li>
+<li>ป้ายคำแรกใช้เวลาอย่างน้อย 3.30 วินาที เริ่มใกล้ cue ที่พูดถึง โดยสูตรของสกิลคือ <code>max(3.30, cue.start - 0.15)</code> เว้นช่องระหว่างป้ายอย่างน้อยประมาณ 0.30 วินาที ถ้าป้ายเบียดกันให้เลือกวลีอื่น</li>
+<li>ช็อตคนชิมควรมีภาพที่เห็นการกัดหรือสีหน้าก่อน/หลังชิมจริง ถ้าซูมแล้วได้แต่เสื้อ ให้ดูเวลาต้นฉบับของการกัด ปรับจุดสนใจ <code>cx, cy</code> และระยะ <code>zoom</code> ของช็อตนั้น แล้วเช็กเฟรมตรงกลาง <strong>หลังเรนเดอร์</strong></li>
+</ul>
+<h3 id="directing-6">แก้ช็อตเฉพาะจุดด้วยไทม์ไลน์</h3>
+<p>เปิด <code>manifest.json</code> ของคลิป จาก output หลักอ่าน <code>timeline_json</code> แล้วคัดลอก timeline ไปยังชื่อใหม่ใน batch แก้เฉพาะ <code>video_track</code> ที่จำเป็น แต่ละรายการมี <code>src</code> (เริ่มนับที่ 0), <code>start</code>, <code>len</code> (วินาทีต้นฉบับ), <code>zoom</code>, <code>cx</code>, <code>cy</code> และ <code>shot</code> ปรับจุดโฟกัสบนเฟรมจริงก่อนปรับเวลา รักษาความยาวรวมและจังหวะเสียงของเทกที่ตรวจแล้ว ภาพ 1.9× เป็นเพดานซูมของแหล่ง 4K ไม่ได้เป็นระยะบังคับทุกช็อต</p>
+<p>เครื่องตัดแบบ audio-first อ่าน <code>video_track</code> จาก <code>--from-timeline</code> หากต้องใช้เส้นทางนี้ ให้ตรวจว่า <code>script.display</code> และ <code>script.tts</code> ใน timeline ยังเป็นบทปัจจุบัน ตลอดจน <code>cover</code>, <code>visual_callouts</code> และ <code>branding</code> ที่ timeline ส่งเข้าตัวเรนเดอร์ จากนั้นเพิ่ม <code>"--from-timeline", "พาธเต็มของสำเนา timeline"</code> ใน <code>args</code> ของคลิปนั้นและเรียก <code>voice_take.py --mode reuse</code> เปิด <code>cut_segments</code> ใน manifest ใหม่เทียบกับที่แก้และเปิดเฟรมตอนกัดจริง ตรวจทุกสัดส่วนอีกครั้ง ถ้า CLI ของ checkout นั้นปฏิเสธการรวม timeline กับ draft ให้หยุดใช้ flag นี้และดูสาเหตุใน <a href="#verification">ตารางแก้ภาพ</a> เก็บไฟล์ที่ผ่านครั้งก่อนเป็นหลักฐาน</p></section><section id="verification"><h1>ตรวจภาพ เสียง ซับ และหลักฐานก่อนส่ง</h1>
+<h2 id="verification-1">เปิดดูอะไร แล้วถือว่าผ่านเมื่อไร</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>สิ่งที่ผู้ใช้จะได้รับ</th>
+<th>หลักฐานที่ต้องเปิด</th>
+<th>เกณฑ์หรือการแก้</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ไฟล์ตรงกับฟุตเทจใหม่</td>
+<td><code>sources.json</code> กับต้นฉบับบนดิสก์ รวมทั้ง <code>inputs[0].path</code> ใน manifest</td>
+<td>พาธและ SHA ตรงทุก stem; ถ้าเป็นฟุตเทจคนละวันเริ่ม batch ใหม่</td>
+</tr>
+<tr>
+<td>เสียง AI ใหม่</td>
+<td><code>evidence/api/&lt;pair_id&gt;/request.json</code>, <code>response.json</code>, <code>timing.json</code>, WAV กับ <code>tts_take.json</code></td>
+<td>HTTP 200, โมเดล TTS ตรง WAV ที่รับมีขนาดและ SHA ตรงกับที่เซฟ ใบรับของเทกเก่ากับเสียงใหม่เป็นคนละชุด</td>
+</tr>
+<tr>
+<td>พูดบทที่เขียน</td>
+<td>บรรทัด <code>raw take</code> และ <code>transcript</code> ใน verify.log</td>
+<td>ความคล้ายอย่างน้อย 0.6, ความเร็วไม่เกิน 12.5 ตัวอักษร/วินาที อ่าน transcript ที่อาจเพี้ยนตรงแบรนด์ หากยังไม่แน่ใจบอกว่ารอคนฟังยืนยัน</td>
+</tr>
+<tr>
+<td>มีเสียงจริงเมื่อเปิด MP4</td>
+<td>เสียงที่ถอดได้จากไฟล์ Reels และตัวเล่นที่เปิดเสียง</td>
+<td>ตรวจว่าถอดทั้งแทร็กได้และเล่นได้จริง ระดับเสียงจาก QA อยู่ระหว่าง −16.5 ถึง −13 LUFS และ <code>clipping_risk=false</code> จำนวนสตรีมเสียงอย่างเดียวบอกไม่ได้ว่าพูดถูกบท</td>
+</tr>
+<tr>
+<td>ซับตรงเสียง</td>
+<td><code>&lt;stem&gt;_reels.srt</code>, <code>*_sub_sync.jpg</code>, บรรทัด <code>final-mix sync</code></td>
+<td>จำนวนคู่ไทย/อังกฤษตรงกับบท สลับคำทันเสียง ไม่มีวลีสั้นกว่า 0.50 วินาที ที่เทียบด้วย Whisper ต้องมี cue ที่เทียบได้และคลาดสูงสุด ≤ 0.50 วินาที ผู้ตรวจ ASR หลักอ่านไฟล์ TikTok จึงต้องเทียบ hash ของแพ็กเก็ตเสียงและเนื้อหา SRT กับ Reels ด้วย</td>
+</tr>
+<tr>
+<td>ซูมและตัดสลับจริง</td>
+<td><code>cut_segments</code>, <code>.cache/&lt;stem&gt;/state.json</code> ช่อง <code>shots</code> และเฟรมจาก MP4</td>
+<td>ดูช็อตกว้าง ช็อตใกล้ และจังหวะกลับ เห็นสิ่งที่พูดถึง กรณีคนชิมตรวจเฟรมตอนกัดแยกอีกเฟรม</td>
+</tr>
+<tr>
+<td>ปกสวยแต่ไม่บังอาหาร</td>
+<td><code>*_qa_sheet.jpg</code>, <code>*_moments.jpg</code> ที่ 0.3/1.2 วินาที</td>
+<td>อ่านได้ทั้งฉลากและปก ดูตัวสินค้า/ใบหน้าจริง หากรายงาน <code>selected_product_overlap</code> &gt;0.25 หรือ <code>selected_face_overlap</code> &gt;0.15 ให้ตรวจจุดทับและปรับตำแหน่ง/ขนาด</td>
+</tr>
+<tr>
+<td>เอฟเฟกต์ช่วยขาย</td>
+<td><code>*_fx.jpg</code> ทุกเหตุการณ์ ป้ายและเสียงเสริมที่ cue พูดถึง</td>
+<td>ประกายอยู่บนชีส ของทอด หรือจุดขายในช็อตนั้น ใช้ FX เล็กลงหรือเปลี่ยนเวลาเมื่อมือเอื้อมมาบัง</td>
+</tr>
+<tr>
+<td>QR/เบอร์/โลโก้ที่ต้องปิด</td>
+<td>เฟรมต้นฉบับที่วาด seed, ผล QR audit, <code>*_censor.jpg</code> และปลายช็อตในไฟล์จริง</td>
+<td>ต้องปิดตลอดช่วงที่เห็น รวมตอนย้ายช็อตและเฟรมสุดท้าย</td>
+</tr>
+<tr>
+<td>ส่งไฟล์ถูกเวอร์ชัน</td>
+<td><code>evidence/verify/&lt;stem&gt;/latest.json</code>, <code>evidence/saved/&lt;stem&gt;.json</code>, สำเนาทั้งสอง</td>
+<td>ตรวจ SHA ของไฟล์ที่เปิดจริงให้ตรงกับ SHA ที่ผ่าน หากแก้ไฟล์หลังตรวจให้ตรวจรอบใหม่</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>delivery.py verify</code> เก็บ log และแผ่นภาพแต่ละรอบไว้แยกกัน คำเตือนเรื่องอัตราเร็วหรือชื่อแบรนด์อาจเกิดแม้โปรแกรมหลักคืน PASS เปิดรายงานก่อนส่งทุกครั้ง ถ้าปรับบทที่พูดให้ใช้เทกใหม่ ถ้าแก้เวลาซับโดยถ้อยคำคงเดิมให้เก็บเทกนั้นไว้</p>
+<h3 id="verification-2">เมื่อมีข้อมูลที่ต้องปิด</h3>
+<ol>
+<li>หาเวลาในต้นฉบับที่ QR/เบอร์/โลโก้เห็นชัด ใช้ <code>tts_only_frames.py --at ... --grid</code> แล้วอ่านกรอบทั้งป้าย</li>
+<li>ให้ <code>tts_only_seed.py</code> วาดกรอบทับเฟรมเดิมและเปิดรูปจริง ต้องเห็นว่ากรอบคลุมทั้งป้าย ตัวเลขด้านล่างใช้เพียงแสดงรูปแบบ</li>
+<li>ใส่ <code>"censor": [{"at": 2.4, "box": [0.72,0.32,0.89,0.46]}]</code> ด้วยค่าที่วัดเอง ใช้ <code>since</code> และ <code>until</code> เมื่อป้ายปรากฏเป็นช่วงแยกกัน</li>
+<li>ตรวจซ้ำทั้ง tracker บนต้นฉบับและภาพที่ burn ลง Reel ดูตอนป้ายกลับเข้ามาและเฟรมสุดท้าย กรณีไม่มี seed ตัวตรวจอาจพิมพ์ <code>no censor block — skipped</code> แล้วลงท้าย <code>RESULT: PASS</code> ให้รายงานว่าไม่มีรายการให้ตรวจ พร้อมหลักฐานที่เปิดดูจริง การสุ่มเฟรมและการถอด QR ได้ศูนย์ครั้งยังเหลือความไม่แน่นอนระหว่างเฟรม</li>
+</ol>
+<pre><code class="language-powershell">py -3.11 "$Engine/tts_only_seed.py" --input "$($Clip.input)" --at 2.4 --box 0.72 0.32 0.89 0.46 --out "$Dir/seed_check.jpg"
+</code></pre>
+<h2 id="verification-3">หาสาเหตุตามอาการ</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>เห็นอะไร</th>
+<th>ตรวจอะไรเป็นอันดับแรก</th>
+<th>แก้อย่างไร</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Source does not exist</code> / <code>No supported video</code></td>
+<td>พาธในเครื่องนี้ นามสกุล และระดับโฟลเดอร์</td>
+<td>ใช้ไฟล์แนบหรือพาธจริง เปิดรายการไฟล์ ใส่ <code>--recursive</code> เฉพาะกรณีตั้งใจรวมโฟลเดอร์ลูก</td>
+</tr>
+<tr>
+<td><code>Batch already exists</code></td>
+<td>ผู้ใช้ขอวันใหม่หรือทำรอบเดิมต่อ</td>
+<td>งานใหม่ตั้งชื่อใหม่ งานเดิมอ่าน <code>sources.json</code> กับใบรับเดิมแล้วเลือกขั้นค้าง</td>
+</tr>
+<tr>
+<td><code>MIXED</code>, ไม่มีอังกฤษ, cue รวมกัน</td>
+<td>บรรทัด tokens และวลีที่อยู่ติดกัน</td>
+<td>เขียนวลีใหม่ให้จบความ เติมคำเฉพาะใน extra_tokens เมื่อตัดชื่อผิด ตรวจซ้ำจนจำนวน cue ตรง</td>
+</tr>
+<tr>
+<td><code>No exact occurrence</code> หรือป้ายเบียดกัน</td>
+<td>เทียบ <code>anchor</code> กับข้อความไทยใน SRT</td>
+<td>ใช้ทั้งวลีรวมเว้นวรรค/ไม้ยมกให้ตรง ถ้าซ้ำระบุ occurrence เริ่มที่ 1 หรือเลือกวลีห่างกว่าเดิม</td>
+</tr>
+<tr>
+<td><code>429</code> / <code>503</code></td>
+<td>ดูใบรับทุกความพยายามและเวลาของสล็อต</td>
+<td>ตัวขับมีการสลับสล็อตของมันเอง หยุดเมื่อหมดรอบ ตรวจว่ามีเทกสำเร็จค้างไว้หรือเปล่า ถ้าทุกครั้งถูกปฏิเสธแน่ชัด ให้ใช้เวลาหรือสล็อตที่ใช้ได้สำหรับเทกถัดไป เก็บประวัติเดิม</td>
+</tr>
+<tr>
+<td>ส่งคำขอแล้วหลุดก่อนรับคำตอบ</td>
+<td>ดูว่ามี response, timing, journal และ WAV หรือไม่</td>
+<td>ถ้าผู้ให้บริการอาจสร้างเสียงไปแล้ว แจ้งสถานะไม่ทราบ/โควตาที่อาจใช้ เก็บ attempt ไว้ อย่ายิงซ้ำอัตโนมัติ</td>
+</tr>
+<tr>
+<td><code>Cached take does not match</code> / พบ WAV แต่หาใบรับไม่เจอ</td>
+<td>เทียบ SHA, ชื่อเสียง, บทที่ normalize แล้ว, tts_style และ pair_id</td>
+<td>ใช้ batch และเทกของคลิปนั้นเท่านั้น ถ้าขาดหลักฐานให้ระบุข้อขาด หากต้องการเสียงใหม่จริงให้เปิด batch สำหรับเทกใหม่</td>
+</tr>
+<tr>
+<td>ฟังเหมือนเสียงคนหน้างาน</td>
+<td>อ่าน audio mode, mix mode, raw take transcript และถอดเสียงจาก Reels</td>
+<td>โหมดพากย์ใหม่ใช้ ai/replace กรณีผู้ใช้ระบุเก็บเสียงผู้พูดจริงให้ใช้ทาง speech ตั้งแต่แรก</td>
+</tr>
+<tr>
+<td>ซับวลีเดียวคลาดเกิน 0.5 วินาที</td>
+<td>เปิด <code>*_sub_sync.jpg</code>, เวลา cue รอบข้าง และ transcript ของแทร็กสุดท้าย</td>
+<td>วัดขอบเขตคำจากเสียงไฟล์จริง ปรับ source of timing ที่ใช้สร้าง SRT <strong>และ</strong> ASS ที่ burn ลงวิดีโอ แล้วเผาภาพและตรวจใหม่ การแก้ SRT ที่วางข้าง MP4 เพียงอย่างเดียวจะไม่เปลี่ยนคำที่คนเห็น</td>
+</tr>
+<tr>
+<td>เสื้อหรือมือกินทั้งเฟรมตอนชิม</td>
+<td>หาเวลาโดยดูต้นฉบับกับเฟรมหลังตัด วัดตำแหน่งตา ปาก และชิ้นอาหาร</td>
+<td>ถอยระยะหรือตั้ง <code>cx,cy</code> ใหม่ในช็อตนั้น ตัดกลับหน้าตอนกัด ตามด้วยแพ็กเกจตอนพูดชื่อ หากแก้เฉพาะแทร็กภาพให้ตรวจระยะเวลาและ AAC ก่อนและหลัง</td>
+</tr>
+<tr>
+<td>สติกเกอร์/ประกายอยู่บนนิ้ว</td>
+<td>ดู <code>*_fx.jpg</code> ณ กลางเอฟเฟกต์ในวิดีโอส่งออก</td>
+<td>ขยับกรอบในพิกัดภาพหลังตัด หรือเลือกวลีที่เห็นอาหาร แล้ว reuse</td>
+</tr>
+<tr>
+<td><code>no exposure report</code> หลัง restyle</td>
+<td>เทียบตัวกรอง exposure และไฟล์ก่อนวางกราฟิก</td>
+<td>วิธีตรงที่สุดคือใช้ <code>voice_take.py --mode reuse</code> ให้ pipeline คำนวณพร้อมเรนเดอร์ใหม่ ถ้ากู้เมตาดาตาเก่าต้องพิสูจน์ว่าเป็น mux เดียวกันด้วย SHA และดูความสว่างไฟล์ปลายทาง</td>
+</tr>
+<tr>
+<td><code>stuck GPU call</code> / Whisper หมดเวลา</td>
+<td>ตรวจว่ามีงาน Whisper อีกตัวใช้ GPU เดียวกันหรือไม่</td>
+<td>รอให้งานของตัวเองจบแล้วตรวจทีละคลิป เก็บ log รอบที่หมดเวลา ไม่ต้องขอ TTS เพิ่ม</td>
+</tr>
+<tr>
+<td>คลิปหรือไฟล์ปลายทางเปลี่ยนหลัง verify</td>
+<td>เทียบชื่อแหล่งที่มา ค่า SHA และเวลาแก้ล่าสุด</td>
+<td>ตรวจและดูภาพรุ่นนั้นใหม่ ตัวเก็บงานจะหยุดถ้า grouped file ชื่อเดียวกันมีเนื้อหาคนละรุ่น</td>
+</tr>
+<tr>
+<td>เครื่องไม่มี Python/FFmpeg/ไฟล์ต้นฉบับหรือคีย์</td>
+<td>เก็บชื่อคำสั่งจริง สถานะ และข้อความผิดพลาดโดยตัดค่าลับ</td>
+<td>ทำส่วนออฟไลน์ที่ยังทำได้ หากต้องหยุดให้รายงาน BLOCKED พร้อมสิ่งที่ขาดและขั้นต่อไป</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="verification-4">หลักฐานที่ผูกกับงานเดียวกัน</h2>
+<p>ใช้ <code>docs/reports/&lt;ชื่องาน&gt;_&lt;เวลา&gt;/</code> ตาม AGENTS ของ workspace ระบุ project, environment, entrypoint จริงและวันที่ เก็บ <code>report.md</code>, <code>report.html</code>, <code>summary.json</code>, <code>test_matrix.json</code>, <code>screenshots/</code>, <code>api/</code>, <code>pairs/</code> และ <code>logs/</code> สรุปจำนวน source/rendered/verified/saved แยกกัน</p>
+<ul>
+<li><strong>ฝั่ง TTS</strong> ใช้ <code>pair_id</code> จาก <code>$Batch/evidence/api/</code> คัดลอกใบ <code>request.json</code>, <code>response.json</code>, <code>timing.json</code> และประวัติ attempts ที่จำเป็นไปไว้ในรายงาน มัดด้วย <code>request_id</code>, <code>mode=tts</code>, <code>text_sha256</code>, SHA ของ WAV และ SHA ของ source ห้ามคัดลอก headers ทั้งชุดหรือเนื้อเสียง base64</li>
+<li><strong>ฝั่งตัวเล่น</strong> เปิดไฟล์ในเครื่อง บันทึกภาพเปิดหน้า, ข้อมูลต้นฉบับพร้อม, ใบรับจริง, ผลที่เลือก และเล่นเสียง/ภาพหรือ error จดชื่อไฟล์ ขนาดวิดีโอ เวลาที่เดิน และหลักฐานว่าถอดเสียงได้ ผูกกับ SHA ของไฟล์ปลายทาง ตัวตรวจอัตโนมัติด้านเสียงไม่ยืนยันรสชาติหรือการออกเสียงทุกพยางค์</li>
+<li><strong>สถานะของคู่</strong> งานตัดจากแชทเริ่มที่ CLI การเปิดใบรับหลังเหตุการณ์ไม่ใช่ภาพคลิก Generate บนเว็บ ถ้าเกณฑ์ต้องการคลิกเว็บจริง ให้ระบุ <code>strict_web_pair=FAIL</code> สำหรับเงื่อนไขนั้น พร้อมเหตุผล และรายงานผลสื่อที่พิสูจน์ได้แยกต่างหาก กรณีทดสอบเครื่องมือ QA บน loopback ให้บอกว่าคลิกสร้าง <em>ผลตรวจ</em> ใด อย่าใช้ภาพจากคนละงานมาเติม</li>
+<li><strong>ส่งงาน</strong> ลิงก์โฟลเดอร์รวม + MP4 ตัวอย่าง + รายงาน บอกจำนวนที่เปิดไฟล์จริงได้ สรุปจุดที่แก้และคำที่รอผู้ฟังยืนยัน ผู้ใช้ไม่ต้องเปิด log เพื่อหาไฟล์</li>
+</ul>
+<h2 id="verification-5">อ่านเหตุการณ์จริงของ dip2</h2>
+<p>ชุด 2 ธ.ค. 2026 มี 14 ต้นฉบับ ส่ง Reels 14 ไฟล์ หมายเลข 00058–00071 รวม 97 ช็อตและ 283 วลี ชุดนี้ตรวจสื่อ 364/364 ข้อ เปิดไฟล์จากคลังแล้วเทียบ SHA ครบ 14 ไฟล์ ขอบเขตการคลิกสร้างคลิปบนเว็บมีสถานะ FAIL เพราะงานผลิตจากแชท</p>
+<p>คลิปลงท้าย <code>205126</code> เคยมีซับ “สักครึ่งชิ้น” คลาด 0.595 วินาที รอบแก้ปรับสามวลีและป้ายที่สัมพันธ์กันแล้วเผาซับใหม่ คลาดสูงสุดของคลิปนั้นเหลือ 0.107 วินาที คลิปคนชิม <code>103350</code> และ <code>103530</code> ต้องจัดภาพใหม่ให้เห็นตอนกัดแล้วเทียบ AAC กับเทกเดิม ตัวเลขเหล่านี้ใช้อ่านเป็นกรณีศึกษา แต่ละ batch ใหม่ต้องได้ผลจากไฟล์ของตัวเอง ในเครื่องที่ทำ dip2 เปิด ไฟล์ <code>docs/reports/dip2_chat_20261202_1000/report.html</code> หรือ <code>summary.json</code> ในโฟลเดอร์เดียวกัน หาก checkout ใหม่ไม่มีคลังเดิม ยังทำขั้นตอนทั้งหมดจากวิดีโอของผู้ใช้ได้</p></section><section id="example"><h1>ตัวอย่าง content.json ทั้งไฟล์</h1><p>ตัวอย่างจากไฟล์บีบชีสดิปในชุด dip2 ใช้เทียบรูปแบบช่องข้อมูลเมื่อเขียนงานใหม่</p><pre><code>{
+  &quot;batch&quot;: &quot;example-read-only&quot;,
+  &quot;extra_tokens&quot;: [
+    &quot;ชีสดิป&quot;,
+    &quot;ชีสซี่ดิป&quot;,
+    &quot;ชีสโตะจัง&quot;,
+    &quot;เฟรนช์ฟรายส์&quot;,
+    &quot;มันทอด&quot;,
+    &quot;ชีสซอส&quot;,
+    &quot;ตะกร้าเหลือง&quot;,
+    &quot;ชิ้นพอดีคำ&quot;,
+    &quot;รสชีส&quot;,
+    &quot;นักเก็ต&quot;,
+    &quot;ให้ทั่ว&quot;,
+    &quot;ถ้วยจิ้ม&quot;,
+    &quot;จิ้มชีส&quot;,
+    &quot;กรอบนอก&quot;,
+    &quot;ของทอด&quot;,
+    &quot;ชิ้นพอดี&quot;,
+    &quot;มันฝรั่ง&quot;,
+    &quot;ชีสโตะ&quot;,
+    &quot;เนื้อซอส&quot;,
+    &quot;ซอสชีส&quot;,
+    &quot;ของว่าง&quot;,
+    &quot;ปลายชิ้น&quot;,
+    &quot;ชีสข้น&quot;,
+    &quot;ชิ้นพอดีคำ&quot;
+  ],
+  &quot;pronunciation&quot;: {},
+  &quot;clips&quot;: {
+    &quot;VID_20261130_203532&quot;: {
+      &quot;input&quot;: &quot;input/nntv/dip2/VID_20261130_203532.mp4&quot;,
+      &quot;source_sha256&quot;: &quot;ca3a84b6f844cf79517691303e96f7efb13dc80f1e3c8ba50a5d75343ebac892&quot;,
+      &quot;duration&quot;: 18.757312,
+      &quot;product&quot;: &quot;ชีสดิป ชีสโตะจัง&quot;,
+      &quot;end_card_sub&quot;: &quot;ชีสดิป ชีสโตะจัง&quot;,
+      &quot;phrases&quot;: [
+        [
+          &quot;ของทอดร้อน ๆ&quot;,
+          &quot;Hot fried bites&quot;
+        ],
+        [
+          &quot;ขาดอะไรนะ&quot;,
+          &quot;What&#x27;s missing?&quot;
+        ],
+        [
+          &quot;ลองเติมชีส&quot;,
+          &quot;Try some cheese&quot;
+        ],
+        [
+          &quot;ลงถ้วยเล็ก&quot;,
+          &quot;in a little bowl.&quot;
+        ],
+        [
+          &quot;ชีสดิปถุงนี้&quot;,
+          &quot;This cheese dip&quot;
+        ],
+        [
+          &quot;ของชีสโตะจัง&quot;,
+          &quot;from Cheesetojung&quot;
+        ],
+        [
+          &quot;เนื้อซอสข้น&quot;,
+          &quot;has a thick texture.&quot;
+        ],
+        [
+          &quot;บีบลงถ้วย&quot;,
+          &quot;Squeeze some out&quot;
+        ],
+        [
+          &quot;แค่พอจิ้ม&quot;,
+          &quot;just enough for dipping.&quot;
+        ],
+        [
+          &quot;หยิบมันทอด&quot;,
+          &quot;Grab a fry,&quot;
+        ],
+        [
+          &quot;จุ่มแค่ปลาย&quot;,
+          &quot;dip just the tip,&quot;
+        ],
+        [
+          &quot;ให้ชีสเคลือบ&quot;,
+          &quot;and coat it in cheese.&quot;
+        ],
+        [
+          &quot;ยังได้เคี้ยว&quot;,
+          &quot;You still get&quot;
+        ],
+        [
+          &quot;ขอบกรอบ ๆ&quot;,
+          &quot;those crisp edges&quot;
+        ],
+        [
+          &quot;พร้อมรสชีส&quot;,
+          &quot;with cheesy flavor&quot;
+        ],
+        [
+          &quot;ในคำเดียว&quot;,
+          &quot;in one bite.&quot;
+        ],
+        [
+          &quot;ค่อยจิ้มเพิ่ม&quot;,
+          &quot;Dip again&quot;
+        ],
+        [
+          &quot;ตามใจเรา&quot;,
+          &quot;to your liking.&quot;
+        ],
+        [
+          &quot;อยากลองบ้าง&quot;,
+          &quot;Want a taste?&quot;
+        ],
+        [
+          &quot;กดตะกร้าเลย&quot;,
+          &quot;Tap the basket.&quot;
+        ]
+      ],
+      &quot;cover_lines&quot;: [
+        &quot;ของทอดร้อน ๆ&quot;,
+        &quot;มีถ้วยนี้&quot;,
+        &quot;จิ้มเพลิน&quot;
+      ],
+      &quot;callouts&quot;: [
+        {
+          &quot;text&quot;: &quot;ชีสดิปสำหรับของทอด&quot;,
+          &quot;anchor&quot;: &quot;ของชีสโตะจัง&quot;,
+          &quot;start&quot;: 4.73,
+          &quot;end&quot;: 6.33
+        },
+        {
+          &quot;text&quot;: &quot;จุ่มแค่ปลาย&quot;,
+          &quot;anchor&quot;: &quot;จุ่มแค่ปลาย&quot;,
+          &quot;start&quot;: 10.25,
+          &quot;end&quot;: 11.85
+        },
+        {
+          &quot;text&quot;: &quot;จิ้มคำต่อคำ&quot;,
+          &quot;anchor&quot;: &quot;ค่อยจิ้มเพิ่ม&quot;,
+          &quot;start&quot;: 16.13,
+          &quot;end&quot;: 17.73
+        }
+      ],
+      &quot;product_boxes&quot;: [
+        {
+          &quot;kind&quot;: &quot;product&quot;,
+          &quot;label&quot;: &quot;ถุงชีสดิปอยู่หลังถ้วย&quot;,
+          &quot;box&quot;: [
+            0.02,
+            0.01,
+            0.7,
+            0.61
+          ]
+        },
+        {
+          &quot;kind&quot;: &quot;product&quot;,
+          &quot;label&quot;: &quot;จุดเน้นอาหาร&quot;,
+          &quot;box&quot;: [
+            0.15,
+            0.55,
+            0.78,
+            0.82
+          ]
+        }
+      ],
+      &quot;social_pack&quot;: {
+        &quot;tiktok_caption&quot;: &quot;เฟรนช์ฟรายส์ร้อน ๆ กับชีสดิปถ้วยเล็ก จิ้มแค่ปลายก็ได้ทั้งชีสและขอบกรอบ&quot;,
+        &quot;reels_caption&quot;: &quot;เฟรนช์ฟรายส์ร้อน ๆ กับชีสดิปถ้วยเล็ก จิ้มแค่ปลายก็ได้ทั้งชีสและขอบกรอบ&quot;,
+        &quot;youtube_title&quot;: &quot;เฟรนช์ฟรายส์ร้อน ๆ กับชีสดิปถ้วยเล็ก จิ้มแค่ปลายก็ได้ทั้งชีสและขอบกรอบ&quot;,
+        &quot;hashtags&quot;: [
+          &quot;ชีสโตะจัง&quot;,
+          &quot;ชีสดิป&quot;,
+          &quot;เฟรนช์ฟรายส์&quot;,
+          &quot;ของว่าง&quot;
+        ],
+        &quot;pinned_comment_cta&quot;: &quot;คุณชอบจิ้มกับอะไร?&quot;
+      },
+      &quot;shot_notes&quot;: &quot;บีบลงถ้วย · ถุงชีสดิปอยู่หลังถ้วย · บีบซอสจากขวดเป็นสายลงถ้วยขาว&quot;,
+      &quot;tts_style&quot;: &quot;Thai food creator, warm conversational voice. Speak at a relaxed steady pace, articulate the full Thai sentences, keep the middle smooth across short caption groups, and say the brand clearly. No added words.&quot;,
+      &quot;args&quot;: [
+        &quot;--audio-mode&quot;,
+        &quot;ai&quot;,
+        &quot;--mix&quot;,
+        &quot;replace&quot;,
+        &quot;--voice&quot;,
+        &quot;Zephyr&quot;,
+        &quot;--cover-style&quot;,
+        &quot;gold_editorial&quot;,
+        &quot;--cover-position&quot;,
+        &quot;center&quot;,
+        &quot;--cover-scale&quot;,
+        &quot;0.56&quot;,
+        &quot;--text-anim&quot;,
+        &quot;slide_alt&quot;,
+        &quot;--sub-anim&quot;,
+        &quot;pop&quot;,
+        &quot;--sub-style&quot;,
+        &quot;hormozi_pill&quot;,
+        &quot;--transition&quot;,
+        &quot;cut&quot;,
+        &quot;--transition-sec&quot;,
+        &quot;0.16&quot;,
+        &quot;--motion&quot;,
+        &quot;dynamic&quot;,
+        &quot;--punch-zoom&quot;,
+        &quot;--zoom-max&quot;,
+        &quot;1.9&quot;,
+        &quot;--exposure&quot;,
+        &quot;auto&quot;,
+        &quot;--look&quot;,
+        &quot;standard&quot;,
+        &quot;--seg-min&quot;,
+        &quot;2.5&quot;,
+        &quot;--seg-max&quot;,
+        &quot;3.6&quot;,
+        &quot;--progress-bar&quot;,
+        &quot;--end-card-sec&quot;,
+        &quot;1.7&quot;
+      ],
+      &quot;sfx&quot;: {
+        &quot;remap&quot;: {
+          &quot;impact_sub&quot;: &quot;pop&quot;
+        },
+        &quot;on_phrase&quot;: {
+          &quot;จุ่มแค่ปลาย&quot;: &quot;swish&quot;
+        },
+        &quot;extra&quot;: [
+          [
+            0.2,
+            &quot;swish&quot;
+          ]
+        ]
+      },
+      &quot;fx&quot;: [
+        {
+          &quot;kind&quot;: &quot;shine&quot;,
+          &quot;at&quot;: &quot;ของชีสโตะจัง&quot;,
+          &quot;dur&quot;: 0.72,
+          &quot;count&quot;: 4,
+          &quot;box&quot;: [
+            0.16,
+            0.3,
+            0.83,
+            0.5
+          ]
+        },
+        {
+          &quot;kind&quot;: &quot;sparkle&quot;,
+          &quot;at&quot;: &quot;จุ่มแค่ปลาย&quot;,
+          &quot;dur&quot;: 0.8,
+          &quot;count&quot;: 4,
+          &quot;box&quot;: [
+            0.59,
+            0.88,
+            0.96,
+            0.98
+          ]
+        }
+      ]
+    }
+  }
+}
+</code></pre></section></main></div></html>

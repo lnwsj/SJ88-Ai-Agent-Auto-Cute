@@ -7,6 +7,7 @@ into a reusable AI Agent studio.
 
 ## Primary Skill & Documentation
 
+- For a local chat request to turn a new shoot into narrated product Reels, use the [Thai chat Reels skill](.agents/skills/sj88-chat-reels/SKILL.md) alongside the primary editing skill. The [offline handbook](docs/CHAT_REELS_LUNA.html) and [PowerShell runbook](.agents/skills/sj88-chat-reels/references/runbook.md) cover script-only previews, fresh takes, offline visual fixes, final-file verification and numbered delivery.
 - Always activate and follow [.agents/skills/sj88-auto-cute/SKILL.md](.agents/skills/sj88-auto-cute/SKILL.md)
   when editing videos, adding animated Thai/bilingual text/covers/subtitles, or generating voiceovers.
 - **Production workflow (default):** [docs/WORKFLOW_TTS_ONLY.md](docs/WORKFLOW_TTS_ONLY.md) — the step-by-step

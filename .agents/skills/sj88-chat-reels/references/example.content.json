@@ -1,0 +1,262 @@
+{
+  "batch": "example-read-only",
+  "extra_tokens": [
+    "ชีสดิป",
+    "ชีสซี่ดิป",
+    "ชีสโตะจัง",
+    "เฟรนช์ฟรายส์",
+    "มันทอด",
+    "ชีสซอส",
+    "ตะกร้าเหลือง",
+    "ชิ้นพอดีคำ",
+    "รสชีส",
+    "นักเก็ต",
+    "ให้ทั่ว",
+    "ถ้วยจิ้ม",
+    "จิ้มชีส",
+    "กรอบนอก",
+    "ของทอด",
+    "ชิ้นพอดี",
+    "มันฝรั่ง",
+    "ชีสโตะ",
+    "เนื้อซอส",
+    "ซอสชีส",
+    "ของว่าง",
+    "ปลายชิ้น",
+    "ชีสข้น",
+    "ชิ้นพอดีคำ"
+  ],
+  "pronunciation": {},
+  "clips": {
+    "VID_20261130_203532": {
+      "input": "input/nntv/dip2/VID_20261130_203532.mp4",
+      "source_sha256": "ca3a84b6f844cf79517691303e96f7efb13dc80f1e3c8ba50a5d75343ebac892",
+      "duration": 18.757312,
+      "product": "ชีสดิป ชีสโตะจัง",
+      "end_card_sub": "ชีสดิป ชีสโตะจัง",
+      "phrases": [
+        [
+          "ของทอดร้อน ๆ",
+          "Hot fried bites"
+        ],
+        [
+          "ขาดอะไรนะ",
+          "What's missing?"
+        ],
+        [
+          "ลองเติมชีส",
+          "Try some cheese"
+        ],
+        [
+          "ลงถ้วยเล็ก",
+          "in a little bowl."
+        ],
+        [
+          "ชีสดิปถุงนี้",
+          "This cheese dip"
+        ],
+        [
+          "ของชีสโตะจัง",
+          "from Cheesetojung"
+        ],
+        [
+          "เนื้อซอสข้น",
+          "has a thick texture."
+        ],
+        [
+          "บีบลงถ้วย",
+          "Squeeze some out"
+        ],
+        [
+          "แค่พอจิ้ม",
+          "just enough for dipping."
+        ],
+        [
+          "หยิบมันทอด",
+          "Grab a fry,"
+        ],
+        [
+          "จุ่มแค่ปลาย",
+          "dip just the tip,"
+        ],
+        [
+          "ให้ชีสเคลือบ",
+          "and coat it in cheese."
+        ],
+        [
+          "ยังได้เคี้ยว",
+          "You still get"
+        ],
+        [
+          "ขอบกรอบ ๆ",
+          "those crisp edges"
+        ],
+        [
+          "พร้อมรสชีส",
+          "with cheesy flavor"
+        ],
+        [
+          "ในคำเดียว",
+          "in one bite."
+        ],
+        [
+          "ค่อยจิ้มเพิ่ม",
+          "Dip again"
+        ],
+        [
+          "ตามใจเรา",
+          "to your liking."
+        ],
+        [
+          "อยากลองบ้าง",
+          "Want a taste?"
+        ],
+        [
+          "กดตะกร้าเลย",
+          "Tap the basket."
+        ]
+      ],
+      "cover_lines": [
+        "ของทอดร้อน ๆ",
+        "มีถ้วยนี้",
+        "จิ้มเพลิน"
+      ],
+      "callouts": [
+        {
+          "text": "ชีสดิปสำหรับของทอด",
+          "anchor": "ของชีสโตะจัง",
+          "start": 4.73,
+          "end": 6.33
+        },
+        {
+          "text": "จุ่มแค่ปลาย",
+          "anchor": "จุ่มแค่ปลาย",
+          "start": 10.25,
+          "end": 11.85
+        },
+        {
+          "text": "จิ้มคำต่อคำ",
+          "anchor": "ค่อยจิ้มเพิ่ม",
+          "start": 16.13,
+          "end": 17.73
+        }
+      ],
+      "product_boxes": [
+        {
+          "kind": "product",
+          "label": "ถุงชีสดิปอยู่หลังถ้วย",
+          "box": [
+            0.02,
+            0.01,
+            0.7,
+            0.61
+          ]
+        },
+        {
+          "kind": "product",
+          "label": "จุดเน้นอาหาร",
+          "box": [
+            0.15,
+            0.55,
+            0.78,
+            0.82
+          ]
+        }
+      ],
+      "social_pack": {
+        "tiktok_caption": "เฟรนช์ฟรายส์ร้อน ๆ กับชีสดิปถ้วยเล็ก จิ้มแค่ปลายก็ได้ทั้งชีสและขอบกรอบ",
+        "reels_caption": "เฟรนช์ฟรายส์ร้อน ๆ กับชีสดิปถ้วยเล็ก จิ้มแค่ปลายก็ได้ทั้งชีสและขอบกรอบ",
+        "youtube_title": "เฟรนช์ฟรายส์ร้อน ๆ กับชีสดิปถ้วยเล็ก จิ้มแค่ปลายก็ได้ทั้งชีสและขอบกรอบ",
+        "hashtags": [
+          "ชีสโตะจัง",
+          "ชีสดิป",
+          "เฟรนช์ฟรายส์",
+          "ของว่าง"
+        ],
+        "pinned_comment_cta": "คุณชอบจิ้มกับอะไร?"
+      },
+      "shot_notes": "บีบลงถ้วย · ถุงชีสดิปอยู่หลังถ้วย · บีบซอสจากขวดเป็นสายลงถ้วยขาว",
+      "tts_style": "Thai food creator, warm conversational voice. Speak at a relaxed steady pace, articulate the full Thai sentences, keep the middle smooth across short caption groups, and say the brand clearly. No added words.",
+      "args": [
+        "--audio-mode",
+        "ai",
+        "--mix",
+        "replace",
+        "--voice",
+        "Zephyr",
+        "--cover-style",
+        "gold_editorial",
+        "--cover-position",
+        "center",
+        "--cover-scale",
+        "0.56",
+        "--text-anim",
+        "slide_alt",
+        "--sub-anim",
+        "pop",
+        "--sub-style",
+        "hormozi_pill",
+        "--transition",
+        "cut",
+        "--transition-sec",
+        "0.16",
+        "--motion",
+        "dynamic",
+        "--punch-zoom",
+        "--zoom-max",
+        "1.9",
+        "--exposure",
+        "auto",
+        "--look",
+        "standard",
+        "--seg-min",
+        "2.5",
+        "--seg-max",
+        "3.6",
+        "--progress-bar",
+        "--end-card-sec",
+        "1.7"
+      ],
+      "sfx": {
+        "remap": {
+          "impact_sub": "pop"
+        },
+        "on_phrase": {
+          "จุ่มแค่ปลาย": "swish"
+        },
+        "extra": [
+          [
+            0.2,
+            "swish"
+          ]
+        ]
+      },
+      "fx": [
+        {
+          "kind": "shine",
+          "at": "ของชีสโตะจัง",
+          "dur": 0.72,
+          "count": 4,
+          "box": [
+            0.16,
+            0.3,
+            0.83,
+            0.5
+          ]
+        },
+        {
+          "kind": "sparkle",
+          "at": "จุ่มแค่ปลาย",
+          "dur": 0.8,
+          "count": 4,
+          "box": [
+            0.59,
+            0.88,
+            0.96,
+            0.98
+          ]
+        }
+      ]
+    }
+  }
+}

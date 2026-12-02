@@ -16,6 +16,8 @@ description: >-
   covers, callouts and EN subtitle lines itself; the Google Gemini key is used for TTS voice generation only.
 ---
 
+สำหรับงานรีวิวสินค้าจากโฟลเดอร์ในแชท อ่าน [สกิลตัด Reels จากแชท](../sj88-chat-reels/SKILL.md) เพื่อเริ่ม batch ใหม่ ขอตรวจบทก่อนพากย์ หรือแก้ภาพด้วยเทกเดิมในเครื่อง
+
 # SJ88 AutoCute Skill v5 (Voice8 + Google TTS 3.8 + MCP Server)
 
 Complete AI-Agent short-form video production studio ported from `voice8.cutdee.com` and powered by
