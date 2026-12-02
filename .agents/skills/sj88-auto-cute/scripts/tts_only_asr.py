@@ -76,11 +76,17 @@ def load_large_asr(device: str = "cuda:0"):
         options = {"model": WHISPER_LARGE, "device": device,
                    "dtype": torch.float16 if str(device).startswith("cuda") else torch.float32}
         if os.environ.get("HF_HUB_OFFLINE", "") not in ("", "0"):
+            from huggingface_hub import snapshot_download
+            from huggingface_hub.errors import LocalEntryNotFoundError
+
             try:
-                return pipeline("automatic-speech-recognition", **options)
-            except Exception as exc:  # not cached yet -> one-time download (~1.6 GB)
-                print(f"[asr] {WHISPER_LARGE} is not in the HF cache ({type(exc).__name__}) -> downloading it once",
-                      file=sys.stderr, flush=True)
+                local = Path(snapshot_download(WHISPER_LARGE, local_files_only=True))
+            except LocalEntryNotFoundError:
+                local = None
+            if local and all((local / f).is_file() for f in ("model.safetensors", "config.json", "preprocessor_config.json", "tokenizer.json")):
+                options["model"] = str(local)
+            else:
+                print(f"[asr] {WHISPER_LARGE} needs local assets; downloading once", file=sys.stderr, flush=True)
                 os.environ["HF_HUB_OFFLINE"] = "0"
         return pipeline("automatic-speech-recognition", **options)
 

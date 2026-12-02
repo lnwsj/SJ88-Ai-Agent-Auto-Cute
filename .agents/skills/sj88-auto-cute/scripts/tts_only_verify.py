@@ -30,7 +30,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tts_only_asr import load_large_asr, transcribe, transcribe_chunks, word_anchors  # noqa: E402
 from tts_only_common import (  # noqa: E402
-    MAX_CUE_CHARS, REPO_ROOT, compact, load_content, parse_srt, srt_for, use_utf8_console,
+    MAX_CUE_CHARS, REPO_ROOT, compact, install_tokenizer, load_content, parse_srt, srt_for, use_utf8_console,
 )
 from tts_only_speech import cut_sheet, is_speech, noise_report, speech_plan  # noqa: E402
 
@@ -309,6 +309,8 @@ def main() -> int:
     args = parser.parse_args()
 
     content = load_content(Path(args.content))
+    # Compare the final mix using the same Thai word boundaries as the recorded edit.
+    install_tokenizer(content.get("extra_tokens"))
     out_dir = Path(args.out)
     asr = None
     failed = False

@@ -290,7 +290,8 @@ def render_cover_preview_jpg(
         vf = f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},ass='{ass_f}':fontsdir='{fdir_f}'"
         res = run_subprocess([
             find_tool("ffmpeg"), "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
-            "-i", str(frame_jpg), "-vf", vf, "-frames:v", "1", "-q:v", "2", str(out_jpg),
+            "-filter_threads", "1", "-i", str(frame_jpg), "-vf", vf, "-frames:v", "1",
+            "-threads:v", "1", "-q:v", "2", str(out_jpg),
         ], timeout=60)
         if res.returncode != 0 or not out_jpg.is_file():
             raise RuntimeError(f"สร้างภาพพรีวิวปกไม่สำเร็จ: {(res.stderr or b'').decode('utf-8', 'replace')[-300:]}")
