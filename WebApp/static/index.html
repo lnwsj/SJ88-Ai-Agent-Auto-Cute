@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SJ88 AutoCute — อัปโหลดคลิปแล้วโปรแกรมทำให้เองทั้งหมดอัตโนมัติ</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">SJ88</div>
+      <div>
+        <div class="brand-title">SJ88 AutoCute <span class="badge amber">1-Click Auto-Pilot</span></div>
+        <div class="brand-sub">อัปโหลดคลิปอย่างเดียว ที่เหลือโปรแกรมทำให้เองทั้งหมดจนได้ไฟล์ Reels พร้อมโพสต์</div>
+      </div>
+    </div>
+
+    <div class="status-pills">
+      <span class="pill" id="pillFfmpeg">FFmpeg: ...</span>
+      <span class="pill" id="pillGpu">GPU: ...</span>
+      <span class="pill" id="pillKeys">TTS Keys: ...</span>
+      <button class="btn btn-sm" onclick="openKeysModal()">🔑 ตั้งค่าคีย์ .env</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ================================================================== -->
+    <!-- 1. GIANT 1-CLICK DRAG & DROP AUTO-PILOT ZONE                       -->
+    <!-- ================================================================== -->
+    <div class="hero-dropzone" id="heroDropzone" onclick="document.getElementById('autoFileInput').click()">
+      <input
+        type="file"
+        id="autoFileInput"
+        accept=".mp4,.mov,.m4v,.webm,.mkv"
+        multiple
+        style="display:none;"
+        onchange="onFilesDroppedOrPicked(this.files)"
+      />
+      <div class="hero-icon">🚀🎬</div>
+      <div class="hero-title">ลากไฟล์วิดีโอมาวางที่นี่ หรือคลิกเพื่อเลือกคลิป (ทีละหลายคลิปได้เลย)</div>
+      <div class="hero-subtitle">
+        <strong>ไม่ต้องตั้งค่าเอง!</strong> ทันทีที่เลือกไฟล์ โปรแกรมจะสแกนภาพ 4K · ปรับแสงอัตโนมัติ · ตรวจจับและแปะสติ๊กเกอร์ปิด QR Code · แต่งบทพากย์ไทย + ซับอังกฤษ · พากย์เสียง Google TTS 3.8 · ใส่ปกอนิเมชั่น + เอฟเฟกต์สินค้า + เสียง SFX · และส่งไฟล์เข้า <code>output/Real/</code> ให้เองทั้งหมด!
+      </div>
+      <div class="auto-features-row">
+        <span class="feature-tag">✅ ซูม 4K คมชัด (`--zoom-max 1.9`)</span>
+        <span class="feature-tag">✅ ปรับแสงอัตโนมัติ (`--exposure auto`)</span>
+        <span class="feature-tag">✅ สแกนปิด QR Code อัตโนมัติ</span>
+        <span class="feature-tag">✅ วางปกหลบหน้าคน/ซองสินค้า</span>
+        <span class="feature-tag">✅ พากย์เสียง TTS 3.8 + ซับ 2 ภาษา</span>
+        <span class="feature-tag">✅ ส่งไฟล์เข้า `output/Real/` อัตโนมัติ</span>
+      </div>
+      <button class="btn btn-lg btn-accent" type="button" onclick="event.stopPropagation(); document.getElementById('autoFileInput').click();">
+        📂 เลือกไฟล์วิดีโอจากเครื่อง แล้วเริ่มทำอัตโนมัติทันที!
+      </button>
+    </div>
+
+    <!-- Optional 1-Line Hint & Mode Bar -->
+    <div class="quick-options-bar">
+      <div class="field">
+        <label>🏷️ ชื่อสินค้า (ไม่กรอกก็ได้ — ถ้ากรอกจะใส่ชื่อนี้บนปกและบทพากย์ให้ทันที)</label>
+        <input type="text" id="autoProductHint" placeholder="เช่น ซอสหมักสเต็ก เพียวฟู้ดส์ (เว้นว่างไว้ให้ระบบจัดการเองได้เลย)" />
+      </div>
+      <div class="field">
+        <label>⚡ โหมดการทำงานอัตโนมัติ</label>
+        <select id="autoRunMode">
+          <option value="tts" selected>🎙️ ทำจริงครบจบ (พากย์เสียง Google TTS 3.8 + ตัดต่อ + ส่งเข้า Real)</option>
+          <option value="dry">🧪 ซ้อมตัดต่อฟรี 0 API (ใช้เสียงตัวอย่าง ไม่เสียโควต้า TTS)</option>
+        </select>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; height:44px;">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13.5px; font-weight:700;">
+          <input type="checkbox" id="autoQrToggle" checked style="width:18px; height:18px; accent-color:#f59e0b;" />
+          <span>🙈 สแกนปิด QR Code อัตโนมัติ</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- 2. LIVE AUTO-PILOT PROGRESS TRACKER                                -->
+    <!-- ================================================================== -->
+    <section class="progress-card" id="autoProgressCard">
+      <div class="card-header">
+        <div class="card-title">⚙️ กำลังผลิตคลิปอัตโนมัติ: <span id="autoJobTitle" style="color:var(--accent);">...</span></div>
+        <span class="badge amber" id="autoJobBadge">RUNNING</span>
+      </div>
+      <div class="steps-row">
+        <div class="step-box" id="stepBox1">1️⃣ วิเคราะห์ภาพ 4K · สแกนปิด QR · แต่งบท</div>
+        <div class="step-box" id="stepBox2">2️⃣ พากย์เสียง TTS 3.8 & ตัดต่อใส่ซับ 2 ภาษา</div>
+        <div class="step-box" id="stepBox3">3️⃣ ตรวจคุณภาพ QA & ความสว่าง</div>
+        <div class="step-box" id="stepBox4">4️⃣ ส่งไฟล์ Reels เข้า output/Real/</div>
+      </div>
+      <div class="console-box" id="autoConsoleBox">กำลังเริ่มต้น...</div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 3. OR PICK FROM EXISTING `input/` FOLDER IN 1 CLICK                -->
+    <!-- ================================================================== -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">📥 หรือเลือกคลิปที่มีอยู่แล้วในโฟลเดอร์ `input/` แล้วกดปุ่มเดียว</div>
+          <p style="font-size:13px; color:var(--text-muted);">คลิกเลือกคลิปที่ต้องการ (เลือกกี่คลิปก็ได้) แล้วกด <strong>"🚀 ทำคลิปที่เลือกอัตโนมัติเลย"</strong></p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="selectAllInputClips(true)">เลือกทั้งหมด</button>
+          <button class="btn btn-sm" onclick="selectAllInputClips(false)">ล้างที่เลือก</button>
+          <button class="btn btn-accent" onclick="runAutopilotOnSelectedInputs()">
+            🚀 ทำคลิปที่เลือกอัตโนมัติเลย (<span id="selectedInputCount">0</span> คลิป)
+          </button>
+        </div>
+      </div>
+      <div class="input-chips-grid" id="inputChipsGrid"></div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 4. FINISHED REELS GALLERY (`output/Real/<NNNNN>/` & Recent Batches) -->
+    <!-- ================================================================== -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🎬 คลิป Reels ที่ทำเสร็จพร้อมโพสต์ (`output/Real/`)</div>
+          <p style="font-size:13px; color:var(--text-muted);">ดูตัวอย่างคลิป ดาวน์โหลดไฟล์ MP4 หรือกดสุ่มเปลี่ยนสไตล์ปก/โทนสีใหม่ฟรี (0 API)</p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <select id="galleryBatchSelect" onchange="loadFinishedGallery(this.value)" style="min-width:220px;"></select>
+          <button class="btn btn-sm" onclick="refreshGalleryAndBatches()">🔄 รีเฟรช</button>
+        </div>
+      </div>
+      <div class="results-grid" id="finishedReelsGrid"></div>
+    </section>
+  </main>
+
+  <!-- Modal: API Key Ring Manager (.env) -->
+  <div class="modal-backdrop" id="keysModal">
+    <div class="modal-card">
+      <div class="card-header">
+        <div class="card-title">🔑 ตั้งค่าคีย์ Google TTS 3.8 ใน `.env`</div>
+        <button class="btn btn-sm" onclick="closeModal('keysModal')">✕ ปิด</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted);">
+        โปรแกรมใช้คีย์เฉพาะตอนพากย์เสียง <code>gemini-3.8-flash-tts</code> เท่านั้น (Free Tier ได้ 10 ครั้ง/วัน/คีย์)
+      </p>
+      <div id="keySlotsList" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+      <div class="field">
+        <label>วางคีย์เพิ่ม (คั่นด้วยจุลภาค หรือ ขึ้นบรรทัดใหม่)</label>
+        <textarea id="newKeysTextarea" rows="4" placeholder="วางคีย์ที่นี่..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-accent" onclick="submitApiKeys('append')">➕ เพิ่มคีย์</button>
+          <button class="btn" onclick="submitApiKeys('replace')">🔄 แทนที่ทั้งหมด</button>
+        </div>
+        <button class="btn btn-sm" onclick="pingAllTtsKeys()">📡 ทดสอบคีย์ (`--ping`)</button>
+      </div>
+      <div id="keysPingResult" style="font-size:12.5px;"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="modal-backdrop" id="lightboxModal" onclick="closeModal('lightboxModal')">
+    <img id="lightboxImage" class="lightbox-img" src="" alt="Preview" />
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
