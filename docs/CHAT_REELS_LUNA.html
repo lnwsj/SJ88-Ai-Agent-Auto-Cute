@@ -1,6 +1,164 @@
 <!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>คู่มือตัด Reels ผ่านแชท · SJ88</title><style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:#fbfaf6;color:#202a23;font:16px/1.7 "Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif}header{background:#243d33;color:#fff;padding:34px max(24px,calc((100vw - 1160px)/2))}header h1{font-size:clamp(27px,3.7vw,44px);margin:0}header p{margin:5px 0 0;color:#e4eee2}.layout{max-width:1200px;margin:auto;padding:28px 20px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:42px}nav{position:sticky;top:18px;align-self:start;background:#f0eee6;padding:12px 16px;border-radius:8px}nav a{display:block;padding:7px 0}a{color:#22593e;text-underline-offset:3px}main{min-width:0}section{border-bottom:2px solid #cbd7c6;padding-bottom:33px;margin-bottom:36px}h1,h2,h3{line-height:1.4;color:#263d30}header h1{color:white}section h1{font-size:29px}h2{font-size:21px;margin-top:32px}h3{font-size:18px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:440px}td,th{vertical-align:top;text-align:left;padding:9px 12px;border:1px solid #d7dcd1}th{background:#e6eadb}pre{max-width:100%;overflow:auto;border:1px solid #d5d6c6;background:#f0efe7;padding:14px;border-radius:6px;line-height:1.5}code{font:0.91em/1.55 Consolas,"Leelawadee UI",monospace;overflow-wrap:anywhere}pre code{overflow-wrap:normal}blockquote{margin:15px 0;padding:2px 15px;border-left:4px solid #467451;background:#eef3e7}li{margin:.32em 0}@media(max-width:770px){.layout{display:block;padding:18px 14px}nav{position:static;margin-bottom:24px;display:flex;flex-wrap:wrap;gap:0 16px}header{padding:24px 15px}table{font-size:14px}}@media print{nav{display:none}.layout{display:block}pre{white-space:pre-wrap}header{background:white;color:black}header h1,header p{color:black}body{font-size:12px}h2{break-after:avoid}}</style>
-<header><h1>คู่มือตัด Reels ผ่านแชท</h1><p>สั่งงานด้วยพาธเดียว ตั้งแต่ขอดูบท ไปจนถึงเปิดไฟล์ MP4 ที่ส่งมอบ</p></header><div class="layout"><nav aria-label="สารบัญ"><a href="#start">เลือกงานตามคำสั่ง</a><a href="#runbook">ลงมือทำใน PowerShell</a><a href="#directing">เขียนบทและกำกับภาพ</a><a href="#verification">ตรวจและแก้ก่อนส่ง</a><a href="#example">ตัวอย่าง content.json ทั้งไฟล์</a></nav><main><section id="start"><h1>ตัด Reels จากแชท</h1>
+<header><h1>คู่มือตัด Reels ผ่านแชท</h1><p>สั่งงานด้วยพาธเดียว ตั้งแต่ขอดูบท ไปจนถึงเปิดไฟล์ MP4 ที่ส่งมอบ</p></header><div class="layout"><nav aria-label="สารบัญ"><a href="#install">ติดตั้งและลองเรียกจาก ZIP</a><a href="#start">เลือกงานตามคำสั่ง</a><a href="#runbook">ลงมือทำใน PowerShell</a><a href="#directing">เขียนบทและกำกับภาพ</a><a href="#verification">ตรวจและแก้ก่อนส่ง</a><a href="#example">ตัวอย่าง content.json ทั้งไฟล์</a></nav><main><section id="install"><h1>เริ่มใช้ชุด ZIP บน Windows</h1>
+<p>ชุดนี้คือ workspace ที่เปิดใน Codex ได้ทั้งโฟลเดอร์ สกิล <code>sj88-chat-reels</code> รับคำสั่งจากแชท ส่วน <code>sj88-auto-cute</code> จัดการเสียง ซับ ภาพ เอฟเฟกต์ และไฟล์วิดีโอ เมื่อทำงานจริง ผู้ใช้ให้พาธคลิปกับคำสั่งเพียงข้อความเดียว ขั้นตอนทางเทคนิคด้านล่างมีไว้สำหรับติดตั้ง ตรวจผล หรือแก้งานที่ค้าง</p>
+<h2 id="install-1">1. แตกไฟล์และตรวจเครื่อง</h2>
+<ol>
+<li>วาง ZIP บนไดรฟ์ที่มีพื้นที่สำหรับ ZIP ไฟล์ที่แตก สภาพแวดล้อม Python และวิดีโอที่เรนเดอร์ แนะนำให้เผื่อพื้นที่ว่าง 25 GB สำหรับการติดตั้งและคลิปทดลองหนึ่งคลิป ไฟล์งานหลายคลิปใช้พื้นที่เพิ่ม</li>
+<li>แตก ZIP จนเห็นโฟลเดอร์ <code>sj88-chat-reels</code> ที่มี <code>setup.ps1</code>, <code>BUNDLE-MANIFEST.json</code>, <code>.agents</code>, <code>src</code> และ <code>runtime</code> อยู่ระดับเดียวกัน เลือกพาธสั้นที่เขียนได้ เช่น <code>D:\Reels\sj88-chat-reels</code> สำหรับชุดใหญ่ที่ตัวแตกไฟล์เดิมเปิดไม่ได้ ใช้ 7-Zip หรือ Python 3.11 ตามคำสั่งด้านล่าง</li>
+<li>เครื่องสำหรับเรนเดอร์ตัวอย่างใช้ Windows x64, ไดรเวอร์ NVIDIA ที่รองรับ PyTorch CUDA 12.6 และ GPU ที่มีหน่วยความจำพอสำหรับ Whisper large-v3-turbo การอ่านคู่มือ ตรวจไฟล์และเตรียมบทใช้ CPU ได้ สำหรับตรวจด้วยเบราว์เซอร์ให้มี Google Chrome หรือ Microsoft Edge</li>
+<li>หากเครื่องมี Python 3.11 x64 แล้ว ใช้ตัวเดิมได้ หากยังไม่มี เปิด <code>runtime\installers\python-3.11.9-amd64.exe</code> เลือกติดตั้ง Python launcher แล้วเปิด PowerShell ใหม่</li>
+</ol>
+<pre><code class="language-powershell"># ตัวอย่างกรณีใช้ Python แตกไฟล์ ให้เปลี่ยนชื่อไดรฟ์และพาธ ZIP ให้ตรงเครื่อง
+py -3.11 -m zipfile -e 'D:\Reels\sj88-chat-reels-windows-x64.zip' 'D:\Reels'
+Set-Location -LiteralPath 'D:\Reels\sj88-chat-reels'
+py -3.11 check_bundle.py
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
+</code></pre>
+<p><code>check_bundle.py</code> เทียบขนาดและ SHA-256 ของไฟล์ทุกรายการในบัญชี ฟิลด์ <code>bytes</code> คือขนาดเมื่อแตกแล้ว หากมีชื่อไฟล์ขึ้นหลัง <code>STOP</code> ให้แตกใหม่จาก ZIP ที่ตรวจ SHA แล้ว <code>setup.ps1</code> สร้าง <code>.venv</code> ภายในโฟลเดอร์นี้ ติดตั้งไลบรารีจาก <code>runtime/wheels</code> แบบออฟไลน์ แล้วเรียก doctor หากมี Python หลายตัว ให้ระบุ <code>-PythonExe 'C:\พาธ\python.exe'</code> ให้สคริปต์ติดตั้ง ใช้ Python ใน <code>.venv</code> นี้กับทุกคำสั่งถัดไป</p>
+<p>FFmpeg, FFprobe, ฟอนต์ Bai Jamjuree, โมเดล Whisper พร้อม tokenizer, โมเดล DeepFilterNet3 และ Python wheels อยู่ใน ZIP ดูรุ่นและแฮชจาก <code>BUNDLE-MANIFEST.json</code> โปรแกรม Codex และบัญชีของผู้ใช้เป็นเครื่องมือที่เปิด workspace นี้ การเรียกโมเดลแชทและการขอเสียงใหม่ต้องเชื่อมต่อบริการของตน</p>
+<h2 id="install-2">2. เปิดสกิลและลองแบบไม่ใช้โควตาเสียง</h2>
+<p>อยากเห็นผลก่อนติดตั้ง ให้เปิด <code>example/finished/cheese-dip_reels.mp4</code> จากโฟลเดอร์ที่แตกได้ทันที เป็น Reel ที่พากย์และตรวจจริงจากคลิปตัวอย่างในชุดนี้ ไฟล์ <code>cheese-dip_reels.srt</code> อยู่ข้างกัน และ <code>receipt.json</code> บันทึก SHA ของต้นฉบับ เสียง MP4 และซับ พร้อมผลตรวจจังหวะ</p>
+<p>ใน Codex Desktop เลือกเปิดโฟลเดอร์ <code>sj88-chat-reels</code> ที่เห็น <code>setup.ps1</code> แล้วสร้างแชทในโครงการนั้น พิมพ์ <code>$sj88-chat-reels</code> หรือเลือกชื่อจากรายการสกิล หากชื่อยังไม่ปรากฏ ตรวจว่า <code>.agents/skills/sj88-chat-reels/SKILL.md</code> มีอยู่และเปิดแชทใหม่ที่รากเดียวกัน สกิลเรียกสคริปต์จากโฟลเดอร์ข้างเคียง การเปิดทั้ง workspace ช่วยให้หาโปรแกรมตัดต่อได้ครบ</p>
+<blockquote>
+<p>ใช้ $sj88-chat-reels ทดลองกับ example/sj88-demo เรียก scripts/try_chat_reels.py ด้วย Python ของ workspace เปิดดูภาพตัวอย่างและส่งบทไทยให้ดู ยังไม่ต้องสร้างเสียง</p>
+</blockquote>
+<p>ตัวอย่างใช้ภาพเฟรนช์ฟรายส์จิ้มชีสดิปจากการถ่ายจริง เป็นสำเนาแนวตั้งแบบไม่มีเสียงต้นฉบับ พร้อมบทและแผนตัด 8 ช็อตที่เตรียมไว้เฉพาะ SHA นี้ เอเจนต์เปิดภาพเทียบกับบทได้ทันที เมื่อต้องการรันขั้นเดียวกันด้วยตนเอง ให้เปิด PowerShell ในรากที่แตกแล้ว</p>
+<pre><code class="language-powershell">$Py = (Resolve-Path '.venv/Scripts/python.exe').Path
+$Tool = Join-Path (Get-Location).Path '.agents/skills/sj88-chat-reels/scripts'
+$Batch = Join-Path (Get-Location).Path ('output/demo_' + (Get-Date -Format 'yyyyMMdd_HHmmss'))
+&amp; $Py scripts/try_chat_reels.py --batch "$Batch"
+</code></pre>
+<p>ผลที่ต้องเห็นคือ <code>PREPARED 1 sources</code>, <code>SCRIPT READY</code>, <code>hard problems=0</code> และ <code>CHECKED 1 source(s)</code> เปิด <code>$Batch/frames/cheese-dip/sheet_1.jpg</code> ดูจังหวะจุ่ม และเปิด <code>$Batch/evidence/scripts/cheese-dip.json</code> ดูบทตามวลี ทั้งขั้นนี้ใช้ 0 คำขอ TTS เก็บพาธ <code>$Batch</code> เดิมไว้เมื่อจะทำเสียงต่อ</p>
+<h2 id="install-3">3. ใช้เสียง AI และทำจนได้ MP4</h2>
+<p>เปิดไฟล์ <code>.env</code> ที่ setup สร้างไว้ในราก เติมคีย์ของเจ้าของบัญชีหลัง <code>GOOGLE_TTS_API_KEYS=</code> คั่นหลายคีย์ด้วยจุลภาค บันทึกเป็น UTF-8 ตรวจจำนวนสล็อตด้วย <code>&amp; $Py .agents/skills/sj88-auto-cute/scripts/tts_only_keys.py</code> โดยไม่เติม <code>--ping</code> เก็บคีย์บนเครื่องของตน โปรแกรมส่งข้อความพากย์ที่ตรวจแล้วให้โมเดล <code>gemini-3.8-flash-tts</code> ส่วนการดูเฟรม เขียนบท จัดจังหวะและตรวจเสียงทำใน workflow ของแชท</p>
+<blockquote>
+<p>ใช้ $sj88-chat-reels ทำตัวอย่างชีสดิปจาก batch ที่เพิ่งตรวจบท พากย์ AI ไทยใหม่ ตัดตามแผน 8 ช็อต ใส่ซูมและเอฟเฟกต์ ตรวจไฟล์ที่ได้ แล้วส่ง MP4 ในแชทเลย</p>
+</blockquote>
+<p>หากรันตัวอย่างด้วยมือหลังจบขั้น 2 ใช้คำสั่งเหล่านี้ทีละช่วง อ่านผลของแต่ละคำสั่งก่อนทำต่อ</p>
+<pre><code class="language-powershell">$Stem = 'cheese-dip'
+&amp; $Py "$Tool/voice_take.py" --batch "$Batch" --stem "$Stem" --mode new
+&amp; $Py "$Tool/chat_batch.py" retime --batch "$Batch" --stem "$Stem"
+# เมื่อ retime ขึ้น RETIMED ให้เผาป้ายใหม่ด้วย WAV ของเทกเดิม
+# &amp; $Py "$Tool/voice_take.py" --batch "$Batch" --stem "$Stem" --mode reuse
+&amp; $Py "$Tool/delivery.py" verify --batch "$Batch" --stem "$Stem"
+$V = Get-Content "$Batch/evidence/verify/$Stem/latest.json" -Raw -Encoding utf8 | ConvertFrom-Json
+</code></pre>
+<p>เมื่อ verify ผ่าน เปิดภาพ QA ของคลิป ภาพ <code>*_moments.jpg</code> และ <code>*_sub_sync.jpg</code> ในโฟลเดอร์ที่พิมพ์จาก verify ตรวจว่าปกอ่านได้ ช็อตจุ่มอยู่ในวลีที่ตั้งใจ และเอฟเฟกต์ตกบนอาหาร จากนั้นใช้ SHA ของ Reel ที่ดูแล้ว</p>
+<pre><code class="language-powershell">&amp; $Py "$Tool/delivery.py" save --batch "$Batch" --stem "$Stem" --reviewed-sha "$($V.files.reels)"
+$S = Get-Content "$Batch/evidence/saved/$Stem.json" -Raw -Encoding utf8 | ConvertFrom-Json
+Get-FileHash -LiteralPath $S.canonical -Algorithm SHA256
+&amp; $Py "$Tool/report.py" --batch "$Batch" --out ("docs/reports/demo_" + (Get-Date -Format 'yyyyMMdd_HHmmss'))
+</code></pre>
+<p>ไฟล์ต้นฉบับที่เรนเดอร์อยู่ใน <code>output/&lt;batch&gt;/&lt;stem&gt;/</code> คำสั่ง save จะเก็บสำเนารวมใน <code>&lt;batch&gt;/Reels/</code> และสำเนาส่งมอบใน <code>%USERPROFILE%\Videos\For bot\&lt;ชื่อโฟลเดอร์ต้นฉบับ&gt;\</code> ตัวอย่างนี้ลง <code>For bot\sj88-demo\</code> เมื่อมีไฟล์ชื่อเดิมและเนื้อหาตรงกัน โปรแกรมใช้ไฟล์เดิมอีกครั้ง หากแฮชต่างกัน โปรแกรมเก็บรุ่นใหม่ด้วยชื่อที่มี SHA ต่อท้าย ผู้ใช้ที่สั่งคลังแบบเลขห้าหลักระบุ <code>--archive "$Root/output/Real"</code> ได้</p>
+<h2 id="install-4">4. เปลี่ยนเป็นฟุตเทจที่เพิ่งถ่าย</h2>
+<blockquote>
+<p>ใช้ $sj88-chat-reels ทำทุกคลิปจาก D:\ถ่ายวันนี้\ชีสดิป เขียนบทรีวิวให้น่ากินจากคลิปรอบนี้ พากย์ AI ใหม่ ตัดสลับ ซูมตามจังหวะ ใส่เอฟเฟกต์ แล้วส่ง MP4 มาเลย</p>
+</blockquote>
+<p>เอเจนต์เปิด batch ใหม่ เก็บ SHA ของต้นฉบับทุกไฟล์ แล้วดูทั้งแผ่นเฟรม ภาพเปิด และช็อตอาหารที่ต้องใช้เป็นจังหวะขาย ตัวอย่างเช่น ถ้าเห็นซอสเกาะปลายเฟรนช์ฟรายส์ ให้เขียนคำชวนเลือกว่าจะจุ่มบางหรือเต็มคำ จับภาพจุ่มให้ตรงคำพากย์ เมื่อมองเห็นเพียงบรรจุภัณฑ์ ให้อ้างอิงข้อความบนฉลากและเสนอวิธีกินที่เหมาะกับสินค้า ชื่อรส ส่วนผสม ราคา โปรโมชัน หรือการันตีผลต้องมีหลักฐานจากไฟล์หรือข้อมูลผู้ใช้</p>
+<p>เวลาสั่ง “ขอดูบทก่อน” ให้หยุดที่บทกับคำแปล เวลาสั่ง “เปลี่ยนปก เพิ่มซูม” ให้ใช้ batch เดิมและ <code>reuse</code> ถ้าต้องการเก็บเสียงผู้พูดจริงให้ระบุในแชท เอเจนต์จะใช้เส้นทางเสียงพูดในสกิลหลัก สคริปต์ตัวอย่างผูกกับ SHA ของคลิปชีสดิปที่แนบไว้ คลิปที่ถ่ายวันใหม่ใช้ขั้นตอนใน <a href="#runbook">คู่มือลงมือทำ</a> และ <a href="#directing">คู่มือกำกับภาพ</a></p>
+<h2 id="install-5">5. แก้อาการที่พบได้</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>อาการ</th>
+<th>ตรวจตรงไหน</th>
+<th>วิธีทำต่อ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ไม่เห็นชื่อสกิล</td>
+<td>พาธในหน้าต่างโครงการ Codex</td>
+<td>เปิดรากที่มี <code>.agents</code> และ <code>runtime</code> แล้วเริ่มแชทใหม่</td>
+</tr>
+<tr>
+<td>Python แจ้งขาดโมดูล</td>
+<td><code>&amp; $Py -c "import sys; print(sys.executable)"</code></td>
+<td>เรียก setup แล้วเลือก Python ใต้ <code>.venv</code> ของชุดนี้</td>
+</tr>
+<tr>
+<td>CUDA ใช้ไม่ได้</td>
+<td><code>&amp; $Py -c "import torch; print(torch.__version__,torch.cuda.is_available())"</code></td>
+<td>ตรวจไดรเวอร์ NVIDIA และ GPU ก่อนเริ่มพากย์ การตรวจบททำต่อได้</td>
+</tr>
+<tr>
+<td>เครื่องช้า/ดิสก์เต็ม</td>
+<td>ขนาดไดรฟ์ที่วาง batch กับ ZIP</td>
+<td>เผื่อพื้นที่สำหรับวิดีโอทั้งสามแพลตฟอร์ม WAV และ cache ต่อคลิป แล้วกลับไปตรวจ batch เดิม</td>
+</tr>
+<tr>
+<td><code>hard problems</code> มากกว่า 0</td>
+<td><code>evidence/check-*.log</code></td>
+<td>แก้วลีไทย/อังกฤษ คำยาว หรือป้ายที่หา anchor ไม่เจอแล้ว check ใหม่</td>
+</tr>
+<tr>
+<td>TTS ไม่ได้เสียง</td>
+<td><code>evidence/api/&lt;pair_id&gt;/attempts/</code></td>
+<td>ตรวจ HTTP และจำนวนสล็อต เมื่อมี WAV ที่ตรงบทแล้วให้ใช้ reuse หากบริการคืนโควตาเต็มให้เก็บ batch ไว้</td>
+</tr>
+<tr>
+<td>เห็น <code>FAILED</code> จาก verify</td>
+<td><code>evidence/verify/&lt;stem&gt;/latest.json</code> และ log ใน attempt</td>
+<td>ตรวจความคลาดของซับ เสียงถูกเร่ง ความสว่าง หรือจุดสติกเกอร์แล้วแก้สาเหตุ</td>
+</tr>
+<tr>
+<td>เปิดรายงานไม่ได้หรือไม่มีหลักฐานเสียง</td>
+<td>Chrome/Edge และ <code>report.html</code></td>
+<td>เปิดไฟล์ส่งมอบจริง ตรวจการเล่นและใบรับ request/response ของเทกเดียวกัน</td>
+</tr>
+<tr>
+<td>ส่งให้คนอื่นใช้</td>
+<td>ZIP ต้นฉบับและ SHA ในรายงาน</td>
+<td>ส่ง ZIP ที่ยังไม่ได้ตั้งคีย์ ผู้รับแตกไฟล์แล้วตั้งคีย์ของตน</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="install-6">6. เปิดหลักฐานและค้นไฟล์ในชุด</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>สิ่งที่ต้องการ</th>
+<th>ตำแหน่งในโฟลเดอร์ที่แตก</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>คู่มือรวมภาษาไทย เปิดโดยไม่ต่อเน็ต</td>
+<td><code>docs/CHAT_REELS_LUNA.html</code></td>
+</tr>
+<tr>
+<td>สกิลที่ผู้ใช้เรียกและคู่มือย่อย</td>
+<td><code>.agents/skills/sj88-chat-reels/</code></td>
+</tr>
+<tr>
+<td>เครื่องมือเสียง เฟรม QR และตรวจ Whisper</td>
+<td><code>.agents/skills/sj88-auto-cute/scripts/</code></td>
+</tr>
+<tr>
+<td>โปรแกรมตัดต่อและพรีเซ็ต</td>
+<td><code>src/sj88_autocute/</code>, <code>scripts/</code>, <code>presets/</code></td>
+</tr>
+<tr>
+<td>คลิปตัวอย่าง บทพร้อมคำแปล และจังหวะซูม</td>
+<td><code>example/sj88-demo/cheese-dip.mp4</code>, <code>example/review.json</code>, <code>example/storyboard.json</code></td>
+</tr>
+<tr>
+<td>เปิด Reel ที่พากย์เสร็จแล้ว พร้อมซับและใบตรวจ</td>
+<td><code>example/finished/</code></td>
+</tr>
+<tr>
+<td>ตัวติดตั้ง เครื่องมือ ฟอนต์ น้ำหนักโมเดลและไลบรารี</td>
+<td><code>runtime/</code> และไฟล์อนุญาตใน <code>licenses/</code> กับโฟลเดอร์ของแต่ละส่วน</td>
+</tr>
+<tr>
+<td>เช็กว่า MP4 เสียงและซับมาจากเทกเดียวกันอย่างไร</td>
+<td><a href="#verification">คู่มือตรวจหลักฐาน</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>เมื่อตรวจงานที่ทำผ่านแชท ให้เปิดรายงานอ่านขอบเขตการทดสอบ ค่าที่พิสูจน์การเล่นไฟล์และแฮชของเสียงมาจากไฟล์ที่บันทึกจริง ส่วนคุณภาพรสเสียง คำอ่านชื่อแบรนด์ และความถูกต้องของข้อมูลสินค้า ให้เจ้าของสินค้าฟังและยืนยันเอง</p></section><section id="start"><h1>ตัด Reels จากแชท</h1>
+<p>เมื่อเปิด workspace ที่แตกจาก ZIP ให้อ่าน <a href="#install">วิธีติดตั้งและลองคลิปตัวอย่าง</a> เรียก Python ผ่าน <code>.venv/Scripts/python.exe</code> ของโฟลเดอร์นั้น คู่มือ HTML ที่อ่านโดยไม่ต่อเน็ตอยู่ใน <code>docs/CHAT_REELS_LUNA.html</code></p>
 <p>ผู้ใช้ให้พาธหรือแนบคลิปครั้งเดียว งานของเอเจนต์คือส่งลิงก์ MP4 ที่เปิดได้ในเครื่อง ส่งความคืบหน้าเฉพาะตอนมีผลจริงหรือมีเรื่องที่ผู้ใช้ต้องตัดสินใจ</p>
 <p><strong>เริ่มที่ <a href="#runbook">คู่มือลงมือทำ</a></strong> คัดลอกคำสั่ง PowerShell ตามลำดับ ซึ่งเรียกเครื่องมือของ <a href="../.agents/skills/sj88-auto-cute/SKILL.md">สกิลตัดต่อหลัก</a> ใช้ <code>scripts/</code> ของสกิลนี้ช่วยผูกไฟล์กับเทกเสียงและไฟล์ที่ส่งมอบ เก็บวิดีโอ เฟรม บท และการตัดต่อใน workspace นี้ Google รับเฉพาะข้อความที่อนุมัติสำหรับสร้างเสียง</p>
 <div class="scroll"><table>
@@ -46,7 +204,7 @@
 <li>เปิดภาพรวม ภาพเปิด ฉลาก และเฟรมตอนกินจริง เขียนข้อสังเกตพร้อมเวลา ถ้าข้อมูลสำคัญบนฉลากอ่านไม่ได้ ให้ขยายดูหรือถามเฉพาะสิ่งที่ขาด</li>
 <li>เติม <code>content.json</code> ตาม <a href="#directing">พจนานุกรมและตัวอย่างจริง</a> รัน <code>chat_batch.py check</code> แก้จนได้ <code>hard problems=0</code> และดูคำเตือนเรื่องความยาวบทก่อนใช้โควตา</li>
 <li>ทำคลิปแรกด้วย <code>voice_take.py --mode new</code> ตรวจเสียงจากใบรับและภาพจากไฟล์จริง จับเวลาป้ายกับ SRT ของเทกนี้ด้วย <code>retime</code> แล้วเก็บภาพด้วย <code>reuse</code> ทำคลิปที่เหลือด้วยวิธีเดียวกัน</li>
-<li>รัน <code>delivery.py verify</code> ทีละคลิป เปิดภาพ QA ปก เอฟเฟกต์ และซับ ดูเฟรมหลังตัดที่มีคนชิม แล้วใช้ <code>delivery.py save</code> กับ SHA ของ Reel ที่ตรวจแล้ว สองคำสั่งนี้อยู่ใน <a href="#runbook">คู่มือลงมือทำ</a></li>
+<li>รัน <code>delivery.py verify</code> ทีละคลิป เปิดภาพ QA ปก เอฟเฟกต์ และซับ ดูเฟรมหลังตัดที่มีคนชิม แล้วใช้ <code>delivery.py save</code> กับ SHA ของ Reel ที่ตรวจแล้ว ทำให้ครบทุกไฟล์ สกิลคัดลอกไป <code>Videos/For bot/&lt;ชื่อโฟลเดอร์ต้นฉบับ&gt;/</code> และเก็บใบรับ SHA ของไฟล์ปลายทาง ดูคำสั่งใน <a href="#runbook">คู่มือลงมือทำ</a></li>
 <li>รัน <code>report.py</code> ตามขั้น 8 แล้วส่งลิงก์ MP4 และรายงานตาม <a href="#verification">คู่มือตรวจและแก้งาน</a> แยกผลตรวจสื่อ ผลคู่ UI/API และการยืนยันคำอ่านด้วยหู</li>
 </ol>
 <p>สิ่งที่ทำให้เริ่มงานผิดรอบได้ง่ายคือการใช้ชื่อสินค้า ชื่อไฟล์ หรือวันที่แทนการตรวจ SHA-256 และภาพจริงของคลิปรอบนี้ ใช้ <a href="#example">ตัวอย่าง dip2</a> เพื่อดูหน้าตาข้อมูลเท่านั้น</p></section><section id="runbook"><h1>จากโฟลเดอร์ที่ผู้ใช้ระบุถึง MP4 ที่เปิดได้</h1>
@@ -103,76 +261,77 @@
 <p>ใช้ $sj88-chat-reels ตัดวิดีโอในโฟลเดอร์ที่ให้เป็นรีวิวน่ากิน พากย์ AI ไทยใหม่ ใส่ซูม ตัดสลับและเอฟเฟกต์ ส่ง MP4 ในแชท</p>
 </blockquote>
 <p>หากผู้ใช้ให้พาธชัดแล้ว เอเจนต์ใช้พาธนั้นเอง กรณีแชทเข้าถึงไฟล์แนบได้ ให้ใช้พาธที่ระบบให้กับไฟล์แนบนั้น เมื่อขอให้ทำจนจบ เอเจนต์ตรวจบทและทำต่อจนส่ง MP4 ได้เลย เมื่อระบุว่า “ขอดูบทก่อน” ให้ส่งบทแล้วรอคำสั่งทำเสียง งานที่ขอให้ดูผลเก่าหรืออ่านคู่มืออย่างเดียวจบได้ด้วยการตรวจไฟล์เดิม</p>
-<p>เครื่องใหม่ให้เริ่มจาก <a href="../README.md">วิธีติดตั้งเครื่องมือตัดต่อของโครงการ</a> แล้วตรวจว่า <code>py -3.11 --version</code>, <code>ffmpeg -version</code> และ <code>ffprobe -version</code> ใช้ได้ใน PowerShell เดียวกัน สกิลนี้ใช้ <code>filelock</code> ป้องกันสองงานเขียนทับกัน และใช้ Python Playwright กับ Google Chrome เมื่อตรวจไฟล์ปลายทาง ถ้า Python แจ้งว่าขาดแพ็กเกจเหล่านี้ ติดตั้งด้วย <code>py -3.11 -m pip install filelock playwright</code> บนเครื่องที่ไม่มี Chrome ให้ติดตั้ง Chrome ก่อนตรวจรายงาน ส่วน <code>Markdown</code> และ <code>beautifulsoup4</code> ใช้เฉพาะผู้ดูแลที่ต้องการสร้างคู่มือ HTML ซ้ำ เปิดคู่มือที่ให้มาได้ทันทีโดยดับเบิลคลิกไฟล์</p>
+<p>ชุด ZIP ให้ทำตาม <a href="#install">การติดตั้ง Windows และทดสอบคลิปตัวอย่าง</a> ก่อน ส่วนเครื่องที่เปิด repo โดยตรงให้เริ่มจาก <a href="../README.md">วิธีติดตั้งเครื่องมือตัดต่อของโครงการ</a> แล้วตรวจว่า <code>py -3.11 --version</code>, <code>ffmpeg -version</code> และ <code>ffprobe -version</code> ใช้ได้ใน PowerShell เดียวกัน สกิลนี้ใช้ <code>filelock</code> ป้องกันสองงานเขียนทับกัน และใช้ Python Playwright กับ Google Chrome เมื่อตรวจไฟล์ปลายทาง ถ้า Python แจ้งว่าขาดแพ็กเกจเหล่านี้ ติดตั้งด้วย <code>py -3.11 -m pip install filelock playwright</code> บนเครื่องที่ไม่มี Chrome ให้ติดตั้ง Chrome ก่อนตรวจรายงาน ส่วน <code>Markdown</code> และ <code>beautifulsoup4</code> ใช้เฉพาะผู้ดูแลที่ต้องการสร้างคู่มือ HTML ซ้ำ เปิดคู่มือที่ให้มาได้ทันทีโดยดับเบิลคลิกไฟล์</p>
 <h2 id="runbook-2">2. เปิดงานใหม่หรือกลับไปทำงานเดิม</h2>
 <p>เริ่มในราก repo ใช้ชื่อ batch ใหม่ทุกครั้งที่สั่ง “วันใหม่” หรือ “ถ่ายใหม่” เปลี่ยนบรรทัด <code>$Source</code> ให้ตรงกับคำขอจริง คำสั่งนี้รันเมื่อเริ่มงานครั้งเดียว</p>
-<pre><code class="language-powershell">$Root = (git rev-parse --show-toplevel).Trim()
+<pre><code class="language-powershell">$Root = (Get-Location).Path
+$Py = if (Test-Path ".venv/Scripts/python.exe") { (Resolve-Path ".venv/Scripts/python.exe").Path } else { (py -3.11 -c "import sys; print(sys.executable)").Trim() }
 Set-Location -LiteralPath $Root
 $Tool = Join-Path $Root '.agents/skills/sj88-chat-reels/scripts'
 $Engine = Join-Path $Root '.agents/skills/sj88-auto-cute/scripts'
 $env:PYTHONUTF8 = '1'
 $Source = (Resolve-Path -LiteralPath 'input/nntv/dip2').Path
 $Batch = Join-Path $Root ('output/chat_' + (Get-Date -Format 'yyyyMMdd_HHmmss') + '_' + [guid]::NewGuid().ToString('N').Substring(0,6))
-py -3.11 "$Tool/chat_batch.py" start --input "$Source" --batch "$Batch"
+&amp; $Py "$Tool/chat_batch.py" start --input "$Source" --batch "$Batch"
 if ($LASTEXITCODE -ne 0) { throw 'เปิด batch ไม่สำเร็จ ให้ดูบรรทัด STOP' }
 $Batch
 </code></pre>
 <p>ผลที่ต้องเห็นคือ <code>PREPARED N sources</code> กับพาธเต็ม บันทึกพาธนี้ไว้ในงาน ปกติอ่านไฟล์ชั้นที่ระบุ รวมโฟลเดอร์ลูกด้วย <code>--recursive</code> เมื่อคำขอครอบคลุมโฟลเดอร์ลูก หากชื่อ stem ซ้ำจะหยุด ให้ทำคนละ batch สำหรับไฟล์ที่ชื่อชนกัน สกิลรองรับ MP4, MOV, M4V, WebM และ MKV</p>
-<p>ถ้าคำสั่งถัดไปรันคนละหน้าต่างหรือคนละ tool call ให้ตั้ง <code>$Root</code>, <code>$Tool</code>, <code>$Engine</code> และ <code>$env:PYTHONUTF8</code> อีกครั้ง แล้วใช้พาธ batch ที่พิมพ์จากงานนี้ เช่น กำหนด <code>$Batch</code> เป็นสตริงพาธเต็มเดิม อย่าเลือกโฟลเดอร์ด้วยคำว่า “ล่าสุด” อย่างเดียว ในขั้นถัดไป <code>$Stems</code> เป็นอาร์เรย์แม้มีต้นฉบับเพียงไฟล์เดียว</p>
+<p>ถ้าคำสั่งถัดไปรันคนละหน้าต่างหรือคนละ tool call ให้ตั้ง <code>$Root</code>, <code>$Py</code>, <code>$Tool</code>, <code>$Engine</code> และ <code>$env:PYTHONUTF8</code> อีกครั้ง แล้วใช้พาธ batch ที่พิมพ์จากงานนี้ เช่น กำหนด <code>$Batch</code> เป็นสตริงพาธเต็มเดิม อย่าเลือกโฟลเดอร์ด้วยคำว่า “ล่าสุด” อย่างเดียว ในขั้นถัดไป <code>$Stems</code> เป็นอาร์เรย์แม้มีต้นฉบับเพียงไฟล์เดียว</p>
 <pre><code class="language-powershell">$Inventory = Get-Content -LiteralPath "$Batch/sources.json" -Encoding utf8 -Raw | ConvertFrom-Json
 $Stems = @($Inventory.clips.PSObject.Properties.Name)
 $Stem = $Stems[0]
 $Inventory.clips.PSObject.Properties | ForEach-Object {
     [pscustomobject]@{ Stem=$_.Name; File=$_.Value.input; Seconds=$_.Value.duration; SHA256=$_.Value.source_sha256 }
 }
-py -3.11 scripts/autocute.py doctor
-py -3.11 "$Engine/tts_only_keys.py"
+&amp; $Py scripts/autocute.py doctor
+&amp; $Py "$Engine/tts_only_keys.py"
 </code></pre>
 <p><code>sources.json</code> เป็นบัญชีต้นฉบับ ส่วน <code>content.json</code> เป็นไฟล์ที่แก้บท การเตรียมงานไม่สร้างเสียง ตรวจเครื่องจาก <code>doctor</code> และดูจำนวนสล็อตจากคำสั่งสุดท้าย การตรวจสล็อตแบบนี้ใช้ 0 คำขอ ถ้าจำนวนเป็นศูนย์ยังทำงานภาพและเขียนบทได้ เมื่อถึงงานพากย์ต้องมีคีย์ใน <code>.env</code> ที่ถูกละเว้นจาก Git โควตาฟรีที่เคยบันทึกใน repo คือ 10 คำขอต่อคีย์ต่อวัน สถานะจริงมาจากคำตอบของบริการ หลีกเลี่ยง <code>--ping</code> ระหว่างเตรียมงานเพราะการ ping สร้างเสียงจริงต่อคีย์</p>
 <h2 id="runbook-3">3. ดูฟุตเทจทุกไฟล์</h2>
 <pre><code class="language-powershell">foreach ($Name in $Stems) {
     $Clip = $Inventory.clips.PSObject.Properties[$Name].Value
     $Dir = Join-Path $Batch "frames/$Name"
-    py -3.11 "$Engine/tts_only_frames.py" --input "$($Clip.input)" --out "$Dir"
+    &amp; $Py "$Engine/tts_only_frames.py" --input "$($Clip.input)" --out "$Dir"
     if ($LASTEXITCODE -ne 0) { throw "อ่านเฟรมไม่ได้ $Name" }
 }
 </code></pre>
 <p>เปิด <code>frames/&lt;stem&gt;/sheet_1.jpg</code>, แผ่นถัดไปทั้งหมด และภาพใน <code>opening/</code> ด้วยเครื่องมือดูภาพของแชท หาเวลาอ่านฉลากกับจังหวะสำคัญ เช่น ตัก จุ่ม ดึงให้ซอสไหล กัด หรือชูซอง ตัวอย่างการขยายเฉพาะคลิปที่กำลังทำอยู่ ใช้เวลาในช่วงความยาวของคลิปนั้น</p>
 <pre><code class="language-powershell">$Clip = $Inventory.clips.PSObject.Properties[$Stem].Value
 $Dir = Join-Path $Batch "frames/$Stem"
-py -3.11 "$Engine/tts_only_frames.py" --input "$($Clip.input)" --out "$Dir" --at 1.2 --grid --name label_grid
+&amp; $Py "$Engine/tts_only_frames.py" --input "$($Clip.input)" --out "$Dir" --at 1.2 --grid --name label_grid
 </code></pre>
 <p>อ่านขนาดภาพจาก <code>full frame px</code> พารามิเตอร์ <code>--crop X1 Y1 X2 Y2</code> ของเครื่องมือขยายภาพใช้พิกเซลของภาพเต็มที่หมุนถูกทางแล้ว ส่วน <code>product_boxes</code> ในเนื้อหาใช้สัดส่วน 0 ถึง 1 จดว่าเห็นข้อความใด ณ วินาทีไหน ถ้าสองไฟล์ถ่ายสินค้าเดียวกันแต่คนละวัน ให้เปิดภาพของทั้งสองไฟล์</p>
 <h2 id="runbook-4">4. เขียนเนื้อหาและตรวจแบบไม่ใช้โควตา</h2>
 <p><strong>เมื่อผู้ใช้ขอดูบทก่อน</strong> กรอกเพียง <code>product</code>, <code>shot_notes</code> และ <code>phrases</code> ใส่ <code>extra_tokens</code> หากจำเป็น ใช้คำสั่งต่อไปแล้วส่งข้อความไทยจากช่อง <code>thai</code> พร้อมคู่แปลตามที่ขอ จบงานรอบขอดูบทตรงนี้ ผู้ใช้ให้สัญญาณทำเสียงเมื่อไรจึงกลับมาเตรียมปกและงานภาพขั้นถัดไป</p>
-<p>ถ้าเริ่มจากหน้าว่าง วิธีที่ง่ายคือเขียนบทไทยที่ฟังลื่นต่อกันก่อน เซฟข้อความล้วน UTF-8 ที่ <code>$Batch/&lt;stem&gt;.th.txt</code> แล้วรัน <code>py -3.11 "$Tool/chat_batch.py" cues --batch "$Batch" --stem "$Stem" --text-file "$Batch/$Stem.th.txt"</code> เปิดไฟล์ <code>evidence/scripts/&lt;stem&gt;.suggested.json</code> ตัวโปรแกรมแบ่งตามตัวตัดซับจริง เอเจนต์เติมคำแปลอังกฤษทุกช่อง แล้วนำเฉพาะค่า <code>phrases</code> มาใส่ <code>content.json</code> ถ้าเคยเขียนวลีไว้แล้วและถูกตัดกลางคำ รัน <code>cues</code> โดยละ <code>--text-file</code> ได้ ข้อความเดิมและฉลากยังอยู่ครบ</p>
-<pre><code class="language-powershell">py -3.11 "$Tool/chat_batch.py" script --batch "$Batch" --stem "$Stem"
+<p>ถ้าเริ่มจากหน้าว่าง วิธีที่ง่ายคือเขียนบทไทยที่ฟังลื่นต่อกันก่อน เซฟข้อความล้วน UTF-8 ที่ <code>$Batch/&lt;stem&gt;.th.txt</code> แล้วรัน <code>&amp; $Py "$Tool/chat_batch.py" cues --batch "$Batch" --stem "$Stem" --text-file "$Batch/$Stem.th.txt"</code> เปิดไฟล์ <code>evidence/scripts/&lt;stem&gt;.suggested.json</code> ตัวโปรแกรมแบ่งตามตัวตัดซับจริง เอเจนต์เติมคำแปลอังกฤษทุกช่อง แล้วนำเฉพาะค่า <code>phrases</code> มาใส่ <code>content.json</code> ถ้าเคยเขียนวลีไว้แล้วและถูกตัดกลางคำ รัน <code>cues</code> โดยละ <code>--text-file</code> ได้ ข้อความเดิมและฉลากยังอยู่ครบ</p>
+<pre><code class="language-powershell">&amp; $Py "$Tool/chat_batch.py" script --batch "$Batch" --stem "$Stem"
 if ($LASTEXITCODE -ne 0) { throw 'แก้วลีตามที่ตัวตรวจแจ้ง' }
 Get-Content -LiteralPath "$Batch/evidence/scripts/$Stem.json" -Encoding utf8 -Raw
 </code></pre>
 <p><code>SCRIPT READY</code> หมายถึงซับแบ่งวลีได้ ตรวจคำในบทแล้ว และความยาวพอดีกับคลิป เมื่อขึ้น <code>Full script is … target …</code> ให้อ่านจำนวนที่ยังขาดหรือเกิน เติมคำแนะนำการจัดเสิร์ฟ การแบ่งกิน หรือคำชวนเลือกวิธีกินที่ยึดกับสินค้านั้น แล้วตรวจซ้ำจนขึ้น <code>SCRIPT READY</code> ใช้ <code>--short-preview</code> เฉพาะเมื่อผู้ใช้ขอเพียงฮุกหรือตัวอย่างสั้น ผลจะขึ้น <code>SHORT PREVIEW</code> หากฟุตเทจทั้งคลิปเป็นฉลากนิ่งที่อ่านชื่อและรสได้ ทำบทชวนกินจากฉลากได้ทันที ชื่อฝรั่งที่ยังไม่ทราบคำอ่านให้รักษาตัวสะกดในช่องสินค้าและใช้คำไทยเรียกชนิดสินค้าในบท หรือแจ้งจุดให้ผู้ใช้ยืนยัน เมื่อขอภาพ “คนกัดจริง” เพิ่มภายหลังจึงค่อยแจ้งว่าต้องใช้ช็อตนั้น</p>
 <p>แก้เฉพาะข้อมูลสร้างสรรค์ใน <code>$Batch/content.json</code> รักษา <code>input</code>, <code>source_sha256</code>, <code>duration</code> และชื่อคีย์ของคลิปที่เครื่องมือเตรียมให้ อ่าน <a href="#directing">ตัวอย่างและคำอธิบายแต่ละช่อง</a> ตัวอย่างเต็มเป็น JSON ที่เปิดอ่านได้ บันทึกไฟล์ใช้งานเป็น UTF-8 ไม่มี BOM</p>
-<pre><code class="language-powershell">py -3.11 "$Tool/chat_batch.py" check --batch "$Batch" --stem "$Stem"
+<pre><code class="language-powershell">&amp; $Py "$Tool/chat_batch.py" check --batch "$Batch" --stem "$Stem"
 if ($LASTEXITCODE -ne 0) { throw "อ่านบรรทัด STOP ถ้ามี $Batch/evidence/check-$Stem.log ให้เปิดดูวลีที่ต้องแก้" }
 </code></pre>
-<p>ตรวจคลิปแรกได้ระหว่างที่คลิปอื่นยังกรอกไม่ครบ เมื่อเขียนครบแล้วรัน <code>py -3.11 "$Tool/chat_batch.py" check --batch "$Batch"</code> ให้เห็น <code>hard problems=0</code> และอ่านจำนวนคำเตือน เปิด log ดู <code>mixed=0</code>, <code>untranslated=0</code>, จำนวน cues เท่ากับจำนวนคู่ภาษา และช่วงความยาวที่เครื่องมือคำนวณจากความยาวของคลิปนั้น คำเตือนว่าบทจะถูกเร่งมักแก้ด้วยการตัดคำฟุ่มเฟือยหรือเขียนวลีใหม่ เครื่องมือพิมพ์ <code>CHECKED</code> เมื่อผ่านขั้นตรวจบท ผลนี้ยังไม่มี MP4</p>
+<p>ตรวจคลิปแรกได้ระหว่างที่คลิปอื่นยังกรอกไม่ครบ เมื่อเขียนครบแล้วรัน <code>&amp; $Py "$Tool/chat_batch.py" check --batch "$Batch"</code> ให้เห็น <code>hard problems=0</code> และอ่านจำนวนคำเตือน เปิด log ดู <code>mixed=0</code>, <code>untranslated=0</code>, จำนวน cues เท่ากับจำนวนคู่ภาษา และช่วงความยาวที่เครื่องมือคำนวณจากความยาวของคลิปนั้น คำเตือนว่าบทจะถูกเร่งมักแก้ด้วยการตัดคำฟุ่มเฟือยหรือเขียนวลีใหม่ เครื่องมือพิมพ์ <code>CHECKED</code> เมื่อผ่านขั้นตรวจบท ผลนี้ยังไม่มี MP4</p>
 <h2 id="runbook-5">5. ลงเสียงใหม่หนึ่งคลิป</h2>
-<pre><code class="language-powershell">py -3.11 "$Tool/voice_take.py" --batch "$Batch" --stem "$Stem" --mode new
+<pre><code class="language-powershell">&amp; $Py "$Tool/voice_take.py" --batch "$Batch" --stem "$Stem" --mode new
 if ($LASTEXITCODE -ne 0) { throw "หยุดที่ $Stem อ่านใบรับและ log ก่อนขอเทกซ้ำ" }
 </code></pre>
 <p>ต้องเห็น <code>RENDERED</code> พร้อมที่อยู่ใบรับ <code>evidence/api/&lt;pair_id&gt;/</code> เก็บ request, response และ timing ที่ตัดคีย์ออก แต่ละความพยายามอยู่ใต้ <code>attempts/&lt;request_id&gt;/</code> ต้นฉบับไม่ถูกส่งไปบริการพากย์ ค่า <code>source_sha256</code> ในใบรับเป็นข้อมูลที่จดในเครื่อง ตรวจ MP4 จาก <code>$Batch/&lt;stem&gt;/manifest.json</code> เลือก <code>platform == reels</code> แล้วดู <code>final_mp4</code> ตรวจ <code>.cache/&lt;stem&gt;/voice_raw.wav</code> กับ <code>tts_take.json</code> ก่อนเริ่มอีกคลิป ถ้ารัน 14 งาน ให้ทำเสียงแรกและเปิดผลก่อน แล้ววนไฟล์ที่ยังเหลือทีละไฟล์</p>
 <p>กรณีแก้เฉพาะภาพ หรืองานล้มหลังได้รับ WAV แล้ว ใช้ <code>--mode reuse</code> เมื่อแหล่งที่มา บทที่ออกเสียง ผู้พากย์ สไตล์และแฮช WAV ตรงกัน โหมดนี้ปิด HTTP ที่ตัวส่ง ถ้าบันทึกไม่ครบจะหยุด สามารถกู้หลักฐานที่ยืนยันได้ตาม <a href="#verification">ตารางแก้ปัญหา</a> หากตั้งใจเปลี่ยนบทพูดหรือเสียง ให้เตรียม batch ของเทกใหม่จากต้นฉบับเดียวกัน เก็บเทกเก่าไว้ตรวจย้อนหลัง</p>
 <h2 id="runbook-6">6. จับเวลาป้ายและตรวจภาพที่ตัดแล้ว</h2>
-<pre><code class="language-powershell">py -3.11 "$Tool/chat_batch.py" retime --batch "$Batch" --stem "$Stem"
+<pre><code class="language-powershell">&amp; $Py "$Tool/chat_batch.py" retime --batch "$Batch" --stem "$Stem"
 if ($LASTEXITCODE -ne 0) { throw 'อ่านชื่อวลีหรือระยะห่างของป้ายแล้วแก้ก่อน' }
 </code></pre>
 <p><code>RETIMED</code> หมายถึงแก้เวลาป้ายใน content แล้ว และมีสำเนาบทก่อนแก้ใน <code>evidence</code> ให้รันคำสั่งต่อไป <code>CURRENT</code> หมายถึงป้ายตรงอยู่แล้ว ข้ามการเผาภาพรอบนี้ได้ถ้าไม่ได้แก้ภาพอย่างอื่น</p>
-<pre><code class="language-powershell">py -3.11 "$Tool/voice_take.py" --batch "$Batch" --stem "$Stem" --mode reuse
+<pre><code class="language-powershell">&amp; $Py "$Tool/voice_take.py" --batch "$Batch" --stem "$Stem" --mode reuse
 if ($LASTEXITCODE -ne 0) { throw 'ตรวจเทกที่บันทึกไว้และสิ่งที่เพิ่งแก้' }
 </code></pre>
 <p>ดูเฟรมตอนเริ่ม กลาง และท้ายของเอฟเฟกต์หลังซูมทุกครั้ง กล่องที่พอดีกับถ้วยในต้นฉบับอาจไปอยู่บนนิ้วเมื่อครอปแนวตั้ง เปิดทั้งตอนปกขึ้นและตอนชิม วิธีอ่านไฟล์ไทม์ไลน์และเลือกตำแหน่งใน <a href="#directing">คู่มือกำกับภาพ</a></p>
 <h2 id="runbook-7">7. ตรวจปลายทางและเก็บไฟล์</h2>
-<pre><code class="language-powershell">py -3.11 "$Tool/delivery.py" verify --batch "$Batch" --stem "$Stem"
+<pre><code class="language-powershell">&amp; $Py "$Tool/delivery.py" verify --batch "$Batch" --stem "$Stem"
 if ($LASTEXITCODE -ne 0) { throw 'เปิด verify.log ของความพยายามนี้ แก้ก่อนส่ง' }
 $Receipt = Get-Content -LiteralPath "$Batch/evidence/verify/$Stem/latest.json" -Encoding utf8 -Raw | ConvertFrom-Json
 $Receipt.path
@@ -180,13 +339,13 @@ $Receipt.attempt
 $Receipt.files.reels
 </code></pre>
 <p>เปิด MP4 ที่ <code>$Receipt.path</code> และแผ่นภาพใน <code>$Receipt.attempt/frames</code> ดูจุดตาม <a href="#verification">เกณฑ์ตรวจ</a> ถ้าต้องแก้ให้ย้อนขั้นที่ตรงกับสาเหตุ แล้ว <code>verify</code> ใหม่ เมื่อภาพที่ตรวจตรงกับ SHA ในใบรับจึงเก็บเข้าคลัง</p>
-<pre><code class="language-powershell">py -3.11 "$Tool/delivery.py" save --batch "$Batch" --stem "$Stem" --reviewed-sha "$($Receipt.files.reels)"
+<pre><code class="language-powershell">&amp; $Py "$Tool/delivery.py" save --batch "$Batch" --stem "$Stem" --reviewed-sha "$($Receipt.files.reels)"
 if ($LASTEXITCODE -ne 0) { throw 'ตรวจว่าเป็น SHA ของชุดภาพที่เพิ่งดู' }
 </code></pre>
-<p>ได้ไฟล์เดียวกันใน <code>$Batch/Reels/</code> สำหรับเปิดทั้งชุด และ <code>output/Real/&lt;เลขห้าหลัก&gt;/</code> สำหรับคลังถาวร เก็บที่อยู่จริงและ SHA ใน <code>$Batch/evidence/saved/&lt;stem&gt;.json</code> หากทำต่อหลังปิดแชท เปิดบัญชีต้นฉบับและใบรับแต่ละ stem ก่อนเลือกขั้นค้าง จำนวนที่ส่งต้องเท่ากับจำนวนที่ขอ หรือระบุชื่อคลิปและสาเหตุที่ยังค้าง ส่งโฟลเดอร์รวม คลิปตัวอย่างที่เห็นจุดขายชัด และรายงานหลักฐานในข้อความเดียว</p>
+<p>ได้ไฟล์เดียวกันใน <code>$Batch/Reels/</code> สำหรับเปิดทั้งชุด และ <code>%USERPROFILE%/Videos/For bot/&lt;ชื่อโฟลเดอร์ต้นฉบับ&gt;/</code> สำหรับส่งมอบ หากผู้ใช้ระบุคลังเลขห้าหลักให้เพิ่ม <code>--archive "$Root/output/Real"</code> ลงท้ายคำสั่ง save เก็บที่อยู่จริงและ SHA ใน <code>$Batch/evidence/saved/&lt;stem&gt;.json</code> หากทำต่อหลังปิดแชท เปิดบัญชีต้นฉบับและใบรับแต่ละ stem ก่อนเลือกขั้นค้าง จำนวนที่ส่งต้องเท่ากับจำนวนที่ขอ หรือระบุชื่อคลิปและสาเหตุที่ยังค้าง ส่งโฟลเดอร์รวม คลิปตัวอย่างที่เห็นจุดขายชัด และรายงานหลักฐานในข้อความเดียว</p>
 <h2 id="runbook-8">8. สร้างรายงานพร้อมภาพและใบรับ</h2>
 <pre><code class="language-powershell">$Report = Join-Path $Root ('docs/reports/chat_reels_' + (Get-Date -Format 'yyyyMMdd_HHmmss') + '_' + [guid]::NewGuid().ToString('N').Substring(0,6))
-py -3.11 "$Tool/report.py" --batch "$Batch" --out "$Report"
+&amp; $Py "$Tool/report.py" --batch "$Batch" --out "$Report"
 if ($LASTEXITCODE -ne 0) { Write-Output "ตรวจรายการที่ขาดใน $Report/report.html" }
 </code></pre>
 <p>ใช้ Python Playwright กับ Chrome บนเครื่องเพื่อเปิดไฟล์ที่บันทึกไว้ในคลัง เบราว์เซอร์ของรายงานปิดการเข้าถึง HTTP ภายนอก อ่าน <code>report.html</code> กับ <code>summary.json</code> ยอดต้องตรงกับรายการต้นฉบับ รายงานใหม่ใช้โฟลเดอร์ว่างคนละชื่อ ถ้าติดอุปสรรคจริง เพิ่ม <code>--blocked "สาเหตุที่พิสูจน์ได้ และขั้นถัดไป"</code> จะได้รายงานสำหรับไฟล์ที่ทำได้และชื่อที่ค้าง เมื่อติดตรง Chrome ให้เปิด log และติดตั้ง dependency ของการตรวจในเครื่องตามสภาพแวดล้อมจริง สคริปต์ไม่อัปโหลด MP4</p>

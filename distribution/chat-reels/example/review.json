@@ -1,0 +1,238 @@
+{
+  "source_sha256": "f4eb50e20bf35405a56d69c6529717234d0992a86a6d670f6d00e8571904b5c9",
+  "clip": {
+    "product": "ชีสดิป ชีสโตะจัง",
+    "end_card_sub": "ชีสดิป ชีสโตะจัง",
+    "shot_notes": "1.29s เห็นถุงกับถ้วย; 3.87–6.44s มันฝรั่งจุ่มซอส; 9.02–11.60s ยกชิ้นทอดแล้วซอสไหลเป็นสาย; 14.18–19.33s ซองตั้งชัด; ไม่มีคนชิมและไม่เห็น QR/เบอร์โทร; ฉลาก CHEESY DIP และ ชีสดิป อ่านได้.",
+    "phrases": [
+      [
+        "ถ้ามี",
+        "If you have"
+      ],
+      [
+        "เฟรนช์ฟรายส์ ลอง",
+        "fries, try"
+      ],
+      [
+        "จิ้มชีสดิป",
+        "dipping in cheese dip"
+      ],
+      [
+        "ชีสโตะจัง แตะ",
+        "CheeseToJung; touch"
+      ],
+      [
+        "ปลายชิ้น",
+        "the tip"
+      ],
+      [
+        "ให้ซอสส้ม",
+        "let orange sauce"
+      ],
+      [
+        "เคลือบบาง ๆ",
+        "coat it lightly"
+      ],
+      [
+        "ก่อนกัด",
+        "before biting"
+      ],
+      [
+        "จะได้ทั้ง",
+        "then you get"
+      ],
+      [
+        "ซอสเนียน ๆ",
+        "smooth sauce"
+      ],
+      [
+        "กับขอบกรอบ ๆ",
+        "and crisp edges"
+      ],
+      [
+        "ในคำเดียว",
+        "in one bite"
+      ],
+      [
+        "ชอบชีสเต็มคำ",
+        "for a cheesy bite"
+      ],
+      [
+        "ค่อยจุ่มเพิ่ม",
+        "dip a little more"
+      ],
+      [
+        "อีกนิด แบ่ง",
+        "then share a"
+      ],
+      [
+        "ถ้วยเล็กไว้กิน",
+        "small bowl to enjoy"
+      ],
+      [
+        "ด้วยกัน อยากชิม",
+        "together; want to try"
+      ],
+      [
+        "หลายแบบก็จิ้ม",
+        "different ways? Dip"
+      ],
+      [
+        "ทีละคำ เติม",
+        "one bite; add"
+      ],
+      [
+        "ชีส วางคู่",
+        "cheese and pair it"
+      ],
+      [
+        "ของทอดแล้ว",
+        "with fried snacks"
+      ],
+      [
+        "กดตะกร้าเลย",
+        "tap the basket"
+      ]
+    ],
+    "cover_lines": [
+      "จิ้มเฟรนช์ฟรายส์",
+      "ชีสดิปข้น ๆ",
+      "กัดเพลินทุกคำ"
+    ],
+    "callouts": [
+      {
+        "text": "ซอสเคลือบปลาย",
+        "anchor": "ให้ซอสส้ม",
+        "start": 3.72,
+        "end": 5.32
+      },
+      {
+        "text": "ได้ซอสและขอบกรอบ",
+        "anchor": "ในคำเดียว",
+        "start": 8.68,
+        "end": 10.28
+      },
+      {
+        "text": "จุ่มเพิ่มได้อีก",
+        "anchor": "ด้วยกัน อยากชิม",
+        "start": 13.43,
+        "end": 15.03
+      }
+    ],
+    "product_boxes": [
+      {
+        "kind": "product",
+        "label": "ซองชีสดิป",
+        "box": [
+          0.02,
+          0.31,
+          0.7,
+          0.74
+        ]
+      },
+      {
+        "kind": "food",
+        "label": "ถ้วยซอสและเฟรนช์ฟรายส์",
+        "box": [
+          0.31,
+          0.38,
+          0.96,
+          0.76
+        ]
+      }
+    ],
+    "social_pack": {
+      "reels_caption": "เฟรนช์ฟรายส์จิ้มชีสดิปข้น ๆ แตะปลายได้ชีสพร้อมขอบกรอบ",
+      "tiktok_caption": "เฟรนช์ฟรายส์จิ้มชีสดิปข้น ๆ แตะปลายได้ชีสพร้อมขอบกรอบ",
+      "youtube_title": "เฟรนช์ฟรายส์จิ้มชีสดิปข้น ๆ แตะปลายได้ชีสพร้อมขอบกรอบ",
+      "hashtags": [
+        "ชีสดิป",
+        "ชีสโตะจัง",
+        "เฟรนช์ฟรายส์",
+        "ของว่าง"
+      ],
+      "pinned_comment_cta": "คุณชอบจิ้มชีสกับอะไร?"
+    },
+    "fx": [
+      {
+        "kind": "shine",
+        "at": "ให้ซอสส้ม",
+        "dur": 0.72,
+        "count": 3,
+        "box": [
+          0.5,
+          0.45,
+          0.88,
+          0.68
+        ]
+      },
+      {
+        "kind": "sparkle",
+        "at": "กับขอบกรอบ ๆ",
+        "dur": 0.7,
+        "count": 3,
+        "box": [
+          0.5,
+          0.45,
+          0.88,
+          0.68
+        ]
+      }
+    ],
+    "tts_style": "Thai food creator, bright and conversational. Read the full script as one natural inviting sentence, warm and clear, at a relaxed lively pace. Connect short subtitle groups smoothly and pronounce the product name clearly.",
+    "args": [
+      "--audio-mode",
+      "ai",
+      "--mix",
+      "replace",
+      "--voice",
+      "Zephyr",
+      "--cover-style",
+      "gold_editorial",
+      "--cover-position",
+      "top",
+      "--cover-scale",
+      "0.55",
+      "--cover-duration-mode",
+      "intro_3s",
+      "--text-anim",
+      "slide_alt",
+      "--sub-anim",
+      "pop",
+      "--sub-style",
+      "hormozi_pill",
+      "--transition",
+      "cut",
+      "--transition-sec",
+      "0.16",
+      "--cut-mode",
+      "beat",
+      "--motion",
+      "dynamic",
+      "--fit-pace",
+      "auto",
+      "--punch-zoom",
+      "--zoom-max",
+      "1.9",
+      "--exposure",
+      "auto",
+      "--look",
+      "appetizing_warm",
+      "--seg-min",
+      "2.5",
+      "--seg-max",
+      "3.6",
+      "--end-card-sec",
+      "1.7"
+    ]
+  },
+  "extra_tokens": [
+    "ชีสดิป",
+    "ชีสโตะจัง",
+    "เฟรนช์ฟรายส์",
+    "ชีสเต็มคำ",
+    "หลายแบบ",
+    "ถ้วยเล็ก"
+  ],
+  "pronunciation": {}
+}

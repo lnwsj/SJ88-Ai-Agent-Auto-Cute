@@ -13,7 +13,7 @@ from pathlib import Path
 from filelock import FileLock
 from chat_batch import ENGINE, ROOT, checked_input, current, load, parse_srt, save, sha
 from voice_take import confirmed_take
-from sj88_autocute.media import probe_video
+from sj88_autocute.media import find_tool, probe_video
 
 
 def inventory(batch, stem):
@@ -56,7 +56,7 @@ def inventory(batch, stem):
 
 
 def ffmpeg(*args):
-    return subprocess.check_output(["ffmpeg", "-nostdin", "-v", "error", *map(str, args)], stderr=subprocess.PIPE)
+    return subprocess.check_output([find_tool("ffmpeg"), "-nostdin", "-v", "error", *map(str, args)], stderr=subprocess.PIPE)
 
 
 def verify(batch, stem):
@@ -100,19 +100,45 @@ def copy_checked(src, dest, digest):
         raise ValueError(f"Copy hash mismatch at {dest}")
 
 
-def publish(batch, stem, reviewed, archive):
+def save_in_input_folder(reel, directory, digest):
+    target = directory / reel.name
+    if target.exists() and sha(target) != digest:
+        prefix = reel.name.removesuffix("_reels.mp4")
+        target = directory / f"{prefix}_{digest}_reels.mp4"
+    if target.exists():
+        if sha(target) != digest:
+            raise ValueError(f"Existing version has unexpected contents: {target}")
+        return target
+    with tempfile.TemporaryDirectory(dir=directory) as tmp:
+        staged = Path(tmp) / reel.name
+        copy_checked(reel, staged, digest)
+        staged.rename(target)
+    return target
+
+
+def publish(batch, stem, reviewed, archive=None):
     _, assets, _, reel = inventory(batch, stem)
     record = load(batch / "evidence" / "verify" / stem / "latest.json")
     if record.get("verified") is not True or record["files"] != assets or reviewed.lower() != assets["reels"]:
         raise ValueError("The inspected SHA or current assets differ from the verified version.")
+    numbered = archive is not None
+    if not numbered:
+        source = Path(load(batch / "sources.json")["source"])
+        input_folder = source if source.is_dir() else source.parent
+        if not input_folder.name:
+            raise ValueError("The input is a drive root. Supply a named source folder or --archive.")
+        archive = Path.home() / "Videos" / "For bot" / input_folder.name
     archive.mkdir(parents=True, exist_ok=True)
     grouped = batch / "Reels" / reel.name
     grouped.parent.mkdir(exist_ok=True)
     with FileLock(str(archive / ".chat-reels.lock"), timeout=30):
         if grouped.exists() and sha(grouped) != reviewed.lower():
             raise ValueError("A different grouped delivery exists. Keep that version; use a new batch.")
-        existing = sorted(p for p in archive.glob("*/" + reel.name) if p.parent.name.isdecimal())
-        saved = next((p for p in existing if sha(p) == reviewed.lower()), None)
+        if numbered:
+            existing = sorted(p for p in archive.glob("*/" + reel.name) if p.parent.name.isdecimal())
+            saved = next((p for p in existing if sha(p) == reviewed.lower()), None)
+        else:
+            saved = save_in_input_folder(reel, archive, reviewed.lower())
         if saved is None:
             folders = [int(p.name) for p in archive.iterdir() if p.is_dir() and p.name.isdecimal()]
             number = max(folders, default=0) + 1
@@ -152,12 +178,12 @@ if __name__ == "__main__":
         p.add_argument("--stem", required=True)
         if mode == "save":
             p.add_argument("--reviewed-sha", required=True)
-            p.add_argument("--archive", type=Path, default=ROOT / "output" / "Real")
+            p.add_argument("--archive", type=Path, help="Explicit numbered archive, e.g. output/Real. Default: Videos/For bot/<input-folder>.")
     a = parser.parse_args()
     try:
         if a.mode == "verify":
             verify(a.batch.resolve(), a.stem)
         else:
-            publish(a.batch.resolve(), a.stem, a.reviewed_sha, a.archive.resolve())
+            publish(a.batch.resolve(), a.stem, a.reviewed_sha, a.archive.resolve() if a.archive else None)
     except (OSError, ValueError, KeyError, StopIteration, RuntimeError, subprocess.CalledProcessError) as exc:
         raise SystemExit(f"STOP: {exc}")

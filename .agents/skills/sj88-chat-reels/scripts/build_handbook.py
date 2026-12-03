@@ -12,12 +12,14 @@ base = root / '.agents/skills/sj88-chat-reels'
 docs = root / 'docs'
 out = docs / 'CHAT_REELS_LUNA.html'
 files = {
+    'install': base / 'references/installation.md',
     'start': base / 'SKILL.md',
     'runbook': base / 'references/runbook.md',
     'directing': base / 'references/directing.md',
     'verification': base / 'references/verification.md',
 }
 labels = {
+    'install': 'ติดตั้งและลองเรียกจาก ZIP',
     'start': 'เลือกงานตามคำสั่ง',
     'runbook': 'ลงมือทำใน PowerShell',
     'directing': 'เขียนบทและกำกับภาพ',

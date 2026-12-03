@@ -12,6 +12,7 @@ SKILL = ROOT / ".agents/skills/sj88-chat-reels"
 sys.path.insert(0, str(SKILL / "scripts"))
 import chat_batch
 import voice_take
+from delivery import save_in_input_folder
 
 
 class ChatReelsTests(unittest.TestCase):
@@ -91,6 +92,21 @@ class ChatReelsTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "differs"):
             callback(None, req)
         actual_send.assert_not_called()
+
+    def test_for_bot_keeps_same_named_deliveries_with_different_bytes(self):
+        directory = self.root / "For bot" / "shoot"
+        directory.mkdir(parents=True)
+        reel = self.root / "review_reels.mp4"
+        reel.write_bytes(b"first")
+        first = save_in_input_folder(reel, directory, chat_batch.sha(reel))
+        reel.write_bytes(b"second")
+        digest = chat_batch.sha(reel)
+        second = save_in_input_folder(reel, directory, digest)
+        self.assertEqual(first.read_bytes(), b"first")
+        self.assertEqual(second.read_bytes(), b"second")
+        self.assertNotEqual(first, second)
+        self.assertEqual(save_in_input_folder(reel, directory, digest), second)
+        self.assertEqual(len(list(directory.glob("*_reels.mp4"))), 2)
 
 
 if __name__ == "__main__":

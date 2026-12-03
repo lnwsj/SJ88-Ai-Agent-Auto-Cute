@@ -1,0 +1,19 @@
+{
+  "reel_sha256": "c26ec635a8e4faeb5ee20b5403edae73cd33c1cbd81b8c00baee95378884fd1c",
+  "source_sha256": "f4eb50e20bf35405a56d69c6529717234d0992a86a6d670f6d00e8571904b5c9",
+  "raw_audio_sha256": "4af9a38479298c907cace0c14ad8fddc05bc3ceeecca9f4fbf011f786837c9ee",
+  "asr_sync_max_seconds": 0.193,
+  "audio_lufs": -14.5,
+  "duration_seconds": 20.4,
+  "width": 1080,
+  "height": 1920,
+  "cuts": 8,
+  "cue_count": 22,
+  "codec": "h264/aac",
+  "model": "gemini-3.8-flash-tts",
+  "subtitles_sha256": "ebbc241083db91f0b922ed2a19b507f312dc390f447e278b7c2d30d2fd08735a",
+  "product_effects": [
+    "shine",
+    "sparkle"
+  ]
+}

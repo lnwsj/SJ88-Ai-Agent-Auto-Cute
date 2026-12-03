@@ -20,28 +20,29 @@
 
 หากผู้ใช้ให้พาธชัดแล้ว เอเจนต์ใช้พาธนั้นเอง กรณีแชทเข้าถึงไฟล์แนบได้ ให้ใช้พาธที่ระบบให้กับไฟล์แนบนั้น เมื่อขอให้ทำจนจบ เอเจนต์ตรวจบทและทำต่อจนส่ง MP4 ได้เลย เมื่อระบุว่า “ขอดูบทก่อน” ให้ส่งบทแล้วรอคำสั่งทำเสียง งานที่ขอให้ดูผลเก่าหรืออ่านคู่มืออย่างเดียวจบได้ด้วยการตรวจไฟล์เดิม
 
-เครื่องใหม่ให้เริ่มจาก [วิธีติดตั้งเครื่องมือตัดต่อของโครงการ](../../../../README.md) แล้วตรวจว่า `py -3.11 --version`, `ffmpeg -version` และ `ffprobe -version` ใช้ได้ใน PowerShell เดียวกัน สกิลนี้ใช้ `filelock` ป้องกันสองงานเขียนทับกัน และใช้ Python Playwright กับ Google Chrome เมื่อตรวจไฟล์ปลายทาง ถ้า Python แจ้งว่าขาดแพ็กเกจเหล่านี้ ติดตั้งด้วย `py -3.11 -m pip install filelock playwright` บนเครื่องที่ไม่มี Chrome ให้ติดตั้ง Chrome ก่อนตรวจรายงาน ส่วน `Markdown` และ `beautifulsoup4` ใช้เฉพาะผู้ดูแลที่ต้องการสร้างคู่มือ HTML ซ้ำ เปิดคู่มือที่ให้มาได้ทันทีโดยดับเบิลคลิกไฟล์
+ชุด ZIP ให้ทำตาม [การติดตั้ง Windows และทดสอบคลิปตัวอย่าง](installation.md) ก่อน ส่วนเครื่องที่เปิด repo โดยตรงให้เริ่มจาก [วิธีติดตั้งเครื่องมือตัดต่อของโครงการ](../../../../README.md) แล้วตรวจว่า `py -3.11 --version`, `ffmpeg -version` และ `ffprobe -version` ใช้ได้ใน PowerShell เดียวกัน สกิลนี้ใช้ `filelock` ป้องกันสองงานเขียนทับกัน และใช้ Python Playwright กับ Google Chrome เมื่อตรวจไฟล์ปลายทาง ถ้า Python แจ้งว่าขาดแพ็กเกจเหล่านี้ ติดตั้งด้วย `py -3.11 -m pip install filelock playwright` บนเครื่องที่ไม่มี Chrome ให้ติดตั้ง Chrome ก่อนตรวจรายงาน ส่วน `Markdown` และ `beautifulsoup4` ใช้เฉพาะผู้ดูแลที่ต้องการสร้างคู่มือ HTML ซ้ำ เปิดคู่มือที่ให้มาได้ทันทีโดยดับเบิลคลิกไฟล์
 
 ## 2. เปิดงานใหม่หรือกลับไปทำงานเดิม
 
 เริ่มในราก repo ใช้ชื่อ batch ใหม่ทุกครั้งที่สั่ง “วันใหม่” หรือ “ถ่ายใหม่” เปลี่ยนบรรทัด `$Source` ให้ตรงกับคำขอจริง คำสั่งนี้รันเมื่อเริ่มงานครั้งเดียว
 
 ```powershell
-$Root = (git rev-parse --show-toplevel).Trim()
+$Root = (Get-Location).Path
+$Py = if (Test-Path ".venv/Scripts/python.exe") { (Resolve-Path ".venv/Scripts/python.exe").Path } else { (py -3.11 -c "import sys; print(sys.executable)").Trim() }
 Set-Location -LiteralPath $Root
 $Tool = Join-Path $Root '.agents/skills/sj88-chat-reels/scripts'
 $Engine = Join-Path $Root '.agents/skills/sj88-auto-cute/scripts'
 $env:PYTHONUTF8 = '1'
 $Source = (Resolve-Path -LiteralPath 'input/nntv/dip2').Path
 $Batch = Join-Path $Root ('output/chat_' + (Get-Date -Format 'yyyyMMdd_HHmmss') + '_' + [guid]::NewGuid().ToString('N').Substring(0,6))
-py -3.11 "$Tool/chat_batch.py" start --input "$Source" --batch "$Batch"
+& $Py "$Tool/chat_batch.py" start --input "$Source" --batch "$Batch"
 if ($LASTEXITCODE -ne 0) { throw 'เปิด batch ไม่สำเร็จ ให้ดูบรรทัด STOP' }
 $Batch
 ```
 
 ผลที่ต้องเห็นคือ `PREPARED N sources` กับพาธเต็ม บันทึกพาธนี้ไว้ในงาน ปกติอ่านไฟล์ชั้นที่ระบุ รวมโฟลเดอร์ลูกด้วย `--recursive` เมื่อคำขอครอบคลุมโฟลเดอร์ลูก หากชื่อ stem ซ้ำจะหยุด ให้ทำคนละ batch สำหรับไฟล์ที่ชื่อชนกัน สกิลรองรับ MP4, MOV, M4V, WebM และ MKV
 
-ถ้าคำสั่งถัดไปรันคนละหน้าต่างหรือคนละ tool call ให้ตั้ง `$Root`, `$Tool`, `$Engine` และ `$env:PYTHONUTF8` อีกครั้ง แล้วใช้พาธ batch ที่พิมพ์จากงานนี้ เช่น กำหนด `$Batch` เป็นสตริงพาธเต็มเดิม อย่าเลือกโฟลเดอร์ด้วยคำว่า “ล่าสุด” อย่างเดียว ในขั้นถัดไป `$Stems` เป็นอาร์เรย์แม้มีต้นฉบับเพียงไฟล์เดียว
+ถ้าคำสั่งถัดไปรันคนละหน้าต่างหรือคนละ tool call ให้ตั้ง `$Root`, `$Py`, `$Tool`, `$Engine` และ `$env:PYTHONUTF8` อีกครั้ง แล้วใช้พาธ batch ที่พิมพ์จากงานนี้ เช่น กำหนด `$Batch` เป็นสตริงพาธเต็มเดิม อย่าเลือกโฟลเดอร์ด้วยคำว่า “ล่าสุด” อย่างเดียว ในขั้นถัดไป `$Stems` เป็นอาร์เรย์แม้มีต้นฉบับเพียงไฟล์เดียว
 
 ```powershell
 $Inventory = Get-Content -LiteralPath "$Batch/sources.json" -Encoding utf8 -Raw | ConvertFrom-Json
@@ -50,8 +51,8 @@ $Stem = $Stems[0]
 $Inventory.clips.PSObject.Properties | ForEach-Object {
     [pscustomobject]@{ Stem=$_.Name; File=$_.Value.input; Seconds=$_.Value.duration; SHA256=$_.Value.source_sha256 }
 }
-py -3.11 scripts/autocute.py doctor
-py -3.11 "$Engine/tts_only_keys.py"
+& $Py scripts/autocute.py doctor
+& $Py "$Engine/tts_only_keys.py"
 ```
 
 `sources.json` เป็นบัญชีต้นฉบับ ส่วน `content.json` เป็นไฟล์ที่แก้บท การเตรียมงานไม่สร้างเสียง ตรวจเครื่องจาก `doctor` และดูจำนวนสล็อตจากคำสั่งสุดท้าย การตรวจสล็อตแบบนี้ใช้ 0 คำขอ ถ้าจำนวนเป็นศูนย์ยังทำงานภาพและเขียนบทได้ เมื่อถึงงานพากย์ต้องมีคีย์ใน `.env` ที่ถูกละเว้นจาก Git โควตาฟรีที่เคยบันทึกใน repo คือ 10 คำขอต่อคีย์ต่อวัน สถานะจริงมาจากคำตอบของบริการ หลีกเลี่ยง `--ping` ระหว่างเตรียมงานเพราะการ ping สร้างเสียงจริงต่อคีย์
@@ -62,7 +63,7 @@ py -3.11 "$Engine/tts_only_keys.py"
 foreach ($Name in $Stems) {
     $Clip = $Inventory.clips.PSObject.Properties[$Name].Value
     $Dir = Join-Path $Batch "frames/$Name"
-    py -3.11 "$Engine/tts_only_frames.py" --input "$($Clip.input)" --out "$Dir"
+    & $Py "$Engine/tts_only_frames.py" --input "$($Clip.input)" --out "$Dir"
     if ($LASTEXITCODE -ne 0) { throw "อ่านเฟรมไม่ได้ $Name" }
 }
 ```
@@ -72,7 +73,7 @@ foreach ($Name in $Stems) {
 ```powershell
 $Clip = $Inventory.clips.PSObject.Properties[$Stem].Value
 $Dir = Join-Path $Batch "frames/$Stem"
-py -3.11 "$Engine/tts_only_frames.py" --input "$($Clip.input)" --out "$Dir" --at 1.2 --grid --name label_grid
+& $Py "$Engine/tts_only_frames.py" --input "$($Clip.input)" --out "$Dir" --at 1.2 --grid --name label_grid
 ```
 
 อ่านขนาดภาพจาก `full frame px` พารามิเตอร์ `--crop X1 Y1 X2 Y2` ของเครื่องมือขยายภาพใช้พิกเซลของภาพเต็มที่หมุนถูกทางแล้ว ส่วน `product_boxes` ในเนื้อหาใช้สัดส่วน 0 ถึง 1 จดว่าเห็นข้อความใด ณ วินาทีไหน ถ้าสองไฟล์ถ่ายสินค้าเดียวกันแต่คนละวัน ให้เปิดภาพของทั้งสองไฟล์
@@ -81,10 +82,10 @@ py -3.11 "$Engine/tts_only_frames.py" --input "$($Clip.input)" --out "$Dir" --at
 
 **เมื่อผู้ใช้ขอดูบทก่อน** กรอกเพียง `product`, `shot_notes` และ `phrases` ใส่ `extra_tokens` หากจำเป็น ใช้คำสั่งต่อไปแล้วส่งข้อความไทยจากช่อง `thai` พร้อมคู่แปลตามที่ขอ จบงานรอบขอดูบทตรงนี้ ผู้ใช้ให้สัญญาณทำเสียงเมื่อไรจึงกลับมาเตรียมปกและงานภาพขั้นถัดไป
 
-ถ้าเริ่มจากหน้าว่าง วิธีที่ง่ายคือเขียนบทไทยที่ฟังลื่นต่อกันก่อน เซฟข้อความล้วน UTF-8 ที่ `$Batch/<stem>.th.txt` แล้วรัน `py -3.11 "$Tool/chat_batch.py" cues --batch "$Batch" --stem "$Stem" --text-file "$Batch/$Stem.th.txt"` เปิดไฟล์ `evidence/scripts/<stem>.suggested.json` ตัวโปรแกรมแบ่งตามตัวตัดซับจริง เอเจนต์เติมคำแปลอังกฤษทุกช่อง แล้วนำเฉพาะค่า `phrases` มาใส่ `content.json` ถ้าเคยเขียนวลีไว้แล้วและถูกตัดกลางคำ รัน `cues` โดยละ `--text-file` ได้ ข้อความเดิมและฉลากยังอยู่ครบ
+ถ้าเริ่มจากหน้าว่าง วิธีที่ง่ายคือเขียนบทไทยที่ฟังลื่นต่อกันก่อน เซฟข้อความล้วน UTF-8 ที่ `$Batch/<stem>.th.txt` แล้วรัน `& $Py "$Tool/chat_batch.py" cues --batch "$Batch" --stem "$Stem" --text-file "$Batch/$Stem.th.txt"` เปิดไฟล์ `evidence/scripts/<stem>.suggested.json` ตัวโปรแกรมแบ่งตามตัวตัดซับจริง เอเจนต์เติมคำแปลอังกฤษทุกช่อง แล้วนำเฉพาะค่า `phrases` มาใส่ `content.json` ถ้าเคยเขียนวลีไว้แล้วและถูกตัดกลางคำ รัน `cues` โดยละ `--text-file` ได้ ข้อความเดิมและฉลากยังอยู่ครบ
 
 ```powershell
-py -3.11 "$Tool/chat_batch.py" script --batch "$Batch" --stem "$Stem"
+& $Py "$Tool/chat_batch.py" script --batch "$Batch" --stem "$Stem"
 if ($LASTEXITCODE -ne 0) { throw 'แก้วลีตามที่ตัวตรวจแจ้ง' }
 Get-Content -LiteralPath "$Batch/evidence/scripts/$Stem.json" -Encoding utf8 -Raw
 ```
@@ -94,16 +95,16 @@ Get-Content -LiteralPath "$Batch/evidence/scripts/$Stem.json" -Encoding utf8 -Ra
 แก้เฉพาะข้อมูลสร้างสรรค์ใน `$Batch/content.json` รักษา `input`, `source_sha256`, `duration` และชื่อคีย์ของคลิปที่เครื่องมือเตรียมให้ อ่าน [ตัวอย่างและคำอธิบายแต่ละช่อง](directing.md) ตัวอย่างเต็มเป็น JSON ที่เปิดอ่านได้ บันทึกไฟล์ใช้งานเป็น UTF-8 ไม่มี BOM
 
 ```powershell
-py -3.11 "$Tool/chat_batch.py" check --batch "$Batch" --stem "$Stem"
+& $Py "$Tool/chat_batch.py" check --batch "$Batch" --stem "$Stem"
 if ($LASTEXITCODE -ne 0) { throw "อ่านบรรทัด STOP ถ้ามี $Batch/evidence/check-$Stem.log ให้เปิดดูวลีที่ต้องแก้" }
 ```
 
-ตรวจคลิปแรกได้ระหว่างที่คลิปอื่นยังกรอกไม่ครบ เมื่อเขียนครบแล้วรัน `py -3.11 "$Tool/chat_batch.py" check --batch "$Batch"` ให้เห็น `hard problems=0` และอ่านจำนวนคำเตือน เปิด log ดู `mixed=0`, `untranslated=0`, จำนวน cues เท่ากับจำนวนคู่ภาษา และช่วงความยาวที่เครื่องมือคำนวณจากความยาวของคลิปนั้น คำเตือนว่าบทจะถูกเร่งมักแก้ด้วยการตัดคำฟุ่มเฟือยหรือเขียนวลีใหม่ เครื่องมือพิมพ์ `CHECKED` เมื่อผ่านขั้นตรวจบท ผลนี้ยังไม่มี MP4
+ตรวจคลิปแรกได้ระหว่างที่คลิปอื่นยังกรอกไม่ครบ เมื่อเขียนครบแล้วรัน `& $Py "$Tool/chat_batch.py" check --batch "$Batch"` ให้เห็น `hard problems=0` และอ่านจำนวนคำเตือน เปิด log ดู `mixed=0`, `untranslated=0`, จำนวน cues เท่ากับจำนวนคู่ภาษา และช่วงความยาวที่เครื่องมือคำนวณจากความยาวของคลิปนั้น คำเตือนว่าบทจะถูกเร่งมักแก้ด้วยการตัดคำฟุ่มเฟือยหรือเขียนวลีใหม่ เครื่องมือพิมพ์ `CHECKED` เมื่อผ่านขั้นตรวจบท ผลนี้ยังไม่มี MP4
 
 ## 5. ลงเสียงใหม่หนึ่งคลิป
 
 ```powershell
-py -3.11 "$Tool/voice_take.py" --batch "$Batch" --stem "$Stem" --mode new
+& $Py "$Tool/voice_take.py" --batch "$Batch" --stem "$Stem" --mode new
 if ($LASTEXITCODE -ne 0) { throw "หยุดที่ $Stem อ่านใบรับและ log ก่อนขอเทกซ้ำ" }
 ```
 
@@ -114,14 +115,14 @@ if ($LASTEXITCODE -ne 0) { throw "หยุดที่ $Stem อ่านใบ
 ## 6. จับเวลาป้ายและตรวจภาพที่ตัดแล้ว
 
 ```powershell
-py -3.11 "$Tool/chat_batch.py" retime --batch "$Batch" --stem "$Stem"
+& $Py "$Tool/chat_batch.py" retime --batch "$Batch" --stem "$Stem"
 if ($LASTEXITCODE -ne 0) { throw 'อ่านชื่อวลีหรือระยะห่างของป้ายแล้วแก้ก่อน' }
 ```
 
 `RETIMED` หมายถึงแก้เวลาป้ายใน content แล้ว และมีสำเนาบทก่อนแก้ใน `evidence` ให้รันคำสั่งต่อไป `CURRENT` หมายถึงป้ายตรงอยู่แล้ว ข้ามการเผาภาพรอบนี้ได้ถ้าไม่ได้แก้ภาพอย่างอื่น
 
 ```powershell
-py -3.11 "$Tool/voice_take.py" --batch "$Batch" --stem "$Stem" --mode reuse
+& $Py "$Tool/voice_take.py" --batch "$Batch" --stem "$Stem" --mode reuse
 if ($LASTEXITCODE -ne 0) { throw 'ตรวจเทกที่บันทึกไว้และสิ่งที่เพิ่งแก้' }
 ```
 
@@ -130,7 +131,7 @@ if ($LASTEXITCODE -ne 0) { throw 'ตรวจเทกที่บันทึ�
 ## 7. ตรวจปลายทางและเก็บไฟล์
 
 ```powershell
-py -3.11 "$Tool/delivery.py" verify --batch "$Batch" --stem "$Stem"
+& $Py "$Tool/delivery.py" verify --batch "$Batch" --stem "$Stem"
 if ($LASTEXITCODE -ne 0) { throw 'เปิด verify.log ของความพยายามนี้ แก้ก่อนส่ง' }
 $Receipt = Get-Content -LiteralPath "$Batch/evidence/verify/$Stem/latest.json" -Encoding utf8 -Raw | ConvertFrom-Json
 $Receipt.path
@@ -141,17 +142,17 @@ $Receipt.files.reels
 เปิด MP4 ที่ `$Receipt.path` และแผ่นภาพใน `$Receipt.attempt/frames` ดูจุดตาม [เกณฑ์ตรวจ](verification.md) ถ้าต้องแก้ให้ย้อนขั้นที่ตรงกับสาเหตุ แล้ว `verify` ใหม่ เมื่อภาพที่ตรวจตรงกับ SHA ในใบรับจึงเก็บเข้าคลัง
 
 ```powershell
-py -3.11 "$Tool/delivery.py" save --batch "$Batch" --stem "$Stem" --reviewed-sha "$($Receipt.files.reels)"
+& $Py "$Tool/delivery.py" save --batch "$Batch" --stem "$Stem" --reviewed-sha "$($Receipt.files.reels)"
 if ($LASTEXITCODE -ne 0) { throw 'ตรวจว่าเป็น SHA ของชุดภาพที่เพิ่งดู' }
 ```
 
-ได้ไฟล์เดียวกันใน `$Batch/Reels/` สำหรับเปิดทั้งชุด และ `output/Real/<เลขห้าหลัก>/` สำหรับคลังถาวร เก็บที่อยู่จริงและ SHA ใน `$Batch/evidence/saved/<stem>.json` หากทำต่อหลังปิดแชท เปิดบัญชีต้นฉบับและใบรับแต่ละ stem ก่อนเลือกขั้นค้าง จำนวนที่ส่งต้องเท่ากับจำนวนที่ขอ หรือระบุชื่อคลิปและสาเหตุที่ยังค้าง ส่งโฟลเดอร์รวม คลิปตัวอย่างที่เห็นจุดขายชัด และรายงานหลักฐานในข้อความเดียว
+ได้ไฟล์เดียวกันใน `$Batch/Reels/` สำหรับเปิดทั้งชุด และ `%USERPROFILE%/Videos/For bot/<ชื่อโฟลเดอร์ต้นฉบับ>/` สำหรับส่งมอบ หากผู้ใช้ระบุคลังเลขห้าหลักให้เพิ่ม `--archive "$Root/output/Real"` ลงท้ายคำสั่ง save เก็บที่อยู่จริงและ SHA ใน `$Batch/evidence/saved/<stem>.json` หากทำต่อหลังปิดแชท เปิดบัญชีต้นฉบับและใบรับแต่ละ stem ก่อนเลือกขั้นค้าง จำนวนที่ส่งต้องเท่ากับจำนวนที่ขอ หรือระบุชื่อคลิปและสาเหตุที่ยังค้าง ส่งโฟลเดอร์รวม คลิปตัวอย่างที่เห็นจุดขายชัด และรายงานหลักฐานในข้อความเดียว
 
 ## 8. สร้างรายงานพร้อมภาพและใบรับ
 
 ```powershell
 $Report = Join-Path $Root ('docs/reports/chat_reels_' + (Get-Date -Format 'yyyyMMdd_HHmmss') + '_' + [guid]::NewGuid().ToString('N').Substring(0,6))
-py -3.11 "$Tool/report.py" --batch "$Batch" --out "$Report"
+& $Py "$Tool/report.py" --batch "$Batch" --out "$Report"
 if ($LASTEXITCODE -ne 0) { Write-Output "ตรวจรายการที่ขาดใน $Report/report.html" }
 ```
 

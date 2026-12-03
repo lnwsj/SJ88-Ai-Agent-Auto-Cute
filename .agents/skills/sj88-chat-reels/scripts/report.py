@@ -105,9 +105,13 @@ def build(batch, root, blocked):
         return {"stem": stem, "pair_id": inv["batch_id"]+"_"+stem, "media": "UNVERIFIED",
                 "offline_playback_pair":"FAIL", "pair_verdict":"FAIL", "reason":reason}
     try:
-        from playwright.sync_api import sync_playwright
+        from playwright.sync_api import Error as PlaywrightError, sync_playwright
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(channel="chrome", headless=True, args=["--disable-background-networking","--disable-sync"])
+            options = {"headless": True, "args": ["--disable-background-networking", "--disable-sync"]}
+            try:
+                browser = pw.chromium.launch(channel="chrome", **options)
+            except PlaywrightError:
+                browser = pw.chromium.launch(channel="msedge", **options)
             for stem in inv["clips"]:
                 try:
                     row = viewer(root,batch,stem,inv,browser)
