@@ -1,0 +1,46 @@
+active
+active
+2026-12-01T07:10:59+00:00 limitrack systemd[1]: Started sj88-app2-worker.service - SJ88 AutoCute Studio media worker (app2).
+2026-12-01T07:14:12+00:00 limitrack python[712460]: 2026-12-01 07:14:12,995 ERROR 2bf8562c10b74712a5b8ded38e389cc8 worker error
+2026-12-01T07:14:12+00:00 limitrack python[712460]: Traceback (most recent call last):
+2026-12-01T07:14:12+00:00 limitrack python[712460]:   File "/opt/sj88-app2/releases/app2-20261201-134514-r1/app2/worker.py", line 40, in run_job
+2026-12-01T07:14:12+00:00 limitrack python[712460]:     speech_result = detect_sections(source, metadata["duration"], metadata["has_audio"])
+2026-12-01T07:14:12+00:00 limitrack python[712460]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:14:12+00:00 limitrack python[712460]:   File "/opt/sj88-app2/releases/app2-20261201-134514-r1/app2/voice.py", line 25, in detect_sections
+2026-12-01T07:14:12+00:00 limitrack python[712460]:     samples = decode_audio(str(source), sampling_rate=16000)
+2026-12-01T07:14:12+00:00 limitrack python[712460]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:14:12+00:00 limitrack python[712460]:   File "/opt/sj88-app2/venv/lib/python3.12/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+2026-12-01T07:14:12+00:00 limitrack python[712460]:     with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+2026-12-01T07:14:12+00:00 limitrack python[712460]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:14:12+00:00 limitrack python[712460]:   File "av/container/core.py", line 479, in av.container.core.open
+2026-12-01T07:14:12+00:00 limitrack python[712460]:     def open(
+2026-12-01T07:14:12+00:00 limitrack python[712460]: TypeError: open() got an unexpected keyword argument 'metadata_errors'
+2026-12-01T07:14:17+00:00 limitrack python[712460]: 2026-12-01 07:14:17,443 ERROR 7b51f555923542f2aa28d320c249470e worker error
+2026-12-01T07:14:17+00:00 limitrack python[712460]: Traceback (most recent call last):
+2026-12-01T07:14:17+00:00 limitrack python[712460]:   File "/opt/sj88-app2/releases/app2-20261201-134514-r1/app2/worker.py", line 40, in run_job
+2026-12-01T07:14:17+00:00 limitrack python[712460]:     speech_result = detect_sections(source, metadata["duration"], metadata["has_audio"])
+2026-12-01T07:14:17+00:00 limitrack python[712460]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:14:17+00:00 limitrack python[712460]:   File "/opt/sj88-app2/releases/app2-20261201-134514-r1/app2/voice.py", line 25, in detect_sections
+2026-12-01T07:14:17+00:00 limitrack python[712460]:     samples = decode_audio(str(source), sampling_rate=16000)
+2026-12-01T07:14:17+00:00 limitrack python[712460]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:14:17+00:00 limitrack python[712460]:   File "/opt/sj88-app2/venv/lib/python3.12/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+2026-12-01T07:14:17+00:00 limitrack python[712460]:     with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+2026-12-01T07:14:17+00:00 limitrack python[712460]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:14:17+00:00 limitrack python[712460]:   File "av/container/core.py", line 479, in av.container.core.open
+2026-12-01T07:14:17+00:00 limitrack python[712460]:     def open(
+2026-12-01T07:14:17+00:00 limitrack python[712460]: TypeError: open() got an unexpected keyword argument 'metadata_errors'
+2026-12-01T07:14:21+00:00 limitrack python[712460]: 2026-12-01 07:14:21,294 ERROR 935ae511a2634ba6b91ea64f883270a5 worker error
+2026-12-01T07:14:21+00:00 limitrack python[712460]: Traceback (most recent call last):
+2026-12-01T07:14:21+00:00 limitrack python[712460]:   File "/opt/sj88-app2/releases/app2-20261201-134514-r1/app2/worker.py", line 40, in run_job
+2026-12-01T07:14:21+00:00 limitrack python[712460]:     speech_result = detect_sections(source, metadata["duration"], metadata["has_audio"])
+2026-12-01T07:14:21+00:00 limitrack python[712460]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:14:21+00:00 limitrack python[712460]:   File "/opt/sj88-app2/releases/app2-20261201-134514-r1/app2/voice.py", line 25, in detect_sections
+2026-12-01T07:14:21+00:00 limitrack python[712460]:     samples = decode_audio(str(source), sampling_rate=16000)
+2026-12-01T07:14:21+00:00 limitrack python[712460]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:14:21+00:00 limitrack python[712460]:   File "/opt/sj88-app2/venv/lib/python3.12/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+2026-12-01T07:14:21+00:00 limitrack python[712460]:     with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+2026-12-01T07:14:21+00:00 limitrack python[712460]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:14:21+00:00 limitrack python[712460]:   File "av/container/core.py", line 479, in av.container.core.open
+2026-12-01T07:14:21+00:00 limitrack python[712460]:     def open(
+2026-12-01T07:14:21+00:00 limitrack python[712460]: TypeError: open() got an unexpected keyword argument 'metadata_errors'
+{"app":"sj88-autocute-app2","build":"app2-20261201-134514-r1","ok":true,"worker":true,"features":{"original_audio":true,"subtitles":true,"opening_cover":true},"limits":{"upload_mib":256,"seconds":120,"keep_hours":24},"queue":{"waiting":0,"processing":0}}

@@ -1,0 +1,48 @@
+INFO:     Started server process [184696]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:52684 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52707 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52707 - "GET /assets/studio.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /assets/studio.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "POST /api/uploads HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52708 - "GET /api/jobs/d9430edf27404288885b2afe1b1f0908/poster HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "POST /api/jobs/d9430edf27404288885b2afe1b1f0908/preview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/jobs/d9430edf27404288885b2afe1b1f0908/cover/2603faa8c5cf0ed0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "POST /api/jobs/d9430edf27404288885b2afe1b1f0908/submit HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52708 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/jobs/d9430edf27404288885b2afe1b1f0908/video HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52708 - "GET /api/jobs/d9430edf27404288885b2afe1b1f0908/download HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52866 - "GET /api/jobs/d9430edf27404288885b2afe1b1f0908/download HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52875 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52875 - "GET /assets/studio.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52876 - "GET /assets/studio.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52876 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52876 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52876 - "POST /api/uploads HTTP/1.1" 415 Unsupported Media Type
+INFO:     127.0.0.1:52894 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52894 - "GET /assets/studio.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52895 - "GET /assets/studio.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52895 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52895 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52895 - "POST /api/uploads HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52895 - "GET /api/jobs/5031f747fd3f4ef1af211bbd57d96337/poster HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52895 - "POST /api/jobs/5031f747fd3f4ef1af211bbd57d96337/submit HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52895 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52895 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52895 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52941 - "GET /api/jobs/5031f747fd3f4ef1af211bbd57d96337/download HTTP/1.1" 409 Conflict

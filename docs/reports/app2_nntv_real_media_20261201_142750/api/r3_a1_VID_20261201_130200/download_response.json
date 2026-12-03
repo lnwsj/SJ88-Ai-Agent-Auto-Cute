@@ -1,0 +1,10 @@
+{
+  "pair_id": "r3_a1_VID_20261201_130200",
+  "request_id": "7c639c33-76c3-412d-a36e-1e5829c1e091",
+  "status": 200,
+  "body": {
+    "bytes": 33647783,
+    "sha256": "954523ced928a437192eda86d82d3ff22c5c5ff74d4c20cabecd8a43a038155a",
+    "content_type": "video/mp4"
+  }
+}

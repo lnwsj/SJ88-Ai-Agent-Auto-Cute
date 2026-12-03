@@ -1,0 +1,7 @@
+{
+  "pair_id": "local_a6_reels",
+  "request_id": "ac9a4f22-2177-45d5-92e8-8da6cbab7889",
+  "method": "GET",
+  "url": "http://127.0.0.1:61443/api/jobs",
+  "data": null
+}

@@ -1,0 +1,26 @@
+{
+  "pair_id": "local_r5_reels",
+  "request_id": "c66d3d0e-c7fe-4011-8e06-9c1bcdd3ba8a",
+  "status": 200,
+  "body": {
+    "app": "sj88-autocute-app2",
+    "build": "local_r5",
+    "ok": true,
+    "worker": true,
+    "features": {
+      "original_audio": true,
+      "subtitles": false,
+      "opening_cover": true,
+      "creative": false
+    },
+    "limits": {
+      "upload_mib": 256,
+      "seconds": 120,
+      "keep_hours": 24
+    },
+    "queue": {
+      "waiting": 0,
+      "processing": 0
+    }
+  }
+}

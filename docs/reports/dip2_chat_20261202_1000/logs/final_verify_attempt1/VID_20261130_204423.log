@@ -1,0 +1,16 @@
+
+===== VID_20261130_204423  |  ชีสดิป ชีสโตะจัง  |  18 phrases
+  - tiktok 9:16 20.0s | cues 18/18 exact 18 min 0.60s | QA passed=True warn=[] | LUFS -15.0 | cover gold_editorial 7.2% x1.0 ov 0.00 | callouts 3 | voice x1.12 tempo 0.9149 | fx 2/2 | light out 126 src 120
+  - reels 9:16 20.0s | cues 18/18 exact 18 min 0.60s | QA passed=True warn=[] | LUFS -15.0 | cover gold_editorial 6.8% x1.0 ov 0.00 | callouts 3 | fx 2/2
+  - clean 1:1 20.0s | cues 18/18 exact 18 min 0.60s | QA passed=True warn=[] | LUFS -15.0 | cover gold_editorial 4.8% x1.0 ov 0.00 | callouts 3 | fx 2/2
+  - TTS: gemini_38 gemini-3.8-flash-tts voice Zephyr slot#2 19.84s  similarity 0.955
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_204423_moments.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_204423_fx.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_204423_sub_sync.jpg
+  - raw take: 19.8s  10.0 chars/s  similarity 0.927
+    transcript: ของว่างจะเล็กจัดแบบนี้มันทอดกรอบหนึ่งท่วยพอส่วนชีสดิบแยกอีกท่วยชอบชีสเยอะจุ่มให้ลึกชอบเคี้ยวกรอบแต่นิดเดียวชีสดิบถุงเนี้ยของชีสต่อจังบีบเท่าที่กินเก็บที่เหลือคำต่อไปค่อยจิ้มใหม่ถูกใจใส่จิ้มกดตก้าเลย
+  - final-mix sync: compared 9 cues  mean off 0.025s  max 0.169s  >0.5s: 0  worst [(0.16900000000000048, 'แตะนิดเดียว'), (0.06000000000000005, 'หนึ่งถ้วยพอ'), (0.0, 'มันทอดกรอบ')]
+  FAIL: tiktok: --exposure auto is in the content but the render carries no exposure report (re-render)
+  warn: tiktok: voice sped up to x1.12 (script longer than the clip)
+
+RESULT: FAIL

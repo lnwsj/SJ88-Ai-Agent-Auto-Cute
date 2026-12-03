@@ -1,0 +1,7 @@
+{
+  "headers": {
+    "Accept": "application/json"
+  },
+  "url": "http://127.0.0.1:22155/api/health",
+  "method": "GET"
+}

@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-12-01T14:19:10.2459282+07:00",
+  "name": "app2.cutdee.com",
+  "expected": "110.164.203.216",
+  "resolvers": [
+    {
+      "resolver": "bella.ns.cloudflare.com",
+      "rcode": "NXDOMAIN",
+      "message": "app2.cutdee.com : DNS name does not exist."
+    },
+    {
+      "resolver": "oswald.ns.cloudflare.com",
+      "rcode": "NXDOMAIN",
+      "message": "app2.cutdee.com : DNS name does not exist."
+    },
+    {
+      "resolver": "1.1.1.1",
+      "rcode": "NXDOMAIN",
+      "message": "app2.cutdee.com : DNS name does not exist."
+    },
+    {
+      "resolver": "8.8.8.8",
+      "rcode": "NXDOMAIN",
+      "message": "app2.cutdee.com : DNS name does not exist."
+    }
+  ],
+  "google_doh": {
+    "Status": 3,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "app2.cutdee.com.",
+        "type": 1
+      }
+    ],
+    "Authority": [
+      {
+        "name": "cutdee.com.",
+        "type": 6,
+        "TTL": 1800,
+        "data": "bella.ns.cloudflare.com. dns.cloudflare.com. 2421385082 10000 2400 604800 1800"
+      }
+    ],
+    "Comment": "Response from 172.64.32.74."
+  }
+}

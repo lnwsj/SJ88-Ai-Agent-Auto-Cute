@@ -1,0 +1,42 @@
+{
+  "pair_id": "chat_VID_20261130_204520",
+  "request_id": "d480ec08d31f44e982ea1dd730bc328b",
+  "mode": "tts",
+  "text_sha256": "15a863f3100fe9dd8e29f4837d58874f6fbe80e7ef9b63c34759a95898a8357a",
+  "method": "POST",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "body": {
+    "model": "gemini-3.8-flash-tts",
+    "store": false,
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "จิ้มแล้วหมุน ลองดูนะ มันฝรั่งหยัก จับด้านหนึ่ง อีกด้านจุ่ม ลงชีสดิป หมุนเบา ๆ แค่รอบเดียว ให้เนื้อซอส เกาะร่องหยัก ชีสดิปข้น ๆ ของชีสโตะจัง เข้ากับของทอด หยิบขึ้นมา กัดตอนกรอบ รสชีสนัว อยู่ตรงปลาย ชอบของจิ้ม กดตะกร้าเลย",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "Natural contemporary Central Thai speech with clear Thai tones. Thai food creator, warm conversational voice. Speak at a relaxed steady pace, articulate the full Thai sentences, keep the middle smooth across short caption groups, and say the brand clearly. No added words."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio",
+      "mime_type": "audio/wav",
+      "sample_rate": 24000
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Zephyr"
+        }
+      ]
+    }
+  },
+  "started_utc": "2026-12-02T03:13:37.352477+00:00"
+}

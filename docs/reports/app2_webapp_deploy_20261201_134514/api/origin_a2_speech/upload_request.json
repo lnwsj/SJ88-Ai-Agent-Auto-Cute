@@ -1,0 +1,11 @@
+{
+  "pair_id": "origin_a2_speech",
+  "request_id": "c1bb68ed-e0fb-4e05-8453-c33e80879077",
+  "method": "POST",
+  "url": "http://127.0.0.1:62358/api/uploads",
+  "data": {
+    "filename": "speech_with_cover.mp4",
+    "size": 62138,
+    "local_sha256": "be8b3a43252b184b9665d69c6abe17a24c9a693b4bb63c83bdbe265c4a8ca6bf"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "pair_id": "local_a5_verify_gate",
+  "request_id": "861f78d2-5f2e-40b9-95e0-646827303aa3",
+  "status": 200,
+  "body": {
+    "jobs": [
+      {
+        "id": "d2bbf710919b442891a7971981599e50",
+        "name": "black_clip.mp4",
+        "status": "failed",
+        "created_at": 1796109069.4176426,
+        "expires_at": 1796195472.2830071,
+        "input": {
+          "duration": 5.6,
+          "width": 360,
+          "height": 640,
+          "video_codec": "h264",
+          "audio_codec": "aac",
+          "has_audio": true,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "size_bytes": 60665,
+          "sha256": "15c5dcd94c00cd4fb94c9dd062c7aa90f7830c85b2c2b3b4101f2169a9d3c962"
+        },
+        "settings": {
+          "cover": false,
+          "cover_text": "",
+          "subtitles": false
+        },
+        "poster_url": "/api/jobs/d2bbf710919b442891a7971981599e50/poster",
+        "error": "วิดีโอยังไม่ผ่านการตรวจคุณภาพ กรุณาตรวจต้นฉบับหรือค่าปกแล้วลองใหม่",
+        "video_url": null,
+        "download_url": null,
+        "verification": null,
+        "attempts": 1,
+        "error_code": "VERIFY_FAILED"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+det.onnx.new: OK
+rec.onnx.new: OK
+rec.yml.new: OK
+['AzureExecutionProvider', 'CPUExecutionProvider']
+a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d  det.onnx
+27618be66018f8598ac0a526a593f9f1cebf794e7eded93428e8fb016e537f5f  rec.onnx
+f6ba7fefc38ca1ff398ddafa75d67d16e0b3757c4e6c833adffee98a981766c9  rec.yml

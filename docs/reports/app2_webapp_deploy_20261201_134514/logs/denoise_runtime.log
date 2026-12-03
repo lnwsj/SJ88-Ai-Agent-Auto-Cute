@@ -1,0 +1,16 @@
+Looking in indexes: https://download.pytorch.org/whl/cpu
+Collecting torchaudio==2.5.1+cpu
+  Downloading torchaudio-2.5.1%2Bcpu-cp311-cp311-linux_x86_64.whl (1.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 24.8 MB/s  0:00:00
+Installing collected packages: torchaudio
+No entry for terminal type "unknown";
+using dumb terminal settings.
+Successfully installed torchaudio-2.5.1+cpu
+<frozen runpy>:128: RuntimeWarning: 'sj88_autocute.audio_dsp.denoise' found in sys.modules after import of package 'sj88_autocute.audio_dsp', but prior to execution of 'sj88_autocute.audio_dsp.denoise'; this may result in unpredictable behaviour
+/opt/sj88-app2/denoise/lib/python3.11/site-packages/df/io.py:9: UserWarning: `torchaudio.backend.common.AudioMetaData` has been moved to `torchaudio.AudioMetaData`. Please update the import path.
+  from torchaudio.backend.common import AudioMetaData
+fatal: not a git repository (or any of the parent directories): .git
+/opt/sj88-app2/denoise/lib/python3.11/site-packages/df/checkpoint.py:77: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  latest = torch.load(latest, map_location="cpu")
+{"tool": "deepfilternet3", "model": "DeepFilterNet3", "seconds": 9.009, "gain_db": 0.0, "device": "cpu"}
+torch 2.5.1+cpu torchaudio 2.5.1+cpu

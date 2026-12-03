@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "title": "น้ำจิ้มงาคั่ว เพียวฟู้ดส์ รสหม่าล่า",
+  "cover": "ชาบูจิ้มหม่าล่า",
+  "narration_text": "ชวนทำมื้อปิ้งย่างกับเพื่อน! ใช้น้ำจิ้มงาคั่ว เพียวฟู้ดส์ รสหม่าล่า ลองจิ้มหมูย่างกับน้ำจิ้มทีละนิด จะกินคู่ชาบูร้อน ๆ ก็เข้ากัน ใครอยากลองกดตะกร้าเหลืองเลย!",
+  "evidence": {
+    "model": "pp-ocrv5-mobile-th-onnx",
+    "source_seconds": 26.8559,
+    "sampled_seconds": [
+      0.3,
+      0.95,
+      1.65,
+      2.2,
+      3.357,
+      5.035,
+      6.714,
+      8.378,
+      8.392,
+      8.698,
+      8.952,
+      8.978,
+      10.071,
+      11.749,
+      12.857,
+      13.177,
+      13.428,
+      13.457,
+      15.106,
+      16.785,
+      17.896,
+      17.904,
+      18.216,
+      18.463,
+      18.496,
+      19.576,
+      19.896,
+      20.142,
+      20.176,
+      21.82,
+      23.499,
+      25.177
+    ],
+    "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+    "product": {
+      "class": "sesame_dip",
+      "label": "น้ำจิ้มงาคั่ว",
+      "observations": [
+        {
+          "observed": "นายิมงาคา รAH์",
+          "confidence": 0.671,
+          "at_seconds": 18.536,
+          "box": [
+            0.7056,
+            0.1785,
+            1.0,
+            0.2354
+          ],
+          "recognizer_language": "th"
+        },
+        {
+          "observed": "มาขิมงาค",
+          "confidence": 0.702,
+          "at_seconds": 13.457,
+          "box": [
+            0.7633,
+            0.1585,
+            0.9542,
+            0.1979
+          ],
+          "recognizer_language": "th"
+        },
+        {
+          "observed": "นาอมงาค",
+          "confidence": 0.691,
+          "at_seconds": 18.496,
+          "box": [
+            0.7092,
+            0.1805,
+            0.9056,
+            0.2205
+          ],
+          "recognizer_language": "th"
+        }
+      ]
+    },
+    "brand": {
+      "label": "เพียวฟู้ดส์",
+      "observations": [
+        {
+          "observed": "ตราเพียวฟัดส์",
+          "confidence": 0.914,
+          "at_seconds": 20.176,
+          "box": [
+            0.724,
+            0.1889,
+            0.8242,
+            0.2111
+          ],
+          "recognizer_language": "th"
+        }
+      ]
+    },
+    "qualifiers": {
+      "mala": {
+        "observed": "รสหม่าล่า",
+        "confidence": 0.847,
+        "at_seconds": 8.978,
+        "box": [
+          0.5338,
+          0.2703,
+          0.7373,
+          0.3248
+        ],
+        "recognizer_language": "th",
+        "used_in_copy": true
+      },
+      "hot_pot": {
+        "observed": "และชาบู",
+        "confidence": 0.856,
+        "at_seconds": 10.098,
+        "box": [
+          0.6374,
+          0.3213,
+          0.7495,
+          0.3613
+        ],
+        "recognizer_language": "th",
+        "used_in_copy": false
+      }
+    },
+    "menu_basis": "culinary recommendations based on product class"
+  }
+}

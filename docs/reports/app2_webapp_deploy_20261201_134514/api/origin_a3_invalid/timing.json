@@ -1,0 +1,16 @@
+{
+  "pair_id": "origin_a3_invalid",
+  "request_id": "87d450a4-89a7-439f-ba72-1cea4412be81",
+  "collected_at": "2026-12-01T14:17:36.225+07:00",
+  "timing": {
+    "startTime": 1796109456179.561,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.264,
+    "responseStart": 18.222,
+    "responseEnd": 33.729
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "pair_id": "origin_a1_verify_gate",
+  "request_id": "a4e40ae2-9aa6-44a9-8a6c-01402e7cabb9",
+  "method": "GET",
+  "url": "http://127.0.0.1:61436/api/jobs",
+  "data": null
+}

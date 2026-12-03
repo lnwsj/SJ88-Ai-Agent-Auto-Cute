@@ -1,0 +1,11 @@
+INFO:     Started server process [13816]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:65054 (Press CTRL+C to quit)
+Starting SJ88 AutoCute Studio WebApp at http://127.0.0.1:65054
+INFO:     127.0.0.1:65132 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65132 - "GET /static/styles.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65133 - "GET /static/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65135 - "GET /api/batches HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65132 - "GET /api/inputs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65132 - "POST /api/autopilot/upload-and-run HTTP/1.1" 400 Bad Request

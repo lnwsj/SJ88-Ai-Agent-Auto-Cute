@@ -1,0 +1,11 @@
+{
+  "commit": "f74d315cdebd28f782a952bd23bb0e18e20d9155",
+  "remote_sha": "f74d315cdebd28f782a952bd23bb0e18e20d9155",
+  "branch": "refactor/max-400-lines-per-file",
+  "files": [
+    ".agents/skills/sj88-auto-cute/scripts/tts_only_asr.py",
+    ".agents/skills/sj88-auto-cute/scripts/tts_only_verify.py",
+    "src/sj88_autocute/cover/cover_ass.py"
+  ],
+  "exact_index_tests": 28
+}

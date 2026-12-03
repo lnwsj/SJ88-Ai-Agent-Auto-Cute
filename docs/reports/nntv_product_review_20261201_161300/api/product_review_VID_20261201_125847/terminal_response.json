@@ -1,0 +1,257 @@
+{
+  "pair_id": "product_review_VID_20261201_125847",
+  "request_id": "30484a0e-3f9b-4ba7-b645-420188ade827",
+  "status": 200,
+  "body": {
+    "id": "8c4be97e83934df6a3e9767c7fa3c197",
+    "name": "VID_20261201_125847.mp4",
+    "status": "ready",
+    "created_at": 1796119010.5199952,
+    "expires_at": 1796205552.1005638,
+    "input": {
+      "duration": 20.7333,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 138054850,
+      "sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72"
+    },
+    "settings": {
+      "caption_language": "auto",
+      "cover": false,
+      "cover_text": "",
+      "edit_mode": "auto",
+      "narration_text": "ซุปเห็ดก็ได้ ผัดผักก็เข้า! ลองซอสปรุงรสอเนกประสงค์ไนซ์ ซีซันนิ่ง สูตรไม่ใส่น้ำตาล ค่อย ๆ เติมในน้ำซุปร้อน ๆ แล้วชิม มื้อหน้าผัดผักก็ใช้ขวดเดิม กดตะกร้าเหลืองเลย!",
+      "subtitles": true,
+      "workflow": "creative"
+    },
+    "poster_url": "/api/jobs/8c4be97e83934df6a3e9767c7fa3c197/poster",
+    "error": null,
+    "video_url": "/api/jobs/8c4be97e83934df6a3e9767c7fa3c197/video",
+    "download_url": "/api/jobs/8c4be97e83934df6a3e9767c7fa3c197/download",
+    "captions_url": "/api/jobs/8c4be97e83934df6a3e9767c7fa3c197/captions",
+    "verification": {
+      "verified": true,
+      "checks": {
+        "portrait_h264": true,
+        "duration": true,
+        "cover_burned": true,
+        "cue_order": true,
+        "brightness": true,
+        "narrated_audio": true,
+        "cuts_zoom_and_effects": true
+      },
+      "media": {
+        "duration": 12.4667,
+        "width": 1080,
+        "height": 1920,
+        "encoded_width": 1080,
+        "encoded_height": 1920,
+        "rotation": 0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "has_audio": true,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "cover": {},
+      "luma": {
+        "input": 129.2,
+        "footage": 127.23,
+        "output": 137.34,
+        "target": 132
+      },
+      "subtitle_cues": 15,
+      "audio": "narration",
+      "tts_requests": 1,
+      "denoise": {},
+      "workflow": "creative",
+      "speech": true,
+      "subtitle_language": "th",
+      "encoder": "h264_nvenc",
+      "narration": {
+        "provider": "gemini_38",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "http": 200,
+        "api_key_slot": 1,
+        "raw_duration_seconds": 11.96,
+        "script_sha256": "6c36294d4203b24a2fd69792875ad3c3862e258d3b38df819f9729846a9762d6",
+        "tts_text_sha256": "6c36294d4203b24a2fd69792875ad3c3862e258d3b38df819f9729846a9762d6",
+        "audio_sha256": "a99a966a2317192f77941e4c2bf996b3e12cd0b11a1a07a4436154de608dc149",
+        "raw_bytes": 581788,
+        "duration_seconds": 12.31,
+        "tts_requests": 1,
+        "cache_hit": false,
+        "voice_mix_sha256": "e6e3e6871f4d856e18cc233e19e20c38d80461eaf40ea36fab3d34acd8c4a0f7",
+        "alignment": "local_whisper_words",
+        "script_similarity": 0.903,
+        "cue_text_matches_script": true,
+        "master_preset": "tiktok_punch",
+        "target_lufs": -14.5
+      },
+      "creative": {
+        "duration": 12.4667,
+        "shots": [
+          {
+            "index": 0,
+            "source_start": 0,
+            "source_end": 2.3,
+            "output_start": 0,
+            "output_end": 2.3,
+            "framing": "wide",
+            "zoom_start": 1,
+            "zoom_end": 1.19,
+            "zoom_min": 1,
+            "zoom_max": 1.19
+          },
+          {
+            "index": 1,
+            "source_start": 3.9333,
+            "source_end": 5.8333,
+            "output_start": 2.3,
+            "output_end": 4.2,
+            "framing": "close",
+            "zoom_start": 1.537,
+            "zoom_end": 1.346,
+            "zoom_min": 1.346,
+            "zoom_max": 1.537
+          },
+          {
+            "index": 2,
+            "source_start": 7.4667,
+            "source_end": 9.6,
+            "output_start": 4.2,
+            "output_end": 6.3333,
+            "framing": "wide",
+            "zoom_start": 1,
+            "zoom_end": 1.19,
+            "zoom_min": 1,
+            "zoom_max": 1.19
+          },
+          {
+            "index": 3,
+            "source_start": 11.2667,
+            "source_end": 13.2,
+            "output_start": 6.3333,
+            "output_end": 8.2667,
+            "framing": "close",
+            "zoom_start": 1.537,
+            "zoom_end": 1.346,
+            "zoom_min": 1.346,
+            "zoom_max": 1.537
+          },
+          {
+            "index": 4,
+            "source_start": 14.8333,
+            "source_end": 17.1667,
+            "output_start": 8.2667,
+            "output_end": 10.6,
+            "framing": "wide",
+            "zoom_start": 1,
+            "zoom_end": 1.19,
+            "zoom_min": 1,
+            "zoom_max": 1.19
+          },
+          {
+            "index": 5,
+            "source_start": 18.8,
+            "source_end": 20.6667,
+            "output_start": 10.6,
+            "output_end": 12.4667,
+            "framing": "close",
+            "zoom_start": 1.537,
+            "zoom_end": 1.346,
+            "zoom_min": 1.346,
+            "zoom_max": 1.537
+          }
+        ],
+        "cut_count": 5,
+        "cut_times": [
+          2.3,
+          4.2,
+          6.3333,
+          8.2667,
+          10.6
+        ],
+        "source_jump_count": 5,
+        "zoom_range": [
+          1,
+          1.537
+        ],
+        "effects": [
+          {
+            "type": "amber_sweep",
+            "at": 2.3,
+            "end": 2.5,
+            "side": "left",
+            "region": [
+              0.0954,
+              0.1552,
+              0.2556,
+              0.163
+            ]
+          },
+          {
+            "type": "amber_sweep",
+            "at": 6.3333,
+            "end": 6.5333,
+            "side": "right",
+            "region": [
+              0.7444,
+              0.1552,
+              0.9046,
+              0.163
+            ]
+          },
+          {
+            "type": "amber_sweep",
+            "at": 10.6,
+            "end": 10.8,
+            "side": "left",
+            "region": [
+              0.0954,
+              0.1552,
+              0.2556,
+              0.163
+            ]
+          }
+        ],
+        "color_look": "standard",
+        "exposure": "auto",
+        "sound_effects": {
+          "sfx_used": true,
+          "event_count": 3,
+          "sfx_volume": 0.13,
+          "events": [
+            [
+              2.3,
+              "whoosh"
+            ],
+            [
+              6.3333,
+              "whoosh"
+            ],
+            [
+              10.6,
+              "whoosh"
+            ]
+          ]
+        }
+      },
+      "sha256": "caf1529343a9e9823ac5aaa8a74823984aee5485fe27c9e1c7607713220eb742",
+      "size_bytes": 25880716,
+      "build": "app2-20261201_155000-r5",
+      "qr_sampled_frames": 41,
+      "source_sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72",
+      "subtitle_sha256": "09b51c6811b666cc501ef416b5af4d3eac4a05ce1e86f4b5195e38476b8d88c8"
+    },
+    "attempts": 1,
+    "error_code": null
+  }
+}

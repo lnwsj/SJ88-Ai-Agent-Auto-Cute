@@ -1,0 +1,18 @@
+
+===== VID_20261130_205126  |  ชีสดิป ชีสโตะจัง  |  22 phrases
+  - tiktok 9:16 24.0s | cues 22/22 exact 22 min 0.50s | QA passed=True warn=['cover_face_overlap_0.27'] | LUFS -14.5 | cover gold_editorial 43.88% x0.53 ov 0.11 | callouts 3 | voice x1.12 tempo 0.9431 | fx 2/2 | light out 129 src 129
+  - reels 9:16 24.0s | cues 22/22 exact 22 min 0.50s | QA passed=True warn=['cover_face_overlap_0.27'] | LUFS -14.5 | cover gold_editorial 43.88% x0.53 ov 0.11 | callouts 3 | fx 2/2
+  - clean 1:1 24.0s | cues 22/22 exact 22 min 0.50s | QA passed=True warn=[] | LUFS -14.5 | cover gold_editorial 43.64% x0.53 ov 0.07 | callouts 3 | fx 2/2
+  - TTS: gemini_38 gemini-3.8-flash-tts voice Zephyr slot#6 24.33s  similarity 0.871
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_205126_moments.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_205126_fx.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_205126_sub_sync.jpg
+  - raw take: 24.3s  9.7 chars/s  similarity 0.878
+    transcript: สายจิ่มชิตลองเล่นกันมันฝรั่งสองชิ้นกับทวยเดียวชิ้นแรกลองแตะแค่บลายพอได้รถชิ้นแสกความกรอบชิ้นถัดมาลองจุ่มลึกสักครึ่งชิ้นชิ้นสิบค้นของชิ้นสต่อจังจะเคลือบล่อนรอบมันทอดชอบแบบไหนแบบชิ้นสบางบางหรือจุ่มช่ำช่ำจานเดียวกันเลือกจิ้มเองยากชิ้มบ้างกดตะกล้าเลย
+  - final-mix sync: compared 20 cues  mean off 0.052s  max 0.595s  >0.5s: 1  worst [(0.5950000000000006, 'สักครึ่งชิ้น'), (0.10699999999999932, 'จะเคลือบลอน'), (0.07500000000000018, 'แตะแค่ปลาย')]
+  FAIL: subtitle off by 0.60s ('สักครึ่งชิ้น')
+  warn: tiktok: cover covers a face
+  warn: tiktok: voice sped up to x1.12 (script longer than the clip)
+  warn: reels: cover covers a face
+
+RESULT: FAIL

@@ -1,0 +1,11 @@
+{
+  "pair_id": "origin_a3_verify_gate",
+  "request_id": "45294ece-6a49-4319-9014-1cbc72744cce",
+  "method": "POST",
+  "url": "http://127.0.0.1:63233/api/jobs/8d55a200d4c948868547e21ad9563047/submit",
+  "data": {
+    "cover": false,
+    "subtitles": false,
+    "cover_text": ""
+  }
+}

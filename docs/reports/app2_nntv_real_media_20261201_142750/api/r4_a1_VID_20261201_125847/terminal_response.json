@@ -1,0 +1,125 @@
+{
+  "pair_id": "r4_a1_VID_20261201_125847",
+  "request_id": "5aa797e1-084b-4714-b2d1-2e1ce7e1bbca",
+  "status": 200,
+  "body": {
+    "id": "5186c662a3224d29912351c9ab8e0774",
+    "name": "VID_20261201_125847.mp4",
+    "status": "ready",
+    "created_at": 1796112124.005705,
+    "expires_at": 1796198709.1938815,
+    "input": {
+      "duration": 20.7333,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 138054850,
+      "sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72"
+    },
+    "settings": {
+      "caption_language": "th",
+      "cover": true,
+      "cover_text": "ซอสปรุงรส",
+      "edit_mode": "auto",
+      "subtitles": true
+    },
+    "poster_url": "/api/jobs/5186c662a3224d29912351c9ab8e0774/poster",
+    "error": null,
+    "video_url": "/api/jobs/5186c662a3224d29912351c9ab8e0774/video",
+    "download_url": "/api/jobs/5186c662a3224d29912351c9ab8e0774/download",
+    "captions_url": "/api/jobs/5186c662a3224d29912351c9ab8e0774/captions",
+    "verification": {
+      "verified": true,
+      "checks": {
+        "portrait_h264": true,
+        "duration": true,
+        "original_audio": true,
+        "cover_burned": true,
+        "cue_order": true,
+        "brightness": true,
+        "speech_cleanup": true
+      },
+      "media": {
+        "duration": 14.471,
+        "width": 1080,
+        "height": 1920,
+        "encoded_width": 1080,
+        "encoded_height": 1920,
+        "rotation": 0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "has_audio": true,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "cover": {
+        "checked": true,
+        "early_second": 1,
+        "early_cover_changed_ratio": 0.1815,
+        "cover_visible_early": true,
+        "late_second": 3.55,
+        "late_zone_changed_ratio": 0.0096,
+        "cover_cleared_after_intro": true
+      },
+      "luma": {
+        "input": 129.2,
+        "footage": 137.31,
+        "output": 129.4,
+        "target": 132
+      },
+      "subtitle_cues": 11,
+      "audio": "original",
+      "tts_requests": 0,
+      "denoise": {
+        "tool": "deepfilternet3",
+        "model": "DeepFilterNet3",
+        "seconds": 14.471,
+        "gain_db": 0,
+        "device": "cpu",
+        "noise_floor_before_dbfs": -50.9,
+        "noise_floor_after_dbfs": -93.2
+      },
+      "sha256": "cec932a20fcbda8f69a1c676e378deb25b9178fc4de28c9f332c8f5b28e7f2b9",
+      "size_bytes": 28777911,
+      "encoder": "h264_nvenc",
+      "build": "app2-20261201_142750-r4",
+      "qr_sampled_frames": 41,
+      "source_sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72",
+      "speech": true,
+      "audio_seconds_kept": 14.476,
+      "timeline": {
+        "mode": "trim",
+        "reason": "speech_pauses",
+        "sections": [
+          [
+            0,
+            6.214
+          ],
+          [
+            8.328,
+            10.118
+          ],
+          [
+            11.528,
+            13.222
+          ],
+          [
+            14.088,
+            18.866
+          ]
+        ],
+        "kept_seconds": 14.476
+      },
+      "speech_seconds": 12.864,
+      "subtitle_language": "th",
+      "subtitle_sha256": "4f679e188317f3c5787f480ffb33de2d3c8fa0e1d307c58c599a08fe58425993"
+    },
+    "attempts": 1,
+    "error_code": null
+  }
+}

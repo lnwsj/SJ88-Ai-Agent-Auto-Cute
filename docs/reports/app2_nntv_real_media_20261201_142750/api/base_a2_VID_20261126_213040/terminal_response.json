@@ -1,0 +1,90 @@
+{
+  "pair_id": "base_a2_VID_20261126_213040",
+  "request_id": "f9e7b9f1-3e8a-4011-87e6-4f8459c1f709",
+  "status": 200,
+  "body": {
+    "id": "b3a72e8b8e824d2d945a38102eafa249",
+    "name": "VID_20261126_213040.mp4",
+    "status": "ready",
+    "created_at": 1796110680.2867372,
+    "expires_at": 1796197148.0620742,
+    "input": {
+      "duration": 19.6739,
+      "width": 1920,
+      "height": 1080,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 39724133,
+      "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2"
+    },
+    "settings": {
+      "cover": true,
+      "cover_text": "ไก่เคลือบซอส",
+      "subtitles": true
+    },
+    "poster_url": "/api/jobs/b3a72e8b8e824d2d945a38102eafa249/poster",
+    "error": null,
+    "video_url": "/api/jobs/b3a72e8b8e824d2d945a38102eafa249/video",
+    "download_url": "/api/jobs/b3a72e8b8e824d2d945a38102eafa249/download",
+    "verification": {
+      "verified": true,
+      "checks": {
+        "portrait_h264": true,
+        "duration": true,
+        "original_audio": true,
+        "cover_burned": true,
+        "cue_order": true,
+        "brightness": true,
+        "speech_cleanup": true
+      },
+      "media": {
+        "duration": 5.385,
+        "width": 1080,
+        "height": 1920,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "has_audio": true,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "cover": {
+        "checked": true,
+        "early_second": 1,
+        "early_cover_changed_ratio": 0.3479,
+        "cover_visible_early": true,
+        "late_second": 3.55,
+        "late_zone_changed_ratio": 0.0043,
+        "cover_cleared_after_intro": true
+      },
+      "luma": {
+        "input": 131.7,
+        "footage": 128.74,
+        "output": 121.17,
+        "target": 132
+      },
+      "subtitle_cues": 3,
+      "audio": "original",
+      "tts_requests": 0,
+      "denoise": {
+        "tool": "deepfilternet3",
+        "model": "DeepFilterNet3",
+        "seconds": 5.386,
+        "gain_db": 0,
+        "device": "cpu",
+        "noise_floor_before_dbfs": -59,
+        "noise_floor_after_dbfs": -120
+      },
+      "sha256": "e7272833b796bff87d5ac3c26b6b992b5de531b75bf2e228734d72051d8a75ad",
+      "size_bytes": 9942861,
+      "encoder": "h264_nvenc",
+      "build": "app2-20261201-134514-r2",
+      "qr_sampled_frames": 39,
+      "source_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+      "speech": true,
+      "audio_seconds_kept": 5.386
+    },
+    "attempts": 1,
+    "error_code": null
+  }
+}

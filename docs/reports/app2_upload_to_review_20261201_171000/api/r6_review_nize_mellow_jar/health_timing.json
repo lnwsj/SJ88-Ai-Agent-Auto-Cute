@@ -1,0 +1,16 @@
+{
+  "pair_id": "r6_review_nize_mellow_jar",
+  "request_id": "ed197a4d-fa3a-4571-a677-f058780bf42f",
+  "collected_at": "2026-12-01T17:34:25.117+07:00",
+  "timing": {
+    "startTime": 1796121265054.501,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.58,
+    "responseStart": 35.703,
+    "responseEnd": 37.503
+  }
+}

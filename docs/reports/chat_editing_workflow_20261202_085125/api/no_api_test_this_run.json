@@ -1,0 +1,8 @@
+{
+  "status": "NOT_RUN",
+  "reason": "งานนี้เป็นการอ่านไฟล์วิดีโอและเอกสาร ไม่มีการเรียก API ของเว็บเพื่อทดสอบ testcase",
+  "request": null,
+  "response": null,
+  "timing": null,
+  "pair_id": null
+}

@@ -1,0 +1,21 @@
+{
+  "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204027",
+  "request_id": "61e2be4c6f1344b190ebf801d03cf579",
+  "mode": "tts",
+  "text_sha256": "af91204dfbb264d5fa7302577fe842578d5fdd19c947d6a875a059e311fc03c8",
+  "source_sha256": "2938a484e739b160afdcbeab0af0298504b1cb5195218b3ec1b30d83e2448855",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "method": "POST",
+  "text": "เฟรนช์ฟรายส์ลอน ๆ กำลังทอด ในกระทะ ซอสชีส ก็เตรียมรอ ข้าง ๆ เนื้อซอส ข้นสีส้ม จัดใส่ถ้วย เล็กไว้ ให้จิ้มง่าย ซองชีสดิปทำ ไว้กินคู่ เฟรนช์ฟรายส์ และของทอด พอทอดเสร็จ ค่อยจุ่มทีละ ชิ้น ให้ชีส เกาะตามร่อง หยัก อยากแบ่ง ก็กะถ้วย ไว้ตรงกลาง หยิบจิ้มกัน ได้เพลิน ๆ",
+  "model": "gemini-3.8-flash-tts",
+  "response_format": {
+    "type": "audio",
+    "mime_type": "audio/wav",
+    "sample_rate": 24000
+  },
+  "voice": [
+    {
+      "voice": "Zephyr"
+    }
+  ]
+}

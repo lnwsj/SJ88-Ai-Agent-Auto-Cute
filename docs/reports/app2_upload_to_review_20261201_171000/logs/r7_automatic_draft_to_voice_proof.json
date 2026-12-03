@@ -1,0 +1,29 @@
+{
+  "draft_matches_render": true,
+  "subtitle_text_matches_draft": true,
+  "mp4_sha256": "c14b8e43b8873ba8886358cdc97c02e7b22e36abbb0fc21d0f3cb8b3ec22a4e5",
+  "srt_sha256": "c3fbfa43bb2dd4dc7f4ffc3afb6cb65af4f9f74d02e8662e09738cd47e9305dd",
+  "tts_requests": 1,
+  "narration_provider_http": 200,
+  "mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_upload_to_review_20261201_171000\\r7_render\\VID_20261126_213040\\VID_20261126_213040_creative.mp4",
+  "srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_upload_to_review_20261201_171000\\r7_render\\VID_20261126_213040\\VID_20261126_213040_creative.srt",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "format": {
+      "duration": "14.833333"
+    }
+  }
+}

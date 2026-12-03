@@ -1,0 +1,157 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutoCute โหมดพากย์ไทย</title><style>body{font-family:system-ui,Tahoma,sans-serif;max-width:1120px;margin:auto;padding:24px;color:#142a22;background:#f3faf5;line-height:1.6}main{background:#fff;padding:clamp(14px,4vw,36px);border:1px solid #cfdfd5;border-radius:16px}table{display:block;overflow:auto;border-collapse:collapse;max-width:100%}td,th{padding:8px 12px;border:1px solid #d2e2d8;text-align:left}th{background:#dff2e6}a{color:#145a45}img{max-width:100%;height:auto}</style><main><h1>AutoCute Studio · โหมดตัดต่อพร้อมพากย์ไทย</h1>
+<p><strong>PASS_TECHNICAL</strong> · รุ่น app2-20261201_155000-r5 · <a href="https://app2.cutdee.com/">เปิดเว็บ</a></p>
+<h2>ตรวจงานส่งจริงใน output</h2>
+<p>ตรวจไฟล์ <code>output/Real/00024–00028</code> ที่มาจากต้นฉบับ nntv ชุดเดียวกัน SHA-256 เทียบกับ Reels ใน manifest ตรง 5/5 และ ffprobe พบแทร็กเสียงทุกไฟล์ ต้นทางของเสียงใน manifest เป็น <code>audio_mode=ai</code> จาก Gemini 3.8 Flash TTS ทั้งห้าคลิป <a href="logs/historical_output_reference.json">ผลตรวจไฟล์และ manifest</a></p>
+<table>
+<thead>
+<tr>
+<th>ชุดส่ง</th>
+<th>ต้นฉบับ</th>
+<th>เสียง AI</th>
+<th style="text-align: right;">ช็อต</th>
+<th style="text-align: right;">จำนวน SFX</th>
+<th>หลักฐาน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00024</td>
+<td>VID_20261126_213040</td>
+<td>Zephyr</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+<td><a href="../../../output/Real/00024/VID_20261126_213040_reels.mp4">คลิปส่งจริง</a> · <a href="../../../output/batch_20261201_nntv3/VID_20261126_213040/manifest.json">manifest</a></td>
+</tr>
+<tr>
+<td>00025</td>
+<td>VID_20261201_125627</td>
+<td>Aoede</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+<td><a href="../../../output/Real/00025/VID_20261201_125627_reels.mp4">คลิปส่งจริง</a> · <a href="../../../output/batch_20261201_nntv_new/VID_20261201_125627/manifest.json">manifest</a></td>
+</tr>
+<tr>
+<td>00026</td>
+<td>VID_20261201_125847</td>
+<td>Leda</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+<td><a href="../../../output/Real/00026/VID_20261201_125847_reels.mp4">คลิปส่งจริง</a> · <a href="../../../output/batch_20261201_nntv_new/VID_20261201_125847/manifest.json">manifest</a></td>
+</tr>
+<tr>
+<td>00027</td>
+<td>VID_20261201_130102</td>
+<td>Kore</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">16</td>
+<td><a href="../../../output/Real/00027/VID_20261201_130102_reels.mp4">คลิปส่งจริง</a> · <a href="../../../output/batch_20261201_nntv_new/VID_20261201_130102/manifest.json">manifest</a></td>
+</tr>
+<tr>
+<td>00028</td>
+<td>VID_20261201_130200</td>
+<td>Despina</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">19</td>
+<td><a href="../../../output/Real/00028/VID_20261201_130200_reels.mp4">คลิปส่งจริง</a> · <a href="../../../output/batch_20261201_nntv_new/VID_20261201_130200/manifest.json">manifest</a></td>
+</tr>
+</tbody>
+</table>
+<p>งานเดิมใช้คัตตามจังหวะ ซูมสลับมุมกว้างกับช็อตระยะใกล้ และ fade เอฟเฟกต์เปลวไฟ ประกาย และแสงกวาดผูกกับคำพากย์และตำแหน่งอาหาร มีเพลงแนวทำอาหาร ซับไทย–อังกฤษ และการ์ดท้าย รุ่นเว็บในรายงานนี้ใช้เสียง Kore เอฟเฟกต์แสงสั้นกับเสียง whoosh ที่จุดเปลี่ยนช็อต ความเหมือนกับงานเดิมตรวจได้เฉพาะการสร้างเสียงใหม่ การตัดสลับ และซูมเคลื่อนไหว</p>
+<p><img alt="เปลวไฟ ประกาย และแสงกวาดจากคลิป 00024" src="screenshots/historical_VID_20261126_213040__fx.jpg" /></p>
+<p><img alt="เอฟเฟกต์จากคลิป 00028" src="screenshots/historical_VID_20261201_130200__fx.jpg" /></p>
+<h2>ที่แก้</h2>
+<ul>
+<li>เพิ่มโหมดตัดต่อพร้อมพากย์ไทย ผู้ใช้ใส่บทไทยจากสิ่งที่เกิดขึ้นในคลิป ระบบสร้างเสียงใหม่ผ่าน Gemini TTS จัดซับจากบท และตัดต่อให้พอดีกับเสียง งานมี SHA-256 ของเสียงที่สร้างและข้อมูลช็อต</li>
+<li>สลับเฟรมกว้างกับซูมเข้าใกล้และเคลื่อนกล้องจริง ตัดข้ามเวลาในต้นฉบับ และใส่เอฟเฟกต์แสงสั้นบนช็อตที่กำหนด ผสมเสียงเปลี่ยนช็อตไว้ใต้เสียงพากย์เมื่ออยู่ในช่วงเสียง</li>
+<li>ใช้เฉพาะบริการสร้างเสียงจาก Google ส่วนบทตัวอย่างเขียนจากเฟรมต้นฉบับ ซับจัดเวลาด้วย Whisper ในเครื่อง มีตัวเลือกคงเสียงต้นฉบับในหน้าเดียวกัน</li>
+</ul>
+<h2>ทดสอบกับไฟล์จริง nntv</h2>
+<p>ผ่าน 5/5 คู่จากหน้าเว็บและ API รวม 235/235 checks ตรวจ MP4 และ SRT ที่ Chrome ดาวน์โหลดจริงเทียบกับ API พร้อมตรวจการเล่น 1080×1920 ภาพซูม จุดตัด เอฟเฟกต์ และคลื่นเสียง</p>
+<table>
+<thead>
+<tr>
+<th>ต้นฉบับ</th>
+<th>ผล</th>
+<th style="text-align: right;">ช็อต / จุดตัด</th>
+<th style="text-align: right;">ช่วงซูมตามที่เรนเดอร์</th>
+<th style="text-align: right;">เอฟเฟกต์ที่เห็นจากเฟรม</th>
+<th style="text-align: right;">LUFS</th>
+<th>หลักฐาน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20261126_213040</td>
+<td>PASS</td>
+<td style="text-align: right;">4 / 3</td>
+<td style="text-align: right;">1.00×–1.54×</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">-15.3</td>
+<td><a href="../../../output/app2_auto_edit_nntv_20261201_155000/r5_first/VID_20261126_213040/VID_20261126_213040_creative.mp4">MP4</a> · <a href="../../../output/app2_auto_edit_nntv_20261201_155000/r5_first/VID_20261126_213040/VID_20261126_213040_creative.srt">SRT</a> · <a href="screenshots/r5_first_VID_20261126_213040__physical_frames.jpg">เทียบเฟรม</a> · <a href="pairs/r5_first_VID_20261126_213040__binding.json">คู่ UI+API</a> · <a href="logs/r5_first_VID_20261126_213040_media.json">วิเคราะห์ไฟล์</a></td>
+</tr>
+<tr>
+<td>20261201_125627</td>
+<td>PASS</td>
+<td style="text-align: right;">4 / 3</td>
+<td style="text-align: right;">1.00×–1.54×</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">-14.39</td>
+<td><a href="../../../output/app2_auto_edit_nntv_20261201_155000/r5_batch/VID_20261201_125627/VID_20261201_125627_creative.mp4">MP4</a> · <a href="../../../output/app2_auto_edit_nntv_20261201_155000/r5_batch/VID_20261201_125627/VID_20261201_125627_creative.srt">SRT</a> · <a href="screenshots/r5_batch_VID_20261201_125627__physical_frames.jpg">เทียบเฟรม</a> · <a href="pairs/r5_batch_VID_20261201_125627__binding.json">คู่ UI+API</a> · <a href="logs/r5_batch_VID_20261201_125627_media.json">วิเคราะห์ไฟล์</a></td>
+</tr>
+<tr>
+<td>20261201_125847</td>
+<td>PASS</td>
+<td style="text-align: right;">4 / 3</td>
+<td style="text-align: right;">1.00×–1.54×</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">-15.3</td>
+<td><a href="../../../output/app2_auto_edit_nntv_20261201_155000/r5_batch/VID_20261201_125847/VID_20261201_125847_creative.mp4">MP4</a> · <a href="../../../output/app2_auto_edit_nntv_20261201_155000/r5_batch/VID_20261201_125847/VID_20261201_125847_creative.srt">SRT</a> · <a href="screenshots/r5_batch_VID_20261201_125847__physical_frames.jpg">เทียบเฟรม</a> · <a href="pairs/r5_batch_VID_20261201_125847__binding.json">คู่ UI+API</a> · <a href="logs/r5_batch_VID_20261201_125847_media.json">วิเคราะห์ไฟล์</a> · <a href="logs/r5_batch_VID_20261201_125847__effect_followup.json">ตรวจเอฟเฟกต์ซ้ำ</a></td>
+</tr>
+<tr>
+<td>20261201_130102</td>
+<td>PASS</td>
+<td style="text-align: right;">4 / 3</td>
+<td style="text-align: right;">1.00×–1.54×</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">-14.99</td>
+<td><a href="../../../output/app2_auto_edit_nntv_20261201_155000/r5_batch/VID_20261201_130102/VID_20261201_130102_creative.mp4">MP4</a> · <a href="../../../output/app2_auto_edit_nntv_20261201_155000/r5_batch/VID_20261201_130102/VID_20261201_130102_creative.srt">SRT</a> · <a href="screenshots/r5_batch_VID_20261201_130102__physical_frames.jpg">เทียบเฟรม</a> · <a href="pairs/r5_batch_VID_20261201_130102__binding.json">คู่ UI+API</a> · <a href="logs/r5_batch_VID_20261201_130102_media.json">วิเคราะห์ไฟล์</a></td>
+</tr>
+<tr>
+<td>20261201_130200</td>
+<td>PASS</td>
+<td style="text-align: right;">4 / 3</td>
+<td style="text-align: right;">1.00×–1.54×</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">-15.22</td>
+<td><a href="../../../output/app2_auto_edit_nntv_20261201_155000/r5_batch/VID_20261201_130200/VID_20261201_130200_creative.mp4">MP4</a> · <a href="../../../output/app2_auto_edit_nntv_20261201_155000/r5_batch/VID_20261201_130200/VID_20261201_130200_creative.srt">SRT</a> · <a href="screenshots/r5_batch_VID_20261201_130200__physical_frames.jpg">เทียบเฟรม</a> · <a href="pairs/r5_batch_VID_20261201_130200__binding.json">คู่ UI+API</a> · <a href="logs/r5_batch_VID_20261201_130200_media.json">วิเคราะห์ไฟล์</a></td>
+</tr>
+</tbody>
+</table>
+<p>Whisper ถอดอักขระไทยตรงกับบท 83.72%–96.00% เทียบรูปคลื่นเสียงกับต้นฉบับและตรวจ SHA-256 ของ MP4 กับ SRT ทุกไฟล์ การออกเสียงยังรอการฟังทวนด้วยคน ในคลิปแรกปกเปิดทับซับบางช่วง ส่วนไฟล์ SRT เก็บบทครบ</p>
+<p>ตัวตรวจสีเบื้องต้นนับเอฟเฟกต์ในคลิป 125847 ได้หนึ่งช่วงเนื่องจากพื้นภาพสีอุ่น ตรวจซ้ำจากขอบแถบสีที่ขยายและหายไปใน MP4 เดิมจึงยืนยันได้ทั้งสองช่วง <a href="screenshots/r5_batch_VID_20261201_125847__effect_followup.png">ภาพจากเฟรมตรวจซ้ำ</a></p>
+<h2>HTTPS และรุ่นที่ deploy</h2>
+<ul>
+<li>ทั้งห้าคู่ตรวจ HTTPS แบบตรวจสอบใบรับรองตามปกติและอ่าน build ของ API ตรงกับรุ่น R5 <a href="logs/public_r5_health.json">สถานะ public</a> · <a href="logs/deploy_release_r5.log">บันทึก deploy</a> · <a href="logs/release_manifest_r5.json">รายการไฟล์รุ่นที่ deploy</a></li>
+</ul>
+<h2>การทดสอบถดถอยและข้อสังเกต</h2>
+<ul>
+<li><a href="logs/local_creative_visual_smoke.json">ทดสอบซูมและเอฟเฟกต์จากพิกเซล</a> · <a href="logs/local_original_regression_a2.log">ทดสอบโหมดคงเสียงต้นฉบับ</a></li>
+<li><a href="logs/local_original_regression.log">การทดสอบโหมดเดิมรอบแรก</a> พบตัวทดสอบใช้รูปแบบ payload รุ่นเก่ากับค่าตั้งจังหวะและภาษา รอบสองปรับตัวตรวจให้เทียบค่าที่ UI ส่งจริง</li>
+<li><a href="test_matrix.json">เมทริกซ์</a> · <a href="summary.json">สรุป JSON</a> · <a href="logs/artifact_audit.json">ผลตรวจหลักฐานทุกคู่ซ้ำ</a></li>
+<li>AI Full Dev ปิดงานเลข 20408 <a href="logs/tracker_closeout.json">หลักฐาน</a></li>
+</ul>
+<h3>20261126_213040</h3>
+<p><a href="screenshots/r5_first_VID_20261126_213040__01_open_page.png">01_open_page</a> · <a href="screenshots/r5_first_VID_20261126_213040__02_input_ready.png">02_input_ready</a> · <a href="screenshots/r5_first_VID_20261126_213040__03_click_generate.png">03_click_generate</a> · <a href="screenshots/r5_first_VID_20261126_213040__04_result_state.png">04_result_state</a> · <a href="screenshots/r5_first_VID_20261126_213040__05_audio_ready_or_error.png">05_audio_ready_or_error</a></p>
+<p><img alt="เฟรมต้นฉบับเทียบผลลัพธ์ของ r5_first_VID_20261126_213040" src="screenshots/r5_first_VID_20261126_213040__physical_frames.jpg" /></p>
+<h3>20261201_125627</h3>
+<p><a href="screenshots/r5_batch_VID_20261201_125627__01_open_page.png">01_open_page</a> · <a href="screenshots/r5_batch_VID_20261201_125627__02_input_ready.png">02_input_ready</a> · <a href="screenshots/r5_batch_VID_20261201_125627__03_click_generate.png">03_click_generate</a> · <a href="screenshots/r5_batch_VID_20261201_125627__04_result_state.png">04_result_state</a> · <a href="screenshots/r5_batch_VID_20261201_125627__05_audio_ready_or_error.png">05_audio_ready_or_error</a></p>
+<p><img alt="เฟรมต้นฉบับเทียบผลลัพธ์ของ r5_batch_VID_20261201_125627" src="screenshots/r5_batch_VID_20261201_125627__physical_frames.jpg" /></p>
+<h3>20261201_125847</h3>
+<p><a href="screenshots/r5_batch_VID_20261201_125847__01_open_page.png">01_open_page</a> · <a href="screenshots/r5_batch_VID_20261201_125847__02_input_ready.png">02_input_ready</a> · <a href="screenshots/r5_batch_VID_20261201_125847__03_click_generate.png">03_click_generate</a> · <a href="screenshots/r5_batch_VID_20261201_125847__04_result_state.png">04_result_state</a> · <a href="screenshots/r5_batch_VID_20261201_125847__05_audio_ready_or_error.png">05_audio_ready_or_error</a></p>
+<p><img alt="เฟรมต้นฉบับเทียบผลลัพธ์ของ r5_batch_VID_20261201_125847" src="screenshots/r5_batch_VID_20261201_125847__physical_frames.jpg" /></p>
+<h3>20261201_130102</h3>
+<p><a href="screenshots/r5_batch_VID_20261201_130102__01_open_page.png">01_open_page</a> · <a href="screenshots/r5_batch_VID_20261201_130102__02_input_ready.png">02_input_ready</a> · <a href="screenshots/r5_batch_VID_20261201_130102__03_click_generate.png">03_click_generate</a> · <a href="screenshots/r5_batch_VID_20261201_130102__04_result_state.png">04_result_state</a> · <a href="screenshots/r5_batch_VID_20261201_130102__05_audio_ready_or_error.png">05_audio_ready_or_error</a></p>
+<p><img alt="เฟรมต้นฉบับเทียบผลลัพธ์ของ r5_batch_VID_20261201_130102" src="screenshots/r5_batch_VID_20261201_130102__physical_frames.jpg" /></p>
+<h3>20261201_130200</h3>
+<p><a href="screenshots/r5_batch_VID_20261201_130200__01_open_page.png">01_open_page</a> · <a href="screenshots/r5_batch_VID_20261201_130200__02_input_ready.png">02_input_ready</a> · <a href="screenshots/r5_batch_VID_20261201_130200__03_click_generate.png">03_click_generate</a> · <a href="screenshots/r5_batch_VID_20261201_130200__04_result_state.png">04_result_state</a> · <a href="screenshots/r5_batch_VID_20261201_130200__05_audio_ready_or_error.png">05_audio_ready_or_error</a></p>
+<p><img alt="เฟรมต้นฉบับเทียบผลลัพธ์ของ r5_batch_VID_20261201_130200" src="screenshots/r5_batch_VID_20261201_130200__physical_frames.jpg" /></p></main></html>

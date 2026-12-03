@@ -1,0 +1,28 @@
+{
+  "source_sha256": "cec7d1719136f1a53a9fd37aae76fae41aa2844f9167bbdaf8ab77d48e25b91b",
+  "output_sha256": "457c789501589ab36115296cb531f89913f315b57c73e01e7dc3b168b5a9a7ce",
+  "size_bytes": 45119477,
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "audio_codec": "aac",
+  "sample_rate": "48000",
+  "duration": 24.033333,
+  "full_av_decode_exit": 0,
+  "decode_stderr": "",
+  "mp4_packet_audio_sha256": "943b4631dc3b503bc3a97070a351edb170cafdc88650f5d83e1c0d8be955dd7a",
+  "primary_packet_audio_sha256": "943b4631dc3b503bc3a97070a351edb170cafdc88650f5d83e1c0d8be955dd7a",
+  "captions_identical_to_verified_primary": true,
+  "authored_bilingual_cues_exact": true,
+  "cue_count": 22,
+  "raw_sha256": "36f6bf5cbd7db4c3080732704b9c9be520e1e95ad5314373c2870d7ca46bee16",
+  "qr": {
+    "sample_count": 19,
+    "interval_seconds": 1.25,
+    "decoded_qr": 0,
+    "ffmpeg_exit": 0,
+    "min_sampled_luma": 72.46
+  },
+  "all_export_sha_match": true
+}

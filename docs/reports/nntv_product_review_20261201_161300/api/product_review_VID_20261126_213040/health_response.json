@@ -1,0 +1,26 @@
+{
+  "pair_id": "product_review_VID_20261126_213040",
+  "request_id": "a646e21f-c487-4124-a7c8-1a26b6ecc6be",
+  "status": 200,
+  "body": {
+    "app": "sj88-autocute-app2",
+    "build": "app2-20261201_155000-r5",
+    "ok": true,
+    "worker": true,
+    "features": {
+      "original_audio": true,
+      "subtitles": true,
+      "opening_cover": true,
+      "creative": true
+    },
+    "limits": {
+      "upload_mib": 256,
+      "seconds": 120,
+      "keep_hours": 24
+    },
+    "queue": {
+      "waiting": 0,
+      "processing": 0
+    }
+  }
+}

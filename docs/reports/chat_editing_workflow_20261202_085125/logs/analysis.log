@@ -1,0 +1,16 @@
+2026-12-02 Asia/Bangkok | artifact/documentation review
+latest_render=output/batch_20261202_nntv_nga/VID_20261129_142018/VID_20261129_142018_reels.mp4
+latest_render_mtime=2026-12-02T08:55:21+07:00
+source=input/nntv/nga/VID_20261129_142018.mp4
+source_sha256=979fdebd6c95d56565be6f5ffdbcd3908f94a47d0af16a0c2a729890f71ec9dc
+reels_sha256=9e0fe384e98c751c941ee85a6b54c34c0697d0cd11d275f80ddd575587a7af
+edited_sha256=030f15aa8f29bea60f1599915882c8010189e08faced33f2fb5f7133ae9dcba2
+existing_manifest_status=passed=true; errors=[]; warnings=[]
+batch_stats=tts_calls=5; gemini_text_attempts=0
+visual_review=smiley reaction sticker and flame effect overlap food area in some frames
+verifier_stdout=not found in inspected saved artifacts; no verifier rerun
+testcases=0; browser_ui_api_pair=not_applicable; no test executed
+tracker_start=20424
+tracker_midpoint=20425
+tracker_closeout=20426
+tracker_status_updates=done

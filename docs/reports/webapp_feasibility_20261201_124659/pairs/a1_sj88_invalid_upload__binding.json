@@ -1,0 +1,59 @@
+{
+  "pair_id": "a1_sj88_invalid_upload",
+  "scope": "isolated local WebApp",
+  "verdict": "FAIL",
+  "complete": false,
+  "consistent": false,
+  "checks": {},
+  "failure": "Traceback (most recent call last):\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_webapp_feasibility_20261201_124659\\feasibility_check.py\", line 261, in run\n    self.ref_flow() if self.live else self.candidate_flow()\n                                      ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_webapp_feasibility_20261201_124659\\feasibility_check.py\", line 238, in candidate_flow\n    fields,files,body=self.record(response)\n                      ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_webapp_feasibility_20261201_124659\\feasibility_check.py\", line 131, in record\n    assert ids, (req.method,parsed.path,response.status)\n           ^^^\nAssertionError: ('POST', '/api/autopilot/upload-and-run', 400)\n",
+  "screenshots": [
+    {
+      "file": "screenshots/a1_sj88_invalid_upload__01_open_page.png",
+      "sha256": "5bd7f7cbfce5aaa662fd82eeb4bdb2e4ffe928d088f3204d90811544c50e2698",
+      "observed": "ต้นแบบ SJ88 เปิดจากสำเนา working copy",
+      "captured_at": "2026-12-01T12:51:47.557+07:00",
+      "checkpoint": "01_open_page",
+      "url": "http://127.0.0.1:64042/",
+      "ui": {
+        "width": 1440,
+        "height": 1000,
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "file": "screenshots/a1_sj88_invalid_upload__02_input_ready.png",
+      "sha256": "24ec9c9a2278b0d803445a79d8da76210dc2de96d006f8f78e839327a01b34d8",
+      "observed": "เลือกโหมดซ้อม ใส่ข้อความทดสอบ และปิดสแกน QR",
+      "captured_at": "2026-12-01T12:51:47.738+07:00",
+      "checkpoint": "02_input_ready",
+      "url": "http://127.0.0.1:64042/",
+      "ui": {
+        "mode": "dry",
+        "product_hint": "ทดสอบไฟล์ผิดชนิด"
+      }
+    },
+    {
+      "file": "screenshots/a1_sj88_invalid_upload__03_click_generate.png",
+      "sha256": "884ed9d0af45952b3e6deeb01509e51bef08bbbf133e91b062d04684e1813d2d",
+      "observed": "คลิกปุ่มเลือกไฟล์ก่อนป้อนข้อมูลสังเคราะห์",
+      "captured_at": "2026-12-01T12:51:47.916+07:00",
+      "checkpoint": "03_click_generate",
+      "url": "http://127.0.0.1:64042/",
+      "ui": {}
+    },
+    {
+      "file": "screenshots/a1_sj88_invalid_upload__diagnostic.png",
+      "sha256": "462a6ffe91c2428be1a209d96133565ed8459e21a0fc70c0b69d4a0299026272",
+      "observed": "หน้าจอเมื่อ testcase หยุด",
+      "captured_at": "2026-12-01T12:51:48.123+07:00",
+      "checkpoint": "diagnostic",
+      "url": "http://127.0.0.1:64042/",
+      "ui": {}
+    }
+  ],
+  "transactions": [],
+  "ui": {},
+  "started_at": "2026-12-01T12:51:47.167+07:00",
+  "finished_at": "2026-12-01T12:51:48.132+07:00",
+  "blocked_requests": []
+}

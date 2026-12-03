@@ -1,0 +1,18 @@
+{
+  "pair_id": "base_a1_VID_20261201_130200",
+  "verdict": "FAIL",
+  "url": "https://app2.cutdee.com",
+  "complete": false,
+  "consistent": false,
+  "screenshots": [],
+  "transactions": [],
+  "checks": {
+    "no_browser_script_errors": true
+  },
+  "started_at": "2026-12-01T14:33:46.262+07:00",
+  "finished_at": "2026-12-01T14:37:06.835+07:00",
+  "observed_ui": {},
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\app2_nntv_real_media_20261201_142750\\real_browser_qa.py\", line 300, in enter\n    action()\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\app2_nntv_real_media_20261201_142750\\real_browser_qa.py\", line 193, in prepare\n    self.open()\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\app2_nntv_real_media_20261201_142750\\real_browser_qa.py\", line 130, in open\n    health=self.observe(\"/api/health\",\"GET\",lambda:self.page.goto(BASE+\"/\",wait_until=\"domcontentloaded\"))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\app2_nntv_real_media_20261201_142750\\real_browser_qa.py\", line 127, in observe\n    action()\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\app2_nntv_real_media_20261201_142750\\real_browser_qa.py\", line 130, in <lambda>\n    health=self.observe(\"/api/health\",\"GET\",lambda:self.page.goto(BASE+\"/\",wait_until=\"domcontentloaded\"))\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 9362, in goto\n    self._sync(\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_page.py\", line 552, in goto\n    return await self._main_frame.goto(**locals_to_params(locals()))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 153, in goto\n    await self._channel.send(\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 69, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 559, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://app2.cutdee.com/\nCall log:\n  - navigating to \"https://app2.cutdee.com/\", waiting until \"domcontentloaded\"\n\n",
+  "browser_errors": [],
+  "console_errors": []
+}

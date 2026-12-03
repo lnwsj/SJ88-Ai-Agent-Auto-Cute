@@ -1,0 +1,27 @@
+{
+  "pair_id": "r6_review_original_mode_bypass",
+  "request_id": "8fd61f72-822d-4234-a97f-757c901f1a7a",
+  "status": 200,
+  "body": {
+    "app": "sj88-autocute-app2",
+    "build": "app2-20261201_171000-r6",
+    "ok": true,
+    "worker": true,
+    "features": {
+      "original_audio": true,
+      "subtitles": true,
+      "opening_cover": true,
+      "creative": true,
+      "review_draft": true
+    },
+    "limits": {
+      "upload_mib": 256,
+      "seconds": 120,
+      "keep_hours": 24
+    },
+    "queue": {
+      "waiting": 0,
+      "processing": 0
+    }
+  }
+}

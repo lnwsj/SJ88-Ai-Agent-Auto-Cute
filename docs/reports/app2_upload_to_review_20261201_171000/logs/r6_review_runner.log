@@ -1,0 +1,19 @@
+uploaded r6_review_pure_foods 99afcbdba0f34cda981f2dd9f7e741c1 HTTP 201
+{"pair": "r6_review_pure_foods", "job": "99afcbdba0f34cda981f2dd9f7e741c1", "result": "FAIL", "failed": ["timestamped_label_evidence", "physical_label_frame_sheet"], "error": null, "draft_http": 200}
+uploaded r6_review_nize_sauce da9452bdda794d5e87665c36875a34d3 HTTP 201
+{"pair": "r6_review_nize_sauce", "job": "da9452bdda794d5e87665c36875a34d3", "result": "FAIL", "failed": ["timestamped_label_evidence", "physical_label_frame_sheet"], "error": null, "draft_http": 200}
+uploaded r6_review_misleading_filename 40b49d79d9ac40d9a6bdb54a46755a75 HTTP 201
+{"pair": "r6_review_misleading_filename", "job": "40b49d79d9ac40d9a6bdb54a46755a75", "result": "FAIL", "failed": ["timestamped_label_evidence", "physical_label_frame_sheet"], "error": null, "draft_http": 200}
+uploaded r6_review_unsupported_control 9578c816aef344c6b5eab97481b40263 HTTP 201
+{"pair": "r6_review_unsupported_control", "job": "9578c816aef344c6b5eab97481b40263", "result": "PASS", "failed": [], "error": null, "draft_http": 422}
+uploaded r6_review_nize_pork_jar 87e81f30ae264223925a6d74dac10e33 HTTP 201
+{"pair": "r6_review_nize_pork_jar", "job": "87e81f30ae264223925a6d74dac10e33", "result": "FAIL", "failed": ["product_specific_thai_review", "expected_product_class_and_label_facts", "timestamped_label_evidence", "physical_label_frame_sheet"], "error": null, "draft_http": 200}
+uploaded r6_review_nize_pork_packet 0a4a7ffea2cb4ad9986c37dde1a97144 HTTP 201
+{"pair": "r6_review_nize_pork_packet", "job": "0a4a7ffea2cb4ad9986c37dde1a97144", "result": "FAIL", "failed": ["product_specific_thai_review", "expected_product_class_and_label_facts", "timestamped_label_evidence", "physical_label_frame_sheet"], "error": null, "draft_http": 200}
+uploaded r6_review_nize_mellow_jar 7e8ee7f46d924b6e8bac54f45b405c37 HTTP 201
+{"pair": "r6_review_nize_mellow_jar", "job": "7e8ee7f46d924b6e8bac54f45b405c37", "result": "FAIL", "failed": ["timestamped_label_evidence", "physical_label_frame_sheet"], "error": null, "draft_http": 200}
+uploaded r6_review_original_mode_bypass e30912efca48400ebff0746f52e8cb57 HTTP 201
+{"pair": "r6_review_original_mode_bypass", "job": "e30912efca48400ebff0746f52e8cb57", "result": "PASS", "failed": [], "error": null, "draft_http": null}
+uploaded r6_review_mala 7404ff0a72024adcb674243604d5c547 HTTP 201
+{"pair": "r6_review_mala", "job": "7404ff0a72024adcb674243604d5c547", "result": "FAIL", "failed": ["product_specific_thai_review", "expected_product_class_and_label_facts", "timestamped_label_evidence", "physical_label_frame_sheet"], "error": null, "draft_http": 200}
+{"verdict": "FAIL", "build": "app2-20261201_171000-r6", "planned": 9, "pass": 2, "checkpoints": ["01_open_page", "02_input_ready", "03_click_generate", "04_result_state", "05_audio_ready_or_error"], "checks_passed": 194, "checks_total": 216, "critical_errors": 7, "complete_pct": 88.88888888888889, "consistent_pct": 88.88888888888889, "verified_at": "2026-12-01T17:39:02.224+07:00", "cross_checks": {"distinct_products_have_distinct_drafts": true, "same_bytes_new_filename_preserves_product_copy": true, "same_bytes_new_filename_preserves_grounding_evidence": true}}

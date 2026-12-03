@@ -1,0 +1,59 @@
+{
+  "stem": "VID_20261130_203532",
+  "initial_presentation": {
+    "tiktok": [
+      "cover_product_overlap_0.47"
+    ],
+    "reels": [
+      "cover_product_overlap_0.47"
+    ],
+    "clean": [
+      "cover_product_overlap_0.30"
+    ]
+  },
+  "cover": {
+    "position": "center",
+    "scale": 0.56,
+    "scores": {
+      "reels": {
+        "product": 0.1433,
+        "face": 0.0
+      },
+      "tiktok": {
+        "product": 0.1433,
+        "face": 0.0
+      },
+      "clean": {
+        "product": 0.0971,
+        "face": 0.0
+      }
+    }
+  },
+  "retimed": [
+    {
+      "text": "ชีสดิปสำหรับของทอด",
+      "anchor": "ของชีสโตะจัง",
+      "cue_start": 4.88,
+      "start": 4.73,
+      "end": 6.33
+    },
+    {
+      "text": "จุ่มแค่ปลาย",
+      "anchor": "จุ่มแค่ปลาย",
+      "cue_start": 10.4,
+      "start": 10.25,
+      "end": 11.85
+    },
+    {
+      "text": "จิ้มคำต่อคำ",
+      "anchor": "ค่อยจิ้มเพิ่ม",
+      "cue_start": 16.28,
+      "start": 16.13,
+      "end": 17.73
+    }
+  ],
+  "source_sha256": "ca3a84b6f844cf79517691303e96f7efb13dc80f1e3c8ba50a5d75343ebac892",
+  "initial_reels_sha256": "72302055270311578589885ec36ee8a2ac589a29d9094da846bacdd7eff028fb",
+  "original_take_sha256": "e4641080129ca3015bfd8d505a0964503b913deb5bbf8ee02eb6e66e0f7eb590",
+  "first_cut_count": 6
+}

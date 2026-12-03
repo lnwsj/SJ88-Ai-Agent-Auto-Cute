@@ -1,0 +1,428 @@
+{
+  "pair_id": "r5_batch_VID_20261201_125627",
+  "job_id": "61452e522a0c41e0bbe475cf0a3de257",
+  "mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_auto_edit_nntv_20261201_155000\\r5_batch\\VID_20261201_125627\\VID_20261201_125627_creative.mp4",
+  "mp4_sha256": "065eb2d78e15d5f5b3fef1f439d4c599c037da13c9389a7ff7ffe8b27073e74f",
+  "srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_auto_edit_nntv_20261201_155000\\r5_batch\\VID_20261201_125627\\VID_20261201_125627_creative.srt",
+  "srt_sha256": "23fbd31936c3e428b64ac76d6982c5a282c7fe814b28a8fe9fc7ed0b141efc47",
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    ],
+    "format": {
+      "duration": "7.266667",
+      "size": "15523497"
+    }
+  },
+  "cues": [
+    {
+      "from": 0.0,
+      "to": 0.8,
+      "text": "มาดูหม้อ"
+    },
+    {
+      "from": 0.8,
+      "to": 1.38,
+      "text": "ซุปบนเตา"
+    },
+    {
+      "from": 1.38,
+      "to": 2.7,
+      "text": "กัน ยกขวด"
+    },
+    {
+      "from": 2.7,
+      "to": 3.2,
+      "text": "ฝาสีทอง"
+    },
+    {
+      "from": 3.2,
+      "to": 3.8,
+      "text": "มาให้เห็น"
+    },
+    {
+      "from": 3.8,
+      "to": 4.41,
+      "text": "ข้างหม้อ"
+    },
+    {
+      "from": 5.24,
+      "to": 5.74,
+      "text": "กลับมาดูน้ำ"
+    },
+    {
+      "from": 5.74,
+      "to": 6.71,
+      "text": "ซุปในหม้ออีกครั้ง"
+    }
+  ],
+  "audio": {
+    "method": "compare nonsilent bandpassed output windows anywhere in original PCM",
+    "source_pcm_sha256": "fbabdd9b691740817a40e6f3fb7145327b51f8123bfe53b0b7a45746241cd6fa",
+    "output_pcm_sha256": "9064ef161b2693b7c8a2929f1c8f26ac1feb55d8c762bb14898bfd5124d0f3e2",
+    "different_waveform": true,
+    "source_matching_windows": 0,
+    "output_windows": [
+      {
+        "output_at": 0.0,
+        "closest_source_at": 9.091,
+        "correlation": 0.246
+      },
+      {
+        "output_at": 2.438,
+        "closest_source_at": 8.901,
+        "correlation": 0.149
+      },
+      {
+        "output_at": 3.25,
+        "closest_source_at": 12.43,
+        "correlation": 0.147
+      },
+      {
+        "output_at": 4.875,
+        "closest_source_at": 2.106,
+        "correlation": 0.277
+      },
+      {
+        "output_at": 5.688,
+        "closest_source_at": 2.993,
+        "correlation": 0.207
+      }
+    ],
+    "output_seconds": 7.253,
+    "integrated_lufs": -14.39,
+    "true_peak_dbtp": -4.45
+  },
+  "visuals": {
+    "samples": [
+      {
+        "shot": 0,
+        "framing": "wide",
+        "at": 0.488,
+        "correlation": 0.986,
+        "optimal_zoom": 1.04,
+        "source_at": 0.488,
+        "unity_zoom_correlation": 0.842,
+        "crop_gain": 0.144
+      },
+      {
+        "shot": 0,
+        "framing": "wide",
+        "at": 1.586,
+        "correlation": 0.984,
+        "optimal_zoom": 1.16,
+        "source_at": 1.586,
+        "unity_zoom_correlation": 0.603,
+        "crop_gain": 0.38
+      },
+      {
+        "shot": 1,
+        "framing": "close",
+        "at": 2.4333,
+        "correlation": 0.978,
+        "optimal_zoom": 1.48,
+        "source_at": 5.9,
+        "unity_zoom_correlation": 0.367,
+        "crop_gain": 0.611
+      },
+      {
+        "shot": 1,
+        "framing": "close",
+        "at": 3.3333,
+        "correlation": 0.978,
+        "optimal_zoom": 1.4,
+        "source_at": 6.8,
+        "unity_zoom_correlation": 0.433,
+        "crop_gain": 0.545
+      },
+      {
+        "shot": 2,
+        "framing": "wide",
+        "at": 4.148,
+        "correlation": 0.968,
+        "optimal_zoom": 1.04,
+        "source_at": 11.1481,
+        "unity_zoom_correlation": 0.704,
+        "crop_gain": 0.264
+      },
+      {
+        "shot": 2,
+        "framing": "wide",
+        "at": 5.156,
+        "correlation": 0.977,
+        "optimal_zoom": 1.16,
+        "source_at": 12.1226,
+        "unity_zoom_correlation": 0.441,
+        "crop_gain": 0.536
+      },
+      {
+        "shot": 3,
+        "framing": "close",
+        "at": 5.9747,
+        "correlation": 0.982,
+        "optimal_zoom": 1.48,
+        "source_at": 16.408,
+        "unity_zoom_correlation": 0.088,
+        "crop_gain": 0.893
+      },
+      {
+        "shot": 3,
+        "framing": "close",
+        "at": 6.8927,
+        "correlation": 0.959,
+        "optimal_zoom": 1.4,
+        "source_at": 17.326,
+        "unity_zoom_correlation": 0.273,
+        "crop_gain": 0.686
+      }
+    ],
+    "cuts": [
+      {
+        "at": 2.0333,
+        "source_jump_s": 3.467,
+        "left_match": {
+          "correlation": 0.973,
+          "optimal_zoom": 1.2,
+          "source_at": 1.9383,
+          "unity_zoom_correlation": 0.564,
+          "crop_gain": 0.409
+        },
+        "right_match": {
+          "correlation": 0.994,
+          "optimal_zoom": 1.52,
+          "source_at": 5.595,
+          "unity_zoom_correlation": 0.346,
+          "crop_gain": 0.648
+        },
+        "frame_change": 0.977,
+        "physical_cut": true
+      },
+      {
+        "at": 3.7,
+        "source_jump_s": 3.5,
+        "left_match": {
+          "correlation": 0.981,
+          "optimal_zoom": 1.36,
+          "source_at": 7.1051,
+          "unity_zoom_correlation": 0.446,
+          "crop_gain": 0.535
+        },
+        "right_match": {
+          "correlation": 0.975,
+          "optimal_zoom": 1.0,
+          "source_at": 10.7617,
+          "unity_zoom_correlation": 0.975,
+          "crop_gain": 0.0
+        },
+        "frame_change": 0.762,
+        "physical_cut": true
+      },
+      {
+        "at": 5.5667,
+        "source_jump_s": 3.467,
+        "left_match": {
+          "correlation": 0.959,
+          "optimal_zoom": 1.2,
+          "source_at": 12.4717,
+          "unity_zoom_correlation": 0.49,
+          "crop_gain": 0.468
+        },
+        "right_match": {
+          "correlation": 0.988,
+          "optimal_zoom": 1.52,
+          "source_at": 16.095,
+          "unity_zoom_correlation": 0.057,
+          "crop_gain": 0.931
+        },
+        "frame_change": 0.962,
+        "physical_cut": true
+      }
+    ],
+    "effects": [
+      {
+        "type": "amber_sweep",
+        "at": 2.1793,
+        "after_at": 2.3013,
+        "region": [
+          0.0954,
+          0.1552,
+          0.2556,
+          0.163
+        ],
+        "amber_share_during": 0.61,
+        "amber_share_after": 0.0,
+        "physical_effect": true
+      },
+      {
+        "type": "amber_sweep",
+        "at": 5.7127,
+        "after_at": 5.8347,
+        "region": [
+          0.7444,
+          0.1552,
+          0.9046,
+          0.163
+        ],
+        "amber_share_during": 0.648,
+        "amber_share_after": 0.0,
+        "physical_effect": true
+      }
+    ],
+    "physical_zoom_samples": 6,
+    "physical_ramp_shots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "checks": {
+      "verified_dynamic_zoom": true,
+      "verified_cuts": true,
+      "verified_effect": true
+    },
+    "contact_sheet": "screenshots/r5_batch_VID_20261201_125627__physical_frames.jpg"
+  },
+  "local_asr": {
+    "status": "COMPLETE",
+    "device": "cuda:0",
+    "character_agreement": 0.9396,
+    "transcript": "มาดูม่อซุปบนเตากันยกขวดฝาสีทองมาให้เห็นข้างม่อกลับมาดูน้ำซุปในม่ออีกครั้ง",
+    "word_anchors": [
+      [
+        0.0,
+        0.16,
+        "มา"
+      ],
+      [
+        0.16,
+        0.32,
+        "ดู"
+      ],
+      [
+        0.32,
+        0.56,
+        "ม่อ"
+      ],
+      [
+        0.56,
+        0.8,
+        "ซุป"
+      ],
+      [
+        0.8,
+        0.96,
+        "บน"
+      ],
+      [
+        0.96,
+        1.2,
+        "เตา"
+      ],
+      [
+        1.2,
+        1.44,
+        "กัน"
+      ],
+      [
+        2.18,
+        2.326,
+        "ยก"
+      ],
+      [
+        2.326,
+        2.544,
+        "ขวด"
+      ],
+      [
+        2.544,
+        2.69,
+        "ฝา"
+      ],
+      [
+        2.69,
+        2.836,
+        "สี"
+      ],
+      [
+        2.836,
+        3.054,
+        "ทอง"
+      ],
+      [
+        3.054,
+        3.2,
+        "มา"
+      ],
+      [
+        3.2,
+        3.419,
+        "ให้"
+      ],
+      [
+        3.419,
+        3.71,
+        "เห็น"
+      ],
+      [
+        3.71,
+        4.001,
+        "ข้าง"
+      ],
+      [
+        4.001,
+        4.22,
+        "ม่อ"
+      ],
+      [
+        4.92,
+        5.267,
+        "กลับมา"
+      ],
+      [
+        5.267,
+        5.382,
+        "ดู"
+      ],
+      [
+        5.382,
+        5.556,
+        "น้ำ"
+      ],
+      [
+        5.556,
+        5.729,
+        "ซุป"
+      ],
+      [
+        5.729,
+        5.844,
+        "ใน"
+      ],
+      [
+        5.844,
+        6.018,
+        "ม่อ"
+      ],
+      [
+        6.018,
+        6.48,
+        "อีกครั้ง"
+      ]
+    ],
+    "passed": true,
+    "manual_listening": "not performed"
+  }
+}

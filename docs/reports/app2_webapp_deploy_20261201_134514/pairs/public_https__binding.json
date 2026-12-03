@@ -1,0 +1,46 @@
+{
+  "pair_id": "public_https",
+  "verdict": "FAIL",
+  "url": "https://app2.cutdee.com",
+  "complete": false,
+  "consistent": false,
+  "started_at": "2026-12-01T14:19:38.386+07:00",
+  "finished_at": "2026-12-01T14:19:39.239+07:00",
+  "screenshots": [
+    {
+      "file": "screenshots/public_https__01_open_page.png",
+      "checkpoint": "01_open_page",
+      "url": "chrome-error://chromewebdata/",
+      "description": "Chromium รายงานผลการเปิดโดเมน HTTPS ตรง",
+      "sha256": "03bd5156882e345e273ae5b102966a885465a8a04b0d24602b896791812f1779"
+    }
+  ],
+  "transactions": [
+    {
+      "request": "api/public_https/request.json",
+      "response": "api/public_https/response.json",
+      "timing": "api/public_https/timing.json",
+      "tag": "primary",
+      "request_id": "c6eb8c05-f14a-46b6-81cc-e63e31f8b0f2",
+      "request_id_match": false
+    }
+  ],
+  "checks": {
+    "public_dns_target": false,
+    "trusted_tls": false,
+    "https_app_ready": false
+  },
+  "missing": [
+    "02_input_ready",
+    "03_click_generate",
+    "04_result_state",
+    "05_audio_ready_or_error",
+    "HTTP response with request ID",
+    "mode and text bindings"
+  ],
+  "observed_ui": {
+    "page_status": null,
+    "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://app2.cutdee.com/"
+  },
+  "error": "APIRequestContext.get: getaddrinfo ENOTFOUND app2.cutdee.com"
+}

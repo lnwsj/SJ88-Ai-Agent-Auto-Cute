@@ -1,0 +1,45 @@
+{
+  "project": "SJ88-Ai-Agent-Auto-Cute",
+  "reference": "app.cutdee.com",
+  "target_head": "f91bff86e8ff749e9badec3e3fe23419dec6fe0f",
+  "reference_head": "c5c8a003770da2e81484bc93c74feb86ba6a66bf",
+  "created_at": "2026-12-01T12:58:07+07:00",
+  "verdict": "PASS",
+  "verdict_scope": "Final two paired read-only/reference and isolated negative validation cases",
+  "verdicts": {
+    "webapp_feasibility": "FEASIBLE",
+    "paired_snapshot_checks": "PASS",
+    "reference_audio_switch": "BLOCKED_NOT_CONFIRMED_IN_READONLY_SESSION",
+    "production_upload_render_download": "NOT_RUN",
+    "existing_target_release": "NOT_EVALUATED"
+  },
+  "pair_completeness_percent": 100,
+  "pair_consistency_percent": 100,
+  "checks_passed": 14,
+  "checks_total": 14,
+  "critical_errors": 0,
+  "required_artifacts_exist": true,
+  "reference_mobile_viewport": {
+    "width": 390,
+    "height": 844,
+    "scrollWidth": 390
+  },
+  "target_mobile_viewport_after_error": {
+    "width": 390,
+    "height": 844,
+    "scrollWidth": 415
+  },
+  "passed_pair_count": 2,
+  "failed_attempts_preserved": 3,
+  "screenshots_verified": 21,
+  "api_files_verified": 6,
+  "source_blockers_for_public_release": [
+    "Verify exit code is not enforced by the prototype worker",
+    "Process-local job state",
+    "Server-side identities and scoped access to media need a public contract"
+  ],
+  "tracker": {
+    "start_activity": 20394,
+    "during_activity": 20395
+  }
+}

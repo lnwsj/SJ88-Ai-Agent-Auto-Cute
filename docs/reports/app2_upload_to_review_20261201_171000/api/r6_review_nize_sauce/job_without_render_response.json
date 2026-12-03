@@ -1,0 +1,35 @@
+{
+  "pair_id": "r6_review_nize_sauce",
+  "request_id": "05b547b4-195c-4359-b42f-655cd2536bd4",
+  "status": 200,
+  "body": {
+    "id": "da9452bdda794d5e87665c36875a34d3",
+    "name": "VID_20261201_125847.mp4",
+    "status": "draft",
+    "created_at": 1796120826.1966958,
+    "expires_at": 1796207310.970998,
+    "input": {
+      "duration": 20.7333,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 138054850,
+      "sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72"
+    },
+    "settings": {},
+    "poster_url": "/api/jobs/da9452bdda794d5e87665c36875a34d3/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

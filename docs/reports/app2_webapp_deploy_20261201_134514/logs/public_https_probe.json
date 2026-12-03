@@ -1,0 +1,18 @@
+{
+  "domain": "https://app2.cutdee.com",
+  "attempted_at": "2026-12-01T14:19:38.386+07:00",
+  "chrome_version": "157.0.8103.52",
+  "browser_http_status": null,
+  "navigation_error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://app2.cutdee.com/",
+  "browser_request_failure": [
+    {
+      "url": "https://app2.cutdee.com/",
+      "error": "net::ERR_NAME_NOT_RESOLVED"
+    }
+  ],
+  "api_http_status": null,
+  "api_transport_error": "APIRequestContext.get: getaddrinfo ENOTFOUND app2.cutdee.com",
+  "authoritative_dns_nxdomain": true,
+  "elapsed_ms": 853.15,
+  "status": "BLOCKED"
+}

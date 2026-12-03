@@ -1,0 +1,42 @@
+[
+  {
+    "source_job": "580045c19180432ca9bf2c018b1881fa",
+    "zero_length_whisper_fragments": 15,
+    "normalized_model_text": "ขอบคุณขอบคุณขอบคุณอันนี้ช่วยกัน",
+    "rendered_cue_text": "ขอบคุณขอบคุณขอบคุณอันนี้ช่วยกัน",
+    "language": "th",
+    "cues": [
+      {
+        "start": 5.34,
+        "end": 5.84,
+        "text": "ขอบคุณ ขอบคุณ"
+      },
+      {
+        "start": 5.84,
+        "end": 6.34,
+        "text": "ขอบคุณ อันนี้ ช่วยกัน"
+      }
+    ],
+    "verdict": "PASS"
+  },
+  {
+    "source_job": "825d9f5402df4b41ad46360784dfcbbb",
+    "zero_length_whisper_fragments": 2,
+    "normalized_model_text": "ก้องไม่เห็นก้องไม่เห็น",
+    "rendered_cue_text": "ก้องไม่เห็นก้องไม่เห็น",
+    "language": "th",
+    "cues": [
+      {
+        "start": 7.09,
+        "end": 7.67,
+        "text": "ก้องไม่เห็น"
+      },
+      {
+        "start": 7.67,
+        "end": 8.24,
+        "text": "ก้องไม่เห็น"
+      }
+    ],
+    "verdict": "PASS"
+  }
+]

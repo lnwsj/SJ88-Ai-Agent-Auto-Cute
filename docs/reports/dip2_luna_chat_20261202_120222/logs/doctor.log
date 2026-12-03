@@ -1,0 +1,7 @@
+SJ88 AutoCute v4 Doctor — ready=True issues=[]
+  Python:   3.11.9  packages={'httpx': True, 'cv2': True, 'numpy': True, 'PIL': True, 'pythainlp': True, 'faster_whisper': True, 'torch': True}
+  FFmpeg:   nvenc=True  path=C:\Users\sj88888888\AppData\Local\AutoPicToVDO\ffmpeg\9.0.1\bin\ffmpeg.EXE
+  Compute:  cuda=True (NVIDIA GeForce RTX 4060)  whisper_cache=['models--Systran--faster-whisper-small', 'models--nectec--Pathumma-whisper-th-large-v3', 'models--openai--whisper-large-v3-turbo']
+  Font:     Bai Jamjuree (ttf=True)
+  TTS slots checked locally. No credential data retained.
+  Storage:  86.61 GB free  logged_runs=15

@@ -1,0 +1,107 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ผลตรวจสกิลตัด Reels ผ่านแชท</title><style>body{max-width:1150px;margin:auto;padding:24px;color:#1c2d24;background:#fafaf6;font:16px/1.65 'Leelawadee UI',Tahoma,sans-serif}h1,h2{line-height:1.4}a{color:#24613e}table{display:block;overflow:auto;border-collapse:collapse}th,td{border:1px solid #c5cec5;text-align:left;padding:7px}code{overflow-wrap:anywhere}</style><main><h1>ผลตรวจสกิลตัด Reels ผ่านแชท</h1>
+<p><strong>PASS สำหรับสกิลในเครื่อง</strong> · จับคู่ภาพเบราว์เซอร์กับ API ได้ 12/12 กรณี ตรวจผ่าน 121/121 ข้อ มีภาพตามลำดับ 60 ภาพ ข้อผิดพลาดวิกฤต 0 รายการ</p>
+<p>หลักฐานครบ 100% และตรงกัน 100% ตรวจซ้ำจากไฟล์ PNG, SHA-256, request ID, โหมด, แฮชข้อความ และผลตอบ HTTP ที่เบราว์เซอร์ได้รับจริง <a href="test_matrix.json">ตารางผลดิบ</a> · <a href="summary.json">ผลรวม JSON</a></p>
+<p><a href="../../CHAT_REELS_LUNA.html">คู่มือพร้อมสารบัญ</a> · <a href="../../../.agents/skills/sj88-chat-reels/SKILL.md">ข้อกำหนดสกิล</a> · <a href="handbook/desktop.png">หน้าคู่มือจอใหญ่</a> · <a href="handbook/mobile.png">หน้าคู่มือมือถือ</a></p>
+<h2>สิ่งที่ทดสอบ</h2>
+<p>ผู้ใช้สั่งงานด้วยพาธในแชท การทดสอบเปิดหน้าตรวจบน 127.0.0.1 แล้วกดปุ่มให้ API ตรวจคำสั่งจริงในเครื่อง สถานะ 422 ในกรณีคัดข้อมูลเก่า ส่งบทผิด หรือสั่งใช้เทกที่ไม่มี เป็นผลการปฏิเสธตามที่ออกแบบไว้ รายงานนี้วัดการทำงานของสกิลและตัวตรวจในเครื่อง</p>
+<p>ให้ผู้ทดสอบอิสระรุ่น gpt-6-luna อ่านคู่มือแล้วทำบทจากป้ายโอ๊ตแครกเกอร์รสซีซอลต์ 18 วินาที บทสุดท้าย 209 ตัวอักษร อยู่ในช่วง 195–212 ได้ 19 คู่ซับไทย–อังกฤษ ใช้โควตาเสียง 0 ครั้ง รุ่นที่ขอคือ GPT 6.1 Luna และรุ่นที่ระบบเปิดให้ทดสอบครั้งนี้คือ gpt-6-luna การให้คะแนนความน่ากินและการออกเสียงด้วยหูยังต้องอาศัยคนฟัง <a href="handbook/luna-input.jpg">ภาพที่ Luna ได้รับ</a> · <a href="logs/luna_final_preview.json">บทเต็ม</a> · <a href="logs/luna_final.log">ผลคำสั่ง</a></p>
+<p>อีกกรณีใช้ฟุตเทจชีสดิปจริงหนึ่งต้นฉบับและเสียงเทกที่บันทึกไว้จากงานก่อน ตัวจำลองตอบคำขอสังเคราะห์ภายในเครื่องหนึ่งครั้ง รอบแก้ภาพใช้เสียงเดิมและมีคำขอเสียงใหม่ 0 ครั้ง เรนเดอร์ Reels 1080 × 1920 และเปิดไฟล์จากคลังทดลองด้วย Chrome ซับตรงกับเสียงภายใน 0.137 วินาทีที่คลาดมากที่สุดในกลุ่มวลีที่ Whisper จับคู่ได้ รายงานตัวเรนเดอร์ระบุ 13 วลีที่จับคู่ได้จากซับ 20 ช่วง, ป้าย 3 จุด, FX 2/2 จุดใน Reels และความดัง -14.8 LUFS <a href="handbook/reel-review.jpg">เฟรมที่ตรวจ</a> · <a href="logs/media_verify.log">ผลตรวจเสียงและภาพ</a> · <a href="logs/replay_player.json">ผลเปิด MP4</a> · <a href="logs/reuse.log">ผลแก้ภาพ</a></p>
+<p>ไฟล์ Reels ที่เก็บซ้ำและไฟล์รวมแบตช์มี SHA-256 ตรงกัน <code>85c76e0abca517dda802ccd38d291deb5b31ba66c8932520b2224a79c72015b9</code> การทดสอบใช้คลังชั่วคราว คำเตือนตัวเรนเดอร์ของตัวอย่างคือ TikTok เร่งเสียง 1.12 เท่า และวิดีโอจัตุรัสดึงเอฟเฟกต์สินค้าได้ 1 ใน 2 ตำแหน่ง ส่วนการกด Generate บนเว็บตัดต่อจริงมีสถานะ FAIL ในรายงานตัวอย่างเพราะคลิปนี้ผลิตจากแชท ผู้ทดสอบไม่ได้เรียก Google TTS สด <a href="logs/media_result.json">ผลแต่ละไฟล์</a> · <a href="logs/save_final.log">ผลเก็บไฟล์</a></p>
+<h2>กรณีทดสอบล่าสุด</h2>
+<table>
+<thead>
+<tr>
+<th>กรณี</th>
+<th>ผลและ HTTP</th>
+<th>ภาพ 5 ขั้นตามลำดับ</th>
+<th>ใบรับและคู่หลักฐาน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>เก็บไฟล์เดิมซ้ำและเปิด Reels ที่ตรวจแล้ว</td>
+<td>PASS · 200</td>
+<td><a href="screenshots/skill_archive__01_open_page.png">1</a> · <a href="screenshots/skill_archive__02_input_ready.png">2</a> · <a href="screenshots/skill_archive__03_click_generate.png">3</a> · <a href="screenshots/skill_archive__04_result_state.png">4</a> · <a href="screenshots/skill_archive__05_audio_ready_or_error.png">5</a></td>
+<td><a href="api/skill_archive/request.json">request</a> · <a href="api/skill_archive/response.json">response</a> · <a href="api/skill_archive/timing.json">timing</a> · <a href="api/skill_archive/browser_exchange.json">browser</a> · <a href="pairs/skill_archive__binding.json">pair</a></td>
+</tr>
+<tr>
+<td>ตรวจต้นฉบับเมื่อ SHA ในบทผิด</td>
+<td>PASS · 422</td>
+<td><a href="screenshots/skill_wrong-source__01_open_page.png">1</a> · <a href="screenshots/skill_wrong-source__02_input_ready.png">2</a> · <a href="screenshots/skill_wrong-source__03_click_generate.png">3</a> · <a href="screenshots/skill_wrong-source__04_result_state.png">4</a> · <a href="screenshots/skill_wrong-source__05_audio_ready_or_error.png">5</a></td>
+<td><a href="api/skill_wrong-source/request.json">request</a> · <a href="api/skill_wrong-source/response.json">response</a> · <a href="api/skill_wrong-source/timing.json">timing</a> · <a href="api/skill_wrong-source/browser_exchange.json">browser</a> · <a href="pairs/skill_wrong-source__binding.json">pair</a></td>
+</tr>
+<tr>
+<td>แก้ภาพเมื่อไม่มีเทกพากย์ของคลิป</td>
+<td>PASS · 422</td>
+<td><a href="screenshots/skill_no-take__01_open_page.png">1</a> · <a href="screenshots/skill_no-take__02_input_ready.png">2</a> · <a href="screenshots/skill_no-take__03_click_generate.png">3</a> · <a href="screenshots/skill_no-take__04_result_state.png">4</a> · <a href="screenshots/skill_no-take__05_audio_ready_or_error.png">5</a></td>
+<td><a href="api/skill_no-take/request.json">request</a> · <a href="api/skill_no-take/response.json">response</a> · <a href="api/skill_no-take/timing.json">timing</a> · <a href="api/skill_no-take/browser_exchange.json">browser</a> · <a href="pairs/skill_no-take__binding.json">pair</a></td>
+</tr>
+<tr>
+<td>หยุดคำขอ HTTP ที่ชั้นส่งเมื่อแก้เฉพาะภาพ</td>
+<td>PASS · 422</td>
+<td><a href="screenshots/skill_reuse-http__01_open_page.png">1</a> · <a href="screenshots/skill_reuse-http__02_input_ready.png">2</a> · <a href="screenshots/skill_reuse-http__03_click_generate.png">3</a> · <a href="screenshots/skill_reuse-http__04_result_state.png">4</a> · <a href="screenshots/skill_reuse-http__05_audio_ready_or_error.png">5</a></td>
+<td><a href="api/skill_reuse-http/request.json">request</a> · <a href="api/skill_reuse-http/response.json">response</a> · <a href="api/skill_reuse-http/timing.json">timing</a> · <a href="api/skill_reuse-http/browser_exchange.json">browser</a> · <a href="pairs/skill_reuse-http__binding.json">pair</a></td>
+</tr>
+<tr>
+<td>เก็บไฟล์ด้วย SHA ที่ไม่ได้ตรวจ</td>
+<td>PASS · 422</td>
+<td><a href="screenshots/skill_stale-review__01_open_page.png">1</a> · <a href="screenshots/skill_stale-review__02_input_ready.png">2</a> · <a href="screenshots/skill_stale-review__03_click_generate.png">3</a> · <a href="screenshots/skill_stale-review__04_result_state.png">4</a> · <a href="screenshots/skill_stale-review__05_audio_ready_or_error.png">5</a></td>
+<td><a href="api/skill_stale-review/request.json">request</a> · <a href="api/skill_stale-review/response.json">response</a> · <a href="api/skill_stale-review/timing.json">timing</a> · <a href="api/skill_stale-review/browser_exchange.json">browser</a> · <a href="pairs/skill_stale-review__binding.json">pair</a></td>
+</tr>
+<tr>
+<td>ตรวจบทที่คัดสามวลีมาวนซ้ำ</td>
+<td>PASS · 422</td>
+<td><a href="screenshots/skill_repeated__01_open_page.png">1</a> · <a href="screenshots/skill_repeated__02_input_ready.png">2</a> · <a href="screenshots/skill_repeated__03_click_generate.png">3</a> · <a href="screenshots/skill_repeated__04_result_state.png">4</a> · <a href="screenshots/skill_repeated__05_audio_ready_or_error.png">5</a></td>
+<td><a href="api/skill_repeated/request.json">request</a> · <a href="api/skill_repeated/response.json">response</a> · <a href="api/skill_repeated/timing.json">timing</a> · <a href="api/skill_repeated/browser_exchange.json">browser</a> · <a href="pairs/skill_repeated__binding.json">pair</a></td>
+</tr>
+<tr>
+<td>อ่านบทจากผลงานของผู้ทดสอบ Luna</td>
+<td>PASS · 200</td>
+<td><a href="screenshots/skill_full-script__01_open_page.png">1</a> · <a href="screenshots/skill_full-script__02_input_ready.png">2</a> · <a href="screenshots/skill_full-script__03_click_generate.png">3</a> · <a href="screenshots/skill_full-script__04_result_state.png">4</a> · <a href="screenshots/skill_full-script__05_audio_ready_or_error.png">5</a></td>
+<td><a href="api/skill_full-script/request.json">request</a> · <a href="api/skill_full-script/response.json">response</a> · <a href="api/skill_full-script/timing.json">timing</a> · <a href="api/skill_full-script/browser_exchange.json">browser</a> · <a href="pairs/skill_full-script__binding.json">pair</a></td>
+</tr>
+<tr>
+<td>ตรวจว่าฮุกสั้นยังใช้เป็นบทเต็มไม่ได้</td>
+<td>PASS · 422</td>
+<td><a href="screenshots/skill_short-script__01_open_page.png">1</a> · <a href="screenshots/skill_short-script__02_input_ready.png">2</a> · <a href="screenshots/skill_short-script__03_click_generate.png">3</a> · <a href="screenshots/skill_short-script__04_result_state.png">4</a> · <a href="screenshots/skill_short-script__05_audio_ready_or_error.png">5</a></td>
+<td><a href="api/skill_short-script/request.json">request</a> · <a href="api/skill_short-script/response.json">response</a> · <a href="api/skill_short-script/timing.json">timing</a> · <a href="api/skill_short-script/browser_exchange.json">browser</a> · <a href="pairs/skill_short-script__binding.json">pair</a></td>
+</tr>
+<tr>
+<td>แบ่งบทไทยเป็น cue และเก็บคำแปลไว้ให้ผู้เขียน</td>
+<td>PASS · 200</td>
+<td><a href="screenshots/skill_split-cues__01_open_page.png">1</a> · <a href="screenshots/skill_split-cues__02_input_ready.png">2</a> · <a href="screenshots/skill_split-cues__03_click_generate.png">3</a> · <a href="screenshots/skill_split-cues__04_result_state.png">4</a> · <a href="screenshots/skill_split-cues__05_audio_ready_or_error.png">5</a></td>
+<td><a href="api/skill_split-cues/request.json">request</a> · <a href="api/skill_split-cues/response.json">response</a> · <a href="api/skill_split-cues/timing.json">timing</a> · <a href="api/skill_split-cues/browser_exchange.json">browser</a> · <a href="pairs/skill_split-cues__binding.json">pair</a></td>
+</tr>
+<tr>
+<td>หยุดคำพากย์ที่ไม่ตรงบทก่อนส่งถึงบริการ</td>
+<td>PASS · 422</td>
+<td><a href="screenshots/skill_unreviewed-text__01_open_page.png">1</a> · <a href="screenshots/skill_unreviewed-text__02_input_ready.png">2</a> · <a href="screenshots/skill_unreviewed-text__03_click_generate.png">3</a> · <a href="screenshots/skill_unreviewed-text__04_result_state.png">4</a> · <a href="screenshots/skill_unreviewed-text__05_audio_ready_or_error.png">5</a></td>
+<td><a href="api/skill_unreviewed-text/request.json">request</a> · <a href="api/skill_unreviewed-text/response.json">response</a> · <a href="api/skill_unreviewed-text/timing.json">timing</a> · <a href="api/skill_unreviewed-text/browser_exchange.json">browser</a> · <a href="pairs/skill_unreviewed-text__binding.json">pair</a></td>
+</tr>
+<tr>
+<td>รักษาบทเดิมเมื่อสั่งเริ่มทับ batch ที่มีอยู่</td>
+<td>PASS · 422</td>
+<td><a href="screenshots/skill_keep-batch__01_open_page.png">1</a> · <a href="screenshots/skill_keep-batch__02_input_ready.png">2</a> · <a href="screenshots/skill_keep-batch__03_click_generate.png">3</a> · <a href="screenshots/skill_keep-batch__04_result_state.png">4</a> · <a href="screenshots/skill_keep-batch__05_audio_ready_or_error.png">5</a></td>
+<td><a href="api/skill_keep-batch/request.json">request</a> · <a href="api/skill_keep-batch/response.json">response</a> · <a href="api/skill_keep-batch/timing.json">timing</a> · <a href="api/skill_keep-batch/browser_exchange.json">browser</a> · <a href="pairs/skill_keep-batch__binding.json">pair</a></td>
+</tr>
+<tr>
+<td>เปิดสารบัญคู่มือออฟไลน์ทั้งจอเดสก์ท็อปและมือถือ</td>
+<td>PASS · 200</td>
+<td><a href="screenshots/skill_handbook__01_open_page.png">1</a> · <a href="screenshots/skill_handbook__02_input_ready.png">2</a> · <a href="screenshots/skill_handbook__03_click_generate.png">3</a> · <a href="screenshots/skill_handbook__04_result_state.png">4</a> · <a href="screenshots/skill_handbook__05_audio_ready_or_error.png">5</a></td>
+<td><a href="api/skill_handbook/request.json">request</a> · <a href="api/skill_handbook/response.json">response</a> · <a href="api/skill_handbook/timing.json">timing</a> · <a href="api/skill_handbook/browser_exchange.json">browser</a> · <a href="pairs/skill_handbook__binding.json">pair</a></td>
+</tr>
+</tbody>
+</table>
+<h2>ประวัติสิ่งที่แก้และตรวจซ้ำ</h2>
+<ol>
+<li>ตัวตรวจงานเต็มขอปกและ FX แม้ผู้ใช้ต้องการดูบทอย่างเดียว รอบทดสอบก่อนแก้ได้ 5/6 คู่ อีกคู่ได้ HTTP 500 เพราะฟิกซ์เจอร์บทเต็มยังไม่พร้อม เบราว์เซอร์รอแล้วหมดเวลา จึงเพิ่มทางเดิน script ที่ทำต่อได้จากป้ายสินค้าและกำหนดให้สร้างบทเต็มได้จริงก่อนเริ่มชุดทดสอบ <a href="attempts/01/test_matrix.json">รอบที่ล้ม</a> · <a href="attempts/01/api/skill_full-script/response.json">ผล HTTP</a> · <a href="logs/luna_first.log">ข้อความที่ Luna พบ</a></li>
+<li>บทสั้นและบทยืดด้วยการคัดวลีซ้ำผ่านได้ง่าย เพิ่มช่วงความยาวตามคลิป ตรวจวลีสามช่วงที่ซ้ำกัน แยกคำสั่งดูฮุกสั้น และตรวจชื่อภาษาละตินที่ยังไม่มีคำอ่านภาษาไทย <a href="logs/luna_repeated_draft.json">หลักฐานคำซ้ำ</a> · <a href="api/skill_short-script/response.json">ผลทดสอบฮุกและบทเต็ม</a></li>
+<li>การใส่ทั้งประโยคลงพจนานุกรมทำให้ตัดซับผิด เพิ่มคำแนะนำในข้อความผิดพลาดและคำสั่ง cues สำหรับช่วยแบ่งย่อหน้าไทยออกเป็นวลี จากนั้นให้ผู้อ่านใส่คำแปลและอ่านบทต่อเนื่องเพื่อตรวจสำนวน <a href="logs/luna_tokenizer_failure.log">บันทึกตัวตัดคำ</a> · <a href="api/skill_split-cues/response.json">ผลรักษาข้อความไทย</a></li>
+<li>ตัวตัดต่อเดิมสามารถขอเสียงใหม่เมื่อใช้โหมดแก้ภาพแล้วแคชใช้ไม่ได้ สกิลตรวจบทกับแฮชเสียงและปิด HTTP ที่ตัวส่งในโหมด reuse ทดสอบทั้งแคชหายและความพยายามส่งคำขอจริงถึงชั้น HTTP <a href="api/skill_no-take/response.json">ผลแคชหาย</a> · <a href="api/skill_reuse-http/response.json">ผลตัวส่ง HTTP</a></li>
+<li>รอบตรวจ Git ครั้งแรกใช้แฮช HTML จาก ZIP ที่ Git บน Windows แปลงขึ้นบรรทัดใหม่ จึงได้ผลต่างแม้เนื้อหาตรงกัน แก้เครื่องมือตรวจให้อ้างอิงไบต์ของ Git blob โดยตรงและสร้าง ZIP โดยคง LF จากนั้นสร้าง HTML ซ้ำและเทียบ SHA ของไบต์ <a href="attempts/02-index/staged_test.log">ผลตรวจครั้งแรก</a> · <a href="attempts/02-index/summary.json">ผลรวมรอบแรก</a> · <a href="logs/staged_test.log">ผลตรวจซ้ำ</a></li>
+</ol>
+<h2>หลักฐานการส่งมอบ</h2>
+<p>ตรวจ CLI ทั้งสี่จาก Git tree ที่เตรียม commit ทดสอบหน่วย 7 ข้อ สร้างคู่มือซ้ำแล้วตรวจไบต์ตรงกับที่ส่งมอบ และตรวจสกิลด้วย quick_validate.py <a href="logs/staged_test.log">ผลจากชุดไฟล์ที่จะ commit</a> · <a href="logs/handbook.json">การตรวจคู่มือสองขนาดจอ</a> · <a href="logs/missing_sources.json">กรณีไม่มีไฟล์ต้นฉบับ</a></p>
+<p>บันทึกงานใน AI Full Dev ของโครงการ SJ88-Ai-Agent-Auto-Cute <a href="logs/tracker.log">กิจกรรมเริ่มและระหว่างทำ</a></p>
+<p><a href="logs/git_delivery.log">ผลเปรียบเทียบ SHA ของ Git ในเครื่องและบน remote</a></p>
+<p><a href="logs/tracker_done.log">ผลปิดงานใน AI Full Dev</a></p></main></html>

@@ -1,0 +1,179 @@
+{
+  "summary": {
+    "verdict": "FAIL",
+    "build": "app2-20261201_171000-r6",
+    "planned": 1,
+    "pass": 0,
+    "checkpoints": [
+      "01_open_page",
+      "02_input_ready",
+      "03_click_generate",
+      "04_result_state",
+      "05_audio_ready_or_error"
+    ],
+    "checks_passed": 10,
+    "checks_total": 13,
+    "critical_errors": 1,
+    "complete_pct": 0.0,
+    "consistent_pct": 0.0,
+    "verified_at": "2026-12-01T17:29:38.809+07:00",
+    "cross_checks": {}
+  },
+  "pairs": [
+    {
+      "pair_id": "r6_render_recheck_pure_foods",
+      "url": "https://app2.cutdee.com",
+      "started_at": "2026-12-01T17:29:08.141+07:00",
+      "finished_at": "2026-12-01T17:29:38.551+07:00",
+      "case": "product",
+      "test_name": "pure_foods",
+      "screenshots": [
+        {
+          "file": "screenshots/r6_render_recheck_pure_foods__01_open_page.png",
+          "checkpoint": "01_open_page",
+          "description": "เปิดหน้า Studio และอ่าน runtime health",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "d45eeed19f1cf3380a3383ac649b756c922eed59b0fa234ad754c65f301e2d77",
+          "at": "2026-12-01T17:29:08.512+07:00"
+        },
+        {
+          "file": "screenshots/r6_render_recheck_pure_foods__02_input_ready.png",
+          "checkpoint": "02_input_ready",
+          "description": "พร้อมเลือกวิดีโอ ช่องบทพากย์ว่าง",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "d45eeed19f1cf3380a3383ac649b756c922eed59b0fa234ad754c65f301e2d77",
+          "at": "2026-12-01T17:29:08.592+07:00"
+        },
+        {
+          "file": "screenshots/r6_render_recheck_pure_foods__03_click_generate.png",
+          "checkpoint": "03_click_generate",
+          "description": "เลือกไฟล์จากเครื่องเพื่อให้เว็บเริ่มร่างบทอัตโนมัติ",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2bfa0ea03026b3d0a4ea2a518355222f3ecab6333c7ba13bc04036d2216d3d52",
+          "at": "2026-12-01T17:29:08.706+07:00"
+        },
+        {
+          "file": "screenshots/r6_render_recheck_pure_foods__diagnostic.png",
+          "checkpoint": "diagnostic",
+          "description": "หน้าจอขณะเกิดปัญหา",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "1d5b9fca078e8c2a4c0e1dd0960bf6c9df085ba22049c782b1eb212f63103d37",
+          "at": "2026-12-01T17:29:38.536+07:00"
+        }
+      ],
+      "transactions": [
+        {
+          "request": "api/r6_render_recheck_pure_foods/health_request.json",
+          "response": "api/r6_render_recheck_pure_foods/health_response.json",
+          "timing": "api/r6_render_recheck_pure_foods/health_timing.json",
+          "tag": "health",
+          "request_id": "4f1cf539-8ebc-4071-94ef-ef0137f827e4",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r6_render_recheck_pure_foods/upload_request.json",
+          "response": "api/r6_render_recheck_pure_foods/upload_response.json",
+          "timing": "api/r6_render_recheck_pure_foods/upload_timing.json",
+          "tag": "upload",
+          "request_id": "430f0ea6-1a2d-4093-9269-5c74103c0142",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r6_render_recheck_pure_foods/request.json",
+          "response": "api/r6_render_recheck_pure_foods/response.json",
+          "timing": "api/r6_render_recheck_pure_foods/timing.json",
+          "tag": "primary",
+          "request_id": "d59826f9-893e-49f2-92bb-670b49f3f5a4",
+          "request_id_match": true
+        }
+      ],
+      "checks": {
+        "app_identity": true,
+        "worker_ready": true,
+        "trusted_https": true,
+        "expected_release": true,
+        "creative_health_enabled": true,
+        "upload_http_201": true,
+        "input_identity": true,
+        "automatically_called_draft_with_empty_payload": true,
+        "creative_mode": true,
+        "draft_success": false,
+        "no_browser_script_errors": true
+      },
+      "observed_ui": {
+        "build": "app2-20261201_171000-r6",
+        "health": {
+          "app": "sj88-autocute-app2",
+          "build": "app2-20261201_171000-r6",
+          "ok": true,
+          "worker": true,
+          "features": {
+            "original_audio": true,
+            "subtitles": true,
+            "opening_cover": true,
+            "creative": true,
+            "review_draft": true
+          },
+          "limits": {
+            "upload_mib": 256,
+            "seconds": 120,
+            "keep_hours": 24
+          },
+          "queue": {
+            "waiting": 0,
+            "processing": 0
+          }
+        },
+        "https": {
+          "issuer": "Bitdefender Personal CA.Net-Defender",
+          "protocol": "TLS 1.3",
+          "subjectName": "app2.cutdee.com",
+          "validFrom": 1796106662,
+          "validTo": 1803882661
+        },
+        "server_addr": {
+          "ipAddress": "110.164.203.216",
+          "port": 443
+        },
+        "ui_initial_narration_empty": true,
+        "ui_actions": [
+          "choose_file"
+        ],
+        "job_id": "9562e6c51da844d7905696d6894a806d",
+        "input_api": {
+          "duration": 19.6739,
+          "width": 1080,
+          "height": 1920,
+          "encoded_width": 1920,
+          "encoded_height": 1080,
+          "rotation": 270,
+          "video_codec": "hevc",
+          "audio_codec": "aac",
+          "has_audio": true,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "size_bytes": 39724133,
+          "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2"
+        },
+        "upload_name": "VID_20261126_213040.mp4",
+        "local_input": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261126_213040.mp4",
+        "input_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+        "draft_http": 429,
+        "draft_receipt": {
+          "error": "REVIEW_BUSY",
+          "detail": "ระบบกำลังอ่านคลิปอื่นอยู่ ลองสร้างบทอีกครั้ง"
+        },
+        "ui_workflow": "creative"
+      },
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\app2_upload_to_review_20261201_171000\\upload_review_qa.py\", line 433, in run\n    self.observe_upload_and_draft()\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\app2_upload_to_review_20261201_171000\\upload_review_qa.py\", line 380, in observe_upload_and_draft\n    raise RuntimeError(f\"Expected automatic Thai review text, got HTTP {response.status}: {data}\")\nRuntimeError: Expected automatic Thai review text, got HTTP 429: {'error': 'REVIEW_BUSY', 'detail': 'ระบบกำลังอ่านคลิปอื่นอยู่ ลองสร้างบทอีกครั้ง'}\n",
+      "browser_errors": [],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 429 ()"
+      ],
+      "physical": null,
+      "render_requested": true,
+      "complete": false,
+      "consistent": false,
+      "verdict": "FAIL"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "mode": "read-only local HTML QA viewer, no network URLs",
+  "pair_id": "chat_VID_20261201_103350",
+  "screenshots": [
+    "screenshots/chat_VID_20261201_103350__01_open_page.png",
+    "screenshots/chat_VID_20261201_103350__02_input_ready.png",
+    "screenshots/chat_VID_20261201_103350__03_click_generate.png",
+    "screenshots/chat_VID_20261201_103350__04_result_state.png",
+    "screenshots/chat_VID_20261201_103350__05_audio_ready_or_error.png"
+  ],
+  "stages": [
+    {
+      "stage": 0,
+      "label": "01_open_page",
+      "observed": {
+        "pair": "chat_VID_20261201_103350",
+        "rid": "10aff767ef02460d8cce2cc883f426fc",
+        "mode": "tts",
+        "text": "b79454692d25339db00c02884bdb161056351d510f0d69e5a7a213a2dedbe12b",
+        "voice": "de0c76004d1f8446eabf0c73ac7ea532293e85e67d01ce39da1c1817c0dc3d30",
+        "source": "65f19c9a0cefbeadc03581af8438e485ba412b0471db35088728ac698e485e69",
+        "file": "08ec64580f0b3a6f6729275a048c37e954c41bb4f66762c4fb85950859855bd3",
+        "width": 1080,
+        "height": 1920
+      },
+      "screenshot_sha256": "5697435b8ee4c19bf0de579d09898b04ad2857df64ecd51d831a166b060c112e"
+    },
+    {
+      "stage": 1,
+      "label": "02_input_ready",
+      "observed": {
+        "pair": "chat_VID_20261201_103350",
+        "rid": "10aff767ef02460d8cce2cc883f426fc",
+        "mode": "tts",
+        "text": "b79454692d25339db00c02884bdb161056351d510f0d69e5a7a213a2dedbe12b",
+        "voice": "de0c76004d1f8446eabf0c73ac7ea532293e85e67d01ce39da1c1817c0dc3d30",
+        "source": "65f19c9a0cefbeadc03581af8438e485ba412b0471db35088728ac698e485e69",
+        "file": "08ec64580f0b3a6f6729275a048c37e954c41bb4f66762c4fb85950859855bd3",
+        "width": 1080,
+        "height": 1920
+      },
+      "screenshot_sha256": "195f658aca00e756d77d97a1e0946bbf74b820b092bb80c721ae833430a4c045"
+    },
+    {
+      "stage": 2,
+      "label": "03_click_generate",
+      "observed": {
+        "pair": "chat_VID_20261201_103350",
+        "rid": "10aff767ef02460d8cce2cc883f426fc",
+        "mode": "tts",
+        "text": "b79454692d25339db00c02884bdb161056351d510f0d69e5a7a213a2dedbe12b",
+        "voice": "de0c76004d1f8446eabf0c73ac7ea532293e85e67d01ce39da1c1817c0dc3d30",
+        "source": "65f19c9a0cefbeadc03581af8438e485ba412b0471db35088728ac698e485e69",
+        "file": "08ec64580f0b3a6f6729275a048c37e954c41bb4f66762c4fb85950859855bd3",
+        "width": 1080,
+        "height": 1920
+      },
+      "screenshot_sha256": "d5e2bc684c389311c463b33eed11e4fd5c12390af98ea05efae3c7b7ab4a226d"
+    },
+    {
+      "stage": 3,
+      "label": "04_result_state",
+      "observed": {
+        "pair": "chat_VID_20261201_103350",
+        "rid": "10aff767ef02460d8cce2cc883f426fc",
+        "mode": "tts",
+        "text": "b79454692d25339db00c02884bdb161056351d510f0d69e5a7a213a2dedbe12b",
+        "voice": "de0c76004d1f8446eabf0c73ac7ea532293e85e67d01ce39da1c1817c0dc3d30",
+        "source": "65f19c9a0cefbeadc03581af8438e485ba412b0471db35088728ac698e485e69",
+        "file": "08ec64580f0b3a6f6729275a048c37e954c41bb4f66762c4fb85950859855bd3",
+        "width": 1080,
+        "height": 1920
+      },
+      "screenshot_sha256": "020cee7f01a1ff9c350caac39f9f5f8d23a31944e407103b659a56904e97c2df"
+    },
+    {
+      "stage": 4,
+      "label": "05_audio_ready_or_error",
+      "observed": {
+        "pair": "chat_VID_20261201_103350",
+        "rid": "10aff767ef02460d8cce2cc883f426fc",
+        "mode": "tts",
+        "text": "b79454692d25339db00c02884bdb161056351d510f0d69e5a7a213a2dedbe12b",
+        "voice": "de0c76004d1f8446eabf0c73ac7ea532293e85e67d01ce39da1c1817c0dc3d30",
+        "source": "65f19c9a0cefbeadc03581af8438e485ba412b0471db35088728ac698e485e69",
+        "file": "08ec64580f0b3a6f6729275a048c37e954c41bb4f66762c4fb85950859855bd3",
+        "width": 1080,
+        "height": 1920
+      },
+      "screenshot_sha256": "5b7767f523d0254bf71d4bfffbc79c57a324b83e20c3ffba58bfced182b25c93"
+    }
+  ],
+  "playback": {
+    "width": 1080,
+    "height": 1920,
+    "seconds": 25.766667,
+    "time": 0.833954,
+    "decodedAudioBytes": 33841,
+    "decodedFrames": 34,
+    "muted": false,
+    "paused": false,
+    "error": null
+  }
+}

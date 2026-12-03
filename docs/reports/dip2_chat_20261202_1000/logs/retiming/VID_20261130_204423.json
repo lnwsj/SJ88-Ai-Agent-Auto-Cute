@@ -1,0 +1,39 @@
+{
+  "stem": "VID_20261130_204423",
+  "initial_presentation": {
+    "tiktok": [],
+    "reels": [],
+    "clean": []
+  },
+  "cover": {
+    "position": "top",
+    "scale": 1.0
+  },
+  "retimed": [
+    {
+      "text": "แบ่งซอสข้างจาน",
+      "anchor": "แยกอีกถ้วย",
+      "cue_start": 4.54,
+      "start": 4.39,
+      "end": 5.99
+    },
+    {
+      "text": "จิ้มตามชอบ",
+      "anchor": "ชีสดิปถุงนี้",
+      "cue_start": 9.98,
+      "start": 9.83,
+      "end": 11.43
+    },
+    {
+      "text": "เก็บความกรอบ",
+      "anchor": "ค่อยจิ้มใหม่",
+      "cue_start": 14.364,
+      "start": 14.21,
+      "end": 15.81
+    }
+  ],
+  "source_sha256": "6d08f3ff5297a5bfdacda30ee131edf31eb35e0b8945880db9da942e794841e3",
+  "initial_reels_sha256": "2853ac69bfe92e880b16e9c585830e5f1b2d0efbd996eeb433a5953f7d90a692",
+  "original_take_sha256": "b3fb67a05c62fde74ad3fcfd820e45d4aee668d7e17bae8973b92f636504e9bf",
+  "first_cut_count": 7
+}

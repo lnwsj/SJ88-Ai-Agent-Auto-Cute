@@ -1,0 +1,14 @@
+{
+  "resume_local": "2026-12-02T15:00:33.909654+07:00",
+  "provider_delay_seconds": 8064,
+  "source_log": "docs/reports/dip2_luna_chat_20261202_120222/logs/VID_20261130_204423/new-1796190222217642700.log",
+  "pending_audio": [
+    "VID_20261201_102953"
+  ],
+  "last_results": {
+    "VID_20261130_204423": "verified",
+    "VID_20261130_205952": "new voice; review render",
+    "VID_20261130_210041": "verified",
+    "VID_20261201_102842": "verified"
+  }
+}

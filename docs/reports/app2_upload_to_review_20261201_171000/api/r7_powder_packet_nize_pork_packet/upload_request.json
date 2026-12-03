@@ -1,0 +1,12 @@
+{
+  "pair_id": "r7_powder_packet_nize_pork_packet",
+  "request_id": "b975a2d4-3d53-47a5-9a62-6f0f65c8469a",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/uploads",
+  "data": {
+    "file": "VID_20261201_130102.mp4",
+    "size": 142120024,
+    "sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526",
+    "actual_request_file_name": "VID_20261201_130102.mp4"
+  }
+}

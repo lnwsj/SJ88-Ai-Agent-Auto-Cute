@@ -1,0 +1,7 @@
+{
+  "pair_id": "r6_review_unsupported_control",
+  "request_id": "0e7a98de-38e7-4874-a68a-15eb2c0d06cf",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/jobs/9578c816aef344c6b5eab97481b40263/review-draft",
+  "data": {}
+}

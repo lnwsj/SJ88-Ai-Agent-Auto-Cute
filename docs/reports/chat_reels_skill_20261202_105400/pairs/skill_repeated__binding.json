@@ -1,0 +1,44 @@
+{
+  "pair_id": "skill_repeated",
+  "case": "ตรวจบทที่คัดสามวลีมาวนซ้ำ",
+  "mode": "script",
+  "checks": {
+    "files": true,
+    "pair_id": true,
+    "request_id": true,
+    "mode_text_hash": true,
+    "genuine_browser_exchange": true,
+    "expected_http": true,
+    "effect": true,
+    "timing": true
+  },
+  "error": "",
+  "screenshots": [
+    {
+      "file": "screenshots/skill_repeated__01_open_page.png",
+      "sha256": "e36c312c7f53679afbe2df4127f6266a16fde0ff85c1e426238ad66b33135a83"
+    },
+    {
+      "file": "screenshots/skill_repeated__02_input_ready.png",
+      "sha256": "042b48f4ad7df10f098c415adb0eaaf3e6268a7266a8b92eb076fe561ad1e5fa"
+    },
+    {
+      "file": "screenshots/skill_repeated__03_click_generate.png",
+      "sha256": "02995b5c00fa152aaca6d11e7aa095e8c89d6845b956e1272f56e855a37bd311"
+    },
+    {
+      "file": "screenshots/skill_repeated__04_result_state.png",
+      "sha256": "9b2e7b9c332e6d357bc217313cad410b4e513c5fd25e74d85ddbdf8ac5f49230"
+    },
+    {
+      "file": "screenshots/skill_repeated__05_audio_ready_or_error.png",
+      "sha256": "456377ef6594c077bd69ec49728a96132ec975208b2fc7affced3a2e08930267"
+    }
+  ],
+  "request": "api/skill_repeated/request.json",
+  "response": "api/skill_repeated/response.json",
+  "timing": "api/skill_repeated/timing.json",
+  "request_id_match": true,
+  "mode_text_hash_match": true,
+  "pair_verdict": "PASS"
+}

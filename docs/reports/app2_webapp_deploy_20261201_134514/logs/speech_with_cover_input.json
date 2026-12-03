@@ -1,0 +1,27 @@
+{
+  "file": "speech_with_cover.mp4",
+  "sha256": "be8b3a43252b184b9665d69c6abe17a24c9a693b4bb63c83bdbe265c4a8ca6bf",
+  "technical": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 360,
+        "height": 640
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "22050",
+        "channels": 1
+      }
+    ],
+    "format": {
+      "duration": "9.000000",
+      "size": "62138"
+    }
+  },
+  "fixture": "locally synthesized voice and picture"
+}

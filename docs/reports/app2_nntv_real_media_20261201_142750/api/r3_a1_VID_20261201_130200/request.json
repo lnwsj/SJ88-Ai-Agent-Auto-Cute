@@ -1,0 +1,13 @@
+{
+  "pair_id": "r3_a1_VID_20261201_130200",
+  "request_id": "bb60ef81-cffc-4f4c-af7c-bdda71994ece",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/jobs/72c0641b92b34981bc8b05f9149c8eb4/submit",
+  "data": {
+    "cover": true,
+    "subtitles": true,
+    "cover_text": "ซุปหม้อร้อน",
+    "edit_mode": "auto",
+    "caption_language": "th"
+  }
+}

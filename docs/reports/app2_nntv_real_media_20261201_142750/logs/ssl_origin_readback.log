@@ -1,0 +1,40 @@
+active
+active
+active
+active
+actual_target=/etc/nginx/sites-available/app2.cutdee.com
+nginx_master_pid=1864
+4:    listen 80;
+5:    listen [::]:80;
+6:    server_name app2.cutdee.com;
+15:        return 308 https://app2.cutdee.com$request_uri;
+20:    listen 443 ssl;
+21:    listen [::]:443 ssl;
+22:    server_name app2.cutdee.com;
+24:    ssl_certificate /etc/letsencrypt/live/app2.cutdee.com/fullchain.pem;
+25:    ssl_certificate_key /etc/letsencrypt/live/app2.cutdee.com/privkey.pem;
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      511          0.0.0.0:443       0.0.0.0:*          
+LISTEN 0      511             [::]:443          [::]:*          
+preferred DNS=110.164.203.216
+{"app":"sj88-autocute-app2","build":"app2-20261201-134514-r2","ok":true,"worker":true,"features":{"original_audio":true,"subtitles":true,"opening_cover":true},"limits":{"upload_mib":256,"seconds":120,"keep_hours":24},"queue":{"waiting":0,"processing":0}}
+HTTP/1.1 308 Permanent Redirect
+
+Server: nginx/1.24.0 (Ubuntu)
+
+Date: Tue, 01 Dec 2026 07:30:41 GMT
+
+Content-Type: text/html
+
+Content-Length: 180
+
+Connection: keep-alive
+
+Location: https://app2.cutdee.com/
+
+
+
+sj88-app2-webroot-20261201
+
+voice5.cutdee.com after=302
+vdotool.cutdee.com after=502

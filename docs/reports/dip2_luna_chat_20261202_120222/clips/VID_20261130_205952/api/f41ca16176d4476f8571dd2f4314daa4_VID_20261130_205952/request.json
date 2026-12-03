@@ -1,0 +1,21 @@
+{
+  "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205952",
+  "request_id": "12a309cffeb04464ab323b55e8d3f411",
+  "mode": "tts",
+  "text_sha256": "6fd27d0b8b52f07f6cd3730458617121d261d2a9a9d11e299c681bc25ac2a4ab",
+  "source_sha256": "0f55b9907bfec6d4127ef72941e189e702cf06a66170d2092a28ef9a73f63d93",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "method": "POST",
+  "text": "ฟรายส์ชิ้นเล็ก แตะซอสชีส สีส้ม เคลือบตรง ปลายพอดี ซอสชีสโตะจัง ใช้จิ้มเฟรนช์ ฟรายส์ และ ของทอด รส ชีส จะจุ่ม เบาๆ ให้เคลือบ พอประมาณ หรือเพิ่มอีก นิดให้เกาะ ตามลอน ก็เลือกได้ ตั้งถ้วยไว้ ข้างจาน หยิบมาจิ้ม ได้เรื่อยๆ ใครชอบฟรายส์ กับชีส ลอง แบ่งกันจิ้มดู",
+  "model": "gemini-3.8-flash-tts",
+  "response_format": {
+    "type": "audio",
+    "mime_type": "audio/wav",
+    "sample_rate": 24000
+  },
+  "voice": [
+    {
+      "voice": "Zephyr"
+    }
+  ]
+}

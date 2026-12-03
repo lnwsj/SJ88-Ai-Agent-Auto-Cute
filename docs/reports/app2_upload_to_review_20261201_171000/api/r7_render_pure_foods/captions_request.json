@@ -1,0 +1,9 @@
+{
+  "pair_id": "r7_render_pure_foods",
+  "request_id": "8522fb28-9614-49b2-ab21-52be9971403e",
+  "method": "GET",
+  "url": "https://app2.cutdee.com/api/jobs/020b048454dc4673b81b1084f9f25fee/captions",
+  "data": {
+    "linked_job": "020b048454dc4673b81b1084f9f25fee"
+  }
+}

@@ -1,0 +1,1101 @@
+{
+  "ok": true,
+  "inputs": [
+    {
+      "index": 0,
+      "name": "VID_20261130_205952.mp4",
+      "path": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\nntv\\dip2\\VID_20261130_205952.mp4",
+      "seconds": 20.48,
+      "width": 2160,
+      "height": 3840,
+      "fps": 30.11,
+      "has_audio": true
+    }
+  ],
+  "b_roll": [],
+  "cut_stats": {
+    "mode": "beat",
+    "source_seconds": 20.48
+  },
+  "font": {
+    "family": "Bai Jamjuree",
+    "dir": "C:\\Users\\sj88888888\\AppData\\Local\\Microsoft\\Windows\\Fonts"
+  },
+  "outputs": [
+    {
+      "index": 1,
+      "variant_label": null,
+      "variant_angle": null,
+      "sku": null,
+      "final_mp4": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_edited.mp4",
+      "final_sha256": "04ab8906803a8de4b3abca64644efe6d87b41cf4c6db7373d7dd24c711170644",
+      "final_probe": {
+        "duration": 22.17,
+        "size": 40929863,
+        "width": 1080,
+        "height": 1920,
+        "rotation": 0,
+        "codec": "h264",
+        "fps": 30.0,
+        "has_audio": true,
+        "audio_codec": "aac",
+        "portrait": true
+      },
+      "thumbnail_jpg": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_thumbnail.jpg",
+      "timeline_json": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_timeline.json",
+      "voice_wav": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_voice.wav",
+      "script_txt": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_script.txt",
+      "subtitles_srt": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_subtitles.srt",
+      "subtitles_ass": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_subtitles.ass",
+      "cache_dir": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\.cache\\VID_20261130_205952",
+      "product_name": "ชีสดิป ชีสโตะจัง",
+      "display_script": "คำสุดท้าย อยากได้แบบไหน ถ้าเป็นมันทอด ต้องเผื่อชีส ก้นถ้วยไว้ ให้พอจิ้ม หยิบมันฝรั่ง ชิ้นที่ชอบ ปาดซอสขึ้น ตรงขอบถ้วย ชีสดิปถุงนี้ ของชีสโตะจัง เกาะปลายชิ้น กัดทีเดียว ได้มาครบ ทั้งความกรอบ ทั้งรสชีส ถ้ายังเหลือ ลองจุ่มซ้ำ อยากลองไหม กดตะกร้าเลย",
+      "tts_script": "คำสุดท้าย อยากได้แบบไหน ถ้าเป็นมันทอด ต้องเผื่อชีส ก้นถ้วยไว้ ให้พอจิ้ม หยิบมันฝรั่ง ชิ้นที่ชอบ ปาดซอสขึ้น ตรงขอบถ้วย ชีสดิปถุงนี้ ของชีสโตะจัง เกาะปลายชิ้น กัดทีเดียว ได้มาครบ ทั้งความกรอบ ทั้งรสชีส ถ้ายังเหลือ ลองจุ่มซ้ำ อยากลองไหม กดตะกร้าเลย",
+      "script": "คำสุดท้าย อยากได้แบบไหน ถ้าเป็นมันทอด ต้องเผื่อชีส ก้นถ้วยไว้ ให้พอจิ้ม หยิบมันฝรั่ง ชิ้นที่ชอบ ปาดซอสขึ้น ตรงขอบถ้วย ชีสดิปถุงนี้ ของชีสโตะจัง เกาะปลายชิ้น กัดทีเดียว ได้มาครบ ทั้งความกรอบ ทั้งรสชีส ถ้ายังเหลือ ลองจุ่มซ้ำ อยากลองไหม กดตะกร้าเลย",
+      "social_pack": {
+        "tiktok_caption": "เหลือมันทอดไม่กี่ชิ้นก็ยังจิ้มได้หลายแบบ ชอบชีสมากแค่ไหนตักเองได้",
+        "reels_caption": "เหลือมันทอดไม่กี่ชิ้นก็ยังจิ้มได้หลายแบบ ชอบชีสมากแค่ไหนตักเองได้",
+        "youtube_title": "เหลือมันทอดไม่กี่ชิ้นก็ยังจิ้มได้หลายแบบ ชอบชีสมากแค่ไหนตักเองได้",
+        "hashtags": [
+          "ชีสโตะจัง",
+          "ชีสดิป",
+          "เฟรนช์ฟรายส์",
+          "ของว่าง"
+        ],
+        "pinned_comment_cta": "คุณชอบจิ้มกับอะไร?"
+      },
+      "social_files": {
+        "json": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_social.json",
+        "txt": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_social.txt"
+      },
+      "compliance": {
+        "profile": "tiktok_shop",
+        "passed": true,
+        "blocker_count": 0,
+        "warning_count": 0,
+        "violations": [],
+        "rewritten": false
+      },
+      "audio_mode": "ai",
+      "audio_master": "tiktok_punch",
+      "target_lang": "th",
+      "bilingual_sub": "en",
+      "cut_mode": "beat",
+      "cut_segments": [
+        {
+          "src": 0,
+          "start": 0.0,
+          "len": 3.1,
+          "zoom": 1.0,
+          "cx": 0.5,
+          "cy": 0.5,
+          "shot": "wide_hook",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 3.1,
+          "len": 2.59,
+          "zoom": 1.13,
+          "cx": 0.33,
+          "cy": 0.555,
+          "shot": "vision_product_focus",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 5.69,
+          "len": 3.1,
+          "zoom": 1.16,
+          "cx": 0.61,
+          "cy": 0.62,
+          "shot": "vision_hero_closeup",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 8.79,
+          "len": 3.1,
+          "zoom": 1.12,
+          "cx": 0.33,
+          "cy": 0.555,
+          "shot": "vision_label_recap",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 11.89,
+          "len": 3.1,
+          "zoom": 1.13,
+          "cx": 0.33,
+          "cy": 0.555,
+          "shot": "vision_product_focus",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 14.99,
+          "len": 3.1,
+          "zoom": 1.16,
+          "cx": 0.61,
+          "cy": 0.62,
+          "shot": "vision_hero_closeup",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 18.09,
+          "len": 2.39,
+          "zoom": 1.0,
+          "cx": 0.5,
+          "cy": 0.5,
+          "shot": "wide_outro",
+          "beat_synced": true
+        }
+      ],
+      "cut_encoder": "h264_nvenc",
+      "burn_encoder": "h264_nvenc",
+      "platform": "tiktok",
+      "aspect": "9:16",
+      "reframe": {
+        "fit_mode": "smart_crop",
+        "cx": 0.47,
+        "cy": 0.5875,
+        "strategy": "product_tracked"
+      },
+      "shot_quality": null,
+      "branding": {
+        "logo_applied": false,
+        "progress_bar": {
+          "applied": true,
+          "height_px": 10,
+          "color": "#FFE84D"
+        },
+        "basket_cta": {
+          "applied": true,
+          "text": "กดตะกร้าเหลือง!",
+          "start": 17.23,
+          "end": 20.35
+        },
+        "end_card": {
+          "applied": true,
+          "cta_text": "กดตะกร้าเลย!",
+          "sub_text": "ชีสดิป ชีสโตะจัง",
+          "duration_seconds": 1.7,
+          "total_duration": 22.17
+        },
+        "product_fx": [
+          {
+            "kind": "shine",
+            "start": 4.624,
+            "end": 5.344,
+            "box": [
+              0.33,
+              0.48,
+              0.89,
+              0.76
+            ],
+            "box_end": [
+              0.33,
+              0.48,
+              0.89,
+              0.76
+            ],
+            "count": 4,
+            "size": 1.0,
+            "at": "ให้พอจิ้ม"
+          },
+          {
+            "kind": "sparkle",
+            "start": 10.47,
+            "end": 11.27,
+            "box": [
+              0.19,
+              0.42,
+              0.7,
+              0.67
+            ],
+            "box_end": [
+              0.19,
+              0.42,
+              0.7,
+              0.67
+            ],
+            "count": 4,
+            "size": 1.0,
+            "at": "ของชีสโตะจัง"
+          }
+        ],
+        "censor": {
+          "applied": false
+        },
+        "exposure": {
+          "source": "VID_20261130_205952.mp4",
+          "mean_before": 122.4,
+          "clipped_white": 0.0015,
+          "look_factor": 0.927,
+          "look_factor_from": "clip",
+          "mode": "brighten",
+          "mean_after": 142.2,
+          "mean_final_est": 131.9,
+          "filter": "eq=gamma=1.29"
+        }
+      },
+      "motion": "dynamic",
+      "transition": "cut",
+      "pacing": {
+        "enabled": true,
+        "strategy": "voice_speed_fit",
+        "effective_voice_speed": 1.1167,
+        "video_tempo": 1.0,
+        "needs_script_tighten": false,
+        "ratio": 1.063
+      },
+      "sfx": {
+        "sfx_used": true,
+        "event_count": 15,
+        "sfx_volume": 0.2
+      },
+      "chroma": {
+        "enabled": false
+      },
+      "tts": {
+        "provider": "gemini_38",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Zephyr",
+        "voice_label": "Zephyr · เสียงผู้หญิง · สดใส",
+        "tone_profile": "tiktok",
+        "style": "Natural contemporary Central Thai speech with clear Thai tones. Thai food creator, warm conversational voice. Speak at a relaxed steady pace, articulate the full Thai sentences, keep the middle smooth across short caption groups, and say the brand clearly. No added words.",
+        "api_key_slot": 7,
+        "duration_seconds": 22.28,
+        "bytes": 1077148,
+        "script_sha256": "e906735290cb2a32fad88c8ec4ed160485887822699a8c12cea582358637656f",
+        "audio_sha256": "8084dd1756f6b093ba554a76b67e157bcba9050814f360877816a806cbcd25c9",
+        "http": 200,
+        "target_lang": "th",
+        "pronunciation_similarity": 0.935,
+        "attempt": 1,
+        "dsp": {
+          "duration_seconds": 20.317,
+          "speed": 1.1167,
+          "pitch": 0.0,
+          "gain_db": 0.0,
+          "master_preset": "tiktok_punch",
+          "target_lufs": -14.5,
+          "bgm_used": true,
+          "bgm_path": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\.cache\\VID_20261130_205952\\mood_cooking.wav",
+          "bgm_ducking": true
+        },
+        "normalization_rules": []
+      },
+      "mux": {
+        "mode": "replace",
+        "fit": "exact",
+        "voice_seconds": 20.32,
+        "source_seconds": 20.53,
+        "duration": 20.43,
+        "width": 1080,
+        "height": 1920,
+        "size": 41730346
+      },
+      "cover": {
+        "status": "applied",
+        "style": "gold_editorial",
+        "style_name": "ทองเข้ม · พรีเมียม",
+        "position": "top",
+        "scale_factor": 1.0,
+        "duration_mode": "intro_3s",
+        "duration_seconds": 3.0,
+        "animated": true,
+        "text_anim": "whip_pan",
+        "anim_speed": "fast",
+        "custom": null,
+        "lines": [
+          "มันทอดคำท้าย",
+          "เหลือชีสดิป",
+          "พอดีคำ"
+        ],
+        "placement": {
+          "stage": "standard",
+          "strategy": "adaptive_face_product",
+          "platform": "tiktok",
+          "position": "top",
+          "top_percent": 7.2,
+          "scale_factor": 1.0,
+          "selected_rect": [
+            0.05,
+            0.072,
+            0.95,
+            0.3029
+          ],
+          "selected_face_overlap": 0.0,
+          "selected_product_overlap": 0.1068,
+          "selected_sub_overlap": 0.0,
+          "face_count": 0,
+          "single_frame_faces": 2,
+          "protected_boxes": [
+            {
+              "kind": "product",
+              "label": "มันฝรั่งเหลือไม่กี่แท่งรอบถ้วย",
+              "box": [
+                0.02,
+                0.23,
+                0.64,
+                0.88
+              ]
+            },
+            {
+              "kind": "product",
+              "label": "จุดเน้นอาหาร",
+              "box": [
+                0.33,
+                0.48,
+                0.89,
+                0.76
+              ]
+            }
+          ]
+        }
+      },
+      "visual_callouts": [
+        {
+          "start": 5.31,
+          "end": 7.06,
+          "text": "เก็บไว้คำสุดท้าย"
+        },
+        {
+          "start": 11.02,
+          "end": 12.77,
+          "text": "ชีสเกาะที่ปลาย"
+        },
+        {
+          "start": 17.22,
+          "end": 18.97,
+          "text": "จุ่มอีกรอบ"
+        }
+      ],
+      "product_boxes": [
+        {
+          "kind": "product",
+          "label": "มันฝรั่งเหลือไม่กี่แท่งรอบถ้วย",
+          "box": [
+            0.02,
+            0.23,
+            0.64,
+            0.88
+          ]
+        },
+        {
+          "kind": "product",
+          "label": "จุดเน้นอาหาร",
+          "box": [
+            0.33,
+            0.48,
+            0.89,
+            0.76
+          ]
+        }
+      ],
+      "subtitles": {
+        "enabled": true,
+        "wordsub": true,
+        "anchor_mode": "whisper_words",
+        "whisper": {
+          "model": "openai/whisper-large-v3-turbo",
+          "device": "cuda",
+          "compute_type": "fp16"
+        },
+        "font": "Bai Jamjuree",
+        "font_size": 107,
+        "style": "yellow_pop",
+        "platform": "tiktok",
+        "position_percent": 74,
+        "bilingual": true,
+        "highlighted_keywords": 0,
+        "reaction_icons": 0,
+        "text_anim": "pop",
+        "anim_speed": "fast",
+        "cues": 21
+      },
+      "qa": {
+        "passed": true,
+        "errors": [],
+        "warnings": [],
+        "audio": {
+          "integrated_lufs": -14.6,
+          "true_peak_dbfs": -3.5,
+          "max_volume_db": -3.5,
+          "mean_volume_db": -18.0,
+          "clipping_risk": false,
+          "too_quiet": false
+        },
+        "copy": {
+          "cue_count": 21,
+          "dangling_punctuation_cues": [],
+          "ungrounded_price_promo_tokens": []
+        },
+        "pronunciation_similarity": 0.935,
+        "visual_cover_diff": {
+          "checked": true,
+          "early_second": 1.0,
+          "early_cover_changed_ratio": 0.7683,
+          "cover_visible_early": true,
+          "late_second": 3.55,
+          "late_zone_changed_ratio": 0.0,
+          "cover_cleared_after_intro": true
+        },
+        "qa_sheet": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_qa_sheet.jpg"
+      },
+      "elapsed_seconds": 75.1
+    },
+    {
+      "index": 2,
+      "matrix_source": "VID_20261130_205952",
+      "final_mp4": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_reels.mp4",
+      "final_sha256": "ba9f5a68cb2a79d5fbc156d61b1b7af44c7cf65e11e6e63221dd1aa8145e58da",
+      "final_probe": {
+        "duration": 22.17,
+        "size": 41011335,
+        "width": 1080,
+        "height": 1920,
+        "rotation": 0,
+        "codec": "h264",
+        "fps": 30.0,
+        "has_audio": true,
+        "audio_codec": "aac",
+        "portrait": true
+      },
+      "thumbnail_jpg": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_reels_thumbnail.jpg",
+      "voice_wav": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_voice.wav",
+      "audio_master": "tiktok_punch",
+      "product_name": "ชีสดิป ชีสโตะจัง",
+      "display_script": "คำสุดท้าย อยากได้แบบไหน ถ้าเป็นมันทอด ต้องเผื่อชีส ก้นถ้วยไว้ ให้พอจิ้ม หยิบมันฝรั่ง ชิ้นที่ชอบ ปาดซอสขึ้น ตรงขอบถ้วย ชีสดิปถุงนี้ ของชีสโตะจัง เกาะปลายชิ้น กัดทีเดียว ได้มาครบ ทั้งความกรอบ ทั้งรสชีส ถ้ายังเหลือ ลองจุ่มซ้ำ อยากลองไหม กดตะกร้าเลย",
+      "tts_script": "คำสุดท้าย อยากได้แบบไหน ถ้าเป็นมันทอด ต้องเผื่อชีส ก้นถ้วยไว้ ให้พอจิ้ม หยิบมันฝรั่ง ชิ้นที่ชอบ ปาดซอสขึ้น ตรงขอบถ้วย ชีสดิปถุงนี้ ของชีสโตะจัง เกาะปลายชิ้น กัดทีเดียว ได้มาครบ ทั้งความกรอบ ทั้งรสชีส ถ้ายังเหลือ ลองจุ่มซ้ำ อยากลองไหม กดตะกร้าเลย",
+      "social_pack": {
+        "tiktok_caption": "เหลือมันทอดไม่กี่ชิ้นก็ยังจิ้มได้หลายแบบ ชอบชีสมากแค่ไหนตักเองได้",
+        "reels_caption": "เหลือมันทอดไม่กี่ชิ้นก็ยังจิ้มได้หลายแบบ ชอบชีสมากแค่ไหนตักเองได้",
+        "youtube_title": "เหลือมันทอดไม่กี่ชิ้นก็ยังจิ้มได้หลายแบบ ชอบชีสมากแค่ไหนตักเองได้",
+        "hashtags": [
+          "ชีสโตะจัง",
+          "ชีสดิป",
+          "เฟรนช์ฟรายส์",
+          "ของว่าง"
+        ],
+        "pinned_comment_cta": "คุณชอบจิ้มกับอะไร?"
+      },
+      "social_files": {
+        "json": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_social.json",
+        "txt": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_social.txt"
+      },
+      "cut_mode": "matrix_beat",
+      "cut_segments": [
+        {
+          "src": 0,
+          "start": 0.0,
+          "len": 3.1,
+          "zoom": 1.0,
+          "cx": 0.5,
+          "cy": 0.5,
+          "shot": "wide_hook",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 3.1,
+          "len": 2.59,
+          "zoom": 1.13,
+          "cx": 0.33,
+          "cy": 0.555,
+          "shot": "vision_product_focus",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 5.69,
+          "len": 3.1,
+          "zoom": 1.16,
+          "cx": 0.61,
+          "cy": 0.62,
+          "shot": "vision_hero_closeup",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 8.79,
+          "len": 3.1,
+          "zoom": 1.12,
+          "cx": 0.33,
+          "cy": 0.555,
+          "shot": "vision_label_recap",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 11.89,
+          "len": 3.1,
+          "zoom": 1.13,
+          "cx": 0.33,
+          "cy": 0.555,
+          "shot": "vision_product_focus",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 14.99,
+          "len": 3.1,
+          "zoom": 1.16,
+          "cx": 0.61,
+          "cy": 0.62,
+          "shot": "vision_hero_closeup",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 18.09,
+          "len": 2.39,
+          "zoom": 1.0,
+          "cx": 0.5,
+          "cy": 0.5,
+          "shot": "wide_outro",
+          "beat_synced": true
+        }
+      ],
+      "platform": "reels",
+      "aspect": "9:16",
+      "tts": {
+        "voice": "Zephyr",
+        "reused": true
+      },
+      "cover": {
+        "status": "applied",
+        "style": "gold_editorial",
+        "style_name": "ทองเข้ม · พรีเมียม",
+        "position": "top",
+        "scale_factor": 1.0,
+        "duration_mode": "intro_3s",
+        "duration_seconds": 3.0,
+        "animated": true,
+        "text_anim": "whip_pan",
+        "anim_speed": "fast",
+        "custom": null,
+        "lines": [
+          "มันทอดคำท้าย",
+          "เหลือชีสดิป",
+          "พอดีคำ"
+        ],
+        "placement": {
+          "stage": "standard",
+          "strategy": "adaptive_face_product",
+          "platform": "reels",
+          "position": "top",
+          "top_percent": 6.8,
+          "scale_factor": 1.0,
+          "selected_rect": [
+            0.05,
+            0.068,
+            0.95,
+            0.2989
+          ],
+          "selected_face_overlap": 0.0,
+          "selected_product_overlap": 0.1009,
+          "selected_sub_overlap": 0.0,
+          "face_count": 0,
+          "single_frame_faces": 2,
+          "protected_boxes": [
+            {
+              "kind": "product",
+              "label": "มันฝรั่งเหลือไม่กี่แท่งรอบถ้วย",
+              "box": [
+                0.02,
+                0.23,
+                0.64,
+                0.88
+              ]
+            },
+            {
+              "kind": "product",
+              "label": "จุดเน้นอาหาร",
+              "box": [
+                0.33,
+                0.48,
+                0.89,
+                0.76
+              ]
+            }
+          ]
+        }
+      },
+      "visual_callouts": [
+        {
+          "start": 5.31,
+          "end": 7.06,
+          "text": "เก็บไว้คำสุดท้าย"
+        },
+        {
+          "start": 11.02,
+          "end": 12.77,
+          "text": "ชีสเกาะที่ปลาย"
+        },
+        {
+          "start": 17.22,
+          "end": 18.97,
+          "text": "จุ่มอีกรอบ"
+        }
+      ],
+      "subtitles": {
+        "font": "Bai Jamjuree",
+        "font_size": 107,
+        "style": "yellow_pop",
+        "platform": "reels",
+        "position_percent": 74,
+        "bilingual": true,
+        "highlighted_keywords": 0,
+        "reaction_icons": 0,
+        "text_anim": "pop",
+        "anim_speed": "fast",
+        "cues": 21
+      },
+      "branding": {
+        "logo_applied": false,
+        "progress_bar": {
+          "applied": true,
+          "height_px": 10,
+          "color": "#FFE84D"
+        },
+        "basket_cta": {
+          "applied": true,
+          "text": "กดตะกร้าเหลือง!",
+          "start": 17.23,
+          "end": 20.35
+        },
+        "end_card": {
+          "applied": true,
+          "cta_text": "กดตะกร้าเลย!",
+          "sub_text": "ชีสดิป ชีสโตะจัง",
+          "duration_seconds": 1.7,
+          "total_duration": 22.17
+        },
+        "product_fx": [
+          {
+            "kind": "shine",
+            "start": 4.624,
+            "end": 5.344,
+            "box": [
+              0.33,
+              0.48,
+              0.89,
+              0.76
+            ],
+            "box_end": [
+              0.33,
+              0.48,
+              0.89,
+              0.76
+            ],
+            "count": 4,
+            "size": 1.0,
+            "at": "ให้พอจิ้ม"
+          },
+          {
+            "kind": "sparkle",
+            "start": 10.47,
+            "end": 11.27,
+            "box": [
+              0.19,
+              0.42,
+              0.7,
+              0.67
+            ],
+            "box_end": [
+              0.19,
+              0.42,
+              0.7,
+              0.67
+            ],
+            "count": 4,
+            "size": 1.0,
+            "at": "ของชีสโตะจัง"
+          }
+        ],
+        "censor": {
+          "applied": false
+        },
+        "exposure": {
+          "source": "VID_20261130_205952.mp4",
+          "mean_before": 122.4,
+          "clipped_white": 0.0015,
+          "look_factor": 0.927,
+          "look_factor_from": "clip",
+          "mode": "brighten",
+          "mean_after": 142.2,
+          "mean_final_est": 131.9,
+          "filter": "eq=gamma=1.29"
+        }
+      },
+      "qa": {
+        "passed": true,
+        "errors": [],
+        "warnings": [],
+        "audio": {
+          "integrated_lufs": -14.6,
+          "true_peak_dbfs": -3.5,
+          "max_volume_db": -3.5,
+          "mean_volume_db": -18.0,
+          "clipping_risk": false,
+          "too_quiet": false
+        },
+        "copy": {
+          "cue_count": 21,
+          "dangling_punctuation_cues": [],
+          "ungrounded_price_promo_tokens": []
+        },
+        "pronunciation_similarity": 0.935,
+        "visual_cover_diff": {
+          "checked": true,
+          "early_second": 1.0,
+          "early_cover_changed_ratio": 0.7782,
+          "cover_visible_early": true,
+          "late_second": 3.55,
+          "late_zone_changed_ratio": 0.0,
+          "cover_cleared_after_intro": true
+        },
+        "qa_sheet": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_reels_qa_sheet.jpg"
+      },
+      "elapsed_seconds": 11.7
+    },
+    {
+      "index": 3,
+      "matrix_source": "VID_20261130_205952",
+      "final_mp4": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_clean_1x1.mp4",
+      "final_sha256": "729ef066327f182886e43cb6a887f7dd376ac121d313b64aef0d33b60f4f1b16",
+      "final_probe": {
+        "duration": 22.17,
+        "size": 25885534,
+        "width": 1080,
+        "height": 1080,
+        "rotation": 0,
+        "codec": "h264",
+        "fps": 30.0,
+        "has_audio": true,
+        "audio_codec": "aac",
+        "portrait": false
+      },
+      "thumbnail_jpg": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_clean_1x1_thumbnail.jpg",
+      "voice_wav": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_voice.wav",
+      "audio_master": "tiktok_punch",
+      "product_name": "ชีสดิป ชีสโตะจัง",
+      "display_script": "คำสุดท้าย อยากได้แบบไหน ถ้าเป็นมันทอด ต้องเผื่อชีส ก้นถ้วยไว้ ให้พอจิ้ม หยิบมันฝรั่ง ชิ้นที่ชอบ ปาดซอสขึ้น ตรงขอบถ้วย ชีสดิปถุงนี้ ของชีสโตะจัง เกาะปลายชิ้น กัดทีเดียว ได้มาครบ ทั้งความกรอบ ทั้งรสชีส ถ้ายังเหลือ ลองจุ่มซ้ำ อยากลองไหม กดตะกร้าเลย",
+      "tts_script": "คำสุดท้าย อยากได้แบบไหน ถ้าเป็นมันทอด ต้องเผื่อชีส ก้นถ้วยไว้ ให้พอจิ้ม หยิบมันฝรั่ง ชิ้นที่ชอบ ปาดซอสขึ้น ตรงขอบถ้วย ชีสดิปถุงนี้ ของชีสโตะจัง เกาะปลายชิ้น กัดทีเดียว ได้มาครบ ทั้งความกรอบ ทั้งรสชีส ถ้ายังเหลือ ลองจุ่มซ้ำ อยากลองไหม กดตะกร้าเลย",
+      "social_pack": {
+        "tiktok_caption": "เหลือมันทอดไม่กี่ชิ้นก็ยังจิ้มได้หลายแบบ ชอบชีสมากแค่ไหนตักเองได้",
+        "reels_caption": "เหลือมันทอดไม่กี่ชิ้นก็ยังจิ้มได้หลายแบบ ชอบชีสมากแค่ไหนตักเองได้",
+        "youtube_title": "เหลือมันทอดไม่กี่ชิ้นก็ยังจิ้มได้หลายแบบ ชอบชีสมากแค่ไหนตักเองได้",
+        "hashtags": [
+          "ชีสโตะจัง",
+          "ชีสดิป",
+          "เฟรนช์ฟรายส์",
+          "ของว่าง"
+        ],
+        "pinned_comment_cta": "คุณชอบจิ้มกับอะไร?"
+      },
+      "social_files": {
+        "json": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_social.json",
+        "txt": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_social.txt"
+      },
+      "cut_mode": "matrix_beat",
+      "cut_segments": [
+        {
+          "src": 0,
+          "start": 0.0,
+          "len": 3.1,
+          "zoom": 1.0,
+          "cx": 0.5,
+          "cy": 0.5,
+          "shot": "wide_hook",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 3.1,
+          "len": 2.59,
+          "zoom": 1.13,
+          "cx": 0.33,
+          "cy": 0.555,
+          "shot": "vision_product_focus",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 5.69,
+          "len": 3.1,
+          "zoom": 1.16,
+          "cx": 0.61,
+          "cy": 0.62,
+          "shot": "vision_hero_closeup",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 8.79,
+          "len": 3.1,
+          "zoom": 1.12,
+          "cx": 0.33,
+          "cy": 0.555,
+          "shot": "vision_label_recap",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 11.89,
+          "len": 3.1,
+          "zoom": 1.13,
+          "cx": 0.33,
+          "cy": 0.555,
+          "shot": "vision_product_focus",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 14.99,
+          "len": 3.1,
+          "zoom": 1.16,
+          "cx": 0.61,
+          "cy": 0.62,
+          "shot": "vision_hero_closeup",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 18.09,
+          "len": 2.39,
+          "zoom": 1.0,
+          "cx": 0.5,
+          "cy": 0.5,
+          "shot": "wide_outro",
+          "beat_synced": true
+        }
+      ],
+      "platform": "clean",
+      "aspect": "1:1",
+      "branding": {
+        "logo_applied": false,
+        "progress_bar": {
+          "applied": true,
+          "height_px": 10,
+          "color": "#FFE84D"
+        },
+        "basket_cta": {
+          "applied": true,
+          "text": "กดตะกร้าเหลือง!",
+          "start": 17.23,
+          "end": 20.35
+        },
+        "end_card": {
+          "applied": true,
+          "cta_text": "กดตะกร้าเลย!",
+          "sub_text": "ชีสดิป ชีสโตะจัง",
+          "duration_seconds": 1.7,
+          "total_duration": 22.17
+        },
+        "product_fx": [
+          {
+            "kind": "shine",
+            "start": 4.624,
+            "end": 5.344,
+            "box": [
+              0.33,
+              0.48,
+              0.89,
+              0.76
+            ],
+            "box_end": [
+              0.33,
+              0.48,
+              0.89,
+              0.76
+            ],
+            "count": 4,
+            "size": 1.0,
+            "at": "ให้พอจิ้ม"
+          },
+          {
+            "kind": "sparkle",
+            "start": 10.47,
+            "end": 11.27,
+            "box": [
+              0.19,
+              0.42,
+              0.7,
+              0.67
+            ],
+            "box_end": [
+              0.19,
+              0.42,
+              0.7,
+              0.67
+            ],
+            "count": 4,
+            "size": 1.0,
+            "at": "ของชีสโตะจัง"
+          }
+        ],
+        "censor": {
+          "applied": false
+        },
+        "exposure": {
+          "source": "VID_20261130_205952.mp4",
+          "mean_before": 122.4,
+          "clipped_white": 0.0015,
+          "look_factor": 0.927,
+          "look_factor_from": "clip",
+          "mode": "brighten",
+          "mean_after": 142.2,
+          "mean_final_est": 131.9,
+          "filter": "eq=gamma=1.29"
+        }
+      },
+      "tts": {
+        "voice": "Zephyr",
+        "reused": true
+      },
+      "cover": {
+        "status": "applied",
+        "style": "gold_editorial",
+        "style_name": "ทองเข้ม · พรีเมียม",
+        "position": "top",
+        "scale_factor": 0.72,
+        "duration_mode": "intro_3s",
+        "duration_seconds": 3.0,
+        "animated": true,
+        "text_anim": "whip_pan",
+        "anim_speed": "fast",
+        "custom": null,
+        "lines": [
+          "มันทอดคำท้าย",
+          "เหลือชีสดิป",
+          "พอดีคำ"
+        ],
+        "placement": {
+          "stage": "scaled",
+          "strategy": "adaptive_face_product",
+          "platform": "clean",
+          "position": "top",
+          "top_percent": 3.5,
+          "scale_factor": 0.72,
+          "selected_rect": [
+            0.3106,
+            0.035,
+            0.6894,
+            0.2078
+          ],
+          "selected_face_overlap": 0.1154,
+          "selected_product_overlap": 0.0,
+          "selected_sub_overlap": 0.0,
+          "face_count": 1,
+          "single_frame_faces": 2,
+          "protected_boxes": [
+            {
+              "kind": "face",
+              "label": "face",
+              "box": [
+                0.4321,
+                0.171,
+                0.7101,
+                0.4663
+              ]
+            },
+            {
+              "kind": "product",
+              "label": "มันฝรั่งเหลือไม่กี่แท่งรอบถ้วย",
+              "box": [
+                0.02,
+                0.23,
+                0.64,
+                0.88
+              ]
+            },
+            {
+              "kind": "product",
+              "label": "จุดเน้นอาหาร",
+              "box": [
+                0.33,
+                0.48,
+                0.89,
+                0.76
+              ]
+            }
+          ]
+        }
+      },
+      "visual_callouts": [
+        {
+          "start": 5.31,
+          "end": 7.06,
+          "text": "เก็บไว้คำสุดท้าย"
+        },
+        {
+          "start": 11.02,
+          "end": 12.77,
+          "text": "ชีสเกาะที่ปลาย"
+        },
+        {
+          "start": 17.22,
+          "end": 18.97,
+          "text": "จุ่มอีกรอบ"
+        }
+      ],
+      "subtitles": {
+        "font": "Bai Jamjuree",
+        "font_size": 107,
+        "style": "yellow_pop",
+        "platform": "clean",
+        "position_percent": 74,
+        "bilingual": true,
+        "highlighted_keywords": 0,
+        "reaction_icons": 0,
+        "text_anim": "pop",
+        "anim_speed": "fast",
+        "cues": 21
+      },
+      "qa": {
+        "passed": true,
+        "errors": [],
+        "warnings": [],
+        "audio": {
+          "integrated_lufs": -14.6,
+          "true_peak_dbfs": -3.5,
+          "max_volume_db": -3.5,
+          "mean_volume_db": -18.0,
+          "clipping_risk": false,
+          "too_quiet": false
+        },
+        "copy": {
+          "cue_count": 21,
+          "dangling_punctuation_cues": [],
+          "ungrounded_price_promo_tokens": []
+        },
+        "pronunciation_similarity": 0.935,
+        "visual_cover_diff": {
+          "checked": true,
+          "early_second": 1.0,
+          "early_cover_changed_ratio": 0.7823,
+          "cover_visible_early": true,
+          "late_second": 3.55,
+          "late_zone_changed_ratio": 0.0,
+          "cover_cleared_after_intro": true
+        },
+        "qa_sheet": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_clean_1x1_qa_sheet.jpg"
+      },
+      "elapsed_seconds": 22.51
+    }
+  ],
+  "total_elapsed_seconds": 109.39,
+  "manifest_path": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\manifest.json",
+  "html_report": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\report.html",
+  "zip_export": {
+    "zip_path": "output\\batch_20261202_dip2_chat\\VID_20261130_205952\\VID_20261130_205952_deliverables.zip",
+    "zip_sha256": "934d9dd5ca04fee991250762b75a3a388b4f8cdacea942f12c94b66b01195e85",
+    "files_packed": 17,
+    "bytes": 109041887
+  }
+}

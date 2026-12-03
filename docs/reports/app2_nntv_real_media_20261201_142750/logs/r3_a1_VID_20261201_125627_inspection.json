@@ -1,0 +1,171 @@
+{
+  "pair_id": "r3_a1_VID_20261201_125627",
+  "timeline_basis": "worker receipt",
+  "source": "input/nntv/new/VID_20261201_125627.mp4",
+  "source_duration": 17.735792,
+  "output_duration": 17.706,
+  "source_to_output_ratio": 0.998,
+  "source_loudness": {
+    "integrated_lufs": -29.2,
+    "true_peak_dbtp": -8.54,
+    "loudness_range_lu": 16.9
+  },
+  "output_loudness": {
+    "integrated_lufs": -26.08,
+    "true_peak_dbtp": -8.99,
+    "loudness_range_lu": 23.5
+  },
+  "audio_alignment": {
+    "method": "normalized bandpassed audio correlation at mapped output times",
+    "matched": 12,
+    "examined": 12,
+    "max_abs_offset_s": 0.0,
+    "windows": [
+      {
+        "at": 0.15,
+        "offset_s": 0.0,
+        "correlation": 0.838
+      },
+      {
+        "at": 0.8,
+        "offset_s": 0.0,
+        "correlation": 0.828
+      },
+      {
+        "at": 2.1,
+        "offset_s": 0.0,
+        "correlation": 0.756
+      },
+      {
+        "at": 8.6,
+        "offset_s": 0.0,
+        "correlation": 0.887
+      },
+      {
+        "at": 9.25,
+        "offset_s": 0.0,
+        "correlation": 0.972
+      },
+      {
+        "at": 9.9,
+        "offset_s": 0.0,
+        "correlation": 0.991
+      },
+      {
+        "at": 11.85,
+        "offset_s": 0.0,
+        "correlation": 0.857
+      },
+      {
+        "at": 12.5,
+        "offset_s": 0.0,
+        "correlation": 0.996
+      },
+      {
+        "at": 13.15,
+        "offset_s": 0.0,
+        "correlation": 0.996
+      },
+      {
+        "at": 13.8,
+        "offset_s": 0.0,
+        "correlation": 0.445
+      },
+      {
+        "at": 14.45,
+        "offset_s": 0.0,
+        "correlation": 0.719
+      },
+      {
+        "at": 15.75,
+        "offset_s": 0.0,
+        "correlation": 0.521
+      }
+    ]
+  },
+  "frames": [
+    {
+      "out": 0.3,
+      "source": 0.3,
+      "nominal_frame_correlation": 0.944,
+      "match_source": 0.3,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 0.944
+    },
+    {
+      "out": 1.2,
+      "source": 1.2,
+      "nominal_frame_correlation": 0.997,
+      "match_source": 1.2,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 0.997
+    },
+    {
+      "out": 2.75,
+      "source": 2.75,
+      "nominal_frame_correlation": 1.0,
+      "match_source": 2.75,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 1.0
+    },
+    {
+      "out": 3.55,
+      "source": 3.55,
+      "nominal_frame_correlation": 1.0,
+      "match_source": 3.55,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 1.0
+    },
+    {
+      "out": 8.322,
+      "source": 8.322,
+      "nominal_frame_correlation": 1.0,
+      "match_source": 8.322,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 1.0
+    },
+    {
+      "out": 12.925,
+      "source": 12.925,
+      "nominal_frame_correlation": 0.992,
+      "match_source": 12.925,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 0.992
+    },
+    {
+      "out": 17.366,
+      "source": 17.366,
+      "nominal_frame_correlation": 1.0,
+      "match_source": 17.366,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 1.0
+    }
+  ],
+  "moments": "screenshots/r3_a1_VID_20261201_125627_moments.jpg",
+  "subtitles": {
+    "cues": [
+      {
+        "start": 9.37,
+        "end": 10.46,
+        "text": "สุด คบลอบ"
+      },
+      {
+        "start": 12.2,
+        "end": 13.43,
+        "text": "พังปุ่นกิน"
+      }
+    ],
+    "count": 2,
+    "receipt_count_match": true,
+    "minimum_duration": 1.09,
+    "nonoverlap": true,
+    "within_video": true,
+    "sheet": "screenshots/r3_a1_VID_20261201_125627_sub_sync.jpg"
+  },
+  "qa_checks": {
+    "peak_below_zero": true,
+    "audio_delay_under_one_second": true,
+    "portrait_frame_agreement": true,
+    "subtitle_time_and_count": true
+  }
+}

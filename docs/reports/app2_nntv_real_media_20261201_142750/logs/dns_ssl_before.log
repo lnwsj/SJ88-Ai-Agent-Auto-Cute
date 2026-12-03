@@ -1,0 +1,9 @@
+{"server":"bella.ns.cloudflare.com","type":"A","answers":[{"Name":"app2.cutdee.com","Type":1,"IPAddress":"110.164.203.216","TTL":300}]}
+{"server":"bella.ns.cloudflare.com","type":"AAAA","answers":[]}
+{"server":"oswald.ns.cloudflare.com","type":"A","answers":[{"Name":"app2.cutdee.com","Type":1,"IPAddress":"110.164.203.216","TTL":300}]}
+{"server":"oswald.ns.cloudflare.com","type":"AAAA","answers":[]}
+{"server":"1.1.1.1","type":"A","answers":[{"Name":"app2.cutdee.com","Type":1,"IPAddress":"110.164.203.216","TTL":300}]}
+{"server":"1.1.1.1","type":"AAAA","answers":[]}
+{"server":"8.8.8.8","type":"A","answers":[{"Name":"app2.cutdee.com","Type":1,"IPAddress":"110.164.203.216","TTL":300}]}
+{"server":"8.8.8.8","type":"AAAA","answers":[]}
+curl: (6) Could not resolve host: app2.cutdee.com

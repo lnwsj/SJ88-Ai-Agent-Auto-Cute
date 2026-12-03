@@ -1,0 +1,21 @@
+{
+  "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102953",
+  "request_id": "c8abb7ab120e4f3caa1e4383c74236f0",
+  "mode": "tts",
+  "text_sha256": "b5ac0cde59e4c701ea931e2bbe5dd5b422ca5d309aa465a6bbc5fc10680cbcdd",
+  "source_sha256": "ce1000f6f8c8793ecb169e423bc8f14d35db5aa9dc836712161ab703199f82c8",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "method": "POST",
+  "text": "ของทอดเต็ม จานแบบนี้ มีชีสดิปถ้วย เล็กวางกลาง โต๊ะ หยิบ เฟรนช์ฟรายส์จิ้ม แค่ปลาย ให้ซอสเกาะ พอดี ยังเห็น ปลายกรอบ ๆ ยังมีอยู่ ถ้าชอบซอสชีส ค่อยจิ้มซ้ำ ถ้วยเดียวแบ่ง กันได้ทั้ง วง จะกิน เล่นคนเดียว หรือชวนเพื่อน ก็เข้ากัน ลองกับ ของทอด กด ตะกร้าเลย",
+  "model": "gemini-3.8-flash-tts",
+  "response_format": {
+    "type": "audio",
+    "mime_type": "audio/wav",
+    "sample_rate": 24000
+  },
+  "voice": [
+    {
+      "voice": "Zephyr"
+    }
+  ]
+}

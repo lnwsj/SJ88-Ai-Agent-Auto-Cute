@@ -1,0 +1,41 @@
+SUMMARY: 1 clip(s)  hard problems=0  warnings=0
+CHECKED 1 source(s). Full check: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\dip2_luna_chat_20261202_120222\takes\103350\evidence\check-VID_20261201_103350.log
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  93%|█████████▎| 547/587 [00:00<00:00, 5415.81it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 5485.98it/s]
+=========== VID_20261201_103350  12:32:25  gold_editorial / slide_alt / hormozi_pill / cut
+[1/1] Cutting video (autocute)...
+[1/1] Extracting frames for Vision & ROI analysis...
+[1/1] Running compliance guard & auto-safe rewrite (tiktok_shop)...
+[1/1] Synthesizing Google TTS 3.8 (Zephyr, lang=th)...
+[tts] VID_20261201_103350: TTS 3.8 call #1 slot#7 http=200 audio=22.77s
+[1/1] Aligning words with Whisper (th)...
+[transformers] A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> to see related `.generate()` flags.
+[transformers] A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> to see related `.generate()` flags.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[align] VID_20261201_103350: whisper-large 84 word anchors (VID_20261201_103350_voice.wav)
+[1/1] Muxing edited video + mastered voice (22.248s)...
+[1/1] Burning adaptive overlays (platform=tiktok)...
+[1/1] Running automated QA Gate & Contact Sheet...
+[matrix] Exporting VID_20261201_103350_reels.mp4 (platform=reels, aspect=9:16 1080x1920, 0 extra TTS)...
+[restyle] Re-burning VID_20261201_103350_reels.mp4 from cache (0 TTS / 0 Whisper calls)...
+[matrix] Exporting VID_20261201_103350_clean_1x1.mp4 (platform=clean, aspect=1:1 1080x1080, 0 extra TTS)...
+OK [render] — เสร็จใน 170.26s (3 คลิป)
+  MP4:     C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\dip2_luna_chat_20261202_120222\takes\103350\VID_20261201_103350\VID_20261201_103350_edited.mp4 (autocute, 8 shots, platform=tiktok, aspect=9:16)
+  Audio:   C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\dip2_luna_chat_20261202_120222\takes\103350\VID_20261201_103350\VID_20261201_103350_voice.wav (Zephyr, master=tiktok_punch, pacing=disabled, sfx=True)
+  Comply:  profile=tiktok_shop passed=True blockers=0 warnings=0
+  Timeline:C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\dip2_luna_chat_20261202_120222\takes\103350\VID_20261201_103350\VID_20261201_103350_timeline.json
+  CTA:     กดตะกร้าเลย! (1.7s)
+  QA:      passed=True sim=0.922 LUFS=-14.5 warnings=[] sheet=C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\dip2_luna_chat_20261202_120222\takes\103350\VID_20261201_103350\VID_20261201_103350_qa_sheet.jpg
+  MP4:     C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\dip2_luna_chat_20261202_120222\takes\103350\VID_20261201_103350\VID_20261201_103350_reels.mp4 (matrix_autocute, 8 shots, platform=reels, aspect=9:16)
+  Audio:   C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\dip2_luna_chat_20261202_120222\takes\103350\VID_20261201_103350\VID_20261201_103350_voice.wav (Zephyr, master=tiktok_punch, pacing=reused, sfx=False)
+  CTA:     กดตะกร้าเลย! (1.7s)
+  QA:      passed=True sim=0.922 LUFS=-14.5 warnings=[] sheet=C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\dip2_luna_chat_20261202_120222\takes\103350\VID_20261201_103350\VID_20261201_103350_reels_qa_sheet.jpg
+  MP4:     C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\dip2_luna_chat_20261202_120222\takes\103350\VID_20261201_103350\VID_20261201_103350_clean_1x1.mp4 (matrix_autocute, 8 shots, platform=clean, aspect=1:1)
+  Audio:   C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\dip2_luna_chat_20261202_120222\takes\103350\VID_20261201_103350\VID_20261201_103350_voice.wav (Zephyr, master=tiktok_punch, pacing=reused, sfx=False)
+  CTA:     กดตะกร้าเลย! (1.7s)
+  QA:      passed=True sim=0.922 LUFS=-14.5 warnings=[] sheet=C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\dip2_luna_chat_20261202_120222\takes\103350\VID_20261201_103350\VID_20261201_103350_clean_1x1_qa_sheet.jpg
+  Gallery: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\dip2_luna_chat_20261202_120222\takes\103350\VID_20261201_103350\report.html
+  ZIP:     C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\dip2_luna_chat_20261202_120222\takes\103350\VID_20261201_103350\VID_20261201_103350_deliverables.zip
+  Manifest: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\dip2_luna_chat_20261202_120222\takes\103350\VID_20261201_103350\manifest.json
+[tts-only] done VID_20261201_103350; stats so far: {"gemini_text_attempts": 0, "tts_calls": 1, "tts_reused": 0, "tts_cache_hits": 0, "cue_translations": 84, "untranslated_cues": 0, "tighten_calls": 0, "sfx_events": 14}
+ALL DONE 12:35:20 failures=0 stats={"gemini_text_attempts": 0, "tts_calls": 1, "tts_reused": 0, "tts_cache_hits": 0, "cue_translations": 84, "untranslated_cues": 0, "tighten_calls": 0, "sfx_events": 14}
+RENDERED VID_20261201_103350 mode=new receipt=C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\dip2_luna_chat_20261202_120222\takes\103350\evidence\api\f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103350

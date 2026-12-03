@@ -1,0 +1,250 @@
+{
+  "batch": "dip2_luna_chat_20261202_120222",
+  "extra_tokens": [
+    "ชีสโตะจัง"
+  ],
+  "pronunciation": {},
+  "clips": {
+    "VID_20261130_210041": {
+      "input": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\nntv\\dip2\\VID_20261130_210041.mp4",
+      "source_sha256": "6d904fdca555d532e23e42162f5288a77079acc0f240ba4684222f5d4f0ff4be",
+      "duration": 21.02,
+      "product": "ชีสดิป Cheesy Dip ชีสโตะจัง",
+      "end_card_sub": "เลือกจุ่มได้ตามชอบ",
+      "shot_notes": "1.3s: มือจุ่มฟรายส์ชิ้นเล็กลงในซอสสีส้ม; 3.9s: ถุงชีสดิปและถ้วยซอสอยู่ในภาพเดียวกัน; 6.6–9.2s: จานฟรายส์และมือจิ้มซอส; 11.8s: ซองสินค้าชัดทางซ้าย; 14.5–17.1s: ยกฟรายส์ที่มีซอสขึ้นใกล้กล้อง; 19.7s: ภาพถ้วยดิปกับฟรายส์. ไม่พบ QR ในเฟรมที่ตรวจ.",
+      "phrases": [
+        [
+          "ปลายฟรายส์จุ่ม",
+          "dip the end of a fry"
+        ],
+        [
+          "ลงซอสชีส",
+          "into orange cheese sauce"
+        ],
+        [
+          "สีส้ม ยกขึ้นมา",
+          "lift it and see"
+        ],
+        [
+          "เห็นซอสเกาะ",
+          "the sauce clinging"
+        ],
+        [
+          "ตรงร่อง",
+          "in the ridges"
+        ],
+        [
+          "ซอสชีสโตะจัง",
+          "Cheesetojung cheese sauce"
+        ],
+        [
+          "ใช้จิ้ม",
+          "is made for dipping"
+        ],
+        [
+          "กับเฟรนช์ฟรายส์",
+          "with French fries"
+        ],
+        [
+          "และของทอด",
+          "and fried food"
+        ],
+        [
+          "รสชีส จุ่ม",
+          "with cheese taste; dip"
+        ],
+        [
+          "แค่ปลาย",
+          "just the tip"
+        ],
+        [
+          "ให้ซอสเคลือบ",
+          "to coat it lightly"
+        ],
+        [
+          "บางๆ หรือเพิ่ม",
+          "or add more"
+        ],
+        [
+          "อีกนิด",
+          "a little"
+        ],
+        [
+          "ให้ชุ่มตาม",
+          "to coat the ridges"
+        ],
+        [
+          "ลอนก็เลือก",
+          "as you like"
+        ],
+        [
+          "ได้ ถ้วยนี้",
+          "that works; this bowl"
+        ],
+        [
+          "วางข้างจาน",
+          "sits beside the plate"
+        ],
+        [
+          "หยิบฟรายส์มา",
+          "pick up a fry"
+        ],
+        [
+          "จิ้มแบ่งกัน",
+          "and share a dip"
+        ],
+        [
+          "ของทอด",
+          "fried food"
+        ],
+        [
+          "กับชีส ลอง",
+          "and cheese? Try"
+        ],
+        [
+          "จิ้มดูนะ",
+          "dipping it"
+        ]
+      ],
+      "cover_lines": [
+        "ชีสเกาะปลายฟรายส์",
+        "จุ่มเท่าไหน",
+        "เลือกได้ตามชอบ"
+      ],
+      "callouts": [
+        {
+          "text": "ซอสชีสโตะจัง",
+          "anchor": "ซอสชีสโตะจัง",
+          "start": 4.0,
+          "end": 5.4
+        },
+        {
+          "text": "เคลือบบางๆ เพิ่มได้",
+          "anchor": "ให้ซอสเคลือบ",
+          "start": 9.0,
+          "end": 10.4
+        },
+        {
+          "text": "ถ้วยวางข้างจาน",
+          "anchor": "วางข้างจาน",
+          "start": 14.0,
+          "end": 15.4
+        }
+      ],
+      "product_boxes": [
+        {
+          "kind": "product",
+          "label": "ถุงชีสดิปด้านซ้ายของภาพ",
+          "box": [
+            0.0,
+            0.1,
+            0.66,
+            0.6
+          ]
+        },
+        {
+          "kind": "product",
+          "label": "มือ ฟรายส์ และถ้วยซอสชีส",
+          "box": [
+            0.04,
+            0.28,
+            0.99,
+            0.94
+          ]
+        }
+      ],
+      "social_pack": {
+        "reels_caption": "ซอสชีสเกาะปลายฟรายส์ จะจุ่มบางๆ หรือเพิ่มให้ชุ่มตามลอนก็เลือกได้",
+        "tiktok_caption": "ชีสดิปชีสโตะจัง จิ้มกับเฟรนช์ฟรายส์และของทอด แบ่งกันลองได้",
+        "youtube_title": "ซอสชีสเกาะปลายฟรายส์ จุ่มได้ตามชอบ",
+        "hashtags": [
+          "ชีสโตะจัง",
+          "CheesyDip",
+          "ชีสดิป",
+          "เฟรนช์ฟรายส์",
+          "ของทอด"
+        ]
+      },
+      "fx": [
+        {
+          "kind": "shine",
+          "at": "เห็นซอสเกาะ",
+          "dur": 0.75,
+          "count": 3,
+          "box": [
+            0.38,
+            0.47,
+            0.9,
+            0.74
+          ]
+        },
+        {
+          "kind": "sparkle",
+          "at": "ให้ซอสเคลือบ",
+          "dur": 0.7,
+          "count": 4,
+          "box": [
+            0.38,
+            0.47,
+            0.9,
+            0.74
+          ]
+        }
+      ],
+      "tts_style": "Thai food creator, clear and inviting. Emphasize the visual of cheese sauce coating the fry, pronounce ชีสโตะจัง clearly, and end with a friendly invitation. No invented tasting claims or extra words.",
+      "args": [
+        "--audio-mode",
+        "ai",
+        "--mix",
+        "replace",
+        "--voice",
+        "Zephyr",
+        "--cover-style",
+        "yellow_flash",
+        "--cover-position",
+        "top",
+        "--cover-scale",
+        "0.58",
+        "--text-anim",
+        "slide_alt",
+        "--sub-anim",
+        "pop",
+        "--sub-style",
+        "hormozi_pill",
+        "--transition",
+        "cut",
+        "--transition-sec",
+        "0.16",
+        "--cut-mode",
+        "autocute",
+        "--motion",
+        "dynamic",
+        "--punch-zoom",
+        "--zoom-max",
+        "1.9",
+        "--exposure",
+        "auto",
+        "--look",
+        "standard",
+        "--seg-min",
+        "2.5",
+        "--seg-max",
+        "3.6",
+        "--progress-bar",
+        "--end-card-sec",
+        "1.7"
+      ],
+      "sfx": {
+        "on_phrase": {
+          "ปลายฟรายส์จุ่ม": "swish"
+        },
+        "extra": [
+          [
+            0.25,
+            "pop"
+          ]
+        ]
+      }
+    }
+  }
+}

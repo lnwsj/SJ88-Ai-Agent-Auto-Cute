@@ -1,0 +1,15 @@
+{
+  "command": [
+    "C:\\Users\\sj88888888\\Reels QA\\20261202_204047-r3\\sj88-chat-reels\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\sj88888888\\Reels QA\\20261202_204047-r3\\sj88-chat-reels\\.agents\\skills\\sj88-chat-reels\\scripts\\voice_take.py",
+    "--batch",
+    "C:\\Users\\sj88888888\\Reels QA\\20261202_204047-r3\\sj88-chat-reels\\output\\demo",
+    "--stem",
+    "cheese-dip",
+    "--mode",
+    "new"
+  ],
+  "cwd": "C:\\Users\\sj88888888\\Reels QA\\20261202_204047-r3\\sj88-chat-reels",
+  "log": "new-1796221536034409800.log",
+  "exit": 3221225477
+}

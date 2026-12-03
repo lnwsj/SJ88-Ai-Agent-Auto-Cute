@@ -1,0 +1,2 @@
+MEDIA FAIL 12 / 14 total 336 / 338 saved 0 missing {'VID_20261201_103530': "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\sj88888888\\\\Documents\\\\codex\\\\SJ88-Ai-Agent-Auto-Cute\\\\docs\\\\reports\\\\dip2_chat_20261202_1000\\\\logs\\\\final_verify\\\\VID_20261201_103530.json'"}
+VID_20261130_205126 ['independent_verifier_checked_these_exact_files', 'independent_whisper_final_mix']

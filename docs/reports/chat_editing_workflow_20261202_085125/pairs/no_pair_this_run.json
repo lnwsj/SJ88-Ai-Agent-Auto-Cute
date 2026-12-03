@@ -1,0 +1,10 @@
+{
+  "verdict": "NOT_APPLICABLE",
+  "pair_id": null,
+  "reason": "ไม่มี testcase UI/API ในรอบจัดทำเอกสารนี้ จึงไม่มี screenshot browser และ API request/response ให้จับคู่",
+  "screenshots": [],
+  "request_file": null,
+  "response_file": null,
+  "request_id_match": null,
+  "mode_text_hash_match": null
+}

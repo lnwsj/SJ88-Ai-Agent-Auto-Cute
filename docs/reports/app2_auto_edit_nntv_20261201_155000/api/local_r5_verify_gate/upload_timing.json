@@ -1,0 +1,16 @@
+{
+  "pair_id": "local_r5_verify_gate",
+  "request_id": "b9d9fb52-3d73-4549-befd-0cd55553ab94",
+  "collected_at": "2026-12-01T15:56:01.136+07:00",
+  "timing": {
+    "startTime": 1796115361011.694,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.298,
+    "responseStart": 101.023,
+    "responseEnd": 101.976
+  }
+}

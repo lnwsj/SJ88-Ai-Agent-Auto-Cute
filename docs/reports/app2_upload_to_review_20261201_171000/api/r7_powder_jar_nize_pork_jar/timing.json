@@ -1,0 +1,16 @@
+{
+  "pair_id": "r7_powder_jar_nize_pork_jar",
+  "request_id": "e3a9d25c-8455-4fba-8aa2-fe5af961238d",
+  "collected_at": "2026-12-01T17:45:11.867+07:00",
+  "timing": {
+    "startTime": 1796121873156.624,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.289,
+    "responseStart": 38704.902,
+    "responseEnd": 38705.345
+  }
+}

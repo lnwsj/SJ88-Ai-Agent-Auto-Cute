@@ -1,0 +1,11 @@
+{
+  "pair_id": "origin_a3_qr",
+  "request_id": "d64aa706-f37a-499d-923c-c7952a791d6a",
+  "method": "POST",
+  "url": "http://127.0.0.1:64991/api/jobs/4e66037977904220bd303fea75f35e8b/submit",
+  "data": {
+    "cover": false,
+    "subtitles": false,
+    "cover_text": ""
+  }
+}

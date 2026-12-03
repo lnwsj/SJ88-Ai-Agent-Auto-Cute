@@ -1,0 +1,23 @@
+{
+  "request": {
+    "case": "reuse-http",
+    "pair_id": "skill_reuse-http",
+    "request_id": "adb65d00-80ac-45cf-895c-de59a21192ab",
+    "mode": "reuse",
+    "text": "หยุดคำขอ HTTP ที่ชั้นส่งเมื่อแก้เฉพาะภาพ"
+  },
+  "response": {
+    "pair_id": "skill_reuse-http",
+    "request_id": "adb65d00-80ac-45cf-895c-de59a21192ab",
+    "mode": "reuse",
+    "text_sha256": "736658e5bfc3d3dc03366643bfe997847ef700c34053b352f7863e90486addfb",
+    "http": 422,
+    "state": "error",
+    "message": "Offline reuse: HTTP is disabled.",
+    "detail": {
+      "outbound_calls": 0,
+      "layer": "httpx.Client.send"
+    }
+  },
+  "status": 422
+}

@@ -1,0 +1,39 @@
+{
+  "stem": "VID_20261130_205126",
+  "initial_presentation": {
+    "tiktok": [],
+    "reels": [],
+    "clean": []
+  },
+  "cover": {
+    "position": "top",
+    "scale": 1.0
+  },
+  "retimed": [
+    {
+      "text": "จุ่มเพียงปลาย",
+      "anchor": "แตะแค่ปลาย",
+      "cue_start": 4.817,
+      "start": 4.67,
+      "end": 6.27
+    },
+    {
+      "text": "ลองอีกครึ่งชิ้น",
+      "anchor": "ชีสดิปข้น",
+      "cue_start": 11.06,
+      "start": 10.91,
+      "end": 12.51
+    },
+    {
+      "text": "เลือกคำที่ชอบ",
+      "anchor": "หรือจุ่มฉ่ำ ๆ",
+      "cue_start": 16.36,
+      "start": 16.21,
+      "end": 17.81
+    }
+  ],
+  "source_sha256": "cec7d1719136f1a53a9fd37aae76fae41aa2844f9167bbdaf8ab77d48e25b91b",
+  "initial_reels_sha256": "d4241a8df79ee68094ec935d37e93a8ea029b390d3bd661c39c289622700df27",
+  "original_take_sha256": "36f6bf5cbd7db4c3080732704b9c9be520e1e95ad5314373c2870d7ca46bee16",
+  "first_cut_count": 7
+}

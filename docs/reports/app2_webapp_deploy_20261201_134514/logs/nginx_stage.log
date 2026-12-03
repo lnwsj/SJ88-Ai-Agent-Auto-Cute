@@ -1,0 +1,31 @@
+Neighbor routes before
+voice5.cutdee.com HTTPS 302
+vdotool.cutdee.com HTTPS 502
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/game02.vibecode88.com:14
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/game02.vibecode88.com:15
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/genai.cutdee.com.conf:9
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/genai.cutdee.com.conf:10
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/nisit.vibecode88.com:31
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/nisit.vibecode88.com:32
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/pf.cutdee.com.conf:17
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/pf.cutdee.com.conf:18
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/spvip.cutdee.com.conf:9
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/spvip.cutdee.com.conf:10
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/status.cutdee.com:16
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/status.cutdee.com:17
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/ttvip.sj88ai.com.conf:29
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/vdo2.aiclasss.com:22
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/vdo2.aiclasss.com:23
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/voice-over.cutdee.com:8
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/voice5.cutdee.com:13
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/yt.sj88ai.com:23
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/yt.sj88ai.com:24
+2026/12/01 07:08:39 [warn] 711816#711816: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/yum.cutdee.com:129
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+Neighbor routes after
+voice5.cutdee.com HTTPS 302
+vdotool.cutdee.com HTTPS 502
+master_pid=1864
+acme_http_probe=PASS
+rollback=/opt/sj88-app2/backups/nginx-preflight-20261201_134514

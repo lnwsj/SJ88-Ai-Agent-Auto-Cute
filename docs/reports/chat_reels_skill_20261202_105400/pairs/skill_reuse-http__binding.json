@@ -1,0 +1,44 @@
+{
+  "pair_id": "skill_reuse-http",
+  "case": "หยุดคำขอ HTTP ที่ชั้นส่งเมื่อแก้เฉพาะภาพ",
+  "mode": "reuse",
+  "checks": {
+    "files": true,
+    "pair_id": true,
+    "request_id": true,
+    "mode_text_hash": true,
+    "genuine_browser_exchange": true,
+    "expected_http": true,
+    "effect": true,
+    "timing": true
+  },
+  "error": "",
+  "screenshots": [
+    {
+      "file": "screenshots/skill_reuse-http__01_open_page.png",
+      "sha256": "d9c269925cb117886b4260b194f5626babbe8693febaf99d68bb2f09b7c500aa"
+    },
+    {
+      "file": "screenshots/skill_reuse-http__02_input_ready.png",
+      "sha256": "2a846573fb849c70b7ae14a66ccd1dcec16b1dae4bcb1bcddc6cbdbe898c8118"
+    },
+    {
+      "file": "screenshots/skill_reuse-http__03_click_generate.png",
+      "sha256": "aaf29c62ea78a68adad1de8a2399b6dcbcde30be36b14ba221f76a78d01b3472"
+    },
+    {
+      "file": "screenshots/skill_reuse-http__04_result_state.png",
+      "sha256": "925316b178d69b32a2469f904b1cb5e6ba2507f32c63ea05f8b412b0e72b9354"
+    },
+    {
+      "file": "screenshots/skill_reuse-http__05_audio_ready_or_error.png",
+      "sha256": "dedd448a1830245074c28a5bf524561c3712f6917e923c6385afa5e279b1ecad"
+    }
+  ],
+  "request": "api/skill_reuse-http/request.json",
+  "response": "api/skill_reuse-http/response.json",
+  "timing": "api/skill_reuse-http/timing.json",
+  "request_id_match": true,
+  "mode_text_hash_match": true,
+  "pair_verdict": "PASS"
+}

@@ -1,0 +1,91 @@
+{
+  "pair_id": "base_a2_VID_20261126_213040",
+  "timeline_basis": "baseline VAD reconstructed with the same engine; seconds checked against receipt",
+  "source": "input/nntv/VID_20261126_213040.mp4",
+  "source_duration": 19.673854,
+  "output_duration": 5.385,
+  "source_to_output_ratio": 0.274,
+  "source_loudness": {
+    "integrated_lufs": -28.2,
+    "true_peak_dbtp": -7.0,
+    "loudness_range_lu": 16.4
+  },
+  "output_loudness": {
+    "integrated_lufs": -26.07,
+    "true_peak_dbtp": -12.7,
+    "loudness_range_lu": 2.6
+  },
+  "audio_alignment": {
+    "method": "normalized bandpassed audio correlation at mapped output times",
+    "matched": 4,
+    "examined": 4,
+    "max_abs_offset_s": 0.0032,
+    "windows": [
+      {
+        "at": 1.45,
+        "offset_s": 0.0032,
+        "correlation": 0.948
+      },
+      {
+        "at": 2.75,
+        "offset_s": 0.0032,
+        "correlation": 0.942
+      },
+      {
+        "at": 3.4,
+        "offset_s": 0.0032,
+        "correlation": 0.957
+      },
+      {
+        "at": 4.05,
+        "offset_s": 0.0032,
+        "correlation": 0.985
+      }
+    ]
+  },
+  "frames": [
+    {
+      "out": 0.3,
+      "source": 3.924,
+      "upper_frame_correlation": 1.0
+    },
+    {
+      "out": 1.2,
+      "source": 4.824,
+      "upper_frame_correlation": 1.0
+    },
+    {
+      "out": 2.531,
+      "source": 6.155,
+      "upper_frame_correlation": 1.0
+    },
+    {
+      "out": 2.75,
+      "source": 6.374,
+      "upper_frame_correlation": 0.982
+    },
+    {
+      "out": 3.55,
+      "source": 7.174,
+      "upper_frame_correlation": 0.97
+    },
+    {
+      "out": 3.931,
+      "source": 7.555,
+      "upper_frame_correlation": 0.991
+    },
+    {
+      "out": 5.045,
+      "source": 8.669,
+      "upper_frame_correlation": 0.969
+    }
+  ],
+  "moments": "screenshots/base_a2_VID_20261126_213040_moments.jpg",
+  "subtitles": null,
+  "qa_checks": {
+    "peak_below_zero": true,
+    "audio_delay_under_one_second": true,
+    "portrait_frame_agreement": true,
+    "subtitle_time_and_count": null
+  }
+}

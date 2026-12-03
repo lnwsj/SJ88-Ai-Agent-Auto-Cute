@@ -1,0 +1,16 @@
+{
+  "pair_id": "local_a3_reels",
+  "request_id": "f754fa6c-f159-4936-9cc8-b6d3f6983491",
+  "collected_at": "2026-12-01T14:07:05.520+07:00",
+  "timing": {
+    "startTime": 1796108825448.5312,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.29,
+    "responseStart": 3.052,
+    "responseEnd": 3.671
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "verdict": "PASS",
+  "pairs": 2,
+  "complete_pairs": 2,
+  "consistent_pairs": 2,
+  "checks_passed": 42,
+  "checks_total": 42,
+  "critical_errors": 0,
+  "zip": {
+    "zip": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\skill-distribution\\sj88-chat-reels-windows-x64.zip",
+    "entries": 267,
+    "bytes": 4812516577,
+    "sha256": "33b69a620bef9c2277fffbfc80c86990712bab5b5d2f2f43caf37ce298614ec9"
+  },
+  "demo": {
+    "reel_sha256": "c26ec635a8e4faeb5ee20b5403edae73cd33c1cbd81b8c00baee95378884fd1c",
+    "canonical": "C:\\Users\\sj88888888\\Videos\\For bot\\sj88-demo\\cheese-dip_reels.mp4",
+    "source_sha256": "f4eb50e20bf35405a56d69c6529717234d0992a86a6d670f6d00e8571904b5c9",
+    "provider_http": 200,
+    "tts_request_id": "d927109340f045ad930345db41700fd0",
+    "raw_audio_sha256": "4af9a38479298c907cace0c14ad8fddc05bc3ceeecca9f4fbf011f786837c9ee",
+    "asr_sync_max_seconds": 0.193,
+    "audio_lufs": -14.5,
+    "duration_seconds": 20.4,
+    "width": 1080,
+    "height": 1920,
+    "cue_count": 22,
+    "cuts": 8,
+    "codec": "h264/aac"
+  },
+  "attempts": [
+    {
+      "stage": "initial_install",
+      "verdict": "FAIL",
+      "cause": "code",
+      "root_cause": "Windows PowerShell 5 stripped quotes inside the native CPython version probe, producing NameError before installation.",
+      "corrective_action": "Remove nested quotes from the Python architecture probe and repeat setup from a newly extracted ZIP.",
+      "evidence": "logs/setup-attempt-1.log",
+      "archive_sha256": "7776edf3bf03986d6f308ed63b8f89b20f1ce04cc170d4298c19c306afd19a7b"
+    },
+    {
+      "stage": "second_install",
+      "verdict": "FAIL",
+      "cause": "code",
+      "root_cause": "All offline wheels installed but doctor returned exit 1 for a new user's empty .env. This prevented the intended zero-TTS preview from being marked ready.",
+      "corrective_action": "Accept only no_google_api_keys_configured during setup, retain errors for all other doctor issues, and repeat offline installation in another empty directory.",
+      "evidence": "logs/setup-attempt-2.log",
+      "archive_sha256": "20df1eb487d658ebcd66a472b54175cddb09b48455fed6a29fc48687667b84e9"
+    },
+    {
+      "stage": "initial_dev_chat",
+      "verdict": "FAIL",
+      "cause": "runtime",
+      "root_cause": "The preliminary child session ended before it ran the requested demo; reading the workspace through its shell took too long.",
+      "corrective_action": "Invoke the release kit in a separate local chat with the correct project context. Check the actual executed command, exit status, script artifact and attached JPEG.",
+      "evidence": "logs/luna-answer.txt"
+    },
+    {
+      "stage": "first_fresh_render",
+      "verdict": "FAIL",
+      "cause": "runtime",
+      "root_cause": "The Python process ended with Windows native exit 0xC0000005 during local alignment after saving the fresh TTS WAV. The responsible native module was not identified.",
+      "corrective_action": "Keep the confirmed WAV and rerun with HTTP-disabled reuse. Retime and verify the actual output.",
+      "evidence": "logs/new.json"
+    },
+    {
+      "stage": "install_and_exercise",
+      "verdict": "PASS",
+      "archive_sha256": "33b69a620bef9c2277fffbfc80c86990712bab5b5d2f2f43caf37ce298614ec9",
+      "evidence": "logs/setup-release.log"
+    }
+  ]
+}

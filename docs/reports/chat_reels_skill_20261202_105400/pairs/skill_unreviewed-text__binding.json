@@ -1,0 +1,44 @@
+{
+  "pair_id": "skill_unreviewed-text",
+  "case": "หยุดคำพากย์ที่ไม่ตรงบทก่อนส่งถึงบริการ",
+  "mode": "new",
+  "checks": {
+    "files": true,
+    "pair_id": true,
+    "request_id": true,
+    "mode_text_hash": true,
+    "genuine_browser_exchange": true,
+    "expected_http": true,
+    "effect": true,
+    "timing": true
+  },
+  "error": "",
+  "screenshots": [
+    {
+      "file": "screenshots/skill_unreviewed-text__01_open_page.png",
+      "sha256": "ce55c93ec59eba7eb8de2def2c01342a5afd8ab6ae4f490fe418ee9f90170cda"
+    },
+    {
+      "file": "screenshots/skill_unreviewed-text__02_input_ready.png",
+      "sha256": "9be345f846f04f1023a81f3db1d4f21c740b329511907477c3ca8150a214c136"
+    },
+    {
+      "file": "screenshots/skill_unreviewed-text__03_click_generate.png",
+      "sha256": "b3df12b46a44fc041b2a5248e1b91556cdf184a66ca9a23423ab846e68be2feb"
+    },
+    {
+      "file": "screenshots/skill_unreviewed-text__04_result_state.png",
+      "sha256": "d6109530ab353c9eaa76a3b7f3346b7dad0a725a91ccf049c05ca451c778586b"
+    },
+    {
+      "file": "screenshots/skill_unreviewed-text__05_audio_ready_or_error.png",
+      "sha256": "cdc5e3daf4c2016b20a2b682512e3a74407030ab8d1a80e7fac1f51846672f10"
+    }
+  ],
+  "request": "api/skill_unreviewed-text/request.json",
+  "response": "api/skill_unreviewed-text/response.json",
+  "timing": "api/skill_unreviewed-text/timing.json",
+  "request_id_match": true,
+  "mode_text_hash_match": true,
+  "pair_verdict": "PASS"
+}

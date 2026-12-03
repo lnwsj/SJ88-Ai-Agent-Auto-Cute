@@ -1,0 +1,41 @@
+{
+  "pair_id": "r3_a1_VID_20261126_213040",
+  "request_id": "739822b4-a683-4b95-8dee-8642810c0b17",
+  "status": 202,
+  "body": {
+    "id": "825d9f5402df4b41ad46360784dfcbbb",
+    "name": "VID_20261126_213040.mp4",
+    "status": "queued",
+    "created_at": 1796111302.7459543,
+    "expires_at": 1796197720.132771,
+    "input": {
+      "duration": 19.6739,
+      "width": 1080,
+      "height": 1920,
+      "encoded_width": 1920,
+      "encoded_height": 1080,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 39724133,
+      "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2"
+    },
+    "settings": {
+      "caption_language": "th",
+      "cover": true,
+      "cover_text": "ไก่เคลือบซอส",
+      "edit_mode": "auto",
+      "subtitles": true
+    },
+    "poster_url": "/api/jobs/825d9f5402df4b41ad46360784dfcbbb/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

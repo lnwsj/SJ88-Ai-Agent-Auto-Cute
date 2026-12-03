@@ -1,0 +1,111 @@
+{
+  "pair_id": "base_a1_VID_20261201_125627",
+  "verdict": "FAIL",
+  "url": "https://app2.cutdee.com",
+  "complete": false,
+  "consistent": false,
+  "screenshots": [
+    {
+      "file": "screenshots/base_a1_VID_20261201_125627__01_open_page.png",
+      "checkpoint": "01_open_page",
+      "description": "เปิดหน้า Studio และอ่าน runtime health",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "9c7ae87967687331e2a35c084f392276b35e83a0299491918449a44103463e54",
+      "at": "2026-12-01T14:33:46.909+07:00"
+    },
+    {
+      "file": "screenshots/base_a1_VID_20261201_125627__02_input_ready.png",
+      "checkpoint": "02_input_ready",
+      "description": "คลิป HEVC ต้นฉบับตรง SHA-256 และตั้งค่าปกกับซับ",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "05817e5ea1dd5e674c7f2522a54aab544222660fe6f813434ee580da30ac008a",
+      "at": "2026-12-01T14:34:39.567+07:00"
+    },
+    {
+      "file": "screenshots/base_a1_VID_20261201_125627__diagnostic.png",
+      "checkpoint": "diagnostic",
+      "description": "หน้าเว็บขณะเกิดข้อผิดพลาด",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "95292e1ff0196dcfaa0eb5b0a0c224c6baf223380eb77b4d77528baca4964cfc",
+      "at": "2026-12-01T14:34:39.875+07:00"
+    }
+  ],
+  "transactions": [
+    {
+      "request": "api/base_a1_VID_20261201_125627/health_request.json",
+      "response": "api/base_a1_VID_20261201_125627/health_response.json",
+      "timing": "api/base_a1_VID_20261201_125627/health_timing.json",
+      "tag": "health",
+      "request_id": "faf8067c-943b-4c64-86b6-e1f2497107bf",
+      "request_id_match": true
+    },
+    {
+      "request": "api/base_a1_VID_20261201_125627/upload_request.json",
+      "response": "api/base_a1_VID_20261201_125627/upload_response.json",
+      "timing": "api/base_a1_VID_20261201_125627/upload_timing.json",
+      "tag": "upload",
+      "request_id": "e5efd9fe-7d69-4669-9beb-1bfe57b6db2f",
+      "request_id_match": true
+    },
+    {
+      "request": "api/base_a1_VID_20261201_125627/preview_request.json",
+      "response": "api/base_a1_VID_20261201_125627/preview_response.json",
+      "timing": "api/base_a1_VID_20261201_125627/preview_timing.json",
+      "tag": "preview",
+      "request_id": "8dbeac84-51d8-4547-baeb-99de672f408e",
+      "request_id_match": true
+    }
+  ],
+  "checks": {
+    "app_identity": true,
+    "worker_ready": true,
+    "trusted_https": true,
+    "expected_release": true,
+    "local_source_hash": true,
+    "upload_accepted": true,
+    "input_identity": true,
+    "display_dimensions_api": false,
+    "source_preview": true,
+    "no_browser_script_errors": true
+  },
+  "started_at": "2026-12-01T14:33:46.028+07:00",
+  "finished_at": "2026-12-01T14:37:06.779+07:00",
+  "observed_ui": {
+    "build": "app2-20261201-134514-r2",
+    "https": {
+      "issuer": "Bitdefender Personal CA.Net-Defender",
+      "protocol": "TLS 1.3",
+      "subjectName": "app2.cutdee.com",
+      "validFrom": 1796106662,
+      "validTo": 1803882661
+    },
+    "server_addr": {
+      "ipAddress": "110.164.203.216",
+      "port": 443
+    },
+    "job_id": "e490a0e77a744b6a92cc05e9fae96d6b",
+    "local_input": "input/nntv/new/VID_20261201_125627.mp4",
+    "input_api": {
+      "duration": 17.7358,
+      "width": 3840,
+      "height": 2160,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 129013489,
+      "sha256": "85681139d26172f517a726963611e067ae5a27e61683edbb9d9b3e04dd76f1cd"
+    },
+    "source_video": {
+      "ready": true,
+      "width": 2160,
+      "height": 3840,
+      "error": null
+    }
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\app2_nntv_real_media_20261201_142750\\real_browser_qa.py\", line 300, in enter\n    action()\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\app2_nntv_real_media_20261201_142750\\real_browser_qa.py\", line 218, in prepare\n    self.page.wait_for_function(\"document.querySelector('#preview-image').naturalWidth>0\")\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 11942, in wait_for_function\n    self._sync(\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_page.py\", line 1122, in wait_for_function\n    return await self._main_frame.wait_for_function(**locals_to_params(locals()))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 878, in wait_for_function\n    await self._channel.send(\"waitForFunction\", self._timeout, params)\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 69, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 559, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Page.wait_for_function: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: default-src 'self'\".\n\n    at eval (<anonymous>)\n    at predicate (eval at evaluate (:302:30), <anonymous>:4:56)\n    at next (eval at evaluate (:302:30), <anonymous>:29:29)\n",
+  "browser_errors": [],
+  "console_errors": [
+    " Note that 'script-src' was not explicitly set, so 'default-src' is used as a fallback."
+  ]
+}

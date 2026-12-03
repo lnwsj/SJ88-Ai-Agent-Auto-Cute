@@ -1,0 +1,9 @@
+{
+  "pair_id": "r6_review_nize_pork_packet",
+  "request_id": "0e46a253-3bca-4af5-90a0-35d2b9b3fa8d",
+  "method": "GET",
+  "url": "https://app2.cutdee.com/api/jobs/0a4a7ffea2cb4ad9986c37dde1a97144",
+  "data": {
+    "linked_job": "0a4a7ffea2cb4ad9986c37dde1a97144"
+  }
+}

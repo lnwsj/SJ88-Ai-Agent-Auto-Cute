@@ -1,0 +1,7 @@
+{
+  "pair_id": "local_r5_a2_verify_gate",
+  "request_id": "b517705f-db6e-4f20-adcc-aad5de82c83e",
+  "method": "GET",
+  "url": "http://127.0.0.1:53221/api/jobs",
+  "data": null
+}

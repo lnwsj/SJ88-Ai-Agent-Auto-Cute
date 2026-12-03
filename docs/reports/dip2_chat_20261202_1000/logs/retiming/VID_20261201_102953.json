@@ -1,0 +1,39 @@
+{
+  "stem": "VID_20261201_102953",
+  "initial_presentation": {
+    "tiktok": [],
+    "reels": [],
+    "clean": []
+  },
+  "cover": {
+    "position": "top",
+    "scale": 1.0
+  },
+  "retimed": [
+    {
+      "text": "ถ้วยจิ้มใกล้มือ",
+      "anchor": "วางข้างกัน",
+      "cue_start": 4.34,
+      "start": 4.19,
+      "end": 5.79
+    },
+    {
+      "text": "ปาดซอสที่ปลาย",
+      "anchor": "สักหนึ่งแท่ง",
+      "cue_start": 9.082,
+      "start": 8.93,
+      "end": 10.53
+    },
+    {
+      "text": "ราดเพิ่มตามชอบ",
+      "anchor": "ใครชอบฉ่ำ",
+      "cue_start": 15.42,
+      "start": 15.27,
+      "end": 16.87
+    }
+  ],
+  "source_sha256": "ce1000f6f8c8793ecb169e423bc8f14d35db5aa9dc836712161ab703199f82c8",
+  "initial_reels_sha256": "3d5f177aa77de625655dca50f71dd71694bfcc2da0b3c2734297af2c5f6b7ddf",
+  "original_take_sha256": "e58855b55e646c033afd9308d69f977457df1f0cc00b279259e728ce0a069804",
+  "first_cut_count": 7
+}

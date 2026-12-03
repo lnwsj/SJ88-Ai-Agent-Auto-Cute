@@ -1,0 +1,15 @@
+{
+  "pair_id": "r5_batch_VID_20261201_125627",
+  "request_id": "487b553b-7af0-4a8b-ba7e-1560a9e288cd",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/jobs/61452e522a0c41e0bbe475cf0a3de257/submit",
+  "data": {
+    "cover": true,
+    "subtitles": true,
+    "cover_text": "ปรุงซุปหม้อนี้",
+    "edit_mode": "auto",
+    "caption_language": "auto",
+    "workflow": "creative",
+    "narration_text": "มาดูหม้อซุปบนเตากัน\nยกขวดฝาสีทองมาให้เห็นข้างหม้อ\nกลับมาดูน้ำซุปในหม้ออีกครั้ง"
+  }
+}

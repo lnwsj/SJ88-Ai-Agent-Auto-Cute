@@ -1,0 +1,157 @@
+{
+  "method": "SIFT and RANSAC similarity fit from original frames to the saved Reel. Unity is source framing at equal display resolution.",
+  "stem": "VID_20261130_204520",
+  "source_sha256": "d77296b532ac15f7cb6fbe5400ba285a04ada4ad4d04f3454fa121f9eae29241",
+  "reel_sha256": "eae90b3fd2f53a55e2b885a9ae0dc3e287bb41736a8b05877209f101501410d8",
+  "shot_count": 8,
+  "matched_samples": 16,
+  "scale_min": 1.02,
+  "scale_max": 1.158,
+  "max_within_shot_change": 0.118,
+  "samples": [
+    {
+      "scale": 1.02,
+      "inliers": 249,
+      "match_fraction": 0.965,
+      "source_seconds": 0.167,
+      "shot": 1,
+      "position": 0.21,
+      "output_seconds": 0.167
+    },
+    {
+      "scale": 1.138,
+      "inliers": 202,
+      "match_fraction": 0.918,
+      "source_seconds": 0.833,
+      "shot": 1,
+      "position": 0.73,
+      "output_seconds": 0.833
+    },
+    {
+      "scale": 1.127,
+      "inliers": 148,
+      "match_fraction": 0.919,
+      "source_seconds": 14.5,
+      "shot": 2,
+      "position": 0.21,
+      "output_seconds": 1.5
+    },
+    {
+      "scale": 1.069,
+      "inliers": 185,
+      "match_fraction": 0.974,
+      "source_seconds": 14.833,
+      "shot": 2,
+      "position": 0.73,
+      "output_seconds": 1.833
+    },
+    {
+      "scale": 1.05,
+      "inliers": 287,
+      "match_fraction": 0.976,
+      "source_seconds": 3.833,
+      "shot": 3,
+      "position": 0.21,
+      "output_seconds": 2.833
+    },
+    {
+      "scale": 1.13,
+      "inliers": 242,
+      "match_fraction": 0.957,
+      "source_seconds": 4.833,
+      "shot": 3,
+      "position": 0.73,
+      "output_seconds": 3.833
+    },
+    {
+      "scale": 1.158,
+      "inliers": 191,
+      "match_fraction": 0.955,
+      "source_seconds": 6.167,
+      "shot": 4,
+      "position": 0.21,
+      "output_seconds": 5.167
+    },
+    {
+      "scale": 1.045,
+      "inliers": 297,
+      "match_fraction": 0.955,
+      "source_seconds": 7.833,
+      "shot": 4,
+      "position": 0.73,
+      "output_seconds": 6.833
+    },
+    {
+      "scale": 1.049,
+      "inliers": 236,
+      "match_fraction": 0.837,
+      "source_seconds": 9.167,
+      "shot": 5,
+      "position": 0.21,
+      "output_seconds": 8.167
+    },
+    {
+      "scale": 1.106,
+      "inliers": 144,
+      "match_fraction": 0.629,
+      "source_seconds": 10.5,
+      "shot": 5,
+      "position": 0.73,
+      "output_seconds": 9.5
+    },
+    {
+      "scale": 1.151,
+      "inliers": 218,
+      "match_fraction": 0.948,
+      "source_seconds": 11.833,
+      "shot": 6,
+      "position": 0.21,
+      "output_seconds": 10.833
+    },
+    {
+      "scale": 1.052,
+      "inliers": 307,
+      "match_fraction": 0.956,
+      "source_seconds": 13.5,
+      "shot": 6,
+      "position": 0.73,
+      "output_seconds": 12.5
+    },
+    {
+      "scale": 1.046,
+      "inliers": 438,
+      "match_fraction": 0.993,
+      "source_seconds": 15.833,
+      "shot": 7,
+      "position": 0.21,
+      "output_seconds": 13.833
+    },
+    {
+      "scale": 1.149,
+      "inliers": 346,
+      "match_fraction": 0.983,
+      "source_seconds": 17.167,
+      "shot": 7,
+      "position": 0.73,
+      "output_seconds": 15.167
+    },
+    {
+      "scale": 1.14,
+      "inliers": 253,
+      "match_fraction": 0.948,
+      "source_seconds": 1.833,
+      "shot": 8,
+      "position": 0.21,
+      "output_seconds": 16.167
+    },
+    {
+      "scale": 1.096,
+      "inliers": 143,
+      "match_fraction": 0.644,
+      "source_seconds": 2.5,
+      "shot": 8,
+      "position": 0.73,
+      "output_seconds": 17.167
+    }
+  ]
+}

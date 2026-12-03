@@ -1,0 +1,26 @@
+{
+  "pair_id": "local_r5_verify_gate",
+  "request_id": "04bd5367-3028-41a3-b592-0bdce96a4d99",
+  "status": 200,
+  "body": {
+    "app": "sj88-autocute-app2",
+    "build": "local_r5",
+    "ok": true,
+    "worker": true,
+    "features": {
+      "original_audio": true,
+      "subtitles": false,
+      "opening_cover": true,
+      "creative": false
+    },
+    "limits": {
+      "upload_mib": 256,
+      "seconds": 120,
+      "keep_hours": 24
+    },
+    "queue": {
+      "waiting": 0,
+      "processing": 0
+    }
+  }
+}

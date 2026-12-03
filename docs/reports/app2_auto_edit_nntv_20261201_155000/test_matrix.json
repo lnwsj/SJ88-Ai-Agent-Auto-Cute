@@ -1,0 +1,73 @@
+{
+  "required_checkpoints": [
+    "01_open_page",
+    "02_input_ready",
+    "03_click_generate",
+    "04_result_state",
+    "05_audio_ready_or_error"
+  ],
+  "selected": [
+    "pairs/r5_first_VID_20261126_213040__binding.json",
+    "pairs/r5_batch_VID_20261201_125627__binding.json",
+    "pairs/r5_batch_VID_20261201_125847__binding.json",
+    "pairs/r5_batch_VID_20261201_130102__binding.json",
+    "pairs/r5_batch_VID_20261201_130200__binding.json"
+  ],
+  "history": [
+    {
+      "pair": "local_r5_a2_invalid",
+      "verdict": "PASS",
+      "binding": "pairs/local_r5_a2_invalid__binding.json"
+    },
+    {
+      "pair": "local_r5_a2_reels",
+      "verdict": "PASS",
+      "binding": "pairs/local_r5_a2_reels__binding.json"
+    },
+    {
+      "pair": "local_r5_a2_verify_gate",
+      "verdict": "PASS",
+      "binding": "pairs/local_r5_a2_verify_gate__binding.json"
+    },
+    {
+      "pair": "local_r5_invalid",
+      "verdict": "PASS",
+      "binding": "pairs/local_r5_invalid__binding.json"
+    },
+    {
+      "pair": "local_r5_reels",
+      "verdict": "PASS",
+      "binding": "pairs/local_r5_reels__binding.json"
+    },
+    {
+      "pair": "local_r5_verify_gate",
+      "verdict": "FAIL",
+      "binding": "pairs/local_r5_verify_gate__binding.json"
+    },
+    {
+      "pair": "r5_batch_VID_20261201_125627",
+      "verdict": "PASS",
+      "binding": "pairs/r5_batch_VID_20261201_125627__binding.json"
+    },
+    {
+      "pair": "r5_batch_VID_20261201_125847",
+      "verdict": "PASS",
+      "binding": "pairs/r5_batch_VID_20261201_125847__binding.json"
+    },
+    {
+      "pair": "r5_batch_VID_20261201_130102",
+      "verdict": "PASS",
+      "binding": "pairs/r5_batch_VID_20261201_130102__binding.json"
+    },
+    {
+      "pair": "r5_batch_VID_20261201_130200",
+      "verdict": "PASS",
+      "binding": "pairs/r5_batch_VID_20261201_130200__binding.json"
+    },
+    {
+      "pair": "r5_first_VID_20261126_213040",
+      "verdict": "PASS",
+      "binding": "pairs/r5_first_VID_20261126_213040__binding.json"
+    }
+  ]
+}

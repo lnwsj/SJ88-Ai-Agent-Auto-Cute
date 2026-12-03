@@ -1,0 +1,25 @@
+{
+  "local_link_references": 56,
+  "text_artifacts_scanned": 21,
+  "report_viewports": [
+    {
+      "width": 1280,
+      "height": 960,
+      "images_loaded": 2,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "images_loaded": 2,
+      "horizontal_overflow": false
+    }
+  ],
+  "checked_files": [
+    "report.md",
+    "report.html",
+    "summary.json",
+    "test_matrix.json"
+  ],
+  "report_html_sha256": "eab542bad356b7823c67841e0939926b9caacb2009b640dd87518fa0eb1ec298"
+}

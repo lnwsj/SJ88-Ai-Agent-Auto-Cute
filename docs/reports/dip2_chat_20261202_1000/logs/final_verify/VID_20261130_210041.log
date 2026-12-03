@@ -1,0 +1,14 @@
+
+===== VID_20261130_210041  |  ชีสดิป ชีสโตะจัง  |  21 phrases
+  - tiktok 9:16 22.2s | cues 21/21 exact 21 min 0.62s | QA passed=True warn=[] | LUFS -14.8 | cover quality_red_ticket 7.2% x1.0 ov 0.00 | callouts 3 | voice x1.04 tempo 1.0 | fx 2/2 | light out 127 src 124 brighten eq=gamma=1.08
+  - reels 9:16 22.2s | cues 21/21 exact 21 min 0.62s | QA passed=True warn=[] | LUFS -14.8 | cover quality_red_ticket 6.8% x1.0 ov 0.00 | callouts 3 | fx 2/2
+  - clean 1:1 22.2s | cues 21/21 exact 21 min 0.62s | QA passed=True warn=[] | LUFS -14.8 | cover quality_red_ticket 4.8% x1.0 ov 0.00 | callouts 3 | fx 2/2
+  - TTS: gemini_38 gemini-3.8-flash-tts voice Zephyr slot#3 20.75s  similarity 0.923
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_210041_moments.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_210041_fx.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_210041_sub_sync.jpg
+  - raw take: 20.8s  11.2 chars/s  similarity 0.935
+    transcript: ชอบทั้งกรอบทั้งชีสนัวมีวิธีจิ้มจับมันฝรั่งตรงกลางชิ้นแล้วเอียงปลายลงในถ้วยค่อยกลิ่งลอนบนเนื้อสตผิ่งด้านเดียวด้านที่เคลือบได้รถชีสอีกด้านเหลือขอบกรบกรอบพอกัดพร้อมกันได้สองรถเลยสำหรับท้วยนี้ใช้ชีสตดจังจิ้มแล้วกินตอนยังอุ่นลองดูต่อกล้า
+  - final-mix sync: compared 17 cues  mean off 0.019s  max 0.105s  >0.5s: 0  worst [(0.10500000000000131, 'เพียงด้านเดียว'), (0.10500000000000131, 'บนเนื้อซอส'), (0.020999999999999908, 'ค่อยกลิ้งลอน')]
+
+RESULT: PASS

@@ -1,0 +1,16 @@
+{
+  "pair_id": "local_a4_verify_gate",
+  "request_id": "c0e14c1e-85f9-44f6-940d-84cb758ed6e2",
+  "collected_at": "2026-12-01T14:08:49.572+07:00",
+  "timing": {
+    "startTime": 1796108929540.3892,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.231,
+    "responseStart": 6.468,
+    "responseEnd": 7.044
+  }
+}

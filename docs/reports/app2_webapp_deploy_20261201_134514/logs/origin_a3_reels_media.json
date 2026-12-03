@@ -1,0 +1,28 @@
+{
+  "sha256": "89d732a36b0ade4c2ecdf0126f941aa0b1bcf7176be16901293fd0794f567198",
+  "technical": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 1
+      }
+    ],
+    "format": {
+      "duration": "5.600000",
+      "size": "174336"
+    }
+  },
+  "browser_downloaded_bytes": 174336,
+  "job_id": "d9b256fbbc024268a265a3ff4eea6a4d",
+  "suggested_filename": "original_tone-reels.mp4"
+}

@@ -1,0 +1,43 @@
+{
+  "pair_id": "product_review_VID_20261201_125847",
+  "request_id": "15e3d20e-389c-4fef-b585-cb122fe61c80",
+  "status": 202,
+  "body": {
+    "id": "8c4be97e83934df6a3e9767c7fa3c197",
+    "name": "VID_20261201_125847.mp4",
+    "status": "queued",
+    "created_at": 1796119010.5199952,
+    "expires_at": 1796205474.290538,
+    "input": {
+      "duration": 20.7333,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 138054850,
+      "sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72"
+    },
+    "settings": {
+      "caption_language": "auto",
+      "cover": false,
+      "cover_text": "",
+      "edit_mode": "auto",
+      "narration_text": "ซุปเห็ดก็ได้ ผัดผักก็เข้า! ลองซอสปรุงรสอเนกประสงค์ไนซ์ ซีซันนิ่ง สูตรไม่ใส่น้ำตาล ค่อย ๆ เติมในน้ำซุปร้อน ๆ แล้วชิม มื้อหน้าผัดผักก็ใช้ขวดเดิม กดตะกร้าเหลืองเลย!",
+      "subtitles": true,
+      "workflow": "creative"
+    },
+    "poster_url": "/api/jobs/8c4be97e83934df6a3e9767c7fa3c197/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

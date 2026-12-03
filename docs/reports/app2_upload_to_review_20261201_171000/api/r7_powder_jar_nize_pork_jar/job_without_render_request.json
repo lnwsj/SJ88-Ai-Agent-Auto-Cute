@@ -1,0 +1,9 @@
+{
+  "pair_id": "r7_powder_jar_nize_pork_jar",
+  "request_id": "4e58238e-ba95-491f-b745-f15f6efe573e",
+  "method": "GET",
+  "url": "https://app2.cutdee.com/api/jobs/ab2be3d97e2849b79cbcb2b31e4096f2",
+  "data": {
+    "linked_job": "ab2be3d97e2849b79cbcb2b31e4096f2"
+  }
+}

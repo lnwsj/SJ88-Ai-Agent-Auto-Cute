@@ -1,0 +1,12 @@
+{
+  "pair_id": "r6_review_original_mode_bypass",
+  "request_id": "10fa51e1-83cc-4ac3-95b9-507cacf7fab7",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/uploads",
+  "data": {
+    "file": "unknown_visual_control.mp4",
+    "size": 2764147,
+    "sha256": "4669062bcc0ceae6d8961d5f68d2970bfe89d84815437fe7be97de6547a79465",
+    "actual_request_file_name": "unknown_visual_control.mp4"
+  }
+}

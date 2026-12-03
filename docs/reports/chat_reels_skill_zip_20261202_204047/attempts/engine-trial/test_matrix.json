@@ -1,0 +1,158 @@
+[
+  {
+    "pair_id": "archive-fdadab301bf9",
+    "request_id": "edf41b3357f7436e9a91006cec9689e5",
+    "mode": "archive",
+    "text_sha256": "02f751404cd9e1351dfce766dd1b6442f5bd74b0cf1dcfaeadd21f2fa604ad9d",
+    "name": "ตรวจชุด ZIP และการติดตั้งออฟไลน์",
+    "checks": {
+      "archive_digest": true,
+      "archive_size": true,
+      "exact_members": true,
+      "manifest_identity": true,
+      "all_extracted_sha": true,
+      "new_environment": true,
+      "offline_install_completed": true,
+      "portable_model_and_tools": true,
+      "no_user_credentials": true,
+      "handbook_links_resolve": true,
+      "example_and_manual": true,
+      "separate_checkout": true,
+      "bound_request": true,
+      "bound_response": true,
+      "request_id_match": true,
+      "mode_text_hash_match": true,
+      "actual_output": true,
+      "five_screens": true,
+      "api_success": true
+    },
+    "screenshots": [
+      {
+        "path": "screenshots/archive-fdadab301bf9__01_open_page.png",
+        "sha256": "03eb7746791467f8589d51165e44f2e2c864f0a10f2522e158ff248aad76df05"
+      },
+      {
+        "path": "screenshots/archive-fdadab301bf9__02_input_ready.png",
+        "sha256": "458d131ab07850f7ba923a86f423fad547d058564c8b024b673c57da2a8365da"
+      },
+      {
+        "path": "screenshots/archive-fdadab301bf9__03_click_generate.png",
+        "sha256": "7970bbb2754c5f58b30f98d9d1b666016d30d8ceb8e9a14f2fb71c1cddb2cf9d"
+      },
+      {
+        "path": "screenshots/archive-fdadab301bf9__04_result_state.png",
+        "sha256": "c0cd5cdf91da489c0775f292a69e65c8936fc9bbfe83d8cb6ba48a5b0faab497"
+      },
+      {
+        "path": "screenshots/archive-fdadab301bf9__05_audio_ready_or_error.png",
+        "sha256": "c6ce59be55e7e0247c442c5685e153ff92df345cb396b8f9d8b2d4ee386097e7"
+      }
+    ],
+    "api": {
+      "request": "api/archive-fdadab301bf9/request.json",
+      "response": "api/archive-fdadab301bf9/response.json",
+      "timing": "api/archive-fdadab301bf9/timing.json"
+    },
+    "request_id_match": true,
+    "mode_text_hash_match": true,
+    "details": {
+      "zip_sha256": "33b69a620bef9c2277fffbfc80c86990712bab5b5d2f2f43caf37ce298614ec9",
+      "archive_bytes": 4812516577,
+      "entries": 267,
+      "installed_wheels": 82,
+      "manifest_check": "VERIFIED 266 distributed files (SHA-256)."
+    },
+    "browser": {
+      "manual_sections": 6,
+      "demo_preview_seconds": 0.4081
+    },
+    "error": "",
+    "pair_verdict": "PASS"
+  },
+  {
+    "pair_id": "invocation-1157ae1db38a",
+    "request_id": "8cc3e9983f1c45c098873d57c2642910",
+    "mode": "invocation",
+    "text_sha256": "d61b0e28be0488e0d238a64ec4f9988c0236536b49cf9ad6e1a3271373b49e91",
+    "name": "ตรวจการเรียกสกิลและเล่น Reel ที่ส่งมอบ",
+    "checks": {
+      "codex_completed": true,
+      "requested_skill_and_model": true,
+      "actual_codex_tool_run": true,
+      "direct_image_input": true,
+      "chat_script_matches_render": true,
+      "demo_identity": true,
+      "provider_receipt": true,
+      "provider_pair": true,
+      "provider_text": true,
+      "voice_identity": true,
+      "media_checks": true,
+      "audio_and_dimensions": true,
+      "cut_and_effects": true,
+      "final_mix_sync": true,
+      "for_bot_copy": true,
+      "delivered_hashes": true,
+      "bound_request": true,
+      "bound_response": true,
+      "request_id_match": true,
+      "mode_text_hash_match": true,
+      "actual_output": true,
+      "five_screens": true,
+      "api_success": true
+    },
+    "screenshots": [
+      {
+        "path": "screenshots/invocation-1157ae1db38a__01_open_page.png",
+        "sha256": "311ebd4010244853ed0ff5e8bdf873f0b74290f02aef918704691e5a345b275e"
+      },
+      {
+        "path": "screenshots/invocation-1157ae1db38a__02_input_ready.png",
+        "sha256": "84c5b39b7e31f84bb07f2082bdcb4d141f0d873959f1c879b0830092e7c770ae"
+      },
+      {
+        "path": "screenshots/invocation-1157ae1db38a__03_click_generate.png",
+        "sha256": "969cdc4a50068d6ba158b72284057318c9701d472e3f9fd2fe4609dcf408c3d1"
+      },
+      {
+        "path": "screenshots/invocation-1157ae1db38a__04_result_state.png",
+        "sha256": "3ac4fcbf334c47d010d57cb2f3640cd9056ede15801b2bdc836af54ae77aadfa"
+      },
+      {
+        "path": "screenshots/invocation-1157ae1db38a__05_audio_ready_or_error.png",
+        "sha256": "fdab1a93b0f1de8748379b7bf4bb4c378d9049cfdee9c51388e9c6ca07322c8f"
+      }
+    ],
+    "api": {
+      "request": "api/invocation-1157ae1db38a/request.json",
+      "response": "api/invocation-1157ae1db38a/response.json",
+      "timing": "api/invocation-1157ae1db38a/timing.json"
+    },
+    "request_id_match": true,
+    "mode_text_hash_match": true,
+    "details": {
+      "reel_sha256": "c26ec635a8e4faeb5ee20b5403edae73cd33c1cbd81b8c00baee95378884fd1c",
+      "canonical": "C:\\Users\\sj88888888\\Videos\\For bot\\sj88-demo\\cheese-dip_reels.mp4",
+      "source_sha256": "f4eb50e20bf35405a56d69c6529717234d0992a86a6d670f6d00e8571904b5c9",
+      "provider_http": 200,
+      "tts_request_id": "d927109340f045ad930345db41700fd0",
+      "raw_audio_sha256": "4af9a38479298c907cace0c14ad8fddc05bc3ceeecca9f4fbf011f786837c9ee",
+      "asr_sync_max_seconds": 0.193,
+      "audio_lufs": -14.5,
+      "duration_seconds": 20.4,
+      "width": 1080,
+      "height": 1920,
+      "cue_count": 22,
+      "cuts": 8,
+      "codec": "h264/aac"
+    },
+    "browser": {
+      "played": {
+        "audio_bytes": 20795,
+        "frames": 22,
+        "seconds": 0.56176
+      }
+    },
+    "error": "",
+    "pair_verdict": "PASS"
+  }
+]

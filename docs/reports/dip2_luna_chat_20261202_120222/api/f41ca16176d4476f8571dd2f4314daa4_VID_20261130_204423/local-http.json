@@ -1,0 +1,28 @@
+{
+  "request": {
+    "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204423",
+    "request_id": "913f65c7c4c94cd9b9c0202f590590a8",
+    "mode": "tts",
+    "text_sha256": "55dfd547156a8f707dbae1c226440a66404d0ac5255c5227c6a7416e6225c52a",
+    "stem": "VID_20261130_204423",
+    "inspection_id": "ab441d158ae14295bbf193b5ac501ec6"
+  },
+  "response": {
+    "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204423",
+    "request_id": "913f65c7c4c94cd9b9c0202f590590a8",
+    "mode": "tts",
+    "text_sha256": "55dfd547156a8f707dbae1c226440a66404d0ac5255c5227c6a7416e6225c52a",
+    "stem": "VID_20261130_204423",
+    "inspection_id": "ab441d158ae14295bbf193b5ac501ec6",
+    "state": "ready",
+    "provider_http": 200,
+    "audio_sha256": "94b2412eae11a25e7c2fc2980f1cb12c398db08a7009b935c57a1f1c4cad2bc4",
+    "reel_sha256": "6405f0f630ec3a5469b6e7d36532fad458779b050ca7bd4ee4099eb8a39d4726"
+  },
+  "status": 200,
+  "timing": {
+    "started_utc": "2026-12-02T08:05:12.214001+00:00",
+    "finished_utc": "2026-12-02T08:05:12.306570+00:00",
+    "ms": 94.0
+  }
+}

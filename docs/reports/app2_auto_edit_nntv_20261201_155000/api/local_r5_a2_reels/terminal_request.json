@@ -1,0 +1,7 @@
+{
+  "pair_id": "local_r5_a2_reels",
+  "request_id": "c1723942-ddf5-4656-9adb-a495ea8c0144",
+  "method": "GET",
+  "url": "http://127.0.0.1:53221/api/jobs",
+  "data": null
+}

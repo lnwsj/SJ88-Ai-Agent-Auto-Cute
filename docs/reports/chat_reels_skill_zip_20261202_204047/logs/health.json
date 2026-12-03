@@ -1,0 +1,10 @@
+{
+  "command": [
+    "C:\\Users\\sj88888888\\Reels QA\\20261202_204047-r3\\sj88-chat-reels\\.venv\\Scripts\\python.exe",
+    "-c",
+    "import torch,transformers,cv2;from transformers import pipeline;import sys; print(sys.executable,torch.__version__,torch.cuda.is_available(),transformers.__version__,cv2.__version__)"
+  ],
+  "cwd": "C:\\Users\\sj88888888\\Reels QA\\20261202_204047-r3\\sj88-chat-reels",
+  "log": "health-1796221523350509600.log",
+  "exit": 0
+}

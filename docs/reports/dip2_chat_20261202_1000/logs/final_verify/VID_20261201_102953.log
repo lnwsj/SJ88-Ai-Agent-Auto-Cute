@@ -1,0 +1,15 @@
+
+===== VID_20261201_102953  |  ชีสดิป ชีสโตะจัง  |  20 phrases
+  - tiktok 9:16 21.4s | cues 20/20 exact 20 min 0.62s | QA passed=True warn=[] | LUFS -14.6 | cover quality_red_ticket 7.2% x1.0 ov 0.00 | callouts 3 | voice x1.12 tempo 0.9534 | fx 2/2 | light out 150 src 150 brighten eq=gamma=1.15
+  - reels 9:16 21.4s | cues 20/20 exact 20 min 0.62s | QA passed=True warn=[] | LUFS -14.6 | cover quality_red_ticket 6.8% x1.0 ov 0.00 | callouts 3 | fx 2/2
+  - clean 1:1 21.4s | cues 20/20 exact 20 min 0.62s | QA passed=True warn=[] | LUFS -14.6 | cover quality_red_ticket 4.8% x1.0 ov 0.00 | callouts 3 | fx 2/2
+  - TTS: gemini_38 gemini-3.8-flash-tts voice Zephyr slot#7 21.46s  similarity 0.896
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261201_102953_moments.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261201_102953_fx.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261201_102953_sub_sync.jpg
+  - raw take: 21.5s  10.0 chars/s  similarity 0.889
+    transcript: อยากพักเบรกจัดของว่างให้หยิบง่ายFriendfryร้อนร้อนกับชีสติบวางข้างกันบนถาดเดียวใช้ถ้วยเล็กใส่ชิตโตจังเลือกมันท่อสักหนึ่งแท่งปาดปลายชิ้นกับซอสค้นแค่นี้เองของว่างไงๆก็มีรสชีสใครชอบฉ่ำเติมอีกนิดใครอยากชิมกดกล้าเลย
+  - final-mix sync: compared 11 cues  mean off 0.061s  max 0.256s  >0.5s: 0  worst [(0.2560000000000002, 'ให้หยิบง่าย'), (0.16000000000000014, 'ใครอยากชิม'), (0.16000000000000014, 'เติมอีกนิด')]
+  warn: tiktok: voice sped up to x1.12 (script longer than the clip)
+
+RESULT: PASS

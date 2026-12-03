@@ -1,0 +1,21 @@
+{
+  "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103350",
+  "request_id": "889fbbafe1114516b386e7cee5b4ce47",
+  "mode": "tts",
+  "text_sha256": "df23fa4fae683b72093287601210fcd4af348c2d7a65145bed672cc287c0daaa",
+  "source_sha256": "65f19c9a0cefbeadc03581af8438e485ba412b0471db35088728ac698e485e69",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "method": "POST",
+  "text": "ถ้าชอบชีส ลองจิ้ม เฟรนช์ฟรายส์ ให้ซอสติด ตรงปลายก่อน จะได้เคี้ยว ขอบมันทอด ไปพร้อมชีส ข้น ๆ ชีสดิป ชีสโตะจัง ใส่ ถ้วยเล็กแบ่ง กันได้ ชอบ เข้มแค่ไหน ค่อยเพิ่มทีละ นิด เหมาะวาง คู่ของทอด ตอนพักบ่าย เทใส่ถ้วย เล็กแล้ววาง คู่จาน แค่จิ้มปลาย ให้พอติด ซอส ค่อยเติม เพิ่มทีละนิด ตามชอบ ลอง หยิบไปกิน กับเพื่อนแล้ว กดตะกร้าเลย",
+  "model": "gemini-3.8-flash-tts",
+  "response_format": {
+    "type": "audio",
+    "mime_type": "audio/wav",
+    "sample_rate": 24000
+  },
+  "voice": [
+    {
+      "voice": "Zephyr"
+    }
+  ]
+}

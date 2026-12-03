@@ -1,0 +1,39 @@
+{
+  "stem": "VID_20261130_204027",
+  "initial_presentation": {
+    "tiktok": [],
+    "reels": [],
+    "clean": []
+  },
+  "cover": {
+    "position": "top",
+    "scale": 1.0
+  },
+  "retimed": [
+    {
+      "text": "ร่องมันรับซอส",
+      "anchor": "ตามร่องหยัก",
+      "cue_start": 4.88,
+      "start": 4.73,
+      "end": 6.33
+    },
+    {
+      "text": "แบ่งซอสไว้จิ้ม",
+      "anchor": "แบ่งซอสไว้",
+      "cue_start": 10.96,
+      "start": 10.81,
+      "end": 12.41
+    },
+    {
+      "text": "กัดได้ทั้งสองรส",
+      "anchor": "อีกข้างนัว",
+      "cue_start": 16.08,
+      "start": 15.93,
+      "end": 17.53
+    }
+  ],
+  "source_sha256": "2938a484e739b160afdcbeab0af0298504b1cb5195218b3ec1b30d83e2448855",
+  "initial_reels_sha256": "78280689991a02043cde5d8c478fedb87626c0d1cd700eeb218f3942c6291629",
+  "original_take_sha256": "bbdc2231a9884cb5f6bba3db62eafeab1321306c86df199440b16e05c2f6b84f",
+  "first_cut_count": 8
+}

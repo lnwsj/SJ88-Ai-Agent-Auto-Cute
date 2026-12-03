@@ -1,0 +1,11 @@
+{
+  "pair_id": "r3_a1_VID_20261201_130102",
+  "request_id": "d60044f7-43a9-40da-a9cb-5a93e44cef1b",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/uploads",
+  "data": {
+    "file": "input/nntv/new/VID_20261201_130102.mp4",
+    "size": 142120024,
+    "sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526"
+  }
+}

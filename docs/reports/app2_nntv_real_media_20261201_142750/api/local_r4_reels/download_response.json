@@ -1,0 +1,10 @@
+{
+  "pair_id": "local_r4_reels",
+  "request_id": "4245b91b-bd0a-47ca-878d-da94a8a72d62",
+  "status": 200,
+  "body": {
+    "bytes": 159826,
+    "sha256": "8800007af4e61d4b4b9c170e0dae5eda7ceefc171322fa97fd97c43c845ba7a3",
+    "content_type": "video/mp4"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "pair_id": "skill_unreviewed-text",
+  "request_id": "17a9e16f-d1a3-4b49-97f8-8f03126684a2",
+  "mode": "new",
+  "text_sha256": "7ad0c33fab090ce34d59eba77fec6fd200276e818b586ff4aecae963d6782463",
+  "http": 422,
+  "state": "error",
+  "message": "Stopped before sending: request differs from this clip's reviewed TTS text or model.",
+  "detail": {
+    "outbound_calls": 0
+  }
+}

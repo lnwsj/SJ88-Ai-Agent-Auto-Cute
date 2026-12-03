@@ -1,0 +1,9 @@
+{
+  "pair_id": "local_r3_verify_gate",
+  "request_id": "1b2ec21f-c1de-4ea5-8a23-95c8211f4180",
+  "method": "GET",
+  "url": "http://127.0.0.1:60867/api/jobs/71c2aaca78b141c8bbd1ca05fc2f711b/download",
+  "data": {
+    "linked_job": "71c2aaca78b141c8bbd1ca05fc2f711b"
+  }
+}

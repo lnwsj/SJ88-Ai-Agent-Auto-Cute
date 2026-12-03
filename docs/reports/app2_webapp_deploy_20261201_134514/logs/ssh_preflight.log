@@ -1,0 +1,51 @@
+{"ssh": "connected", "peer": ["110.164.203.216", 22], "user": "limitrack", "host_key": "ssh-ed25519:SHA256:IVEsvXHO3O6VBkQA2ORESPSBRpzvV7U598FcK/J5rHo"}
+limitrack
+Linux 6.8.0-151-generic x86_64 GNU/Linux
+os=Ubuntu 24.04.1 LTS
+cpu=Intel(R) Xeon(R) CPU E5-2696 v3 @ 2.30GHz
+cores=36
+mem_kib=65685276
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  466G  317G  140G  70% /
+/dev/mapper/ubuntu--vg-ubuntu--lv  466G  317G  140G  70% /
+/dev/mapper/ubuntu--vg-ubuntu--lv  466G  317G  140G  70% /
+/usr/sbin/nginx
+/usr/sbin/apache2
+/usr/bin/certbot
+/usr/bin/ffmpeg
+/usr/bin/ffprobe
+/usr/bin/python3
+/usr/bin/pip3
+/usr/bin/systemctl
+/usr/bin/sudo
+/usr/bin/apt-get
+Python 3.12.3
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+nginx=active
+apache2=inactive
+caddy=inactive
+docker=active
+127.0.0.1:46609
+127.0.0.1:38569
+127.0.0.1:5432
+0.0.0.0:80
+0.0.0.0:22
+0.0.0.0:443
+127.0.0.53%lo:53
+127.0.0.1:33060
+127.0.0.1:3306
+127.0.0.1:22140
+127.0.0.1:22112
+127.0.0.1:22101
+127.0.0.1:22110
+127.0.0.1:18954
+127.0.0.54:53
+127.0.0.1:18828
+[::]:80
+[::]:22
+[::]:443
+NVIDIA GeForce RTX 3060 Ti, 8192 MiB, 580.178.04
+app2_nginx_config=0
+app2_acme_cert=0
+home_release_space=/dev/mapper/ubuntu--vg-ubuntu--lv  466G  317G  140G  70% /
+{"sudo_uid": "0", "sudo_exit": 0, "sudo_stderr": ""}

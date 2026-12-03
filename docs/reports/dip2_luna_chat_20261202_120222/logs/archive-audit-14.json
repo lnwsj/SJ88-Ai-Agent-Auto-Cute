@@ -1,0 +1,28 @@
+{
+  "files": 14,
+  "zip": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\dip2_luna_chat_20261202_120222\\dip2_Luna_Reels_14_MP4.zip",
+  "zip_sha256": "95107d8d084e8ec8d4e2eeadef25a946db53a290c6e65bf7e5ea08abaa645506",
+  "zip_mb": 531.08,
+  "distinct_voice_hashes": 14,
+  "screenshots_rehashed": 70,
+  "checks": 350,
+  "durations_s": [
+    18.9,
+    24.17
+  ],
+  "seconds_total": 292.1,
+  "shots_range": [
+    6,
+    8
+  ],
+  "shots": 100,
+  "product_fx": 28,
+  "worst_matched_subtitle_seconds": 0.3,
+  "cues": 303,
+  "min_maximum_zoom": 1.142,
+  "maximum_zoom_measured": 1.679,
+  "loudness_lufs": [
+    -15.0,
+    -14.1
+  ]
+}

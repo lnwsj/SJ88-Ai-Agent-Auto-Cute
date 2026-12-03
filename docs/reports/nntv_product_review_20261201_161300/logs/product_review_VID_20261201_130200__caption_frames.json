@@ -1,0 +1,120 @@
+{
+  "pair_id": "product_review_VID_20261201_130200",
+  "job_id": "5bb5f0af069a450db4c204df5949e968",
+  "mp4_sha256": "27494fbd6591956dd2506e1094a5b84f48c16a1f7e3e4ec7c5c56d05e2ce242d",
+  "srt_sha256": "3b38f29577f424f70ecd80b8de99bb67a861a86f32a1a76b233c612079e5e000",
+  "cover_enabled": false,
+  "caption_sheet_sha256": "14ce7a6f55c4f8b8ac6335079cd01bad073a2f3f4dc5ea7f9ce1a798e3dd200b",
+  "caption_sheet": "screenshots/product_review_VID_20261201_130200__caption_frames.png",
+  "analysis": "Physical crop of downloaded MP4 (rows 1360–1667), sampled at the midpoint of each exact SRT cue",
+  "cues": [
+    {
+      "from": 0.0,
+      "to": 0.76,
+      "text": "ซุปไก่เห็ด",
+      "sample_at": 0.38
+    },
+    {
+      "from": 0.76,
+      "to": 1.72,
+      "text": "หอมสักชาม",
+      "sample_at": 1.24
+    },
+    {
+      "from": 1.72,
+      "to": 2.56,
+      "text": "ไหม? ซดน้ำ",
+      "sample_at": 2.14
+    },
+    {
+      "from": 2.56,
+      "to": 3.2800000000000002,
+      "text": "ซุปร้อน ๆ",
+      "sample_at": 2.92
+    },
+    {
+      "from": 3.2800000000000002,
+      "to": 3.88,
+      "text": "สลับกับตัก",
+      "sample_at": 3.58
+    },
+    {
+      "from": 3.88,
+      "to": 5.08,
+      "text": "เห็ดเต็มคำ",
+      "sample_at": 4.48
+    },
+    {
+      "from": 5.08,
+      "to": 5.58,
+      "text": "ลองปรุงด้วย",
+      "sample_at": 5.33
+    },
+    {
+      "from": 5.58,
+      "to": 7.2,
+      "text": "ผงปรุงรสไน",
+      "sample_at": 6.39
+    },
+    {
+      "from": 7.2,
+      "to": 8.34,
+      "text": "ซ์ ซีซัน",
+      "sample_at": 7.77
+    },
+    {
+      "from": 8.34,
+      "to": 8.84,
+      "text": "นิ่ง สูตร",
+      "sample_at": 8.59
+    },
+    {
+      "from": 8.84,
+      "to": 9.34,
+      "text": "กลมกล่อม กระปุก",
+      "sample_at": 9.09
+    },
+    {
+      "from": 9.34,
+      "to": 9.84,
+      "text": "สีฟ้า ตัว",
+      "sample_at": 9.59
+    },
+    {
+      "from": 9.84,
+      "to": 10.34,
+      "text": "ผงเป็นสูต",
+      "sample_at": 10.09
+    },
+    {
+      "from": 10.34,
+      "to": 10.94,
+      "text": "รวีแกน วัน",
+      "sample_at": 10.64
+    },
+    {
+      "from": 10.94,
+      "to": 11.44,
+      "text": "ไหนอยากทำ",
+      "sample_at": 11.19
+    },
+    {
+      "from": 11.44,
+      "to": 12.08,
+      "text": "ซุปเห็ดล้วน",
+      "sample_at": 11.76
+    },
+    {
+      "from": 12.08,
+      "to": 12.74,
+      "text": "ก็ใช้ได้",
+      "sample_at": 12.41
+    },
+    {
+      "from": 12.74,
+      "to": 14.19,
+      "text": "กดตะกร้าเหลืองเลย!",
+      "sample_at": 13.465
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "pair_id": "r4_a1_VID_20261201_130102",
+  "local_model": "Whisper large-v3-turbo via local GPU",
+  "srt_transcript": "ตอนนี้ อยู่นิ่ม นักดู ไม่เอาตอนนี้ด้อย",
+  "audio_asr": "ขอบคุณครับขอบคุณครับขอบคุณครับขอบคุณครับ",
+  "audio_asr_word_anchors": [
+    [
+      0.0,
+      0.372,
+      "ขอบคุณ"
+    ],
+    [
+      0.372,
+      0.62,
+      "ครับ"
+    ],
+    [
+      0.62,
+      1.22,
+      "ขอบคุณ"
+    ],
+    [
+      1.22,
+      1.62,
+      "ครับ"
+    ],
+    [
+      1.66,
+      2.44,
+      "ขอบคุณ"
+    ],
+    [
+      2.44,
+      2.96,
+      "ครับ"
+    ],
+    [
+      3.34,
+      4.528,
+      "ขอบคุณ"
+    ],
+    [
+      4.528,
+      5.32,
+      "ครับ"
+    ]
+  ],
+  "vad_on_download": "silero",
+  "speech_seconds": 4.768,
+  "speech_sections_on_mp4": [
+    [
+      2.712,
+      4.502
+    ],
+    [
+      4.888,
+      6.966
+    ],
+    [
+      7.448,
+      9.698
+    ]
+  ],
+  "recognition_input": "speech portions only",
+  "character_agreement": 0.133,
+  "check_by_ear": [
+    {
+      "srt": "นนี้",
+      "local_asr": "บคุณครับข"
+    },
+    {
+      "srt": "ยู่นิ่มน",
+      "local_asr": "บคุณคร"
+    },
+    {
+      "srt": "กดูไม่เ",
+      "local_asr": "บข"
+    },
+    {
+      "srt": "าต",
+      "local_asr": "บคุณครับข"
+    },
+    {
+      "srt": "นนี้ด้อย",
+      "local_asr": "บคุณครับ"
+    }
+  ],
+  "human_acceptance": "pending"
+}

@@ -1,0 +1,27 @@
+{
+  "pair_id": "r6_review_unsupported_control",
+  "request_id": "7f3f03be-cf02-4248-ab48-70d43999e949",
+  "status": 200,
+  "body": {
+    "app": "sj88-autocute-app2",
+    "build": "app2-20261201_171000-r6",
+    "ok": true,
+    "worker": true,
+    "features": {
+      "original_audio": true,
+      "subtitles": true,
+      "opening_cover": true,
+      "creative": true,
+      "review_draft": true
+    },
+    "limits": {
+      "upload_mib": 256,
+      "seconds": 120,
+      "keep_hours": 24
+    },
+    "queue": {
+      "waiting": 0,
+      "processing": 0
+    }
+  }
+}

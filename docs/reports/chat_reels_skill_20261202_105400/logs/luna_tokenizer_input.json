@@ -1,0 +1,116 @@
+{
+  "batch": "reader2",
+  "extra_tokens": [
+    "โอ๊ตแครกเกอร์",
+    "ซีซอลต์",
+    "ของกรอบ",
+    "พักเบรก",
+    "จานเล็ก",
+    "ชาร้อน",
+    "กาแฟแก้วโปรด",
+    "เพื่อน",
+    "ช่วงพักบ่าย",
+    "ของว่าง",
+    "บนซอง",
+    "กลับบ้าน",
+    "อยากได้ของกรอบ",
+    "ลองโอ๊ตแครกเกอร์",
+    "ฉลากระบุซีซอลต์",
+    "หยิบพักเบรก",
+    "แบ่งใส่จานเล็ก",
+    "กินคู่ชาร้อน",
+    "หรือกาแฟแก้วโปรด",
+    "ชวนเพื่อนมานั่ง",
+    "เติมช่วงพักบ่าย",
+    "เลือกเป็นของว่าง",
+    "ดูชื่อบนซอง",
+    "ก่อนหยิบกลับบ้าน"
+  ],
+  "pronunciation": {},
+  "clips": {
+    "take_a": {
+      "input": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88-skill-read-27936ad6\\source\\take_a.mp4",
+      "source_sha256": "23277e0c596f0d60e43ec8ea3d22ceb8010caf02a0048e8ce7178fc56f087271",
+      "duration": 18.0,
+      "product": "KAEW OAT CRACKERS SEA SALT",
+      "end_card_sub": "",
+      "shot_notes": "กราฟิกฉลากนิ่งตลอดคลิป อ่านได้ว่า KAEW / OAT CRACKERS / SEA SALT; ไม่มีภาพขนมจริง จึงจำกัดบทไว้ที่ประเภทสินค้าบนฉลากและคำชวนทั่วไป ไม่อ้างรสสัมผัส",
+      "phrases": [
+        [
+          "อยากได้ของกรอบ",
+          "Want a crunchy snack"
+        ],
+        [
+          "ลองโอ๊ตแครกเกอร์",
+          "Try oat crackers"
+        ],
+        [
+          "ฉลากระบุซีซอลต์",
+          "The label says sea salt"
+        ],
+        [
+          "หยิบพักเบรก",
+          "Grab some for a break"
+        ],
+        [
+          "แบ่งใส่จานเล็ก",
+          "Serve a small plate"
+        ],
+        [
+          "กินคู่ชาร้อน",
+          "Pair with hot tea"
+        ],
+        [
+          "หรือกาแฟแก้วโปรด",
+          "Or favorite coffee"
+        ],
+        [
+          "ชวนเพื่อนมานั่ง",
+          "Invite a friend over"
+        ],
+        [
+          "เติมช่วงพักบ่าย",
+          "Brighten an afternoon break"
+        ],
+        [
+          "เลือกเป็นของว่าง",
+          "Choose it as a snack"
+        ],
+        [
+          "ดูชื่อบนซอง",
+          "Check the name on pack"
+        ],
+        [
+          "ก่อนหยิบกลับบ้าน",
+          "before taking it home"
+        ]
+      ],
+      "cover_lines": [],
+      "callouts": [],
+      "product_boxes": [],
+      "social_pack": {
+        "reels_caption": "",
+        "tiktok_caption": "",
+        "youtube_title": "",
+        "hashtags": []
+      },
+      "fx": [],
+      "tts_style": "",
+      "args": [
+        "--audio-mode",
+        "ai",
+        "--mix",
+        "replace",
+        "--voice",
+        "Zephyr",
+        "--motion",
+        "dynamic",
+        "--punch-zoom",
+        "--zoom-max",
+        "1.9",
+        "--exposure",
+        "auto"
+      ]
+    }
+  }
+}

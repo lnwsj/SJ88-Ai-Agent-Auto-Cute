@@ -1,0 +1,12 @@
+{
+  "model": "gpt-6.1-luna",
+  "exit_code": 1,
+  "observations": [
+    "2026-12-02T05:02:59.532360Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell",
+    "model: gpt-6.1-luna",
+    "warning: Model metadata for `gpt-6.1-luna` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.",
+    "2026-12-02T05:03:01.577883Z  WARN codex_core::session::startup_prewarm: startup websocket prewarm setup failed: The 'gpt-6.1-luna' model is not supported when using Codex with a ChatGPT account.",
+    "ERROR: The 'gpt-6.1-luna' model is not supported when using Codex with a ChatGPT account.",
+    "ERROR: The 'gpt-6.1-luna' model is not supported when using Codex with a ChatGPT account."
+  ]
+}

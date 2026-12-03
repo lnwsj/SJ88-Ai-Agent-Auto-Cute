@@ -1,0 +1,3 @@
+uploaded r7_powder_jar_nize_pork_jar ab2be3d97e2849b79cbcb2b31e4096f2 HTTP 201
+{"pair": "r7_powder_jar_nize_pork_jar", "job": "ab2be3d97e2849b79cbcb2b31e4096f2", "result": "PASS", "failed": [], "error": null, "draft_http": 200}
+{"verdict": "PASS", "build": "app2-20261201_171000-r7", "planned": 1, "pass": 1, "checkpoints": ["01_open_page", "02_input_ready", "03_click_generate", "04_result_state", "05_audio_ready_or_error"], "checks_passed": 28, "checks_total": 28, "critical_errors": 0, "complete_pct": 100.0, "consistent_pct": 100.0, "verified_at": "2026-12-01T17:45:13.937+07:00", "cross_checks": {}}

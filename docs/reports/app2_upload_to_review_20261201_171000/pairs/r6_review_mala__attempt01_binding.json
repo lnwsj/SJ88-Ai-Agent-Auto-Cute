@@ -1,0 +1,327 @@
+{
+  "pair_id": "r6_review_mala",
+  "url": "https://app2.cutdee.com",
+  "started_at": "2026-12-01T17:36:35.103+07:00",
+  "finished_at": "2026-12-01T17:39:02.128+07:00",
+  "case": "holdout",
+  "test_name": "mala",
+  "screenshots": [
+    {
+      "file": "screenshots/r6_review_mala__01_open_page.png",
+      "checkpoint": "01_open_page",
+      "description": "เปิดหน้า Studio และอ่าน runtime health",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "d45eeed19f1cf3380a3383ac649b756c922eed59b0fa234ad754c65f301e2d77",
+      "at": "2026-12-01T17:36:35.381+07:00"
+    },
+    {
+      "file": "screenshots/r6_review_mala__02_input_ready.png",
+      "checkpoint": "02_input_ready",
+      "description": "พร้อมเลือกวิดีโอ ช่องบทพากย์ว่าง",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "d45eeed19f1cf3380a3383ac649b756c922eed59b0fa234ad754c65f301e2d77",
+      "at": "2026-12-01T17:36:35.444+07:00"
+    },
+    {
+      "file": "screenshots/r6_review_mala__03_click_generate.png",
+      "checkpoint": "03_click_generate",
+      "description": "เลือกไฟล์จากเครื่องเพื่อให้เว็บเริ่มร่างบทอัตโนมัติ",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "2bfa0ea03026b3d0a4ea2a518355222f3ecab6333c7ba13bc04036d2216d3d52",
+      "at": "2026-12-01T17:36:35.573+07:00"
+    },
+    {
+      "file": "screenshots/r6_review_mala__04_result_state.png",
+      "checkpoint": "04_result_state",
+      "description": "ผลร่างจากวิดีโอในหน้าเดียวกัน",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "9bba4091e901e789eabede43241c40493f80a99b6512989ab7ae6dbcf89370c7",
+      "at": "2026-12-01T17:39:01.918+07:00"
+    },
+    {
+      "file": "screenshots/r6_review_mala__05_audio_ready_or_error.png",
+      "checkpoint": "05_audio_ready_or_error",
+      "description": "บทพากย์พร้อมให้แก้หรือแสดงเหตุผลเมื่ออ่านสินค้าไม่ได้",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "9bba4091e901e789eabede43241c40493f80a99b6512989ab7ae6dbcf89370c7",
+      "at": "2026-12-01T17:39:02.120+07:00"
+    }
+  ],
+  "transactions": [
+    {
+      "request": "api/r6_review_mala/health_request.json",
+      "response": "api/r6_review_mala/health_response.json",
+      "timing": "api/r6_review_mala/health_timing.json",
+      "tag": "health",
+      "request_id": "05a29dab-3926-4cb7-a18c-58e94cb9100d",
+      "request_id_match": true
+    },
+    {
+      "request": "api/r6_review_mala/upload_request.json",
+      "response": "api/r6_review_mala/upload_response.json",
+      "timing": "api/r6_review_mala/upload_timing.json",
+      "tag": "upload",
+      "request_id": "c6f64441-dc8b-4ef0-a527-69b29172fc7c",
+      "request_id_match": true
+    },
+    {
+      "request": "api/r6_review_mala/request.json",
+      "response": "api/r6_review_mala/response.json",
+      "timing": "api/r6_review_mala/timing.json",
+      "tag": "primary",
+      "request_id": "668ae223-4a6f-4a70-80b0-fdc29d3154f8",
+      "request_id_match": true
+    },
+    {
+      "request": "api/r6_review_mala/job_without_render_request.json",
+      "response": "api/r6_review_mala/job_without_render_response.json",
+      "timing": "api/r6_review_mala/job_without_render_timing.json",
+      "tag": "job_without_render",
+      "request_id": "cceb638b-ab21-4aed-9eab-992d735b3b34",
+      "request_id_match": true
+    }
+  ],
+  "checks": {
+    "app_identity": true,
+    "worker_ready": true,
+    "trusted_https": true,
+    "expected_release": true,
+    "creative_health_enabled": true,
+    "upload_http_201": true,
+    "input_identity": true,
+    "automatically_called_draft_with_empty_payload": true,
+    "creative_mode": true,
+    "draft_success": true,
+    "review_text_bound": true,
+    "grounding_receipt_bound": true,
+    "product_specific_thai_review": false,
+    "no_other_product_or_formula_claims": true,
+    "filename_not_disclosed_in_copy": true,
+    "draft_editable": true,
+    "draft_no_tts_receipt": true,
+    "no_tts_or_media_render_before_submit": true,
+    "no_manual_narration_input": true,
+    "input_bytes_retained": true,
+    "expected_product_class_and_label_facts": false,
+    "timestamped_label_evidence": false,
+    "physical_label_frame_sheet": false,
+    "no_browser_script_errors": true
+  },
+  "observed_ui": {
+    "build": "app2-20261201_171000-r6",
+    "health": {
+      "app": "sj88-autocute-app2",
+      "build": "app2-20261201_171000-r6",
+      "ok": true,
+      "worker": true,
+      "features": {
+        "original_audio": true,
+        "subtitles": true,
+        "opening_cover": true,
+        "creative": true,
+        "review_draft": true
+      },
+      "limits": {
+        "upload_mib": 256,
+        "seconds": 120,
+        "keep_hours": 24
+      },
+      "queue": {
+        "waiting": 0,
+        "processing": 0
+      }
+    },
+    "https": {
+      "issuer": "Bitdefender Personal CA.Net-Defender",
+      "protocol": "TLS 1.3",
+      "subjectName": "app2.cutdee.com",
+      "validFrom": 1796106662,
+      "validTo": 1803882661
+    },
+    "server_addr": {
+      "ipAddress": "110.164.203.216",
+      "port": 443
+    },
+    "ui_initial_narration_empty": true,
+    "ui_actions": [
+      "choose_file",
+      "disable_cover"
+    ],
+    "job_id": "7404ff0a72024adcb674243604d5c547",
+    "input_api": {
+      "duration": 26.8559,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 159893800,
+      "sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626"
+    },
+    "upload_name": "VID_20261129_140916.mp4",
+    "local_input": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\app2_upload_to_review_20261201_171000\\holdout_source_snapshot\\VID_20261129_140916.mp4",
+    "input_sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+    "draft_http": 200,
+    "draft_receipt": {
+      "schema_version": 1,
+      "title": "น้ำจิ้มงาคั่ว",
+      "cover": "น้ำจิ้มคู่มื้อชาบู",
+      "evidence": {
+        "model": "pp-ocrv5-mobile-th-onnx",
+        "source_seconds": 26.8559,
+        "sampled_seconds": [
+          0.3,
+          0.95,
+          1.65,
+          2.2,
+          3.357,
+          5.035,
+          6.714,
+          8.378,
+          8.392,
+          8.698,
+          8.952,
+          8.978,
+          9.498,
+          9.818,
+          10.071,
+          10.098,
+          11.749,
+          12.857,
+          13.177,
+          13.428,
+          13.457,
+          15.106,
+          16.785,
+          17.904,
+          18.463,
+          20.142,
+          21.82,
+          23.499,
+          25.177
+        ],
+        "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+        "product": {
+          "class": "sesame_dip",
+          "label": "น้ำจิ้มงาคั่ว",
+          "observations": [
+            {
+              "observed": "มาอิมงาค",
+              "confidence": 0.7,
+              "at_seconds": 13.457,
+              "box": [
+                0.7633,
+                0.1584,
+                0.9547,
+                0.198
+              ],
+              "recognizer_language": "th"
+            },
+            {
+              "observed": "มายิมงาคT",
+              "confidence": 0.666,
+              "at_seconds": 10.098,
+              "box": [
+                0.7568,
+                0.1386,
+                0.9503,
+                0.1806
+              ],
+              "recognizer_language": "th"
+            }
+          ]
+        },
+        "brand": null,
+        "qualifiers": {
+          "hot_pot": {
+            "observed": "และชาบู",
+            "confidence": 0.873,
+            "at_seconds": 10.098,
+            "box": [
+              0.6367,
+              0.3212,
+              0.7492,
+              0.3613
+            ],
+            "recognizer_language": "th",
+            "used_in_copy": false
+          }
+        },
+        "menu_basis": "culinary recommendations based on product class"
+      },
+      "id": "7404ff0a72024adcb674243604d5c547",
+      "text": "ชวนทำมื้อปิ้งย่างกับเพื่อน! ใช้น้ำจิ้มงาคั่ว ลองจิ้มหมูย่างกับน้ำจิ้มทีละนิด จะกินคู่ชาบูร้อน ๆ ก็เข้ากัน ใครอยากลองกดตะกร้าเหลืองเลย!",
+      "source_sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+      "script_sha256": "3d7efbe029f1c4e16add5d677027aafff7ebadb03f0fbfb6b6fe9abe557d66e5",
+      "generator": "local_food_review",
+      "version": 1,
+      "tts_requests": 0
+    },
+    "ui_workflow": "creative",
+    "ui_status": "ร่างบทรีวิวพร้อมแล้ว",
+    "ui_narration_sha256": "3d7efbe029f1c4e16add5d677027aafff7ebadb03f0fbfb6b6fe9abe557d66e5",
+    "ui_narration_text": "ชวนทำมื้อปิ้งย่างกับเพื่อน! ใช้น้ำจิ้มงาคั่ว ลองจิ้มหมูย่างกับน้ำจิ้มทีละนิด จะกินคู่ชาบูร้อน ๆ ก็เข้ากัน ใครอยากลองกดตะกร้าเหลืองเลย!",
+    "job_without_render": {
+      "id": "7404ff0a72024adcb674243604d5c547",
+      "name": "VID_20261129_140916.mp4",
+      "status": "draft",
+      "created_at": 1796121395.6229036,
+      "expires_at": 1796207884.7273517,
+      "input": {
+        "duration": 26.8559,
+        "width": 2160,
+        "height": 3840,
+        "encoded_width": 3840,
+        "encoded_height": 2160,
+        "rotation": 270,
+        "video_codec": "hevc",
+        "audio_codec": "aac",
+        "has_audio": true,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "size_bytes": 159893800,
+        "sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626"
+      },
+      "settings": {},
+      "poster_url": "/api/jobs/7404ff0a72024adcb674243604d5c547/poster",
+      "error": null,
+      "video_url": null,
+      "download_url": null,
+      "captions_url": null,
+      "verification": null,
+      "attempts": 0,
+      "error_code": null
+    },
+    "narration_input_events": [],
+    "draft_request_count": 1,
+    "render_requests_before_user_confirm": [],
+    "optional_independently_observed_label_details": {
+      "สไตล์จีน": {
+        "observed_by_ocr": false,
+        "mentioned_in_copy": false,
+        "attributed_as_label_fact": false
+      },
+      "ปิ้งย่าง": {
+        "observed_by_ocr": false,
+        "mentioned_in_copy": true,
+        "attributed_as_label_fact": false
+      },
+      "ชาบู": {
+        "observed_by_ocr": true,
+        "mentioned_in_copy": true,
+        "attributed_as_label_fact": false
+      }
+    }
+  },
+  "error": null,
+  "browser_errors": [],
+  "console_errors": [],
+  "physical": null,
+  "render_requested": false,
+  "complete": true,
+  "consistent": true,
+  "verdict": "FAIL"
+}

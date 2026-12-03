@@ -1,0 +1,6 @@
+sj88-app2-webroot-20261201
+Resolve-DnsName: 
+Line |
+   3 |  Resolve-DnsName app2.cutdee.com -Server bella.ns.cloudflare.com -Type …
+     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | app2.cutdee.com : DNS name does not exist.

@@ -1,0 +1,9 @@
+{
+  "pair_id": "r6_review_original_mode_bypass",
+  "request_id": "9f4c947f-059e-4aae-a313-01eda5ae38e1",
+  "method": "GET",
+  "url": "https://app2.cutdee.com/api/jobs/e30912efca48400ebff0746f52e8cb57",
+  "data": {
+    "linked_job": "e30912efca48400ebff0746f52e8cb57"
+  }
+}

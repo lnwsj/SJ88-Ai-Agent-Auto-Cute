@@ -1,0 +1,117 @@
+{
+  "verdict": "PASS",
+  "selected": [
+    {
+      "pair_id": "r5_first_VID_20261126_213040",
+      "verdict": "PASS",
+      "binding": "pairs/r5_first_VID_20261126_213040__binding.json",
+      "mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_auto_edit_nntv_20261201_155000\\r5_first\\VID_20261126_213040\\VID_20261126_213040_creative.mp4",
+      "srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_auto_edit_nntv_20261201_155000\\r5_first\\VID_20261126_213040\\VID_20261126_213040_creative.srt"
+    },
+    {
+      "pair_id": "r5_batch_VID_20261201_125627",
+      "verdict": "PASS",
+      "binding": "pairs/r5_batch_VID_20261201_125627__binding.json",
+      "mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_auto_edit_nntv_20261201_155000\\r5_batch\\VID_20261201_125627\\VID_20261201_125627_creative.mp4",
+      "srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_auto_edit_nntv_20261201_155000\\r5_batch\\VID_20261201_125627\\VID_20261201_125627_creative.srt"
+    },
+    {
+      "pair_id": "r5_batch_VID_20261201_125847",
+      "verdict": "PASS",
+      "binding": "pairs/r5_batch_VID_20261201_125847__binding.json",
+      "mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_auto_edit_nntv_20261201_155000\\r5_batch\\VID_20261201_125847\\VID_20261201_125847_creative.mp4",
+      "srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_auto_edit_nntv_20261201_155000\\r5_batch\\VID_20261201_125847\\VID_20261201_125847_creative.srt"
+    },
+    {
+      "pair_id": "r5_batch_VID_20261201_130102",
+      "verdict": "PASS",
+      "binding": "pairs/r5_batch_VID_20261201_130102__binding.json",
+      "mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_auto_edit_nntv_20261201_155000\\r5_batch\\VID_20261201_130102\\VID_20261201_130102_creative.mp4",
+      "srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_auto_edit_nntv_20261201_155000\\r5_batch\\VID_20261201_130102\\VID_20261201_130102_creative.srt"
+    },
+    {
+      "pair_id": "r5_batch_VID_20261201_130200",
+      "verdict": "PASS",
+      "binding": "pairs/r5_batch_VID_20261201_130200__binding.json",
+      "mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_auto_edit_nntv_20261201_155000\\r5_batch\\VID_20261201_130200\\VID_20261201_130200_creative.mp4",
+      "srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_auto_edit_nntv_20261201_155000\\r5_batch\\VID_20261201_130200\\VID_20261201_130200_creative.srt"
+    }
+  ],
+  "audits": {
+    "r5_first_VID_20261126_213040": {
+      "required_pngs_verified": true,
+      "transactions_bound": true,
+      "required_transactions": true,
+      "setup_text_and_mode_bound": true,
+      "job_id_across_packets": true,
+      "source_bytes_preserved": true,
+      "mp4_persisted_sha256": true,
+      "srt_persisted_sha256": true,
+      "physical_contact_sheet": true,
+      "creative_audio_effect_ledger": true,
+      "tts_only_one_live_call": true,
+      "loudness_master_within_target": true,
+      "minimum_half_second_caption": true
+    },
+    "r5_batch_VID_20261201_125627": {
+      "required_pngs_verified": true,
+      "transactions_bound": true,
+      "required_transactions": true,
+      "setup_text_and_mode_bound": true,
+      "job_id_across_packets": true,
+      "source_bytes_preserved": true,
+      "mp4_persisted_sha256": true,
+      "srt_persisted_sha256": true,
+      "physical_contact_sheet": true,
+      "creative_audio_effect_ledger": true,
+      "tts_only_one_live_call": true,
+      "loudness_master_within_target": true,
+      "minimum_half_second_caption": true
+    },
+    "r5_batch_VID_20261201_125847": {
+      "required_pngs_verified": true,
+      "transactions_bound": true,
+      "required_transactions": true,
+      "setup_text_and_mode_bound": true,
+      "job_id_across_packets": true,
+      "source_bytes_preserved": true,
+      "mp4_persisted_sha256": true,
+      "srt_persisted_sha256": true,
+      "physical_contact_sheet": true,
+      "creative_audio_effect_ledger": true,
+      "tts_only_one_live_call": true,
+      "loudness_master_within_target": true,
+      "minimum_half_second_caption": true
+    },
+    "r5_batch_VID_20261201_130102": {
+      "required_pngs_verified": true,
+      "transactions_bound": true,
+      "required_transactions": true,
+      "setup_text_and_mode_bound": true,
+      "job_id_across_packets": true,
+      "source_bytes_preserved": true,
+      "mp4_persisted_sha256": true,
+      "srt_persisted_sha256": true,
+      "physical_contact_sheet": true,
+      "creative_audio_effect_ledger": true,
+      "tts_only_one_live_call": true,
+      "loudness_master_within_target": true,
+      "minimum_half_second_caption": true
+    },
+    "r5_batch_VID_20261201_130200": {
+      "required_pngs_verified": true,
+      "transactions_bound": true,
+      "required_transactions": true,
+      "setup_text_and_mode_bound": true,
+      "job_id_across_packets": true,
+      "source_bytes_preserved": true,
+      "mp4_persisted_sha256": true,
+      "srt_persisted_sha256": true,
+      "physical_contact_sheet": true,
+      "creative_audio_effect_ledger": true,
+      "tts_only_one_live_call": true,
+      "loudness_master_within_target": true,
+      "minimum_half_second_caption": true
+    }
+  }
+}

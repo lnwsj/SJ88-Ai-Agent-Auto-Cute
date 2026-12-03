@@ -1,0 +1,44 @@
+{
+  "pair_id": "skill_no-take",
+  "case": "แก้ภาพเมื่อไม่มีเทกพากย์ของคลิป",
+  "mode": "reuse",
+  "checks": {
+    "files": true,
+    "pair_id": true,
+    "request_id": true,
+    "mode_text_hash": true,
+    "genuine_browser_exchange": true,
+    "expected_http": true,
+    "effect": true,
+    "timing": true
+  },
+  "error": "",
+  "screenshots": [
+    {
+      "file": "screenshots/skill_no-take__01_open_page.png",
+      "sha256": "a10b2f3dea990498504546b5dcccf5ab6fab8c790c7c1e086c291b24f8b56b8a"
+    },
+    {
+      "file": "screenshots/skill_no-take__02_input_ready.png",
+      "sha256": "c945c4d89dfe01fa0cb79558b66f37470f75a6bffa7be05104557979c41647d6"
+    },
+    {
+      "file": "screenshots/skill_no-take__03_click_generate.png",
+      "sha256": "653226e07ac00ec66efe0cdf7919c07027c2c29a88af5892f1a448dabddaca6a"
+    },
+    {
+      "file": "screenshots/skill_no-take__04_result_state.png",
+      "sha256": "59a66e2c2d25558cccad0d87dd017bbbb63509d23ae31dcdfd8ce1d2faf6c8ae"
+    },
+    {
+      "file": "screenshots/skill_no-take__05_audio_ready_or_error.png",
+      "sha256": "c45dc979456a69be103e392f4e90127b25490a654955fc224432b788c245e33b"
+    }
+  ],
+  "request": "api/skill_no-take/request.json",
+  "response": "api/skill_no-take/response.json",
+  "timing": "api/skill_no-take/timing.json",
+  "request_id_match": true,
+  "mode_text_hash_match": true,
+  "pair_verdict": "PASS"
+}

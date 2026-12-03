@@ -1,0 +1,20 @@
+{
+  "verdict": "FAIL",
+  "build": "app2-20261201_171000-r6",
+  "planned": 1,
+  "pass": 0,
+  "checkpoints": [
+    "01_open_page",
+    "02_input_ready",
+    "03_click_generate",
+    "04_result_state",
+    "05_audio_ready_or_error"
+  ],
+  "checks_passed": 10,
+  "checks_total": 13,
+  "critical_errors": 1,
+  "complete_pct": 0.0,
+  "consistent_pct": 0.0,
+  "verified_at": "2026-12-01T17:29:38.809+07:00",
+  "cross_checks": {}
+}

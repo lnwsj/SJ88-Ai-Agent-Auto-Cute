@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\SJ8888~1\AppData\Local\Temp\app2_nntv_real_media_20261201_142750\inspect_nntv_outputs.py", line 174, in <module>
+    inspect(path,inventory)
+  File "C:\Users\SJ8888~1\AppData\Local\Temp\app2_nntv_real_media_20261201_142750\inspect_nntv_outputs.py", line 130, in inspect
+    from app2.voice import detect_sections
+ModuleNotFoundError: No module named 'app2'

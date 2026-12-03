@@ -1,0 +1,4 @@
+[{"Name":"cutdee.com","NameHost":"bella.ns.cloudflare.com","TTL":86400},{"Name":"cutdee.com","NameHost":"oswald.ns.cloudflare.com","TTL":86400}]
+{"resolver":"bella.ns.cloudflare.com","result":"app2.cutdee.com : DNS name does not exist."}
+{"resolver":"oswald.ns.cloudflare.com","result":"app2.cutdee.com : DNS name does not exist."}
+{"Status":3,"TC":false,"RD":true,"RA":true,"AD":false,"CD":false,"Question":[{"name":"app2.cutdee.com.","type":1}],"Authority":[{"name":"cutdee.com.","type":6,"TTL":1800,"data":"bella.ns.cloudflare.com. dns.cloudflare.com. 2421385082 10000 2400 604800 1800"}],"Comment":"Response from 108.162.193.218."}

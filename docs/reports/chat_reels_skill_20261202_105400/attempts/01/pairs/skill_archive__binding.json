@@ -1,0 +1,45 @@
+{
+  "pair_id": "skill_archive",
+  "case": "เก็บไฟล์เดิมซ้ำและเปิด Reels ที่ตรวจแล้ว",
+  "mode": "save",
+  "checks": {
+    "decoded_audio_and_frames": true,
+    "files": true,
+    "pair_id": true,
+    "request_id": true,
+    "mode_text_hash": true,
+    "genuine_browser_exchange": true,
+    "expected_http": true,
+    "effect": true,
+    "timing": true
+  },
+  "error": "",
+  "screenshots": [
+    {
+      "file": "screenshots/skill_archive__01_open_page.png",
+      "sha256": "f3cf68c8cbb4e4a6cb3e0e2e426a2a66f5c2420df68125733e25212c0b73953d"
+    },
+    {
+      "file": "screenshots/skill_archive__02_input_ready.png",
+      "sha256": "38b59c237b0c1ff7c8b28723de3d36365c6dea568b82c757b4e30727138e1ba7"
+    },
+    {
+      "file": "screenshots/skill_archive__03_click_generate.png",
+      "sha256": "2e4b99ed6089703e6e9f2158af3e20d66ad6a0105e9f1145b10bb35b8254d4f0"
+    },
+    {
+      "file": "screenshots/skill_archive__04_result_state.png",
+      "sha256": "fee98541ea870194839d3ed2a01eb9b42ece6d8ce4446740c46cf10d7caee19b"
+    },
+    {
+      "file": "screenshots/skill_archive__05_audio_ready_or_error.png",
+      "sha256": "e6b3cb40ff325eba033f666e4f2408214109970e7775cedb2925758c6b7516ae"
+    }
+  ],
+  "request": "api/skill_archive/request.json",
+  "response": "api/skill_archive/response.json",
+  "timing": "api/skill_archive/timing.json",
+  "request_id_match": true,
+  "mode_text_hash_match": true,
+  "pair_verdict": "PASS"
+}

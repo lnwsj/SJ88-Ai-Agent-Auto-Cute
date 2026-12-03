@@ -1,0 +1,25 @@
+{
+  "pair_id": "origin_a3_invalid",
+  "request_id": "3ed59946-1c06-41fd-86b5-e496a7fbdf19",
+  "status": 200,
+  "body": {
+    "app": "sj88-autocute-app2",
+    "build": "app2-20261201-134514-r2",
+    "ok": true,
+    "worker": true,
+    "features": {
+      "original_audio": true,
+      "subtitles": true,
+      "opening_cover": true
+    },
+    "limits": {
+      "upload_mib": 256,
+      "seconds": 120,
+      "keep_hours": 24
+    },
+    "queue": {
+      "waiting": 0,
+      "processing": 0
+    }
+  }
+}

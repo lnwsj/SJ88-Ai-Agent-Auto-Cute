@@ -1,0 +1,24 @@
+2026-12-01 14:07:09,991 ERROR 56d7ef577e494c00a337d0f4ba199dcd worker error
+Traceback (most recent call last):
+  File "C:\Users\SJ8888~1\AppData\Local\Temp\sj88_app2_deploy_20261201_134514\local_a3\release\app2\worker.py", line 47, in run_job
+    final, plain, encoder = assemble(source, scratch, sections, sound, opts, cues, has_audio=metadata["has_audio"])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SJ8888~1\AppData\Local\Temp\sj88_app2_deploy_20261201_134514\local_a3\release\app2\media.py", line 128, in assemble
+    encoder = render_cut({0:source}, plan, video, WIDTH, HEIGHT, fit_mode="center", zoom_max=1.9, exposure="auto")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\AppData\Local\Temp\sj88_app2_deploy_20261201_134514\local_a3\release\src\sj88_autocute\media\render.py", line 217, in render_cut
+    seg_len = float(s["len"])
+                    ~^^^^^^^
+KeyError: 'len'
+2026-12-01 14:07:13,730 ERROR c46939f2c9844445bf3657d70445f318 worker error
+Traceback (most recent call last):
+  File "C:\Users\SJ8888~1\AppData\Local\Temp\sj88_app2_deploy_20261201_134514\local_a3\release\app2\worker.py", line 47, in run_job
+    final, plain, encoder = assemble(source, scratch, sections, sound, opts, cues, has_audio=metadata["has_audio"])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SJ8888~1\AppData\Local\Temp\sj88_app2_deploy_20261201_134514\local_a3\release\app2\media.py", line 128, in assemble
+    encoder = render_cut({0:source}, plan, video, WIDTH, HEIGHT, fit_mode="center", zoom_max=1.9, exposure="auto")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\AppData\Local\Temp\sj88_app2_deploy_20261201_134514\local_a3\release\src\sj88_autocute\media\render.py", line 217, in render_cut
+    seg_len = float(s["len"])
+                    ~^^^^^^^
+KeyError: 'len'

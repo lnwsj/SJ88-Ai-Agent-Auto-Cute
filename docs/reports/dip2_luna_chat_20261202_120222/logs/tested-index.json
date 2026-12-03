@@ -1,0 +1,16 @@
+{
+  "old_head": "a9ba20b79f944cde8bb4b81da2ef81492a672e99",
+  "files": [
+    ".agents/skills/sj88-auto-cute/scripts/tts_only_asr.py",
+    ".agents/skills/sj88-auto-cute/scripts/tts_only_verify.py",
+    "src/sj88_autocute/cover/cover_ass.py"
+  ],
+  "diff_sha256": "667d530362396bcd17da55fa8a6d28d3af68b404aa4824abc08372a85f86a461",
+  "tests": [
+    "tests/test_tts_only_workflow.py",
+    "tests/test_chat_reels_skill.py",
+    "tests/test_product_fx.py",
+    "tests/test_file_size_budget.py"
+  ],
+  "exit": 0
+}

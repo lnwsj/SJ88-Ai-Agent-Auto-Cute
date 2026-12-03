@@ -1,0 +1,352 @@
+[
+  {
+    "stem": "VID_20261130_203532",
+    "path": "input/nntv/dip2/VID_20261130_203532.mp4",
+    "sha256": "ca3a84b6f844cf79517691303e96f7efb13dc80f1e3c8ba50a5d75343ebac892",
+    "bytes": 96756090,
+    "duration": 18.757312,
+    "width": 3840,
+    "height": 2160,
+    "rotation": [
+      {
+        "side_data_type": "Display Matrix",
+        "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+        "rotation": -90
+      }
+    ],
+    "local_shoot_creation": "2026-11-30T13:35:52.000000Z",
+    "survey": [
+      0.32,
+      1.33,
+      4.87690112,
+      9.19108288,
+      13.505264639999998,
+      17.44430016
+    ]
+  },
+  {
+    "stem": "VID_20261130_203814",
+    "path": "input/nntv/dip2/VID_20261130_203814.mp4",
+    "sha256": "4d2cbd8129166364ce911a33e4668a64d124314e6420ee29d8908842d5f6bb69",
+    "bytes": 116072871,
+    "duration": 18.541458,
+    "width": 3840,
+    "height": 2160,
+    "rotation": [
+      {
+        "side_data_type": "Display Matrix",
+        "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+        "rotation": -90
+      }
+    ],
+    "local_shoot_creation": "2026-11-30T13:38:33.000000Z",
+    "survey": [
+      0.32,
+      1.33,
+      4.820779079999999,
+      9.08531442,
+      13.349849759999998,
+      17.24355594
+    ]
+  },
+  {
+    "stem": "VID_20261130_204027",
+    "path": "input/nntv/dip2/VID_20261130_204027.mp4",
+    "sha256": "2938a484e739b160afdcbeab0af0298504b1cb5195218b3ec1b30d83e2448855",
+    "bytes": 127183483,
+    "duration": 19.908958,
+    "width": 3840,
+    "height": 2160,
+    "rotation": [
+      {
+        "side_data_type": "Display Matrix",
+        "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+        "rotation": -90
+      }
+    ],
+    "local_shoot_creation": "2026-11-30T13:40:48.000000Z",
+    "survey": [
+      0.32,
+      1.33,
+      5.1763290799999995,
+      9.755389419999998,
+      14.334449759999998,
+      18.51533094
+    ]
+  },
+  {
+    "stem": "VID_20261130_204101",
+    "path": "input/nntv/dip2/VID_20261130_204101.mp4",
+    "sha256": "1664b375e1993e717528b61c21bd7c60ba992abc5e810fce87c14d62c9e4a6f3",
+    "bytes": 114390121,
+    "duration": 17.539756,
+    "width": 3840,
+    "height": 2160,
+    "rotation": [
+      {
+        "side_data_type": "Display Matrix",
+        "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+        "rotation": -90
+      }
+    ],
+    "local_shoot_creation": "2026-11-30T13:41:19.000000Z",
+    "survey": [
+      0.32,
+      1.33,
+      4.5603365600000005,
+      8.59448044,
+      12.62862432,
+      16.31197308
+    ]
+  },
+  {
+    "stem": "VID_20261130_204423",
+    "path": "input/nntv/dip2/VID_20261130_204423.mp4",
+    "sha256": "6d08f3ff5297a5bfdacda30ee131edf31eb35e0b8945880db9da942e794841e3",
+    "bytes": 94774095,
+    "duration": 16.967188,
+    "width": 3840,
+    "height": 2160,
+    "rotation": [
+      {
+        "side_data_type": "Display Matrix",
+        "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+        "rotation": -90
+      }
+    ],
+    "local_shoot_creation": "2026-11-30T13:44:41.000000Z",
+    "survey": [
+      0.32,
+      1.33,
+      4.41146888,
+      8.313922119999999,
+      12.216375359999999,
+      15.77948484
+    ]
+  },
+  {
+    "stem": "VID_20261130_204520",
+    "path": "input/nntv/dip2/VID_20261130_204520.mp4",
+    "sha256": "d77296b532ac15f7cb6fbe5400ba285a04ada4ad4d04f3454fa121f9eae29241",
+    "bytes": 96405230,
+    "duration": 17.681437,
+    "width": 3840,
+    "height": 2160,
+    "rotation": [
+      {
+        "side_data_type": "Display Matrix",
+        "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+        "rotation": -90
+      }
+    ],
+    "local_shoot_creation": "2026-11-30T13:45:38.000000Z",
+    "survey": [
+      0.32,
+      1.33,
+      4.5971736199999995,
+      8.663904129999999,
+      12.730634639999998,
+      16.44373641
+    ]
+  },
+  {
+    "stem": "VID_20261130_205126",
+    "path": "input/nntv/dip2/VID_20261130_205126.mp4",
+    "sha256": "cec7d1719136f1a53a9fd37aae76fae41aa2844f9167bbdaf8ab77d48e25b91b",
+    "bytes": 157798678,
+    "duration": 21.345333,
+    "width": 3840,
+    "height": 2160,
+    "rotation": [
+      {
+        "side_data_type": "Display Matrix",
+        "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+        "rotation": -90
+      }
+    ],
+    "local_shoot_creation": "2026-11-30T13:51:48.000000Z",
+    "survey": [
+      0.32,
+      1.33,
+      5.54978658,
+      10.45921317,
+      15.368639759999999,
+      19.851159690000003
+    ]
+  },
+  {
+    "stem": "VID_20261130_205634",
+    "path": "input/nntv/dip2/VID_20261130_205634.mp4",
+    "sha256": "895d7d00a15617556c9eafb2eaecc043c9de444d5dab775d3750995d44aff788",
+    "bytes": 104284742,
+    "duration": 17.719417,
+    "width": 3840,
+    "height": 2160,
+    "rotation": [
+      {
+        "side_data_type": "Display Matrix",
+        "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+        "rotation": -90
+      }
+    ],
+    "local_shoot_creation": "2026-11-30T13:56:53.000000Z",
+    "survey": [
+      0.32,
+      1.33,
+      4.60704842,
+      8.68251433,
+      12.75798024,
+      16.47905781
+    ]
+  },
+  {
+    "stem": "VID_20261130_205952",
+    "path": "input/nntv/dip2/VID_20261130_205952.mp4",
+    "sha256": "0f55b9907bfec6d4127ef72941e189e702cf06a66170d2092a28ef9a73f63d93",
+    "bytes": 137122704,
+    "duration": 20.478312,
+    "width": 3840,
+    "height": 2160,
+    "rotation": [
+      {
+        "side_data_type": "Display Matrix",
+        "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+        "rotation": -90
+      }
+    ],
+    "local_shoot_creation": "2026-11-30T14:00:13.000000Z",
+    "survey": [
+      0.32,
+      1.33,
+      5.32436112,
+      10.03437288,
+      14.744384639999998,
+      19.04483016
+    ]
+  },
+  {
+    "stem": "VID_20261130_210041",
+    "path": "input/nntv/dip2/VID_20261130_210041.mp4",
+    "sha256": "6d904fdca555d532e23e42162f5288a77079acc0f240ba4684222f5d4f0ff4be",
+    "bytes": 136915079,
+    "duration": 21.022396,
+    "width": 3840,
+    "height": 2160,
+    "rotation": [
+      {
+        "side_data_type": "Display Matrix",
+        "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+        "rotation": -90
+      }
+    ],
+    "local_shoot_creation": "2026-11-30T14:01:02.000000Z",
+    "survey": [
+      0.32,
+      1.33,
+      5.465822960000001,
+      10.30097404,
+      15.136125119999999,
+      19.55082828
+    ]
+  },
+  {
+    "stem": "VID_20261201_102842",
+    "path": "input/nntv/dip2/VID_20261201_102842.mp4",
+    "sha256": "c3c56865bba2bcc31d6a58bdfb715b309dc2b7c360d47040fa91b2fa97ac146e",
+    "bytes": 128264668,
+    "duration": 20.623563,
+    "width": 3840,
+    "height": 2160,
+    "rotation": [
+      {
+        "side_data_type": "Display Matrix",
+        "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+        "rotation": -90
+      }
+    ],
+    "local_shoot_creation": "2026-12-01T03:29:03.000000Z",
+    "survey": [
+      0.32,
+      1.33,
+      5.36212638,
+      10.10554587,
+      14.84896536,
+      19.17991359
+    ]
+  },
+  {
+    "stem": "VID_20261201_102953",
+    "path": "input/nntv/dip2/VID_20261201_102953.mp4",
+    "sha256": "ce1000f6f8c8793ecb169e423bc8f14d35db5aa9dc836712161ab703199f82c8",
+    "bytes": 128663352,
+    "duration": 19.088271,
+    "width": 3840,
+    "height": 2160,
+    "rotation": [
+      {
+        "side_data_type": "Display Matrix",
+        "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+        "rotation": -90
+      }
+    ],
+    "local_shoot_creation": "2026-12-01T03:30:12.000000Z",
+    "survey": [
+      0.32,
+      1.33,
+      4.96295046,
+      9.353252789999999,
+      13.743555119999998,
+      17.75209203
+    ]
+  },
+  {
+    "stem": "VID_20261201_103350",
+    "path": "input/nntv/dip2/VID_20261201_103350.mp4",
+    "sha256": "65f19c9a0cefbeadc03581af8438e485ba412b0471db35088728ac698e485e69",
+    "bytes": 196951857,
+    "duration": 24.043458,
+    "width": 3840,
+    "height": 2160,
+    "rotation": [
+      {
+        "side_data_type": "Display Matrix",
+        "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+        "rotation": 90
+      }
+    ],
+    "local_shoot_creation": "2026-12-01T03:34:15.000000Z",
+    "survey": [
+      0.32,
+      1.33,
+      6.251299080000001,
+      11.78129442,
+      17.31128976,
+      22.360415940000003
+    ]
+  },
+  {
+    "stem": "VID_20261201_103530",
+    "path": "input/nntv/dip2/VID_20261201_103530.mp4",
+    "sha256": "b8ed37dcb85eb3bc62fe8978fe81fcb3e4c9635fc6c4f3f43a4dc6d85ae76ee0",
+    "bytes": 136539404,
+    "duration": 18.301622,
+    "width": 3840,
+    "height": 2160,
+    "rotation": [
+      {
+        "side_data_type": "Display Matrix",
+        "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+        "rotation": 90
+      }
+    ],
+    "local_shoot_creation": "2026-12-01T03:35:50.000000Z",
+    "survey": [
+      0.32,
+      1.33,
+      4.758421719999999,
+      8.967794779999998,
+      13.177167839999997,
+      17.02050846
+    ]
+  }
+]

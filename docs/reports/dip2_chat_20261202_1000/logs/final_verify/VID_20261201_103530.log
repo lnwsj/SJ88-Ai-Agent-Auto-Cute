@@ -1,0 +1,14 @@
+
+===== VID_20261201_103530  |  ชีสดิป ชีสโตะจัง  |  20 phrases
+  - tiktok 9:16 19.5s | cues 20/20 exact 20 min 0.62s | QA passed=True warn=[] | LUFS -14.4 | cover quality_red_ticket 51.14% x0.73 ov 0.19 | callouts 3 | voice x1.04 tempo 1.0 | fx 2/2 | light out 136 src 132 brighten eq=gamma=1.13
+  - reels 9:16 19.5s | cues 20/20 exact 20 min 0.62s | QA passed=True warn=[] | LUFS -14.4 | cover quality_red_ticket 51.14% x0.73 ov 0.19 | callouts 3 | fx 2/2
+  - clean 1:1 19.5s | cues 20/20 exact 20 min 0.62s | QA passed=True warn=[] | LUFS -14.4 | cover quality_red_ticket 50.48% x0.73 ov 0.00 | callouts 3 | fx 2/2
+  - TTS: gemini_38 gemini-3.8-flash-tts voice Zephyr slot#7 17.99s  similarity 0.949
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261201_103530_moments.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261201_103530_fx.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261201_103530_sub_sync.jpg
+  - raw take: 18.0s  11.1 chars/s  similarity 0.947
+    transcript: ถ้าชวนเพื่อนมาชิมชีสจะให้ชิมกับอะไรดีลองมันทอดสักหนึ่งชิ้นกับชีสดิบของชีสตดจังเลือกแท่งยาวและจับปลายจิ้มอีกด้านให้พอเคลือบเวลากัดได้ทั้งชีสกับมันกรอบมีแส่กรอบก็ลองจิ้มและชนชิมมือนี้ลองกดตก้าเลย
+  - final-mix sync: compared 17 cues  mean off 0.008s  max 0.042s  >0.5s: 0  worst [(0.041999999999999815, 'แล้วจับปลาย'), (0.019999999999999574, 'แล้วชวนชิม'), (0.019999999999999574, 'มื้อนี้ลอง')]
+
+RESULT: PASS

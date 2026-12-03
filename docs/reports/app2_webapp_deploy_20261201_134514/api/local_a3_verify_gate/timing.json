@@ -1,0 +1,16 @@
+{
+  "pair_id": "local_a3_verify_gate",
+  "request_id": "4a5642c7-ef2d-4095-b1ec-4633626cfdda",
+  "collected_at": "2026-12-01T14:07:13.134+07:00",
+  "timing": {
+    "startTime": 1796108833101.0388,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.159,
+    "responseStart": 5.303,
+    "responseEnd": 5.766
+  }
+}

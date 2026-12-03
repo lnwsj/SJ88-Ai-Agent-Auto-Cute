@@ -1,0 +1,35 @@
+{
+  "pair_id": "r6_review_mala",
+  "request_id": "c6f64441-dc8b-4ef0-a527-69b29172fc7c",
+  "status": 201,
+  "body": {
+    "id": "7404ff0a72024adcb674243604d5c547",
+    "name": "VID_20261129_140916.mp4",
+    "status": "draft",
+    "created_at": 1796121395.6229036,
+    "expires_at": 1796207884.7273517,
+    "input": {
+      "duration": 26.8559,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 159893800,
+      "sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626"
+    },
+    "settings": {},
+    "poster_url": "/api/jobs/7404ff0a72024adcb674243604d5c547/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

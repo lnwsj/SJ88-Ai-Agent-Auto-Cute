@@ -1,0 +1,39 @@
+
+===== VID_20261130_204520  |  ชีสดิป ชีสโตะจัง  |  19 phrases
+  - tiktok 9:16 20.7s | cues 19/19 exact 19 min 0.50s | QA passed=True warn=[] | LUFS -14.7 | cover quality_red_ticket 7.2% x1.0 ov 0.00 | callouts 3 | voice x1.12 tempo 0.9172 | fx 2/2 | light out 135 src 120 brighten eq=gamma=1.33
+  - reels 9:16 20.7s | cues 19/19 exact 19 min 0.50s | QA passed=True warn=[] | LUFS -14.7 | cover quality_red_ticket 6.8% x1.0 ov 0.00 | callouts 3 | fx 2/2
+  - clean 1:1 20.7s | cues 19/19 exact 19 min 0.50s | QA passed=True warn=[] | LUFS -14.7 | cover quality_red_ticket 4.8% x1.0 ov 0.00 | callouts 3 | fx 2/2
+  - TTS: gemini_38 gemini-3.8-flash-tts voice Zephyr slot#5 20.64s  similarity 0.927
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_204520_moments.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_204520_fx.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_204520_sub_sync.jpg
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1002, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1045, in _bootstrap_inner
+    self.run()
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\.agents\skills\sj88-auto-cute\scripts\tts_only_asr.py", line 46, in loop
+    _WORKER["result"] = function()
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\.agents\skills\sj88-auto-cute\scripts\tts_only_asr.py", line 112, in <lambda>
+    lambda: asr(str(temp), return_timestamps="word", generate_kwargs={"language": language, "task": "transcribe"}),
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\pipelines\automatic_speech_recognition.py", line 246, in __call__
+    return super().__call__(inputs, **kwargs)
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\pipelines\base.py", line 1230, in __call__
+    logger.warning_once(
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\utils\logging.py", line 340, in warning_once
+    self.warning(*args, **kwargs)
+Message: 'You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset'
+Arguments: ()
+  - raw take: 20.6s  9.6 chars/s  similarity 0.925
+    transcript: จิ้มแล้วหมุนลองดูนะมันฝรั่งอยักจับด้านหนึ่งอีกด้านจุ่มลงชีสติบหมุนเบาๆแค่รอบเดียวให้เนื้อซอดเก่าร่องอยักชีสติบค้นๆของชีสตต์จังเข้ากับของทอดหยิบขึ้นมากัดตอนกรอบลดชีสนวยอยู่ตรงปลายชอบของจิ้มกดตะกล้าเลย
+  - final-mix sync: compared 12 cues  mean off 0.045s  max 0.257s  >0.5s: 0  worst [(0.25700000000000145, 'รสชีสนัว'), (0.06000000000000005, 'ลองดูนะ'), (0.06000000000000005, 'มันฝรั่งหยัก')]
+  warn: tiktok: voice sped up to x1.12 (script longer than the clip)
+
+RESULT: PASS

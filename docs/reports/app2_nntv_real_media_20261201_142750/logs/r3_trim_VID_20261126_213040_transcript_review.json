@@ -1,0 +1,31 @@
+{
+  "pair_id": "r3_trim_VID_20261126_213040",
+  "local_model": "Whisper large-v3-turbo via local GPU",
+  "srt_transcript": "ก้องไม่เห ก้องไม่เห็น",
+  "audio_asr": "กล้องไม่เห็น",
+  "audio_asr_word_anchors": [
+    [
+      0.0,
+      1.583,
+      "กล้อง"
+    ],
+    [
+      1.583,
+      2.533,
+      "ไม่"
+    ],
+    [
+      2.533,
+      3.8,
+      "เห็น"
+    ]
+  ],
+  "character_agreement": 0.688,
+  "check_by_ear": [
+    {
+      "srt": "้องไม่เหก",
+      "local_asr": "ล"
+    }
+  ],
+  "human_acceptance": "pending"
+}

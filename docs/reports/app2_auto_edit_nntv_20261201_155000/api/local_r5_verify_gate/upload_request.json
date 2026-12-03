@@ -1,0 +1,11 @@
+{
+  "pair_id": "local_r5_verify_gate",
+  "request_id": "b9d9fb52-3d73-4549-befd-0cd55553ab94",
+  "method": "POST",
+  "url": "http://127.0.0.1:52684/api/uploads",
+  "data": {
+    "filename": "black_clip.mp4",
+    "size": 60665,
+    "local_sha256": "15c5dcd94c00cd4fb94c9dd062c7aa90f7830c85b2c2b3b4101f2169a9d3c962"
+  }
+}

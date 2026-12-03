@@ -1,0 +1,18 @@
+{
+  "pair_id": "a2_sj88_invalid_upload",
+  "request_id": "196672.10",
+  "id_source": "Chromium CDP",
+  "captured_at": "2026-12-01T12:53:37.317+07:00",
+  "elapsed_to_headers_ms": 17.159,
+  "browser_timing": {
+    "startTime": 1796104417297.0479,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.374,
+    "responseStart": 12.131,
+    "responseEnd": 16.901
+  }
+}

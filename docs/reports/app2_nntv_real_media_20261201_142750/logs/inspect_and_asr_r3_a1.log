@@ -1,0 +1,23 @@
+r3_a1_VID_20261201_125627 input=17.736s output=17.706s LUFS=-26.08 offset=0.0 matched=12/12 checks={'peak_below_zero': True, 'audio_delay_under_one_second': True, 'portrait_frame_agreement': True, 'subtitle_time_and_count': True}
+r3_a1_VID_20261201_125847 input=20.733s output=14.471s LUFS=-17.33 offset=0.0136 matched=10/10 checks={'peak_below_zero': True, 'audio_delay_under_one_second': True, 'portrait_frame_agreement': True, 'subtitle_time_and_count': True}
+r3_a1_VID_20261201_130102 input=17.891s output=17.867s LUFS=-35.58 offset=0.0 matched=12/12 checks={'peak_below_zero': True, 'audio_delay_under_one_second': True, 'portrait_frame_agreement': True, 'subtitle_time_and_count': True}
+r3_a1_VID_20261201_130200 input=24.359s output=16.504s LUFS=-31.81 offset=0.0227 matched=12/12 checks={'peak_below_zero': True, 'audio_delay_under_one_second': True, 'portrait_frame_agreement': False, 'subtitle_time_and_count': True}
+r3_a1_VID_20261126_213040 input=19.674s output=19.667s LUFS=-25.38 offset=0.583 matched=13/13 checks={'peak_below_zero': True, 'audio_delay_under_one_second': True, 'portrait_frame_agreement': True, 'subtitle_time_and_count': True}
+
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 587/587 [00:00<00:00, 10527.91it/s]
+[transformers] A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> to see related `.generate()` flags.
+[transformers] A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> to see related `.generate()` flags.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[transformers] Whisper did not predict an ending timestamp, which can happen if audio is cut off in the middle of a word. Also make sure WhisperTimeStampLogitsProcessor was used during generation.
+{"case": "r3_a1_VID_20261126_213040", "audio_asr_anchors": 6, "srt_cues": 2, "agreement": 0.421}
+[transformers] Whisper did not predict an ending timestamp, which can happen if audio is cut off in the middle of a word. Also make sure WhisperTimeStampLogitsProcessor was used during generation.
+[transformers] Whisper did not predict an ending timestamp, which can happen if audio is cut off in the middle of a word. Also make sure WhisperTimeStampLogitsProcessor was used during generation.
+{"case": "r3_a1_VID_20261201_125627", "audio_asr_anchors": 20, "srt_cues": 2, "agreement": 0.152}
+{"case": "r3_a1_VID_20261201_125847", "audio_asr_anchors": 24, "srt_cues": 12, "agreement": 0.595}
+[transformers] Whisper did not predict an ending timestamp, which can happen if audio is cut off in the middle of a word. Also make sure WhisperTimeStampLogitsProcessor was used during generation.
+[transformers] Whisper did not predict an ending timestamp, which can happen if audio is cut off in the middle of a word. Also make sure WhisperTimeStampLogitsProcessor was used during generation.
+{"case": "r3_a1_VID_20261201_130102", "audio_asr_anchors": 113, "srt_cues": 3, "agreement": 0.016}
+[transformers] You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+[transformers] Whisper did not predict an ending timestamp, which can happen if audio is cut off in the middle of a word. Also make sure WhisperTimeStampLogitsProcessor was used during generation.
+{"case": "r3_a1_VID_20261201_130200", "audio_asr_anchors": 67, "srt_cues": 12, "agreement": 0.249}

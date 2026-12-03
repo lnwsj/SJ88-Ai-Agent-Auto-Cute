@@ -1,0 +1,16 @@
+{
+  "pair_id": "local_r5_a2_reels",
+  "request_id": "fa957234-bb82-41c3-b3ee-c78874e55069",
+  "collected_at": "2026-12-01T15:56:38.163+07:00",
+  "timing": {
+    "startTime": 1796115398055.238,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.228,
+    "responseStart": 77.835,
+    "responseEnd": 78.654
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "pair_id": "r6_review_nize_mellow_jar",
+  "request_id": "84a90645-a144-4d22-9773-939b39e8b390",
+  "status": 200,
+  "body": {
+    "schema_version": 1,
+    "title": "ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรวีแกน",
+    "cover": "ซุปเห็ดร้อน ๆ สูตรวีแกน",
+    "evidence": {
+      "model": "pp-ocrv5-mobile-th-onnx",
+      "source_seconds": 24.3589,
+      "sampled_seconds": [
+        0.3,
+        0.95,
+        1.65,
+        2.2,
+        3.045,
+        4.303,
+        4.567,
+        4.583,
+        4.883,
+        5.183,
+        5.831,
+        6.09,
+        6.111,
+        6.411,
+        6.711,
+        7.612,
+        8.12,
+        9.135,
+        10.657,
+        12.179,
+        13.702,
+        15.224,
+        16.239,
+        16.747,
+        18.269,
+        19.792,
+        21.314,
+        22.836
+      ],
+      "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+      "product": {
+        "class": "seasoning_powder",
+        "label": "ผงปรุงรส",
+        "observations": [
+          {
+            "observed": "ผงปรุงรสคลีน",
+            "confidence": 0.947,
+            "at_seconds": 5.214,
+            "box": [
+              0.291,
+              0.454,
+              0.5166,
+              0.4936
+            ],
+            "recognizer_language": "th"
+          },
+          {
+            "observed": "ผงปรุงรสกลิน",
+            "confidence": 0.942,
+            "at_seconds": 4.583,
+            "box": [
+              0.2803,
+              0.5147,
+              0.5169,
+              0.5469
+            ],
+            "recognizer_language": "th"
+          },
+          {
+            "observed": "ผงปรุงรสคลืน",
+            "confidence": 0.942,
+            "at_seconds": 4.915,
+            "box": [
+              0.2687,
+              0.4442,
+              0.4848,
+              0.4781
+            ],
+            "recognizer_language": "th"
+          }
+        ]
+      },
+      "brand": {
+        "label": "ไนซ์ ซีซันนิ่ง",
+        "observations": [
+          {
+            "observed": "DizE",
+            "confidence": 0.839,
+            "at_seconds": 5.214,
+            "box": [
+              0.2997,
+              0.3624,
+              0.533,
+              0.4249
+            ],
+            "recognizer_language": "th"
+          },
+          {
+            "observed": "Seasonings",
+            "confidence": 0.998,
+            "at_seconds": 5.214,
+            "box": [
+              0.3568,
+              0.4787,
+              0.5729,
+              0.5112
+            ],
+            "recognizer_language": "th"
+          }
+        ]
+      },
+      "qualifiers": {
+        "vegan": {
+          "observed": "Vegan",
+          "confidence": 0.969,
+          "at_seconds": 6.443,
+          "box": [
+            0.3313,
+            0.3454,
+            0.4393,
+            0.3843
+          ],
+          "recognizer_language": "en",
+          "used_in_copy": true
+        },
+        "tasty": {
+          "observed": "Tasty",
+          "confidence": 0.985,
+          "at_seconds": 6.742,
+          "box": [
+            0.2366,
+            0.3503,
+            0.3861,
+            0.4001
+          ],
+          "recognizer_language": "en",
+          "used_in_copy": false
+        }
+      },
+      "menu_basis": "culinary recommendations based on product class"
+    },
+    "id": "7e8ee7f46d924b6e8bac54f45b405c37",
+    "text": "ชอบน้ำซุปร้อน ๆ ที่ตักเห็ดได้เต็มคำไหม? ใช้ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรวีแกน ค่อย ๆ เติมผงลงในน้ำซุปแล้วชิม มื้อไหนอยากงดเนื้อ เอาไปปรุงซุปเห็ดล้วนได้ ใครอยากลองกดตะกร้าเหลืองเลย!",
+    "source_sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f",
+    "script_sha256": "2ee3400658d6db87e8641b2da89458636dd2823a717cfef8679227ca42bcba8b",
+    "generator": "local_food_review",
+    "version": 1,
+    "tts_requests": 0
+  }
+}

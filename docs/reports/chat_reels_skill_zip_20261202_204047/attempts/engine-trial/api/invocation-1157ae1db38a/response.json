@@ -1,0 +1,40 @@
+{
+  "pair_id": "invocation-1157ae1db38a",
+  "request_id": "8cc3e9983f1c45c098873d57c2642910",
+  "mode": "invocation",
+  "text_sha256": "d61b0e28be0488e0d238a64ec4f9988c0236536b49cf9ad6e1a3271373b49e91",
+  "checks": {
+    "codex_completed": true,
+    "requested_skill_and_model": true,
+    "actual_codex_tool_run": true,
+    "direct_image_input": true,
+    "chat_script_matches_render": true,
+    "demo_identity": true,
+    "provider_receipt": true,
+    "provider_pair": true,
+    "provider_text": true,
+    "voice_identity": true,
+    "media_checks": true,
+    "audio_and_dimensions": true,
+    "cut_and_effects": true,
+    "final_mix_sync": true,
+    "for_bot_copy": true,
+    "delivered_hashes": true
+  },
+  "details": {
+    "reel_sha256": "c26ec635a8e4faeb5ee20b5403edae73cd33c1cbd81b8c00baee95378884fd1c",
+    "canonical": "C:\\Users\\sj88888888\\Videos\\For bot\\sj88-demo\\cheese-dip_reels.mp4",
+    "source_sha256": "f4eb50e20bf35405a56d69c6529717234d0992a86a6d670f6d00e8571904b5c9",
+    "provider_http": 200,
+    "tts_request_id": "d927109340f045ad930345db41700fd0",
+    "raw_audio_sha256": "4af9a38479298c907cace0c14ad8fddc05bc3ceeecca9f4fbf011f786837c9ee",
+    "asr_sync_max_seconds": 0.193,
+    "audio_lufs": -14.5,
+    "duration_seconds": 20.4,
+    "width": 1080,
+    "height": 1920,
+    "cue_count": 22,
+    "cuts": 8,
+    "codec": "h264/aac"
+  }
+}

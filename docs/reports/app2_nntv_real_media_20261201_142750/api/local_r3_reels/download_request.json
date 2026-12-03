@@ -1,0 +1,9 @@
+{
+  "pair_id": "local_r3_reels",
+  "request_id": "62d1fed3-cb34-4252-a048-cbb13a0eda67",
+  "method": "GET",
+  "url": "http://127.0.0.1:60867/api/jobs/c4db74e388bc4fb2b50055ee942a9840/download",
+  "data": {
+    "linked_job": "c4db74e388bc4fb2b50055ee942a9840"
+  }
+}

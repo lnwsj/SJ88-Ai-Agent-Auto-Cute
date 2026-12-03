@@ -1,0 +1,18 @@
+<!doctype html><html lang='th'><meta charset='utf-8'><title>อัปโหลดวิดีโอและร่างรีวิว</title><style>body{font:16px/1.65 system-ui;max-width:1000px;margin:auto;padding:24px}pre{white-space:pre-wrap}</style><body><h1>อัปโหลดวิดีโอและร่างรีวิวอัตโนมัติ</h1>
+<p><strong>FAIL</strong> · รุ่น app2-20261201_171000-r6 · 0/1 คู่ UI/API</p>
+<h2>r6_render_recheck_pure_foods</h2>
+<p>FAIL · HTTP 429</p>
+<p><a href="../pairs/r6_render_recheck_pure_foods__binding.json">คู่หลักฐาน</a> · <a href="../api/r6_render_recheck_pure_foods/request.json">คำขอ</a> · <a href="../api/r6_render_recheck_pure_foods/response.json">ผลตอบกลับ</a></p>
+<p>จุดที่ต้องแก้ก่อนทดสอบซ้ำ</p>
+<pre><code>Traceback (most recent call last):
+  File &quot;C:\Users\SJ8888~1\AppData\Local\Temp\app2_upload_to_review_20261201_171000\upload_review_qa.py&quot;, line 433, in run
+    self.observe_upload_and_draft()
+  File &quot;C:\Users\SJ8888~1\AppData\Local\Temp\app2_upload_to_review_20261201_171000\upload_review_qa.py&quot;, line 380, in observe_upload_and_draft
+    raise RuntimeError(f&quot;Expected automatic Thai review text, got HTTP {response.status}: {data}&quot;)
+RuntimeError: Expected automatic Thai review text, got HTTP 429: {'error': 'REVIEW_BUSY', 'detail': 'ระบบกำลังอ่านคลิปอื่นอยู่ ลองสร้างบทอีกครั้ง'}
+
+</code></pre>
+<p><a href="../screenshots/r6_render_recheck_pure_foods__01_open_page.png">เปิดหน้า Studio และอ่าน runtime health</a></p>
+<p><a href="../screenshots/r6_render_recheck_pure_foods__02_input_ready.png">พร้อมเลือกวิดีโอ ช่องบทพากย์ว่าง</a></p>
+<p><a href="../screenshots/r6_render_recheck_pure_foods__03_click_generate.png">เลือกไฟล์จากเครื่องเพื่อให้เว็บเริ่มร่างบทอัตโนมัติ</a></p>
+<p><a href="../screenshots/r6_render_recheck_pure_foods__diagnostic.png">หน้าจอขณะเกิดปัญหา</a></p></body></html>

@@ -1,0 +1,11 @@
+{
+  "pair_id": "origin_a1_reels",
+  "request_id": "aca57c2d-7463-4a06-9907-24b2a0b79984",
+  "method": "POST",
+  "url": "http://127.0.0.1:61436/api/jobs/2bf8562c10b74712a5b8ded38e389cc8/submit",
+  "data": {
+    "cover": true,
+    "subtitles": false,
+    "cover_text": "คลิปสาธิต"
+  }
+}

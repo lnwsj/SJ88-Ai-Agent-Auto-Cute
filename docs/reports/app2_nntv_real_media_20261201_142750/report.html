@@ -1,0 +1,193 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AutoCute Studio nntv test</title><style>body{background:#eff6f2;color:#12382d;font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;line-height:1.65;margin:0;padding:16px}
+main{background:white;border:1px solid #c9ded3;border-radius:14px;padding:clamp(12px,4vw,40px);max-width:1180px;margin:auto}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.18}h2{border-bottom:1px solid #d4e4dd;margin-top:1.7em}
+table{display:block;overflow:auto;border-collapse:collapse;max-width:100%;font-size:.91rem}
+th,td{border:1px solid #d4e4dd;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#e0f2e9}a{color:#075c47;text-underline-offset:.2em}code{background:#eaf5ee;border-radius:3px;padding:2px}
+p,td,li{overflow-wrap:anywhere}img{display:block;max-width:100%;max-height:730px;object-fit:contain}</style></head><body><main><h1>ทดสอบ AutoCute Studio ด้วยไฟล์จริง nntv</h1>
+<p><strong>PASS_TECHNICAL สำหรับ HTTPS, งาน UI+API และไฟล์ที่ตรวจด้วยเครื่องมือ</strong> · รุ่น <code>app2-20261201_142750-r4</code></p>
+<h2>HTTPS</h2>
+<p><a href="https://app2.cutdee.com/">app2.cutdee.com</a> เปิดด้วยใบรับรอง Let’s Encrypt YE2 หมดอายุ 1 มีนาคม 2027 เวลา 13:31 น. ICT HTTP เปลี่ยนไป HTTPS ด้วย 308, API ตอบ 200 และ Certbot renewal dry-run ผ่าน <a href="logs/dns_ssl_before.log">DNS</a> · <a href="logs/ssl_activate_attempt1.log">รายงานออกใบรับรอง</a> · <a href="logs/ssl_origin_readback.log">Readback Nginx</a> · <a href="logs/ssl_renewal_dry_run.log">ทดสอบต่ออายุ</a> · <a href="logs/ssl_release_r4_readback.log">ตรวจ public r4</a> · <a href="logs/ssl_certificate_live_chain.log">ตรวจ chain และ fingerprint ของใบรับรองจริง</a></p>
+<p>รอบแรกอ่าน HTTPS ทันทีหลัง reload ได้ <code>unrecognized name</code> รอบตรวจซ้ำได้ 200 ด้วย config และใบรับรองชุดเดิม PID หลักของ Nginx คงที่ <code>1864</code> เส้นทางที่สุ่มตรวจทั้งก่อนและหลังได้ <code>voice5</code> HTTP 302 และ <code>vdotool</code> HTTP 502 เหมือนเดิม <a href="logs/ssl_origin_readback.log">หลักฐานก่อนและหลัง</a></p>
+<h2>ปรับจากปัญหาที่พบในคลิปจริง</h2>
+<ul>
+<li><strong>ขนาดคลิปมือถือ</strong> · FFprobe อ่านโครงสร้างสตรีมเป็น 3840×2160 กับ rotation −90° ส่วน Chrome เปิดคลิปเป็น 2160×3840 รุ่นนี้ส่งขนาดแสดงผลตาม rotation ขณะที่เก็บขนาด encoded แยก และใช้ภาพต้นฉบับเป็น poster ก่อนกดเล่น <a href="api/base_a1_VID_20261201_125627/upload_response.json">API ก่อนแก้</a> · <a href="api/r4_a1_VID_20261201_125627/upload_response.json">API หลังแก้</a></li>
+<li><strong>ปกบนฉลาก</strong> · ลดสเกลปกช่วงเปิดเหลือ 0.74 ใช้ตำแหน่งล่างและค่าเดียวกันในตัวอย่างกับไฟล์ตัดต่อ <a href="screenshots/baseline_origin_cover-aabe40523db22a86.jpg">ปกก่อนแก้</a> · <a href="screenshots/r4_a1_VID_20261201_125627__preview_cover.png">ปกหลังแก้</a></li>
+<li><strong>ช่วงภาพทำอาหาร</strong> · โหมดอัตโนมัติรักษาลำดับภาพเต็มเมื่อการตัดช่วงเงียบจะเหลือภาพต่ำกว่า 60% ผู้ใช้ยังเลือกคงทุกช่วงภาพหรือตัดตามช่วงพูดได้ จากไฟล์ <code>VID_20261126_213040</code> เดิมออก 5.385 วินาที โหมดอัตโนมัติหลังแก้ออก 19.667 วินาที และเมื่อเลือกตัดช่วงเงียบเองได้ 5.385 วินาที <a href="logs/base_a2_VID_20261126_213040_media.json">เก่า</a> · <a href="logs/r4_a1_VID_20261126_213040_media.json">อัตโนมัติ</a> · <a href="logs/r4_trim_VID_20261126_213040_media.json">เลือกตัดช่วงเงียบ</a></li>
+<li>
+<p><strong>ซับที่ตรวจทานได้</strong> · เพิ่มตัวเลือกภาษาไทย ใช้ตัวจัดคำไทยและเวลาพูดของ engine เดิม และเปิดดาวน์โหลด SRT จากงานเดียวกับ MP4 หลัง Verify <a href="api/r4_a1_VID_20261126_213040/captions_response.json">SRT response</a> · <a href="logs/deploy_release_r4.log">Release readback</a></p>
+</li>
+<li>
+<p><strong>เก็บอักขระท้ายคำ</strong> · รุ่น r3 ตัดส่วนที่ Whisper ให้เวลาเริ่มและจบเท่ากัน ทำให้ <code>ก้องไม่เห็น</code> เหลือ <code>ก้องไม่เห</code> รุ่น r4 เก็บอักขระเหล่านี้ จัดเวลาแสดงซับให้อ่านได้ และแจ้งให้ตรวจคำก่อนเผยแพร่ ทดสอบซ้ำกับ anchors จากคลิปจริงสองไฟล์โดยเก็บข้อความจากโมเดลครบ <a href="logs/r3_raw_thai_asr_rca.jsonl">RCA จาก Whisper</a> · <a href="logs/caption_regression_r4.json">ผลทดสอบแก้คำขาด</a> · <a href="screenshots/r4_a1_VID_20261126_213040__05_audio_ready_or_error.png">หลักฐาน UI</a></p>
+</li>
+</ul>
+<h2>ผลไฟล์จริงผ่าน HTTPS</h2>
+<p>ใช้ต้นฉบับใน <code>input/nntv</code> ทั้ง 5 ไฟล์ เป็น HEVC แนวตั้งผ่าน rotation metadata สี่ไฟล์ 4K และหนึ่งไฟล์ FHD เปรียบ SHA-256 ของต้นฉบับก่อนและหลังกับ upload receipt ทุกไฟล์ ผลหลังแก้ในโหมดอัตโนมัติผ่าน 5/5 คู่ UI+API รวม 145/145 checks และทดสอบเดสก์ท็อปกับ viewport มือถือ 390×844 <a href="logs/source_inventory.json">ต้นฉบับ</a> · <a href="test_matrix.json">เมทริกซ์และ request IDs</a></p>
+<p>Chrome รอบส่งไฟล์หลังแก้กำหนด IP ตาม A record ที่ยืนยันแล้วเพื่อข้าม cache ลบที่เครื่องทดสอบพบระหว่างรอ DNS กระจาย ทุกคำขอใช้ URL HTTPS จริงและเปิดการตรวจใบรับรอง Chrome บนเครื่องนี้เห็นใบรับรองจาก Bitdefender ที่สแกน HTTPS จึงตรวจ Let's Encrypt chain ของ origin แยกด้วย OpenSSL การทดสอบ baseline รอบสองเข้าผ่าน DNS ของระบบโดยตรง <a href="logs/r4_a1_connection.json">การเชื่อมต่อรุ่นแก้</a> · <a href="logs/base_a2_connection.json">การเชื่อมต่อ baseline</a></p>
+<table>
+<thead>
+<tr>
+<th>คลิป</th>
+<th style="text-align: right;">วินาทีต้นฉบับ → ผล</th>
+<th>จังหวะ</th>
+<th style="text-align: right;">ซับ</th>
+<th>ผลตรวจและไฟล์</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VID_20261201_125627</td>
+<td style="text-align: right;">17.736 → 17.706</td>
+<td>คงภาพ</td>
+<td style="text-align: right;">2</td>
+<td><a href="../../../output/app2_nntv_real_media_20261201_142750/r4_a1/VID_20261201_125627/VID_20261201_125627_reels.mp4">MP4</a> · <a href="../../../output/app2_nntv_real_media_20261201_142750/r4_a1/VID_20261201_125627/VID_20261201_125627_reels.srt">SRT</a> · <a href="pairs/r4_a1_VID_20261201_125627__binding.json">UI+API</a> · <a href="screenshots/r4_a1_VID_20261201_125627_moments.jpg">ภาพเฟรม</a></td>
+</tr>
+<tr>
+<td>VID_20261201_125847</td>
+<td style="text-align: right;">20.733 → 14.471</td>
+<td>ตัดช่วงเงียบ</td>
+<td style="text-align: right;">11</td>
+<td><a href="../../../output/app2_nntv_real_media_20261201_142750/r4_a1/VID_20261201_125847/VID_20261201_125847_reels.mp4">MP4</a> · <a href="../../../output/app2_nntv_real_media_20261201_142750/r4_a1/VID_20261201_125847/VID_20261201_125847_reels.srt">SRT</a> · <a href="pairs/r4_a1_VID_20261201_125847__binding.json">UI+API</a> · <a href="screenshots/r4_a1_VID_20261201_125847_moments.jpg">ภาพเฟรม</a></td>
+</tr>
+<tr>
+<td>VID_20261201_130102</td>
+<td style="text-align: right;">17.891 → 17.867</td>
+<td>คงภาพ</td>
+<td style="text-align: right;">3</td>
+<td><a href="../../../output/app2_nntv_real_media_20261201_142750/r4_a1/VID_20261201_130102/VID_20261201_130102_reels.mp4">MP4</a> · <a href="../../../output/app2_nntv_real_media_20261201_142750/r4_a1/VID_20261201_130102/VID_20261201_130102_reels.srt">SRT</a> · <a href="pairs/r4_a1_VID_20261201_130102__binding.json">UI+API</a> · <a href="screenshots/r4_a1_VID_20261201_130102_moments.jpg">ภาพเฟรม</a></td>
+</tr>
+<tr>
+<td>VID_20261201_130200</td>
+<td style="text-align: right;">24.359 → 16.504</td>
+<td>ตัดช่วงเงียบ</td>
+<td style="text-align: right;">12</td>
+<td><a href="../../../output/app2_nntv_real_media_20261201_142750/r4_a1/VID_20261201_130200/VID_20261201_130200_reels.mp4">MP4</a> · <a href="../../../output/app2_nntv_real_media_20261201_142750/r4_a1/VID_20261201_130200/VID_20261201_130200_reels.srt">SRT</a> · <a href="pairs/r4_a1_VID_20261201_130200__binding.json">UI+API</a> · <a href="screenshots/r4_a1_VID_20261201_130200_moments.jpg">ภาพเฟรม</a></td>
+</tr>
+<tr>
+<td>VID_20261126_213040</td>
+<td style="text-align: right;">19.674 → 19.667</td>
+<td>คงภาพ</td>
+<td style="text-align: right;">2</td>
+<td><a href="../../../output/app2_nntv_real_media_20261201_142750/r4_a1/VID_20261126_213040/VID_20261126_213040_reels.mp4">MP4</a> · <a href="../../../output/app2_nntv_real_media_20261201_142750/r4_a1/VID_20261126_213040/VID_20261126_213040_reels.srt">SRT</a> · <a href="pairs/r4_a1_VID_20261126_213040__binding.json">UI+API</a> · <a href="screenshots/r4_a1_VID_20261126_213040_moments.jpg">ภาพเฟรม</a></td>
+</tr>
+</tbody>
+</table>
+<h2>ตรวจ MP4 และซับหลังดาวน์โหลด</h2>
+<p>อ่านวิดีโอที่ Chrome บันทึกจริงทุกไฟล์และเทียบ SHA-256 กับ API ดาวน์โหลดและใบตรวจของ worker ตรวจขนาดและ codec ด้วย ffprobe เทียบเฟรมกับต้นฉบับตามช่วงที่ใช้ และวัดเวลาคลาดของเสียงจาก waveform หน้า App แสดงซับที่ถูกฝังและให้ไฟล์ SRT ที่ผูกกับ job เดียวกัน</p>
+<table>
+<thead>
+<tr>
+<th>คลิป</th>
+<th style="text-align: right;">LUFS ก่อน → หลัง</th>
+<th style="text-align: right;">True peak หลัง</th>
+<th style="text-align: right;">หน่วงเสียงสูงสุด</th>
+<th style="text-align: right;">Noise floor ก่อน → หลัง</th>
+<th style="text-align: right;">ซับสั้นสุด</th>
+<th style="text-align: right;">ซับเทียบการถอดซ้ำ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VID_20261201_125627</td>
+<td style="text-align: right;">-29.20 → -26.08</td>
+<td style="text-align: right;">-8.99 dBTP</td>
+<td style="text-align: right;">0.0 ms</td>
+<td style="text-align: right;">-50.9 → -91.1 dBFS</td>
+<td style="text-align: right;">1.090 วิ</td>
+<td style="text-align: right;">32.0% <a href="logs/r4_a1_VID_20261201_125627_speech_asr_review.json">ตรวจคำ</a></td>
+</tr>
+<tr>
+<td>VID_20261201_125847</td>
+<td style="text-align: right;">-17.20 → -17.33</td>
+<td style="text-align: right;">-0.73 dBTP</td>
+<td style="text-align: right;">13.6 ms</td>
+<td style="text-align: right;">-50.9 → -93.2 dBFS</td>
+<td style="text-align: right;">0.500 วิ</td>
+<td style="text-align: right;">59.5% <a href="logs/r4_a1_VID_20261201_125847_speech_asr_review.json">ตรวจคำ</a></td>
+</tr>
+<tr>
+<td>VID_20261201_130102</td>
+<td style="text-align: right;">-33.77 → -35.58</td>
+<td style="text-align: right;">-19.38 dBTP</td>
+<td style="text-align: right;">0.0 ms</td>
+<td style="text-align: right;">-47.9 → -89.8 dBFS</td>
+<td style="text-align: right;">1.020 วิ</td>
+<td style="text-align: right;">13.3% <a href="logs/r4_a1_VID_20261201_130102_speech_asr_review.json">ตรวจคำ</a></td>
+</tr>
+<tr>
+<td>VID_20261201_130200</td>
+<td style="text-align: right;">-31.77 → -31.81</td>
+<td style="text-align: right;">-11.37 dBTP</td>
+<td style="text-align: right;">22.7 ms</td>
+<td style="text-align: right;">-48.2 → -101.2 dBFS</td>
+<td style="text-align: right;">0.500 วิ</td>
+<td style="text-align: right;">24.8% <a href="logs/r4_a1_VID_20261201_130200_speech_asr_review.json">ตรวจคำ</a></td>
+</tr>
+<tr>
+<td>VID_20261126_213040</td>
+<td style="text-align: right;">-28.20 → -25.38</td>
+<td style="text-align: right;">-11.28 dBTP</td>
+<td style="text-align: right;">583.0 ms</td>
+<td style="text-align: right;">-59.9 → -120.0 dBFS</td>
+<td style="text-align: right;">0.570 วิ</td>
+<td style="text-align: right;">95.7% <a href="logs/r4_a1_VID_20261126_213040_speech_asr_review.json">ตรวจคำ</a></td>
+</tr>
+</tbody>
+</table>
+<p>ใช้เสียงต้นฉบับผ่าน DeepFilterNet3 โดยเรียก TTS 0 ครั้ง ตัวเลขช่องท้ายเป็นความตรงของข้อความ SRT กับโมเดล local GPU ที่ถอดซ้ำเฉพาะช่วงพูดจาก MP4 ใช้ชี้คำที่ควรฟังทวนก่อนเผยแพร่ ผลเทียบชื่อและคำพูดโดยผู้ฟังยังอยู่ระหว่างรอตรวจ</p>
+<p>การเทียบเฟรมรอบ r3 พบคะแนนต่ำที่จุดตัดของ 130200 เพราะตัวตรวจเลือกเฟรมฝั่งก่อนตัดและเวลาของเฟรมต้นฉบับคลาดหนึ่งเฟรม ตรวจซ้ำด้วยขอบช่วงตัดแบบจำนวนเต็มและเวลาข้างเคียงหนึ่งเฟรมโดยใช้เกณฑ์ภาพเดิม <a href="logs/r3_a1_VID_20261201_130200_frame_audit_first.json">ก่อนแก้ตัวตรวจ</a> · <a href="logs/r3_a1_VID_20261201_130200_frame_rca.json">RCA เวลาเฟรม</a></p>
+<p>จากการวัดระดับเสียง คลิป 130102 และ 130200 มีระดับพูดเบากว่าคลิปอื่นในชุด ใช้ผลแยกต่อไฟล์ในตาราง ส่วนคำไทยที่ถอดต่างกัน เช่น ก้องไม่เห็น กับ กล้องไม่เห็น ต้องอาศัยผู้ฟังในการยืนยันว่าออกเสียงว่าอะไร</p>
+<h3>ภาพผลลัพธ์จากไฟล์จริง</h3>
+<ul>
+<li><strong>VID_20261201_125627</strong> · <a href="screenshots/source_VID_20261201_125627.jpg">เฟรมต้นฉบับ</a> · <a href="screenshots/r4_a1_VID_20261201_125627_moments.jpg">เฟรมตัดต่อ</a> · <a href="screenshots/r4_a1_VID_20261201_125627_sub_sync.jpg">ภาพช่วงซับ</a> · <a href="logs/r4_a1_VID_20261201_125627_inspection.json">ตัวเลขสื่อ</a></li>
+<li><strong>VID_20261201_125847</strong> · <a href="screenshots/source_VID_20261201_125847.jpg">เฟรมต้นฉบับ</a> · <a href="screenshots/r4_a1_VID_20261201_125847_moments.jpg">เฟรมตัดต่อ</a> · <a href="screenshots/r4_a1_VID_20261201_125847_sub_sync.jpg">ภาพช่วงซับ</a> · <a href="logs/r4_a1_VID_20261201_125847_inspection.json">ตัวเลขสื่อ</a></li>
+<li><strong>VID_20261201_130102</strong> · <a href="screenshots/source_VID_20261201_130102.jpg">เฟรมต้นฉบับ</a> · <a href="screenshots/r4_a1_VID_20261201_130102_moments.jpg">เฟรมตัดต่อ</a> · <a href="screenshots/r4_a1_VID_20261201_130102_sub_sync.jpg">ภาพช่วงซับ</a> · <a href="logs/r4_a1_VID_20261201_130102_inspection.json">ตัวเลขสื่อ</a></li>
+<li><strong>VID_20261201_130200</strong> · <a href="screenshots/source_VID_20261201_130200.jpg">เฟรมต้นฉบับ</a> · <a href="screenshots/r4_a1_VID_20261201_130200_moments.jpg">เฟรมตัดต่อ</a> · <a href="screenshots/r4_a1_VID_20261201_130200_sub_sync.jpg">ภาพช่วงซับ</a> · <a href="logs/r4_a1_VID_20261201_130200_inspection.json">ตัวเลขสื่อ</a></li>
+<li><strong>VID_20261126_213040</strong> · <a href="screenshots/source_VID_20261126_213040.jpg">เฟรมต้นฉบับ</a> · <a href="screenshots/r4_a1_VID_20261126_213040_moments.jpg">เฟรมตัดต่อ</a> · <a href="screenshots/r4_a1_VID_20261126_213040_sub_sync.jpg">ภาพช่วงซับ</a> · <a href="logs/r4_a1_VID_20261126_213040_inspection.json">ตัวเลขสื่อ</a></li>
+</ul>
+<p><img alt="หน้าตั้งค่ามือถือจากคลิป 130200" src="screenshots/r4_a1_VID_20261201_130200__02_input_ready.png" /></p>
+<p><img alt="เฟรมคลิป 213040 ตามเวลาผลลัพธ์และต้นฉบับ" src="screenshots/r4_a1_VID_20261126_213040_moments.jpg" /></p>
+<h2>รอบแก้ไขและทดสอบซ้ำ</h2>
+<table>
+<thead>
+<tr>
+<th>รอบ</th>
+<th>สาเหตุหรือสิ่งที่ตรวจ</th>
+<th>ผลและหลักฐาน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>base_a1</td>
+<td>ตัวทดสอบใช้สตริง eval ขัด CSP สามเคส และ DNS cache ของเครื่องทำให้เปิดไม่ได้อีกสองเคส</td>
+<td><a href="pairs/base_a1_VID_20261126_213040__binding.json">213040</a> · <a href="pairs/base_a1_VID_20261201_125627__binding.json">125627</a> · <a href="pairs/base_a1_VID_20261201_125847__binding.json">125847</a> · <a href="pairs/base_a1_VID_20261201_130102__binding.json">130102</a> · <a href="pairs/base_a1_VID_20261201_130200__binding.json">130200</a></td>
+</tr>
+<tr>
+<td>base_a2</td>
+<td>แก้ตัวจับภาพให้ตรวจการ decode ของ JPEG โดยตรง และยืนยันว่าไฟล์จริงออกได้บน r2 แต่ API ยังรายงานขนาดสลับ</td>
+<td><a href="pairs/base_a2_VID_20261126_213040__binding.json">213040</a></td>
+</tr>
+<tr>
+<td>local_r4</td>
+<td>ทดสอบ Reels ทั่วไป ไฟล์ผิดชนิด และคลิปดำ</td>
+<td>3/3 <a href="test_matrix.json">คู่ทดสอบ</a></td>
+</tr>
+<tr>
+<td>r3_a1</td>
+<td>งานผ่าน UI+API ห้าคลิป พบคำซับขาดตอนตรวจ SRT จึงแก้และรัน r4</td>
+<td><a href="pairs/r3_a1_VID_20261126_213040__binding.json">หลักฐาน r3 ตัวอย่าง 213040</a> · <a href="logs/r3_raw_thai_asr_rca.jsonl">ตัวอย่างคำขาด</a></td>
+</tr>
+<tr>
+<td>r4_a1</td>
+<td>รันต้นฉบับ nntv ครบหลัง deploy และตรวจไฟล์ดาวน์โหลด</td>
+<td>5/5 <a href="summary.json">ผลแต่ละคลิป</a></td>
+</tr>
+<tr>
+<td>r4_trim</td>
+<td>เลือกตัดช่วงเงียบด้วย UI เพื่อทดสอบ override</td>
+<td>1/1 <a href="pairs/r4_trim_VID_20261126_213040__binding.json">คู่ทดสอบ</a></td>
+</tr>
+</tbody>
+</table>
+<p>AI Full Dev บันทึกเริ่มงาน <code>20402</code> ระหว่างงาน <code>20403</code> และรอบแก้ซับ <code>20404</code> และปิดงาน <code>20405</code> <a href="logs/tracker_closeout.json">หลักฐานจากระบบติดตาม</a></p>
+<p><a href="summary.json">ผลสรุป JSON</a> · <a href="test_matrix.json">เมทริกซ์ทดสอบ</a> · <a href="report.md">รายงาน Markdown</a> · <a href="logs/artifact_audit.json">ตรวจความครบของหลักฐาน</a></p></main></body></html>

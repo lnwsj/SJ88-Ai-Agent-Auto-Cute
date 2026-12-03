@@ -1,0 +1,11 @@
+/tmp/app2-20261201_142750-r4.tgz: OK
+previous_release=/opt/sj88-app2/releases/app2-20261201_142750-r3
+No broken requirements found.
+release_imports=PASS
+active
+active
+loopback_health={"app":"sj88-autocute-app2","build":"app2-20261201_142750-r4","ok":true,"worker":true,"features":{"original_audio":true,"subtitles":true,"opening_cover":true},"limits":{"upload_mib":256,"seconds":120,"keep_hours":24},"queue":{"waiting":0,"processing":0}}
+current=/opt/sj88-app2/releases/app2-20261201_142750-r4
+public_health={"app":"sj88-autocute-app2","build":"app2-20261201_142750-r4","ok":true,"worker":true,"features":{"original_audio":true,"subtitles":true,"opening_cover":true},"limits":{"upload_mib":256,"seconds":120,"keep_hours":24},"queue":{"waiting":0,"processing":0}}
+
+SSH exit status 0

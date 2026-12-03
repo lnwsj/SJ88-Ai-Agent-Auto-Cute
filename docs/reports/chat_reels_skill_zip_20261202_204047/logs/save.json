@@ -1,0 +1,16 @@
+{
+  "command": [
+    "C:\\Users\\sj88888888\\Reels QA\\20261202_204047-r3\\sj88-chat-reels\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\sj88888888\\Reels QA\\20261202_204047-r3\\sj88-chat-reels\\.agents\\skills\\sj88-chat-reels\\scripts\\delivery.py",
+    "save",
+    "--batch",
+    "C:\\Users\\sj88888888\\Reels QA\\20261202_204047-r3\\sj88-chat-reels\\output\\demo",
+    "--stem",
+    "cheese-dip",
+    "--reviewed-sha",
+    "c26ec635a8e4faeb5ee20b5403edae73cd33c1cbd81b8c00baee95378884fd1c"
+  ],
+  "cwd": "C:\\Users\\sj88888888\\Reels QA\\20261202_204047-r3\\sj88-chat-reels",
+  "log": "save-1796222435403403400.log",
+  "exit": 0
+}

@@ -1,0 +1,276 @@
+{
+  "verified_at": "2026-12-01T17:03:21.997720+07:00",
+  "downloaded_verified_against_copy": 5,
+  "rows": [
+    {
+      "pair_id": "product_review_VID_20261126_213040",
+      "stem": "VID_20261126_213040",
+      "mp4": "output/nntv_product_review_20261201_161300/product_review/VID_20261126_213040/VID_20261126_213040_creative.mp4",
+      "srt": "output/nntv_product_review_20261201_161300/product_review/VID_20261126_213040/VID_20261126_213040_creative.srt",
+      "cue_count": 11,
+      "first_three_cues": [
+        [
+          "1",
+          "00:00:00,240 --> 00:00:00,840",
+          "ใครกินบะหมี่"
+        ],
+        [
+          "2",
+          "00:00:00,840 --> 00:00:02,200",
+          "เผ็ด ต้องลองคู่"
+        ],
+        [
+          "3",
+          "00:00:02,200 --> 00:00:03,220",
+          "ปีกไก่ฉ่ำซอส!"
+        ]
+      ],
+      "last_cue": [
+        "11",
+        "00:00:10,900 --> 00:00:12,290",
+        "กดตะกร้าเหลืองเลย!"
+      ],
+      "script_exact": true,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "tts_http": 200,
+      "mp4_sha256": "9d3385567e31fce5874852a00299561570ade776e72e6109a73d2cbf4cbcdc3c",
+      "srt_sha256": "ec930f5ff68269e7be21f07f22caaa250d64e5652c531cd134b0c5fe4f9bc5e5",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1080,
+            "height": 1920
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "12.766667"
+        }
+      }
+    },
+    {
+      "pair_id": "product_review_VID_20261201_125627",
+      "stem": "VID_20261201_125627",
+      "mp4": "output/nntv_product_review_20261201_161300/product_review/VID_20261201_125627/VID_20261201_125627_creative.mp4",
+      "srt": "output/nntv_product_review_20261201_161300/product_review/VID_20261201_125627/VID_20261201_125627_creative.srt",
+      "cue_count": 13,
+      "first_three_cues": [
+        [
+          "1",
+          "00:00:00,160 --> 00:00:00,740",
+          "อยากซดซุป"
+        ],
+        [
+          "2",
+          "00:00:00,740 --> 00:00:01,620",
+          "เห็ดร้อน ๆ"
+        ],
+        [
+          "3",
+          "00:00:01,620 --> 00:00:02,940",
+          "แบบมีรสหมู"
+        ]
+      ],
+      "last_cue": [
+        "13",
+        "00:00:09,080 --> 00:00:10,650",
+        "กดตะกร้าเหลืองเลย!"
+      ],
+      "script_exact": true,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "tts_http": 200,
+      "mp4_sha256": "048fa4723441cbce4999262b2a56227d2d8ffac3f4e2598ec8ef4b3cfec4b88b",
+      "srt_sha256": "a5e247386b59ed656ea408e52a41c9948e6a409e17fd4020334b935d1a33c60e",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1080,
+            "height": 1920
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "11.233333"
+        }
+      }
+    },
+    {
+      "pair_id": "product_review_VID_20261201_125847",
+      "stem": "VID_20261201_125847",
+      "mp4": "output/nntv_product_review_20261201_161300/product_review/VID_20261201_125847/VID_20261201_125847_creative.mp4",
+      "srt": "output/nntv_product_review_20261201_161300/product_review/VID_20261201_125847/VID_20261201_125847_creative.srt",
+      "cue_count": 15,
+      "first_three_cues": [
+        [
+          "1",
+          "00:00:00,000 --> 00:00:01,120",
+          "ซุปเห็ดก็ได้"
+        ],
+        [
+          "2",
+          "00:00:01,120 --> 00:00:01,620",
+          "ผัดผัก"
+        ],
+        [
+          "3",
+          "00:00:01,620 --> 00:00:02,440",
+          "ก็เข้า!"
+        ]
+      ],
+      "last_cue": [
+        "15",
+        "00:00:10,460 --> 00:00:11,990",
+        "กดตะกร้าเหลืองเลย!"
+      ],
+      "script_exact": true,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "tts_http": 200,
+      "mp4_sha256": "caf1529343a9e9823ac5aaa8a74823984aee5485fe27c9e1c7607713220eb742",
+      "srt_sha256": "09b51c6811b666cc501ef416b5af4d3eac4a05ce1e86f4b5195e38476b8d88c8",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1080,
+            "height": 1920
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "12.466667"
+        }
+      }
+    },
+    {
+      "pair_id": "product_review_VID_20261201_130102",
+      "stem": "VID_20261201_130102",
+      "mp4": "output/nntv_product_review_20261201_161300/product_review/VID_20261201_130102/VID_20261201_130102_creative.mp4",
+      "srt": "output/nntv_product_review_20261201_161300/product_review/VID_20261201_130102/VID_20261201_130102_creative.srt",
+      "cue_count": 13,
+      "first_three_cues": [
+        [
+          "1",
+          "00:00:00,320 --> 00:00:01,160",
+          "ซุปเห็ดร้อน ๆ"
+        ],
+        [
+          "2",
+          "00:00:01,160 --> 00:00:02,100",
+          "กับข้าวสวยสัก"
+        ],
+        [
+          "3",
+          "00:00:02,100 --> 00:00:03,060",
+          "ถ้วย มื้อนี้"
+        ]
+      ],
+      "last_cue": [
+        "13",
+        "00:00:09,580 --> 00:00:10,890",
+        "กดตะกร้าเหลืองเลย!"
+      ],
+      "script_exact": true,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "tts_http": 200,
+      "mp4_sha256": "11bb87c79df667a705766b552767c2498f1cbbea40c95bcd94053d3ac0ee1df0",
+      "srt_sha256": "3d75024db8e55e3dc2fbc08e6917e0833f35ba22b9b38f9cfeba7017dde94ff4",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1080,
+            "height": 1920
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "11.500000"
+        }
+      }
+    },
+    {
+      "pair_id": "product_review_VID_20261201_130200",
+      "stem": "VID_20261201_130200",
+      "mp4": "output/nntv_product_review_20261201_161300/product_review/VID_20261201_130200/VID_20261201_130200_creative.mp4",
+      "srt": "output/nntv_product_review_20261201_161300/product_review/VID_20261201_130200/VID_20261201_130200_creative.srt",
+      "cue_count": 18,
+      "first_three_cues": [
+        [
+          "1",
+          "00:00:00,000 --> 00:00:00,760",
+          "ซุปไก่เห็ด"
+        ],
+        [
+          "2",
+          "00:00:00,760 --> 00:00:01,720",
+          "หอมสักชาม"
+        ],
+        [
+          "3",
+          "00:00:01,720 --> 00:00:02,560",
+          "ไหม? ซดน้ำ"
+        ]
+      ],
+      "last_cue": [
+        "18",
+        "00:00:12,740 --> 00:00:14,190",
+        "กดตะกร้าเหลืองเลย!"
+      ],
+      "script_exact": true,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "tts_http": 200,
+      "mp4_sha256": "27494fbd6591956dd2506e1094a5b84f48c16a1f7e3e4ec7c5c56d05e2ce242d",
+      "srt_sha256": "3b38f29577f424f70ecd80b8de99bb67a861a86f32a1a76b233c612079e5e000",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1080,
+            "height": 1920
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "14.866667"
+        }
+      }
+    }
+  ]
+}

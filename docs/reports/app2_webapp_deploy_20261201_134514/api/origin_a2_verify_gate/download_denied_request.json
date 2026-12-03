@@ -1,0 +1,9 @@
+{
+  "pair_id": "origin_a2_verify_gate",
+  "request_id": "53795491-bb7d-4be0-8c40-3229aca09fd4",
+  "method": "GET",
+  "url": "http://127.0.0.1:62358/api/jobs/69636a457db54bed9327ee0d7a5c6969/download",
+  "data": {
+    "linked_job": "69636a457db54bed9327ee0d7a5c6969"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "pair_id": "r4_a1_VID_20261201_125847",
+  "request_id": "01a6375e-3a95-4104-8c13-0fd67709813a",
+  "status": 202,
+  "body": {
+    "id": "5186c662a3224d29912351c9ab8e0774",
+    "name": "VID_20261201_125847.mp4",
+    "status": "queued",
+    "created_at": 1796112124.005705,
+    "expires_at": 1796198596.9859946,
+    "input": {
+      "duration": 20.7333,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 138054850,
+      "sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72"
+    },
+    "settings": {
+      "caption_language": "th",
+      "cover": true,
+      "cover_text": "ซอสปรุงรส",
+      "edit_mode": "auto",
+      "subtitles": true
+    },
+    "poster_url": "/api/jobs/5186c662a3224d29912351c9ab8e0774/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

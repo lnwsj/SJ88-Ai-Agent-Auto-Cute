@@ -1,0 +1,9 @@
+{
+  "pair_id": "base_a2_VID_20261126_213040",
+  "request_id": "17b9a284-14a9-4f11-b1a2-c942e8c440e2",
+  "method": "GET",
+  "url": "https://app2.cutdee.com/api/jobs/b3a72e8b8e824d2d945a38102eafa249/download",
+  "data": {
+    "linked_job": "b3a72e8b8e824d2d945a38102eafa249"
+  }
+}

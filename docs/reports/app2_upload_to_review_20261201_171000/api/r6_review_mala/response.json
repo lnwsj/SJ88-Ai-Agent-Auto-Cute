@@ -1,0 +1,100 @@
+{
+  "pair_id": "r6_review_mala",
+  "request_id": "668ae223-4a6f-4a70-80b0-fdc29d3154f8",
+  "status": 200,
+  "body": {
+    "schema_version": 1,
+    "title": "น้ำจิ้มงาคั่ว",
+    "cover": "น้ำจิ้มคู่มื้อชาบู",
+    "evidence": {
+      "model": "pp-ocrv5-mobile-th-onnx",
+      "source_seconds": 26.8559,
+      "sampled_seconds": [
+        0.3,
+        0.95,
+        1.65,
+        2.2,
+        3.357,
+        5.035,
+        6.714,
+        8.378,
+        8.392,
+        8.698,
+        8.952,
+        8.978,
+        9.498,
+        9.818,
+        10.071,
+        10.098,
+        11.749,
+        12.857,
+        13.177,
+        13.428,
+        13.457,
+        15.106,
+        16.785,
+        17.904,
+        18.463,
+        20.142,
+        21.82,
+        23.499,
+        25.177
+      ],
+      "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+      "product": {
+        "class": "sesame_dip",
+        "label": "น้ำจิ้มงาคั่ว",
+        "observations": [
+          {
+            "observed": "มาอิมงาค",
+            "confidence": 0.7,
+            "at_seconds": 13.457,
+            "box": [
+              0.7633,
+              0.1584,
+              0.9547,
+              0.198
+            ],
+            "recognizer_language": "th"
+          },
+          {
+            "observed": "มายิมงาคT",
+            "confidence": 0.666,
+            "at_seconds": 10.098,
+            "box": [
+              0.7568,
+              0.1386,
+              0.9503,
+              0.1806
+            ],
+            "recognizer_language": "th"
+          }
+        ]
+      },
+      "brand": null,
+      "qualifiers": {
+        "hot_pot": {
+          "observed": "และชาบู",
+          "confidence": 0.873,
+          "at_seconds": 10.098,
+          "box": [
+            0.6367,
+            0.3212,
+            0.7492,
+            0.3613
+          ],
+          "recognizer_language": "th",
+          "used_in_copy": false
+        }
+      },
+      "menu_basis": "culinary recommendations based on product class"
+    },
+    "id": "7404ff0a72024adcb674243604d5c547",
+    "text": "ชวนทำมื้อปิ้งย่างกับเพื่อน! ใช้น้ำจิ้มงาคั่ว ลองจิ้มหมูย่างกับน้ำจิ้มทีละนิด จะกินคู่ชาบูร้อน ๆ ก็เข้ากัน ใครอยากลองกดตะกร้าเหลืองเลย!",
+    "source_sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+    "script_sha256": "3d7efbe029f1c4e16add5d677027aafff7ebadb03f0fbfb6b6fe9abe557d66e5",
+    "generator": "local_food_review",
+    "version": 1,
+    "tts_requests": 0
+  }
+}

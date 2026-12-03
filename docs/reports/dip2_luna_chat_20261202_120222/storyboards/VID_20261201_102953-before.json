@@ -1,0 +1,241 @@
+{
+  "batch": "dip2_luna_chat_20261202_120222",
+  "extra_tokens": [
+    "ชีสดิป",
+    "ชีสโตะจัง",
+    "เฟรนช์ฟรายส์",
+    "ซอสชีส"
+  ],
+  "pronunciation": {},
+  "clips": {
+    "VID_20261201_102953": {
+      "input": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\nntv\\dip2\\VID_20261201_102953.mp4",
+      "source_sha256": "ce1000f6f8c8793ecb169e423bc8f14d35db5aa9dc836712161ab703199f82c8",
+      "duration": 19.09,
+      "product": "ชีสดิป ชีสโตะจัง",
+      "end_card_sub": "ชีสดิป ชีสโตะจัง",
+      "shot_notes": "1.19s เห็นมือกับถ้วยและชิ้นมันทอด; 3.58–5.97s จุ่มเฟรนช์ฟรายส์ในซอส; 8.35–10.74s ถ้วยกับกองฟรายส์; 13.12–17.90s ซองตั้งหลังจานและนิ้วชี้ชิ้นที่จุ่ม; ไม่มีใบหน้าหรือการกัดที่เห็นชัดและไม่เห็น QR/เบอร์โทร; CHEESY DIP อ่านได้บนซอง.",
+      "phrases": [
+        [
+          "ของทอดเต็ม",
+          "Fried snacks fill"
+        ],
+        [
+          "จานแบบนี้",
+          "a plate like this"
+        ],
+        [
+          "มีชีสดิปถ้วย",
+          "a small cheese dip"
+        ],
+        [
+          "เล็กวางกลาง",
+          "sits at center"
+        ],
+        [
+          "โต๊ะ หยิบ",
+          "of the table; pick up"
+        ],
+        [
+          "เฟรนช์ฟรายส์จิ้ม",
+          "fries and dip them"
+        ],
+        [
+          "แค่ปลาย",
+          "just at the tip"
+        ],
+        [
+          "ให้ซอสเกาะ",
+          "let sauce cling"
+        ],
+        [
+          "พอดี ยังเห็น",
+          "just right, leaving"
+        ],
+        [
+          "ปลายกรอบ ๆ",
+          "crisp ends visible"
+        ],
+        [
+          "ยังมีอยู่",
+          "it stays crisp"
+        ],
+        [
+          "ถ้าชอบซอสชีส",
+          "if you like the cheese dip"
+        ],
+        [
+          "ค่อยจิ้มซ้ำ",
+          "dip again"
+        ],
+        [
+          "ถ้วยเดียวแบ่ง",
+          "can be shared"
+        ],
+        [
+          "กันได้ทั้ง",
+          "around the group"
+        ],
+        [
+          "วง จะกิน",
+          "snack on your own"
+        ],
+        [
+          "เล่นคนเดียว",
+          "or share with friends"
+        ],
+        [
+          "หรือชวนเพื่อน",
+          "it pairs well"
+        ],
+        [
+          "ก็เข้ากัน",
+          "with fried bites"
+        ],
+        [
+          "ลองกับ",
+          "try your favorite fries"
+        ],
+        [
+          "ของทอด กด",
+          "then tap"
+        ],
+        [
+          "ตะกร้าเลย",
+          "the basket below"
+        ]
+      ],
+      "cover_lines": [
+        "ของทอดเต็มจาน",
+        "เพิ่มถ้วยชีส",
+        "แบ่งกันจิ้ม"
+      ],
+      "callouts": [
+        {
+          "text": "จิ้มแค่ปลายก่อน",
+          "anchor": "แค่ปลาย",
+          "start": 5.4,
+          "end": 6.85
+        },
+        {
+          "text": "ชีสเต็มคำก็เลือกได้",
+          "anchor": "ถ้าชอบซอสชีส",
+          "start": 9.6,
+          "end": 11.05
+        },
+        {
+          "text": "กินคนเดียวก็เพลิน",
+          "anchor": "เล่นคนเดียว",
+          "start": 14.0,
+          "end": 15.45
+        }
+      ],
+      "product_boxes": [
+        {
+          "kind": "product",
+          "label": "ซองชีสดิป",
+          "box": [
+            0.01,
+            0.1,
+            0.55,
+            0.45
+          ]
+        },
+        {
+          "kind": "food",
+          "label": "ถ้วยซอสและเฟรนช์ฟรายส์",
+          "box": [
+            0.18,
+            0.2,
+            0.85,
+            0.65
+          ]
+        }
+      ],
+      "social_pack": {
+        "reels_caption": "วางชีสดิปถ้วยเล็กกลางจานของทอด ชวนกันจิ้มได้หลายคำ",
+        "tiktok_caption": "วางชีสดิปถ้วยเล็กกลางจานของทอด ชวนกันจิ้มได้หลายคำ",
+        "youtube_title": "วางชีสดิปถ้วยเล็กกลางจานของทอด ชวนกันจิ้มได้หลายคำ",
+        "hashtags": [
+          "ชีสดิป",
+          "ชีสโตะจัง",
+          "เฟรนช์ฟรายส์",
+          "ของว่าง"
+        ],
+        "pinned_comment_cta": "คุณชอบจิ้มชีสกับอะไร?"
+      },
+      "fx": [
+        {
+          "kind": "shine",
+          "at": "แค่ปลาย",
+          "dur": 0.72,
+          "count": 3,
+          "box": [
+            0.46,
+            0.29,
+            0.78,
+            0.53
+          ]
+        },
+        {
+          "kind": "sparkle",
+          "at": "ปลายกรอบ ๆ",
+          "dur": 0.7,
+          "count": 3,
+          "box": [
+            0.46,
+            0.29,
+            0.78,
+            0.53
+          ]
+        }
+      ],
+      "tts_style": "Thai food creator, bright and conversational. Read the full script as one natural inviting sentence, warm and clear, at a relaxed lively pace. Connect short subtitle groups smoothly and pronounce the product name clearly.",
+      "args": [
+        "--audio-mode",
+        "ai",
+        "--mix",
+        "replace",
+        "--voice",
+        "Zephyr",
+        "--cover-style",
+        "gold_editorial",
+        "--cover-position",
+        "top",
+        "--cover-scale",
+        "0.55",
+        "--cover-duration-mode",
+        "intro_3s",
+        "--text-anim",
+        "slide_alt",
+        "--sub-anim",
+        "pop",
+        "--sub-style",
+        "hormozi_pill",
+        "--transition",
+        "cut",
+        "--transition-sec",
+        "0.16",
+        "--cut-mode",
+        "autocute",
+        "--motion",
+        "dynamic",
+        "--fit-pace",
+        "auto",
+        "--punch-zoom",
+        "--zoom-max",
+        "1.9",
+        "--exposure",
+        "auto",
+        "--look",
+        "appetizing_warm",
+        "--seg-min",
+        "2.5",
+        "--seg-max",
+        "3.6",
+        "--end-card-sec",
+        "1.7"
+      ]
+    }
+  }
+}

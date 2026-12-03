@@ -1,0 +1,9 @@
+{
+  "pair_id": "r6_review_unsupported_control",
+  "request_id": "0e7a98de-38e7-4874-a68a-15eb2c0d06cf",
+  "status": 422,
+  "body": {
+    "error": "REVIEW_LABEL_UNREADABLE",
+    "detail": "อ่านชื่อสินค้าจากคลิปได้ไม่ชัด ลองใช้คลิปที่เห็นด้านหน้าฉลากชัดขึ้น"
+  }
+}

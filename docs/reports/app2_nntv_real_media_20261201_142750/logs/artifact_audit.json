@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "browser_api_pairs": 9,
+  "verified_png_hashes": 52,
+  "verified_api_transactions": 55,
+  "physical_mp4_srt_pairs": 6,
+  "original_input_files": 5,
+  "app_files_matching_release_manifest": 18,
+  "report_local_links": 88,
+  "html_render": "Chrome desktop and 390px"
+}

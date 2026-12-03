@@ -1,0 +1,123 @@
+{
+  "run_id": "app2_webapp_deploy_20261201_134514",
+  "overall": "BLOCKED",
+  "generated_at": "2026-12-01T14:26:49+07:00",
+  "project": "SJ88-Ai-Agent-Auto-Cute",
+  "site": "app2.cutdee.com",
+  "origin_ip": "110.164.203.216",
+  "origin_deployed": true,
+  "runtime_release": "app2-20261201-134514-r2",
+  "runtime_engine_head": "f91bff86e8ff749e9badec3e3fe23419dec6fe0f",
+  "release_archive_sha256": "0c49461d533d9704e51a9ee54b5046cd41ff3028e511d6f4a0caaada458cff65",
+  "origin_readback": "logs/origin_readback.log",
+  "origin_browser_api": {
+    "status": "PASS",
+    "pair_count": 5,
+    "pairs_passed": 5,
+    "pairs_complete": 5,
+    "pairs_consistent": 5,
+    "completeness_pct": 100.0,
+    "consistency_pct": 100.0,
+    "checks_passed": 54,
+    "checks_total": 54
+  },
+  "local_browser_api": {
+    "status": "PASS",
+    "pair_count": 3,
+    "pairs_passed": 3,
+    "pairs_complete": 3,
+    "pairs_consistent": 3,
+    "completeness_pct": 100.0,
+    "consistency_pct": 100.0,
+    "checks_passed": 31,
+    "checks_total": 31
+  },
+  "public_browser_api": {
+    "status": "BLOCKED",
+    "attempt": {
+      "status": "FAIL",
+      "pair_count": 1,
+      "pairs_passed": 0,
+      "pairs_complete": 0,
+      "pairs_consistent": 0,
+      "completeness_pct": 0.0,
+      "consistency_pct": 0.0,
+      "checks_passed": 0,
+      "checks_total": 3
+    },
+    "pair_verdict": "FAIL"
+  },
+  "critical_errors": 1,
+  "origin_critical_errors": 0,
+  "ssl": {
+    "status": "BLOCKED",
+    "ca": "Let's Encrypt",
+    "challenge": "http-01",
+    "certificate_issued": false,
+    "reason": "NXDOMAIN",
+    "dns_evidence": "logs/dns_resolution.json",
+    "challenge_origin_evidence": "logs/acme_probe.log",
+    "dns_closeout_evidence": "logs/dns_closeout.json",
+    "public_probe": "logs/public_https_probe.json",
+    "required_dns_change": {
+      "type": "A",
+      "name": "app2",
+      "target": "110.164.203.216",
+      "zone": "cutdee.com",
+      "proxy": "DNS only"
+    }
+  },
+  "creation_scope": {
+    "input": [
+      "MP4",
+      "MOV",
+      "M4V"
+    ],
+    "input_max_mib": 256,
+    "input_max_seconds": 120,
+    "retention_hours": 24,
+    "output": "1080×1920 H.264/AAC for Reels",
+    "tts_calls_observed": 0
+  },
+  "tracker": {
+    "started": 20399,
+    "during": 20400,
+    "closeout": {
+      "at": "2026-12-01T14:26:18.7719317+07:00",
+      "project": "SJ88-Ai-Agent-Auto-Cute",
+      "site": "app2.cutdee.com",
+      "final": {
+        "id": 20401,
+        "http": 201,
+        "ok": true,
+        "requested_status": "blocked"
+      },
+      "patches": [
+        {
+          "id": 20399,
+          "http": 200,
+          "ok": true,
+          "requested_status": "blocked",
+          "status_returned": null
+        },
+        {
+          "id": 20400,
+          "http": 200,
+          "ok": true,
+          "requested_status": "blocked",
+          "status_returned": null
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "markdown": "report.md",
+    "html": "report.html",
+    "matrix": "test_matrix.json",
+    "release": "logs/release_manifest_r2.json",
+    "screenshot_dir": "screenshots",
+    "api_dir": "api",
+    "pair_dir": "pairs",
+    "log_dir": "logs"
+  }
+}

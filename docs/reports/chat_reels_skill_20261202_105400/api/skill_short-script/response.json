@@ -1,0 +1,13 @@
+{
+  "pair_id": "skill_short-script",
+  "request_id": "f51b3c18-9f28-4740-8e9a-c23d7520e3ab",
+  "mode": "script",
+  "text_sha256": "682a292b68f7d663232375255161bf1c62f3213c592424878e2644facc4d4258",
+  "http": 422,
+  "state": "error",
+  "message": "STOP: Full script is 30 characters; target 203–221. Revise the draft at C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88-skill-read-27936ad6\\qa-inputs\\short-script\\evidence\\scripts\\VID_20261130_203532.json.\r\n",
+  "detail": {
+    "full_exit": 1,
+    "explicit_short_exit": 0
+  }
+}

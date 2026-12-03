@@ -1,0 +1,16 @@
+{
+  "pair_id": "origin_a2_reels",
+  "request_id": "6cf5dd24-3a21-4c28-a2a5-8e8e17f02129",
+  "collected_at": "2026-12-01T14:15:55.572+07:00",
+  "timing": {
+    "startTime": 1796109355474.904,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.197,
+    "responseStart": 31.382,
+    "responseEnd": 93.246
+  }
+}

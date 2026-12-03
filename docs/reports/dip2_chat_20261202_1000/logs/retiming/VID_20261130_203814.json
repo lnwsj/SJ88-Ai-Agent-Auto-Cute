@@ -1,0 +1,39 @@
+{
+  "stem": "VID_20261130_203814",
+  "initial_presentation": {
+    "tiktok": [],
+    "reels": [],
+    "clean": []
+  },
+  "cover": {
+    "position": "top",
+    "scale": 1.0
+  },
+  "retimed": [
+    {
+      "text": "ตั้งถ้วยรอ",
+      "anchor": "ของชีสโตะจัง",
+      "cue_start": 4.5,
+      "start": 4.35,
+      "end": 5.95
+    },
+    {
+      "text": "พักให้สะเด็ด",
+      "anchor": "พักให้สะเด็ด",
+      "cue_start": 9.9,
+      "start": 9.75,
+      "end": 11.35
+    },
+    {
+      "text": "รสชีสเต็มปลาย",
+      "anchor": "รับซอสข้น",
+      "cue_start": 14.95,
+      "start": 14.8,
+      "end": 16.4
+    }
+  ],
+  "source_sha256": "4d2cbd8129166364ce911a33e4668a64d124314e6420ee29d8908842d5f6bb69",
+  "initial_reels_sha256": "b29ce970c3a43324f7ca6cc60a07583d190c680e549db50ef8a745295517cd8d",
+  "original_take_sha256": "24fc57df6586f77bd0f6e064dcac4b3cd9926f08a772410c8df49be4c9493b06",
+  "first_cut_count": 7
+}

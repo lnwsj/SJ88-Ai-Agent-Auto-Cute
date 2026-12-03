@@ -1,0 +1,12 @@
+{
+  "pair_id": "r6_review_mala",
+  "request_id": "c6f64441-dc8b-4ef0-a527-69b29172fc7c",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/uploads",
+  "data": {
+    "file": "VID_20261129_140916.mp4",
+    "size": 159893800,
+    "sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+    "actual_request_file_name": "VID_20261129_140916.mp4"
+  }
+}

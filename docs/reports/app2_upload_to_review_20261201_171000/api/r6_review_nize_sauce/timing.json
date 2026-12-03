@@ -1,0 +1,16 @@
+{
+  "pair_id": "r6_review_nize_sauce",
+  "request_id": "a83cb747-7093-4e47-9e8f-2d9abe62325b",
+  "collected_at": "2026-12-01T17:29:01.923+07:00",
+  "timing": {
+    "startTime": 1796120910903.1902,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.379,
+    "responseStart": 31014.165,
+    "responseEnd": 31014.794
+  }
+}

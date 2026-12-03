@@ -1,0 +1,185 @@
+{
+  "scope": "local visual smoke; browser/API acceptance is separate",
+  "source": "input/nntv/new/VID_20261201_130200.mp4",
+  "source_sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f",
+  "source_geometry": {
+    "duration": 24.3589,
+    "width": 2160,
+    "height": 3840,
+    "encoded_width": 3840,
+    "encoded_height": 2160,
+    "rotation": 270,
+    "video_codec": "hevc",
+    "audio_codec": "aac",
+    "has_audio": true,
+    "container": "mov,mp4,m4a,3gp,3g2,mj2"
+  },
+  "physical_output": {
+    "duration": 10.7327,
+    "width": 1080,
+    "height": 1920,
+    "encoded_width": 1080,
+    "encoded_height": 1920,
+    "rotation": 0,
+    "video_codec": "h264",
+    "audio_codec": null,
+    "has_audio": false,
+    "container": "mov,mp4,m4a,3gp,3g2,mj2"
+  },
+  "encoder": "h264_nvenc",
+  "ledger": {
+    "duration": 10.7333,
+    "shots": [
+      {
+        "index": 0,
+        "source_start": 0.0,
+        "source_end": 2.3333,
+        "output_start": 0.0,
+        "output_end": 2.3333,
+        "framing": "wide",
+        "zoom_start": 1.0,
+        "zoom_end": 1.19,
+        "zoom_min": 1.0,
+        "zoom_max": 1.19
+      },
+      {
+        "index": 1,
+        "source_start": 5.7333,
+        "source_end": 7.6667,
+        "output_start": 2.3333,
+        "output_end": 4.2667,
+        "framing": "close",
+        "zoom_start": 1.537,
+        "zoom_end": 1.346,
+        "zoom_min": 1.346,
+        "zoom_max": 1.537
+      },
+      {
+        "index": 2,
+        "source_start": 11.0667,
+        "source_end": 13.2333,
+        "output_start": 4.2667,
+        "output_end": 6.4333,
+        "framing": "wide",
+        "zoom_start": 1.0,
+        "zoom_end": 1.19,
+        "zoom_min": 1.0,
+        "zoom_max": 1.19
+      },
+      {
+        "index": 3,
+        "source_start": 16.6,
+        "source_end": 18.5667,
+        "output_start": 6.4333,
+        "output_end": 8.4,
+        "framing": "close",
+        "zoom_start": 1.537,
+        "zoom_end": 1.346,
+        "zoom_min": 1.346,
+        "zoom_max": 1.537
+      },
+      {
+        "index": 4,
+        "source_start": 21.9667,
+        "source_end": 24.3,
+        "output_start": 8.4,
+        "output_end": 10.7333,
+        "framing": "wide",
+        "zoom_start": 1.0,
+        "zoom_end": 1.19,
+        "zoom_min": 1.0,
+        "zoom_max": 1.19
+      }
+    ],
+    "cut_count": 4,
+    "cut_times": [
+      2.3333,
+      4.2667,
+      6.4333,
+      8.4
+    ],
+    "source_jump_count": 4,
+    "zoom_range": [
+      1.0,
+      1.537
+    ],
+    "effects": [
+      {
+        "type": "amber_sweep",
+        "at": 2.3333,
+        "end": 2.5333,
+        "side": "left",
+        "region": [
+          0.0954,
+          0.1552,
+          0.2556,
+          0.163
+        ]
+      },
+      {
+        "type": "amber_sweep",
+        "at": 6.4333,
+        "end": 6.6333,
+        "side": "right",
+        "region": [
+          0.7444,
+          0.1552,
+          0.9046,
+          0.163
+        ]
+      }
+    ],
+    "color_look": "standard",
+    "exposure": "auto"
+  },
+  "decoded_effect_pixels": [
+    {
+      "at": 2.3333,
+      "amber_pixel_share_during": 0.999,
+      "amber_pixel_share_after": 0.0
+    },
+    {
+      "at": 6.4333,
+      "amber_pixel_share_during": 1.0,
+      "amber_pixel_share_after": 0.0
+    }
+  ],
+  "output_sha256": "abdd9021066d85302addea7c8987016b6101057e1e0b455143bc71dd7e0ae388",
+  "cpu_encode_smoke": {
+    "input": "input/nntv/VID_20261126_213040.mp4",
+    "encoder": "libx264",
+    "physical_output": {
+      "duration": 6.0,
+      "width": 1080,
+      "height": 1920,
+      "encoded_width": 1080,
+      "encoded_height": 1920,
+      "rotation": 0,
+      "video_codec": "h264",
+      "audio_codec": null,
+      "has_audio": false,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    "cut_count": 2
+  },
+  "rendered_zoom_pixel_probes": [
+    {
+      "output_seconds": 1.45,
+      "approx_source_seconds": 1.45,
+      "framing": "wide",
+      "expected_zoom": 1.118,
+      "decoded_best_zoom": 1.12,
+      "frame_crop_correlation": 0.99,
+      "unzoomed_correlation": 0.618
+    },
+    {
+      "output_seconds": 2.703,
+      "approx_source_seconds": 6.103,
+      "framing": "close",
+      "expected_zoom": 1.5,
+      "decoded_best_zoom": 1.5,
+      "frame_crop_correlation": 0.9868,
+      "unzoomed_correlation": 0.4437
+    }
+  ]
+}

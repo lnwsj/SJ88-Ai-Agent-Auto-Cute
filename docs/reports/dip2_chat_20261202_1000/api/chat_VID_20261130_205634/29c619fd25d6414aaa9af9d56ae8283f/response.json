@@ -1,0 +1,15 @@
+{
+  "pair_id": "chat_VID_20261130_205634",
+  "request_id": "29c619fd25d6414aaa9af9d56ae8283f",
+  "mode": "tts",
+  "text_sha256": "21b0f7540a7b61944d145077791d53ab02177703f1fba06046d2b0c76c6d7d37",
+  "http": 429,
+  "request_id_source": "httpx response.request, same transport exchange",
+  "provider_id": null,
+  "provider_status": null,
+  "provider_request_id": null,
+  "provider_error": {
+    "code": "too_many_requests",
+    "status": null
+  }
+}

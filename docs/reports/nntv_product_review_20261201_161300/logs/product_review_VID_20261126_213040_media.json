@@ -1,0 +1,671 @@
+{
+  "pair_id": "product_review_VID_20261126_213040",
+  "job_id": "cdf01731ec8a4e0e86ba61e527e9a7ce",
+  "source_recovery": {
+    "original_local_path": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\nntv\\VID_20261126_213040.mp4",
+    "original_path_present_at_recheck": false,
+    "source_snapshot_path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261126_213040.mp4",
+    "method": "Read-only copy of input.mp4 retained by this same live job",
+    "source_snapshot_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+    "source_snapshot_bytes": 39724133,
+    "first_attempt_binding": "pairs/product_review_VID_20261126_213040__attempt01_binding.json",
+    "job_id": "cdf01731ec8a4e0e86ba61e527e9a7ce",
+    "new_uploads": 0,
+    "new_provider_calls": 0
+  },
+  "mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\nntv_product_review_20261201_161300\\product_review\\VID_20261126_213040\\VID_20261126_213040_creative.mp4",
+  "mp4_sha256": "9d3385567e31fce5874852a00299561570ade776e72e6109a73d2cbf4cbcdc3c",
+  "srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\nntv_product_review_20261201_161300\\product_review\\VID_20261126_213040\\VID_20261126_213040_creative.srt",
+  "srt_sha256": "ec930f5ff68269e7be21f07f22caaa250d64e5652c531cd134b0c5fe4f9bc5e5",
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    ],
+    "format": {
+      "duration": "12.766667",
+      "size": "26035286"
+    }
+  },
+  "cues": [
+    {
+      "from": 0.24,
+      "to": 0.84,
+      "text": "ใครกินบะหมี่"
+    },
+    {
+      "from": 0.84,
+      "to": 2.2,
+      "text": "เผ็ด ต้องลองคู่"
+    },
+    {
+      "from": 2.2,
+      "to": 3.22,
+      "text": "ปีกไก่ฉ่ำซอส!"
+    },
+    {
+      "from": 3.22,
+      "to": 4.45,
+      "text": "ใช้ซอสเคลือบไก่"
+    },
+    {
+      "from": 4.45,
+      "to": 5.58,
+      "text": "เพียวฟู้ดส์ สูตรเผ็ด"
+    },
+    {
+      "from": 5.58,
+      "to": 6.82,
+      "text": "คูณสอง บีบแล้ว"
+    },
+    {
+      "from": 6.82,
+      "to": 7.32,
+      "text": "คลุกไก่ทอด"
+    },
+    {
+      "from": 7.32,
+      "to": 8.7,
+      "text": "ให้เคลือบทั่ว"
+    },
+    {
+      "from": 8.7,
+      "to": 9.56,
+      "text": "กินคู่บะหมี่"
+    },
+    {
+      "from": 9.56,
+      "to": 10.9,
+      "text": "ร้อน ๆ สายเผ็ด"
+    },
+    {
+      "from": 10.9,
+      "to": 12.29,
+      "text": "กดตะกร้าเหลืองเลย!"
+    }
+  ],
+  "audio": {
+    "method": "compare nonsilent bandpassed output windows anywhere in original PCM",
+    "source_pcm_sha256": "c802e9040cb8e4d672a16219af29029ab7c7010ffe166d557e5dd05e9f9897c7",
+    "output_pcm_sha256": "d91695ee0c39e859dd79306bf46b3a6d47923e36b543e37a977b06e87e3f4763",
+    "different_waveform": true,
+    "source_matching_windows": 0,
+    "output_windows": [
+      {
+        "output_at": 1.625,
+        "closest_source_at": 5.116,
+        "correlation": 0.226
+      },
+      {
+        "output_at": 2.438,
+        "closest_source_at": 3.128,
+        "correlation": 0.113
+      },
+      {
+        "output_at": 4.062,
+        "closest_source_at": 8.181,
+        "correlation": 0.225
+      },
+      {
+        "output_at": 4.875,
+        "closest_source_at": 7.755,
+        "correlation": 0.242
+      },
+      {
+        "output_at": 7.312,
+        "closest_source_at": 13.175,
+        "correlation": 0.358
+      },
+      {
+        "output_at": 8.125,
+        "closest_source_at": 13.489,
+        "correlation": 0.446
+      },
+      {
+        "output_at": 8.938,
+        "closest_source_at": 13.235,
+        "correlation": 0.474
+      },
+      {
+        "output_at": 11.375,
+        "closest_source_at": 5.35,
+        "correlation": 0.329
+      }
+    ],
+    "output_seconds": 12.757,
+    "integrated_lufs": -15.03,
+    "true_peak_dbtp": -4.48
+  },
+  "visuals": {
+    "samples": [
+      {
+        "shot": 0,
+        "framing": "wide",
+        "at": 0.568,
+        "correlation": 0.984,
+        "optimal_zoom": 1.04,
+        "source_at": 0.568,
+        "unity_zoom_correlation": 0.85,
+        "crop_gain": 0.135
+      },
+      {
+        "shot": 0,
+        "framing": "wide",
+        "at": 1.846,
+        "correlation": 0.968,
+        "optimal_zoom": 1.16,
+        "source_at": 1.846,
+        "unity_zoom_correlation": 0.483,
+        "crop_gain": 0.485
+      },
+      {
+        "shot": 1,
+        "framing": "close",
+        "at": 2.8307,
+        "correlation": 0.957,
+        "optimal_zoom": 1.48,
+        "source_at": 4.1973,
+        "unity_zoom_correlation": 0.157,
+        "crop_gain": 0.8
+      },
+      {
+        "shot": 1,
+        "framing": "close",
+        "at": 3.8747,
+        "correlation": 0.957,
+        "optimal_zoom": 1.4,
+        "source_at": 5.3082,
+        "unity_zoom_correlation": 0.166,
+        "crop_gain": 0.791
+      },
+      {
+        "shot": 2,
+        "framing": "wide",
+        "at": 4.828,
+        "correlation": 0.981,
+        "optimal_zoom": 1.04,
+        "source_at": 7.5613,
+        "unity_zoom_correlation": 0.831,
+        "crop_gain": 0.15
+      },
+      {
+        "shot": 2,
+        "framing": "wide",
+        "at": 6.016,
+        "correlation": 0.986,
+        "optimal_zoom": 1.16,
+        "source_at": 8.7493,
+        "unity_zoom_correlation": 0.631,
+        "crop_gain": 0.355
+      },
+      {
+        "shot": 3,
+        "framing": "close",
+        "at": 6.972,
+        "correlation": 0.983,
+        "optimal_zoom": 1.48,
+        "source_at": 11.1387,
+        "unity_zoom_correlation": 0.355,
+        "crop_gain": 0.628
+      },
+      {
+        "shot": 3,
+        "framing": "close",
+        "at": 8.034,
+        "correlation": 0.98,
+        "optimal_zoom": 1.4,
+        "source_at": 12.2007,
+        "unity_zoom_correlation": 0.403,
+        "crop_gain": 0.577
+      },
+      {
+        "shot": 4,
+        "framing": "wide",
+        "at": 9.0347,
+        "correlation": 0.974,
+        "optimal_zoom": 1.04,
+        "source_at": 14.5681,
+        "unity_zoom_correlation": 0.797,
+        "crop_gain": 0.178
+      },
+      {
+        "shot": 4,
+        "framing": "wide",
+        "at": 10.3126,
+        "correlation": 0.97,
+        "optimal_zoom": 1.16,
+        "source_at": 15.8126,
+        "unity_zoom_correlation": 0.536,
+        "crop_gain": 0.434
+      },
+      {
+        "shot": 5,
+        "framing": "close",
+        "at": 11.2973,
+        "correlation": 0.976,
+        "optimal_zoom": 1.48,
+        "source_at": 18.164,
+        "unity_zoom_correlation": 0.143,
+        "crop_gain": 0.833
+      },
+      {
+        "shot": 5,
+        "framing": "close",
+        "at": 12.3414,
+        "correlation": 0.972,
+        "optimal_zoom": 1.36,
+        "source_at": 19.208,
+        "unity_zoom_correlation": 0.374,
+        "crop_gain": 0.598
+      }
+    ],
+    "cuts": [
+      {
+        "at": 2.3667,
+        "source_jump_s": 1.367,
+        "left_match": {
+          "correlation": 0.931,
+          "optimal_zoom": 1.2,
+          "source_at": 2.2717,
+          "unity_zoom_correlation": 0.399,
+          "crop_gain": 0.532
+        },
+        "right_match": {
+          "correlation": 0.984,
+          "optimal_zoom": 1.52,
+          "source_at": 3.8283,
+          "unity_zoom_correlation": 0.272,
+          "crop_gain": 0.712
+        },
+        "frame_change": 1.058,
+        "physical_cut": true
+      },
+      {
+        "at": 4.3,
+        "source_jump_s": 1.367,
+        "left_match": {
+          "correlation": 0.974,
+          "optimal_zoom": 1.36,
+          "source_at": 5.6385,
+          "unity_zoom_correlation": 0.167,
+          "crop_gain": 0.807
+        },
+        "right_match": {
+          "correlation": 0.985,
+          "optimal_zoom": 1.0,
+          "source_at": 7.1283,
+          "unity_zoom_correlation": 0.985,
+          "crop_gain": 0.0
+        },
+        "frame_change": 1.026,
+        "physical_cut": true
+      },
+      {
+        "at": 6.5,
+        "source_jump_s": 1.4,
+        "left_match": {
+          "correlation": 0.977,
+          "optimal_zoom": 1.2,
+          "source_at": 9.1383,
+          "unity_zoom_correlation": 0.628,
+          "crop_gain": 0.349
+        },
+        "right_match": {
+          "correlation": 0.984,
+          "optimal_zoom": 1.52,
+          "source_at": 10.7283,
+          "unity_zoom_correlation": 0.257,
+          "crop_gain": 0.727
+        },
+        "frame_change": 0.925,
+        "physical_cut": true
+      },
+      {
+        "at": 8.4667,
+        "source_jump_s": 1.367,
+        "left_match": {
+          "correlation": 0.989,
+          "optimal_zoom": 1.36,
+          "source_at": 12.5384,
+          "unity_zoom_correlation": 0.411,
+          "crop_gain": 0.578
+        },
+        "right_match": {
+          "correlation": 0.985,
+          "optimal_zoom": 1.0,
+          "source_at": 14.0617,
+          "unity_zoom_correlation": 0.985,
+          "crop_gain": 0.0
+        },
+        "frame_change": 0.739,
+        "physical_cut": true
+      },
+      {
+        "at": 10.8333,
+        "source_jump_s": 1.367,
+        "left_match": {
+          "correlation": 0.94,
+          "optimal_zoom": 1.2,
+          "source_at": 16.2717,
+          "unity_zoom_correlation": 0.52,
+          "crop_gain": 0.42
+        },
+        "right_match": {
+          "correlation": 0.986,
+          "optimal_zoom": 1.52,
+          "source_at": 17.795,
+          "unity_zoom_correlation": 0.118,
+          "crop_gain": 0.867
+        },
+        "frame_change": 0.786,
+        "physical_cut": true
+      }
+    ],
+    "effects": [
+      {
+        "type": "amber_sweep",
+        "at": 2.5127,
+        "after_at": 2.6347,
+        "region": [
+          0.0954,
+          0.1552,
+          0.2556,
+          0.163
+        ],
+        "amber_share_during": 0.629,
+        "amber_share_after": 0.0,
+        "physical_effect": true
+      },
+      {
+        "type": "amber_sweep",
+        "at": 6.646,
+        "after_at": 6.768,
+        "region": [
+          0.7444,
+          0.1552,
+          0.9046,
+          0.163
+        ],
+        "amber_share_during": 0.867,
+        "amber_share_after": 0.657,
+        "physical_effect": true
+      },
+      {
+        "type": "amber_sweep",
+        "at": 10.9793,
+        "after_at": 11.1013,
+        "region": [
+          0.0954,
+          0.1552,
+          0.2556,
+          0.163
+        ],
+        "amber_share_during": 0.638,
+        "amber_share_after": 0.0,
+        "physical_effect": true
+      }
+    ],
+    "physical_zoom_samples": 9,
+    "physical_ramp_shots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "checks": {
+      "verified_dynamic_zoom": true,
+      "verified_cuts": true,
+      "verified_effect": true
+    },
+    "contact_sheet": "screenshots/product_review_VID_20261126_213040__physical_frames.jpg"
+  },
+  "local_asr": {
+    "status": "COMPLETE",
+    "device": "cuda:0",
+    "character_agreement": 0.8493,
+    "transcript": "ใครกินบรรมีเผ็ดต้องลองคู่ปิดไก่ช่ำซอดใช้ซอดเคลิบไก่เพียวฟูดสูตรเผ็ดคูณสองบีบแล้วครุกไก่ทอดให้เคลิบทั่วกินคู่บรรมีร้อนร้อนใส่เผ็ดกดตะกาเลื่องเลย",
+    "word_anchors": [
+      [
+        0.0,
+        0.243,
+        "ใคร"
+      ],
+      [
+        0.243,
+        0.486,
+        "กิน"
+      ],
+      [
+        0.486,
+        0.649,
+        "บร"
+      ],
+      [
+        0.649,
+        0.73,
+        "ร"
+      ],
+      [
+        0.73,
+        0.892,
+        "มี"
+      ],
+      [
+        0.892,
+        1.216,
+        "เผ็ด"
+      ],
+      [
+        1.216,
+        1.784,
+        "ต้องลอง"
+      ],
+      [
+        1.784,
+        2.027,
+        "คู่"
+      ],
+      [
+        2.027,
+        2.27,
+        "ปิด"
+      ],
+      [
+        2.27,
+        2.514,
+        "ไก่"
+      ],
+      [
+        2.514,
+        2.757,
+        "ช่ำ"
+      ],
+      [
+        2.757,
+        2.919,
+        "ซอ"
+      ],
+      [
+        2.919,
+        3.0,
+        "ด"
+      ],
+      [
+        3.22,
+        3.43,
+        "ใช้"
+      ],
+      [
+        3.43,
+        3.57,
+        "ซอ"
+      ],
+      [
+        3.57,
+        3.64,
+        "ด"
+      ],
+      [
+        3.64,
+        3.78,
+        "เค"
+      ],
+      [
+        3.78,
+        3.99,
+        "ลิบ"
+      ],
+      [
+        3.99,
+        4.2,
+        "ไก่"
+      ],
+      [
+        4.2,
+        4.55,
+        "เพียว"
+      ],
+      [
+        4.55,
+        4.76,
+        "ฟูด"
+      ],
+      [
+        4.76,
+        5.32,
+        "สูตรเผ็ด"
+      ],
+      [
+        5.32,
+        5.74,
+        "คูณสอง"
+      ],
+      [
+        6.0,
+        6.252,
+        "บีบ"
+      ],
+      [
+        6.252,
+        6.589,
+        "แล้ว"
+      ],
+      [
+        6.589,
+        6.926,
+        "ครุก"
+      ],
+      [
+        6.926,
+        7.43,
+        "ไก่ทอด"
+      ],
+      [
+        7.43,
+        7.683,
+        "ให้"
+      ],
+      [
+        7.683,
+        7.851,
+        "เค"
+      ],
+      [
+        7.851,
+        8.103,
+        "ลิบ"
+      ],
+      [
+        8.103,
+        8.44,
+        "ทั่ว"
+      ],
+      [
+        8.66,
+        8.875,
+        "กิน"
+      ],
+      [
+        8.875,
+        9.089,
+        "คู่"
+      ],
+      [
+        9.089,
+        9.233,
+        "บร"
+      ],
+      [
+        9.233,
+        9.304,
+        "ร"
+      ],
+      [
+        9.304,
+        9.447,
+        "มี"
+      ],
+      [
+        9.447,
+        9.734,
+        "ร้อน"
+      ],
+      [
+        9.734,
+        10.02,
+        "ร้อน"
+      ],
+      [
+        10.02,
+        10.397,
+        "ใส่"
+      ],
+      [
+        10.397,
+        10.9,
+        "เผ็ด"
+      ],
+      [
+        10.92,
+        11.056,
+        "กด"
+      ],
+      [
+        11.056,
+        11.192,
+        "ตะ"
+      ],
+      [
+        11.192,
+        11.328,
+        "กา"
+      ],
+      [
+        11.328,
+        11.736,
+        "เลื่อง"
+      ],
+      [
+        11.736,
+        11.94,
+        "เลย"
+      ]
+    ],
+    "passed": true,
+    "manual_listening": "not performed"
+  }
+}

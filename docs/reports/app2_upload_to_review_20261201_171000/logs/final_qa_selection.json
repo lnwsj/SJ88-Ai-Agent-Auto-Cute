@@ -1,0 +1,84 @@
+{
+  "pairs": [
+    {
+      "pair_id": "r7_render_pure_foods",
+      "build": "app2-20261201_171000-r7",
+      "checks_passed": 53,
+      "checks_total": 53,
+      "job": "020b048454dc4673b81b1084f9f25fee",
+      "verdict": "PASS"
+    },
+    {
+      "pair_id": "r6_review_nize_sauce",
+      "build": "app2-20261201_171000-r6",
+      "checks_passed": 28,
+      "checks_total": 28,
+      "job": "da9452bdda794d5e87665c36875a34d3",
+      "verdict": "PASS"
+    },
+    {
+      "pair_id": "r6_review_misleading_filename",
+      "build": "app2-20261201_171000-r6",
+      "checks_passed": 28,
+      "checks_total": 28,
+      "job": "40b49d79d9ac40d9a6bdb54a46755a75",
+      "verdict": "PASS"
+    },
+    {
+      "pair_id": "r6_review_unsupported_control",
+      "build": "app2-20261201_171000-r6",
+      "checks_passed": 17,
+      "checks_total": 17,
+      "job": "9578c816aef344c6b5eab97481b40263",
+      "verdict": "PASS"
+    },
+    {
+      "pair_id": "r7_powder_jar_nize_pork_jar",
+      "build": "app2-20261201_171000-r7",
+      "checks_passed": 28,
+      "checks_total": 28,
+      "job": "ab2be3d97e2849b79cbcb2b31e4096f2",
+      "verdict": "PASS"
+    },
+    {
+      "pair_id": "r7_powder_packet_nize_pork_packet",
+      "build": "app2-20261201_171000-r7",
+      "checks_passed": 28,
+      "checks_total": 28,
+      "job": "9b860b109dc643dbacb09b9ba7346204",
+      "verdict": "PASS"
+    },
+    {
+      "pair_id": "r6_review_nize_mellow_jar",
+      "build": "app2-20261201_171000-r6",
+      "checks_passed": 28,
+      "checks_total": 28,
+      "job": "7e8ee7f46d924b6e8bac54f45b405c37",
+      "verdict": "PASS"
+    },
+    {
+      "pair_id": "r6_review_original_mode_bypass",
+      "build": "app2-20261201_171000-r6",
+      "checks_passed": 14,
+      "checks_total": 14,
+      "job": "e30912efca48400ebff0746f52e8cb57",
+      "verdict": "PASS"
+    },
+    {
+      "pair_id": "r7_mala_mala",
+      "build": "app2-20261201_171000-r7",
+      "checks_passed": 28,
+      "checks_total": 28,
+      "job": "99d363d6081147beaf517d1bbfb4de6e",
+      "verdict": "PASS"
+    }
+  ],
+  "checks_passed_including_r6_cross": 255,
+  "checks_total_including_r6_cross": 255,
+  "r6_cross_checks": {
+    "distinct_products_have_distinct_drafts": true,
+    "same_bytes_new_filename_preserves_product_copy": true,
+    "same_bytes_new_filename_preserves_grounding_evidence": true
+  },
+  "powder_draft_overlap_ms": 31843.97
+}

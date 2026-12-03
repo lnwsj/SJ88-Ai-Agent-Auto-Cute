@@ -1,0 +1,21 @@
+{
+  "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205126",
+  "request_id": "92e89c94b1f6415fab2869afc78acbea",
+  "mode": "tts",
+  "text_sha256": "5acd1de267e0003d85b697858006ca880ce592669e945a1e6a6e9eb3cc4036af",
+  "source_sha256": "cec7d1719136f1a53a9fd37aae76fae41aa2844f9167bbdaf8ab77d48e25b91b",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "method": "POST",
+  "text": "เพิ่มชีส ให้จาน ของทอดด้วย ชีสดิป ชีสโตะจัง หน้า ซองระบุ ว่าใช้กับเฟรนช์ ฟรายส์ และ ของทอด รส ชีส จุ่ม ปลาย ฟรายส์ ให้ซอส สีส้ม เกาะตาม ลอน จะเคลือบ บางๆ หรือเพิ่ม อีกนิด ก็เลือกได้ แบ่งใส่ถ้วย เล็กวางข้าง จาน หยิบมา จิ้มทีละชิ้น ใครชอบฟรายส์ คู่ชีส ลองดูนะ ชวนกันจิ้มเลย",
+  "model": "gemini-3.8-flash-tts",
+  "response_format": {
+    "type": "audio",
+    "mime_type": "audio/wav",
+    "sample_rate": 24000
+  },
+  "voice": [
+    {
+      "voice": "Zephyr"
+    }
+  ]
+}

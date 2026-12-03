@@ -1,0 +1,35 @@
+{
+  "pair_id": "r6_review_nize_pork_jar",
+  "request_id": "71b4b1b7-8c16-40b2-8ec0-181ef802f306",
+  "status": 200,
+  "body": {
+    "id": "87e81f30ae264223925a6d74dac10e33",
+    "name": "VID_20261201_125627.mp4",
+    "status": "draft",
+    "created_at": 1796121012.809964,
+    "expires_at": 1796207478.9283705,
+    "input": {
+      "duration": 17.7358,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 129013489,
+      "sha256": "85681139d26172f517a726963611e067ae5a27e61683edbb9d9b3e04dd76f1cd"
+    },
+    "settings": {},
+    "poster_url": "/api/jobs/87e81f30ae264223925a6d74dac10e33/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

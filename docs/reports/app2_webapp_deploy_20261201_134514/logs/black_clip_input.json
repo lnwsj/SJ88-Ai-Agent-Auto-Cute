@@ -1,0 +1,27 @@
+{
+  "file": "black_clip.mp4",
+  "sha256": "15c5dcd94c00cd4fb94c9dd062c7aa90f7830c85b2c2b3b4101f2169a9d3c962",
+  "technical": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 360,
+        "height": 640
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 1
+      }
+    ],
+    "format": {
+      "duration": "5.600000",
+      "size": "60665"
+    }
+  },
+  "fixture": "synthetic color frames and tone"
+}

@@ -1,0 +1,15 @@
+{
+  "submitted": 13,
+  "submitted_unique": 13,
+  "duplicates_in_submission": 0,
+  "active_before": 17,
+  "already_configured": 13,
+  "added": 0,
+  "active_after": 17,
+  "old_slot_order_preserved": true,
+  "all_supplied_present": true,
+  "google_requests": 0,
+  "git_ignored": true,
+  "tracked": false,
+  "mode": "local_keyring_configuration"
+}

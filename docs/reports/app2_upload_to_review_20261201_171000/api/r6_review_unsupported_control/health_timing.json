@@ -1,0 +1,16 @@
+{
+  "pair_id": "r6_review_unsupported_control",
+  "request_id": "7f3f03be-cf02-4248-ab48-70d43999e949",
+  "collected_at": "2026-12-01T17:29:40.560+07:00",
+  "timing": {
+    "startTime": 1796120980527.6848,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.295,
+    "responseStart": 26.96,
+    "responseEnd": 27.738
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "pair_id": "r3_a1_VID_20261201_130102",
+  "request_id": "cb471ef8-b37d-4e1a-8c2b-5ea03a493be2",
+  "status": 202,
+  "body": {
+    "id": "580045c19180432ca9bf2c018b1881fa",
+    "name": "VID_20261201_130102.mp4",
+    "status": "queued",
+    "created_at": 1796111163.509996,
+    "expires_at": 1796197621.2946568,
+    "input": {
+      "duration": 17.8912,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 142120024,
+      "sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526"
+    },
+    "settings": {
+      "caption_language": "th",
+      "cover": true,
+      "cover_text": "ซุปเห็ดร้อน ๆ",
+      "edit_mode": "auto",
+      "subtitles": true
+    },
+    "poster_url": "/api/jobs/580045c19180432ca9bf2c018b1881fa/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

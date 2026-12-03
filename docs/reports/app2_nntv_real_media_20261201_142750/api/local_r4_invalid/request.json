@@ -1,0 +1,9 @@
+{
+  "pair_id": "local_r4_invalid",
+  "request_id": "e0dd2e61-43fb-4807-aa7d-570a7a9559e8",
+  "method": "POST",
+  "url": "http://127.0.0.1:54429/api/uploads",
+  "data": {
+    "filename": "invalid.txt"
+  }
+}

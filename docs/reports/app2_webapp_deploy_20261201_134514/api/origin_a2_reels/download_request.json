@@ -1,0 +1,9 @@
+{
+  "pair_id": "origin_a2_reels",
+  "request_id": "4591e5e2-524c-4be7-8cbb-fdbc33fdb29f",
+  "method": "GET",
+  "url": "http://127.0.0.1:62358/api/jobs/09b2e1b9ca77490683d1231b7a6128c1/download",
+  "data": {
+    "linked_job": "09b2e1b9ca77490683d1231b7a6128c1"
+  }
+}

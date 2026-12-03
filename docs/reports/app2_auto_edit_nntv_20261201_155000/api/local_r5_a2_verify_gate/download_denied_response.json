@@ -1,0 +1,9 @@
+{
+  "pair_id": "local_r5_a2_verify_gate",
+  "request_id": "cd17098d-7350-4609-b478-0627ef525206",
+  "status": 409,
+  "body": {
+    "error": "NOT_VERIFIED",
+    "detail": "ดาวน์โหลดได้หลังตรวจคุณภาพผ่าน"
+  }
+}

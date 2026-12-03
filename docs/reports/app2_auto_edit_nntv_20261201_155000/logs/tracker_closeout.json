@@ -1,0 +1,18 @@
+{
+  "http": 201,
+  "patches": [
+    {
+      "http": 200,
+      "requested": "done",
+      "id": 20406
+    },
+    {
+      "http": 200,
+      "requested": "done",
+      "id": 20407
+    }
+  ],
+  "at": "2026-12-01T16:12:00.8011024+07:00",
+  "retry_after": "HTTP 403 from alternate client",
+  "id": 20408
+}

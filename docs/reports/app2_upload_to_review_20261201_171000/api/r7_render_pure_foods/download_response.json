@@ -1,0 +1,10 @@
+{
+  "pair_id": "r7_render_pure_foods",
+  "request_id": "4f15a4ed-b267-4429-a90c-0157005a5a2e",
+  "status": 200,
+  "body": {
+    "bytes": 30317776,
+    "sha256": "c14b8e43b8873ba8886358cdc97c02e7b22e36abbb0fc21d0f3cb8b3ec22a4e5",
+    "content_type": "video/mp4"
+  }
+}

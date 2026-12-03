@@ -1,0 +1,7 @@
+{
+  "pair_id": "local_a6_reels",
+  "request_id": "8c63604b-6d7c-4af4-8e42-95af11c24f55",
+  "method": "GET",
+  "url": "http://127.0.0.1:61443/api/health",
+  "data": null
+}

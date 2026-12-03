@@ -1,0 +1,15 @@
+{
+  "pair_id": "skill_full-script",
+  "request_id": "43ffd4ac-3f15-49bd-9423-f9ea4e54a700",
+  "mode": "script",
+  "text_sha256": "efab5858b36da543b0cd5d209d387df01e9a01120862fe0fb51b3898179e5089",
+  "method": "POST",
+  "path": "/api/check",
+  "body": {
+    "case": "full-script",
+    "pair_id": "skill_full-script",
+    "request_id": "43ffd4ac-3f15-49bd-9423-f9ea4e54a700",
+    "mode": "script",
+    "text": "อ่านบทจากผลงานของผู้ทดสอบ Luna"
+  }
+}

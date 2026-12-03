@@ -1,0 +1,24 @@
+
+===== VID_20261130_203532  |  ชีสดิป ชีสโตะจัง  |  20 phrases
+  - tiktok 9:16 21.8s | cues 20/20 exact 20 min 0.68s | QA passed=True warn=['cover_product_overlap_0.47'] | LUFS -14.8 | cover gold_editorial 50.91% x0.74 ov 0.47 | callouts 3 | voice x1.12 tempo 0.9198 | fx 2/2 | light out 140 src 120 brighten eq=gamma=1.15
+  - reels 9:16 21.8s | cues 20/20 exact 20 min 0.68s | QA passed=True warn=['cover_product_overlap_0.47'] | LUFS -14.8 | cover gold_editorial 50.91% x0.74 ov 0.47 | callouts 3 | fx 2/2
+  - clean 1:1 21.8s | cues 20/20 exact 20 min 0.68s | QA passed=True warn=['cover_product_overlap_0.30'] | LUFS -14.8 | cover gold_editorial 50.24% x0.74 ov 0.30 | callouts 3 | fx 2/2
+  - TTS: gemini_38 gemini-3.8-flash-tts voice Zephyr slot#6 21.87s  similarity 0.924
+  - sheet: output\batch_20261202_dip2_chat\verify\VID_20261130_203532_moments.jpg
+  - sheet: output\batch_20261202_dip2_chat\verify\VID_20261130_203532_fx.jpg
+  - sheet: output\batch_20261202_dip2_chat\verify\VID_20261130_203532_sub_sync.jpg
+
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 587/587 [00:00<00:00, 9959.65it/s]
+[transformers] A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> to see related `.generate()` flags.
+[transformers] A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> to see related `.generate()` flags.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  - raw take: 21.9s  9.5 chars/s  similarity 0.922
+    transcript: ของทอดร้อนร้อนขาดอะไรนะลองเติมชีสลงท้วยเล็กชีสดิบถุงเนี้ยของชีสตัวจังเนื้อซอสโค้นปีบลงท้วยแค่พอจิ้มหยิบมันทอดจุ่มแค่ปล่ายให้ชีสเคลือบยังได้เคียวขอบกรอบกรอบพร้อมรสชีสในคำเดียวค่อยจิ้มเพิ่มตามใจเราอยากลองบ้างกดกล้าเลย
+  - final-mix sync: compared 13 cues  mean off 0.017s  max 0.171s  >0.5s: 0  worst [(0.17100000000000026, 'ลงถ้วยเล็ก'), (0.019999999999999574, 'อยากลองบ้าง'), (0.019999999999999574, 'ตามใจเรา')]
+  warn: tiktok: cover covers 47% of a product box
+  warn: tiktok: voice sped up to x1.12 (script longer than the clip)
+  warn: reels: cover covers 47% of a product box
+  warn: clean: cover covers 30% of a product box
+
+RESULT: PASS

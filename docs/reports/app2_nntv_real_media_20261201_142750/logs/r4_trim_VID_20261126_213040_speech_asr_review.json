@@ -1,0 +1,40 @@
+{
+  "pair_id": "r4_trim_VID_20261126_213040",
+  "local_model": "Whisper large-v3-turbo via local GPU",
+  "srt_transcript": "ก้องไม่เห็น ก้องไม่เห็น",
+  "audio_asr": "กล้องไม่เห็น",
+  "audio_asr_word_anchors": [
+    [
+      0.0,
+      1.108,
+      "กล้อง"
+    ],
+    [
+      1.108,
+      1.773,
+      "ไม่"
+    ],
+    [
+      1.773,
+      2.66,
+      "เห็น"
+    ]
+  ],
+  "vad_on_download": "silero",
+  "speech_seconds": 3.2,
+  "speech_sections_on_mp4": [
+    [
+      1.144,
+      4.994
+    ]
+  ],
+  "recognition_input": "speech portions only",
+  "character_agreement": 0.647,
+  "check_by_ear": [
+    {
+      "srt": "ก้องไม่เห็น",
+      "local_asr": ""
+    }
+  ],
+  "human_acceptance": "pending"
+}

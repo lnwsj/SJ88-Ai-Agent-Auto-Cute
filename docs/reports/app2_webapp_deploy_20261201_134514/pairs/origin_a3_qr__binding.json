@@ -1,0 +1,113 @@
+{
+  "pair_id": "origin_a3_qr",
+  "verdict": "PASS",
+  "url": "http://127.0.0.1:64991",
+  "complete": true,
+  "consistent": true,
+  "screenshots": [
+    {
+      "file": "screenshots/origin_a3_qr__01_open_page.png",
+      "checkpoint": "01_open_page",
+      "description": "เปิดหน้า Studio และอ่าน runtime health",
+      "url": "http://127.0.0.1:64991/",
+      "sha256": "9c7ae87967687331e2a35c084f392276b35e83a0299491918449a44103463e54",
+      "at": "2026-12-01T14:20:24.661+07:00"
+    },
+    {
+      "file": "screenshots/origin_a3_qr__02_input_ready.png",
+      "checkpoint": "02_input_ready",
+      "description": "เลือกคลิป QR สังเคราะห์",
+      "url": "http://127.0.0.1:64991/",
+      "sha256": "3549cf2e372c9fff530453cfd0b1dc3cddbb9545fd310c0ef50c0bcc36a60c6f",
+      "at": "2026-12-01T14:20:25.307+07:00"
+    },
+    {
+      "file": "screenshots/origin_a3_qr__03_click_generate.png",
+      "checkpoint": "03_click_generate",
+      "description": "เริ่มตัดต่อคลิปทดสอบ",
+      "url": "http://127.0.0.1:64991/",
+      "sha256": "e7b9489283477a632057560f861725ef6eb6c81f6104dcc224269a3218e3c0f9",
+      "at": "2026-12-01T14:20:25.505+07:00"
+    },
+    {
+      "file": "screenshots/origin_a3_qr__04_result_state.png",
+      "checkpoint": "04_result_state",
+      "description": "งานปฏิเสธคลิปที่พบ QR",
+      "url": "http://127.0.0.1:64991/",
+      "sha256": "8a8c13e85d40e3bb73f8a872e779b55a5a6d51c083c51139eb557edc6249b094",
+      "at": "2026-12-01T14:20:27.434+07:00"
+    },
+    {
+      "file": "screenshots/origin_a3_qr__05_audio_ready_or_error.png",
+      "checkpoint": "05_audio_ready_or_error",
+      "description": "ไม่มีไฟล์ให้ดาวน์โหลดหลังตรวจไม่ผ่าน",
+      "url": "http://127.0.0.1:64991/",
+      "sha256": "8a8c13e85d40e3bb73f8a872e779b55a5a6d51c083c51139eb557edc6249b094",
+      "at": "2026-12-01T14:20:27.589+07:00"
+    }
+  ],
+  "transactions": [
+    {
+      "request": "api/origin_a3_qr/health_request.json",
+      "response": "api/origin_a3_qr/health_response.json",
+      "timing": "api/origin_a3_qr/health_timing.json",
+      "tag": "health",
+      "request_id": "9cede685-32b5-440c-b6bd-5608470d4378",
+      "request_id_match": true
+    },
+    {
+      "request": "api/origin_a3_qr/upload_request.json",
+      "response": "api/origin_a3_qr/upload_response.json",
+      "timing": "api/origin_a3_qr/upload_timing.json",
+      "tag": "upload",
+      "request_id": "18ab53a6-5e73-4c97-b353-7b54c3a44119",
+      "request_id_match": true
+    },
+    {
+      "request": "api/origin_a3_qr/request.json",
+      "response": "api/origin_a3_qr/response.json",
+      "timing": "api/origin_a3_qr/timing.json",
+      "tag": "primary",
+      "request_id": "d64aa706-f37a-499d-923c-c7952a791d6a",
+      "request_id_match": true
+    },
+    {
+      "request": "api/origin_a3_qr/terminal_request.json",
+      "response": "api/origin_a3_qr/terminal_response.json",
+      "timing": "api/origin_a3_qr/terminal_timing.json",
+      "tag": "terminal",
+      "request_id": "d47cd4be-e1cc-4fd6-b8fa-6ad033eb157d",
+      "request_id_match": true
+    },
+    {
+      "request": "api/origin_a3_qr/download_denied_request.json",
+      "response": "api/origin_a3_qr/download_denied_response.json",
+      "timing": "api/origin_a3_qr/download_denied_timing.json",
+      "tag": "download_denied",
+      "request_id": "8e40c074-6108-4483-8936-abd093c03a44",
+      "request_id_match": true
+    }
+  ],
+  "checks": {
+    "app_identity": true,
+    "worker_ready": true,
+    "input_identity": true,
+    "mode_match": true,
+    "text_sha256_match": true,
+    "expected_rejection": true,
+    "no_download": true,
+    "no_script_errors": true
+  },
+  "started_at": "2026-12-01T14:20:23.984+07:00",
+  "finished_at": "2026-12-01T14:20:27.609+07:00",
+  "observed_ui": {
+    "build": "app2-20261201-134514-r2",
+    "job_id": "4e66037977904220bd303fea75f35e8b",
+    "status": "failed",
+    "ui_error": "งานไม่สำเร็จ\nพบ QR ในคลิป กรุณาปิด QR แล้วอัปโหลดไฟล์ใหม่",
+    "backend_error": "พบ QR ในคลิป กรุณาปิด QR แล้วอัปโหลดไฟล์ใหม่"
+  },
+  "error": null,
+  "browser_errors": [],
+  "console_errors": []
+}

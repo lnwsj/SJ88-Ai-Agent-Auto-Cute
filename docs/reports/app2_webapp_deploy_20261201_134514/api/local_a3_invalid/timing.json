@@ -1,0 +1,16 @@
+{
+  "pair_id": "local_a3_invalid",
+  "request_id": "65dad0f5-a9e0-4d4f-8214-5eed0fdfa7a6",
+  "collected_at": "2026-12-01T14:07:12.208+07:00",
+  "timing": {
+    "startTime": 1796108832187.769,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.382,
+    "responseStart": 2.574,
+    "responseEnd": 3.639
+  }
+}

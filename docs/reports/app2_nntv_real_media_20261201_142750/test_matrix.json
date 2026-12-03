@@ -1,0 +1,637 @@
+{
+  "task": "app2_nntv_real_media_20261201_142750",
+  "required_screenshots": [
+    "01_open_page",
+    "02_input_ready",
+    "03_click_generate",
+    "04_result_state",
+    "05_audio_ready_or_error"
+  ],
+  "groups": {
+    "real_auto": {
+      "pairs": 5,
+      "pass": 5,
+      "complete_pct": 100.0,
+      "consistent_pct": 100.0,
+      "checks_passed": 145,
+      "checks_total": 145
+    },
+    "real_trim_override": {
+      "pairs": 1,
+      "pass": 1,
+      "complete_pct": 100.0,
+      "consistent_pct": 100.0,
+      "checks_passed": 29,
+      "checks_total": 29
+    },
+    "local_regression": {
+      "pairs": 3,
+      "pass": 3,
+      "complete_pct": 100.0,
+      "consistent_pct": 100.0,
+      "checks_passed": 31,
+      "checks_total": 31
+    }
+  },
+  "selected": [
+    {
+      "pair_id": "r4_a1_VID_20261201_125627",
+      "suite": "real_auto",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/r4_a1_VID_20261201_125627__binding.json",
+      "checks_passed": 29,
+      "checks_total": 29,
+      "transactions": [
+        {
+          "request": "api/r4_a1_VID_20261201_125627/health_request.json",
+          "response": "api/r4_a1_VID_20261201_125627/health_response.json",
+          "timing": "api/r4_a1_VID_20261201_125627/health_timing.json",
+          "tag": "health",
+          "request_id": "56704900-95a0-4ca4-8560-ddce5dae36a1",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_125627/upload_request.json",
+          "response": "api/r4_a1_VID_20261201_125627/upload_response.json",
+          "timing": "api/r4_a1_VID_20261201_125627/upload_timing.json",
+          "tag": "upload",
+          "request_id": "38954d20-1261-41e4-bd23-aea04882f594",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_125627/preview_request.json",
+          "response": "api/r4_a1_VID_20261201_125627/preview_response.json",
+          "timing": "api/r4_a1_VID_20261201_125627/preview_timing.json",
+          "tag": "preview",
+          "request_id": "d33810ac-0ea6-4675-9940-d2375273a1e0",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_125627/request.json",
+          "response": "api/r4_a1_VID_20261201_125627/response.json",
+          "timing": "api/r4_a1_VID_20261201_125627/timing.json",
+          "tag": "primary",
+          "request_id": "b9bb8557-870a-4256-9aff-224e51b360e5",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_125627/terminal_request.json",
+          "response": "api/r4_a1_VID_20261201_125627/terminal_response.json",
+          "timing": "api/r4_a1_VID_20261201_125627/terminal_timing.json",
+          "tag": "terminal",
+          "request_id": "6303063a-2346-437f-a9e9-0108aa007318",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_125627/download_request.json",
+          "response": "api/r4_a1_VID_20261201_125627/download_response.json",
+          "timing": "api/r4_a1_VID_20261201_125627/download_timing.json",
+          "tag": "download",
+          "request_id": "c5254cc2-19e4-4892-ae31-7e072f5a633c",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_125627/captions_request.json",
+          "response": "api/r4_a1_VID_20261201_125627/captions_response.json",
+          "timing": "api/r4_a1_VID_20261201_125627/captions_timing.json",
+          "tag": "captions",
+          "request_id": "da47b07a-3bec-462b-ba86-d2ec957c4859",
+          "request_id_match": true
+        }
+      ],
+      "input": "input/nntv/new/VID_20261201_125627.mp4",
+      "technical_media_pass": true
+    },
+    {
+      "pair_id": "r4_a1_VID_20261201_125847",
+      "suite": "real_auto",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/r4_a1_VID_20261201_125847__binding.json",
+      "checks_passed": 29,
+      "checks_total": 29,
+      "transactions": [
+        {
+          "request": "api/r4_a1_VID_20261201_125847/health_request.json",
+          "response": "api/r4_a1_VID_20261201_125847/health_response.json",
+          "timing": "api/r4_a1_VID_20261201_125847/health_timing.json",
+          "tag": "health",
+          "request_id": "bfabf71e-1176-4cf4-a4bd-f5fec1f976be",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_125847/upload_request.json",
+          "response": "api/r4_a1_VID_20261201_125847/upload_response.json",
+          "timing": "api/r4_a1_VID_20261201_125847/upload_timing.json",
+          "tag": "upload",
+          "request_id": "7c9f95c4-7019-43f7-89fa-4a7ba18749da",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_125847/preview_request.json",
+          "response": "api/r4_a1_VID_20261201_125847/preview_response.json",
+          "timing": "api/r4_a1_VID_20261201_125847/preview_timing.json",
+          "tag": "preview",
+          "request_id": "8b9205da-5c9d-4188-ba79-3a568d482a9e",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_125847/request.json",
+          "response": "api/r4_a1_VID_20261201_125847/response.json",
+          "timing": "api/r4_a1_VID_20261201_125847/timing.json",
+          "tag": "primary",
+          "request_id": "01a6375e-3a95-4104-8c13-0fd67709813a",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_125847/terminal_request.json",
+          "response": "api/r4_a1_VID_20261201_125847/terminal_response.json",
+          "timing": "api/r4_a1_VID_20261201_125847/terminal_timing.json",
+          "tag": "terminal",
+          "request_id": "5aa797e1-084b-4714-b2d1-2e1ce7e1bbca",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_125847/download_request.json",
+          "response": "api/r4_a1_VID_20261201_125847/download_response.json",
+          "timing": "api/r4_a1_VID_20261201_125847/download_timing.json",
+          "tag": "download",
+          "request_id": "66357fa5-80bc-427b-ad8c-769c452ff78c",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_125847/captions_request.json",
+          "response": "api/r4_a1_VID_20261201_125847/captions_response.json",
+          "timing": "api/r4_a1_VID_20261201_125847/captions_timing.json",
+          "tag": "captions",
+          "request_id": "241cf581-eb0a-4e2c-bfd0-089788b3745f",
+          "request_id_match": true
+        }
+      ],
+      "input": "input/nntv/new/VID_20261201_125847.mp4",
+      "technical_media_pass": true
+    },
+    {
+      "pair_id": "r4_a1_VID_20261201_130102",
+      "suite": "real_auto",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/r4_a1_VID_20261201_130102__binding.json",
+      "checks_passed": 29,
+      "checks_total": 29,
+      "transactions": [
+        {
+          "request": "api/r4_a1_VID_20261201_130102/health_request.json",
+          "response": "api/r4_a1_VID_20261201_130102/health_response.json",
+          "timing": "api/r4_a1_VID_20261201_130102/health_timing.json",
+          "tag": "health",
+          "request_id": "4a5e51a6-c3b0-4803-b1d2-36224f6a81b8",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_130102/upload_request.json",
+          "response": "api/r4_a1_VID_20261201_130102/upload_response.json",
+          "timing": "api/r4_a1_VID_20261201_130102/upload_timing.json",
+          "tag": "upload",
+          "request_id": "49eae50e-11fa-4c64-8fa9-7bedde7b4b33",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_130102/preview_request.json",
+          "response": "api/r4_a1_VID_20261201_130102/preview_response.json",
+          "timing": "api/r4_a1_VID_20261201_130102/preview_timing.json",
+          "tag": "preview",
+          "request_id": "bbed1bb0-14f9-4155-b127-fe2954c15e3b",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_130102/request.json",
+          "response": "api/r4_a1_VID_20261201_130102/response.json",
+          "timing": "api/r4_a1_VID_20261201_130102/timing.json",
+          "tag": "primary",
+          "request_id": "6848527c-3c3d-484c-a4ee-21542060b8c7",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_130102/terminal_request.json",
+          "response": "api/r4_a1_VID_20261201_130102/terminal_response.json",
+          "timing": "api/r4_a1_VID_20261201_130102/terminal_timing.json",
+          "tag": "terminal",
+          "request_id": "99623484-8a2f-4042-962e-257ce4df5182",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_130102/download_request.json",
+          "response": "api/r4_a1_VID_20261201_130102/download_response.json",
+          "timing": "api/r4_a1_VID_20261201_130102/download_timing.json",
+          "tag": "download",
+          "request_id": "5a24218d-38a6-4ef2-9ad2-424b360765fc",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_130102/captions_request.json",
+          "response": "api/r4_a1_VID_20261201_130102/captions_response.json",
+          "timing": "api/r4_a1_VID_20261201_130102/captions_timing.json",
+          "tag": "captions",
+          "request_id": "2ab07e29-c6eb-441b-96a7-3e464cd3dc65",
+          "request_id_match": true
+        }
+      ],
+      "input": "input/nntv/new/VID_20261201_130102.mp4",
+      "technical_media_pass": true
+    },
+    {
+      "pair_id": "r4_a1_VID_20261201_130200",
+      "suite": "real_auto",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/r4_a1_VID_20261201_130200__binding.json",
+      "checks_passed": 29,
+      "checks_total": 29,
+      "transactions": [
+        {
+          "request": "api/r4_a1_VID_20261201_130200/health_request.json",
+          "response": "api/r4_a1_VID_20261201_130200/health_response.json",
+          "timing": "api/r4_a1_VID_20261201_130200/health_timing.json",
+          "tag": "health",
+          "request_id": "48f591e5-37ae-4efb-9202-c1a92d25ad9f",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_130200/upload_request.json",
+          "response": "api/r4_a1_VID_20261201_130200/upload_response.json",
+          "timing": "api/r4_a1_VID_20261201_130200/upload_timing.json",
+          "tag": "upload",
+          "request_id": "27f5cb9c-7960-44fa-b3de-f278b6e8983a",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_130200/preview_request.json",
+          "response": "api/r4_a1_VID_20261201_130200/preview_response.json",
+          "timing": "api/r4_a1_VID_20261201_130200/preview_timing.json",
+          "tag": "preview",
+          "request_id": "de41151b-e33e-4bba-8a43-81909dbd1314",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_130200/request.json",
+          "response": "api/r4_a1_VID_20261201_130200/response.json",
+          "timing": "api/r4_a1_VID_20261201_130200/timing.json",
+          "tag": "primary",
+          "request_id": "29d3b033-573b-4424-b066-b84360b84d55",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_130200/terminal_request.json",
+          "response": "api/r4_a1_VID_20261201_130200/terminal_response.json",
+          "timing": "api/r4_a1_VID_20261201_130200/terminal_timing.json",
+          "tag": "terminal",
+          "request_id": "829e7d95-5b63-4538-817c-993291ffa6ec",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_130200/download_request.json",
+          "response": "api/r4_a1_VID_20261201_130200/download_response.json",
+          "timing": "api/r4_a1_VID_20261201_130200/download_timing.json",
+          "tag": "download",
+          "request_id": "008de0aa-f5cc-47e3-8950-59bdffbeb624",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261201_130200/captions_request.json",
+          "response": "api/r4_a1_VID_20261201_130200/captions_response.json",
+          "timing": "api/r4_a1_VID_20261201_130200/captions_timing.json",
+          "tag": "captions",
+          "request_id": "3981b032-31e2-4d4a-8d07-f09f9684987f",
+          "request_id_match": true
+        }
+      ],
+      "input": "input/nntv/new/VID_20261201_130200.mp4",
+      "technical_media_pass": true
+    },
+    {
+      "pair_id": "r4_a1_VID_20261126_213040",
+      "suite": "real_auto",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/r4_a1_VID_20261126_213040__binding.json",
+      "checks_passed": 29,
+      "checks_total": 29,
+      "transactions": [
+        {
+          "request": "api/r4_a1_VID_20261126_213040/health_request.json",
+          "response": "api/r4_a1_VID_20261126_213040/health_response.json",
+          "timing": "api/r4_a1_VID_20261126_213040/health_timing.json",
+          "tag": "health",
+          "request_id": "b2a59305-03f3-4bdf-8f42-99b6d48becf4",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261126_213040/upload_request.json",
+          "response": "api/r4_a1_VID_20261126_213040/upload_response.json",
+          "timing": "api/r4_a1_VID_20261126_213040/upload_timing.json",
+          "tag": "upload",
+          "request_id": "f13979ee-0527-46ed-949d-79376b3b6037",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261126_213040/preview_request.json",
+          "response": "api/r4_a1_VID_20261126_213040/preview_response.json",
+          "timing": "api/r4_a1_VID_20261126_213040/preview_timing.json",
+          "tag": "preview",
+          "request_id": "f79f5618-e7a8-4013-835b-50b17ef3e7eb",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261126_213040/request.json",
+          "response": "api/r4_a1_VID_20261126_213040/response.json",
+          "timing": "api/r4_a1_VID_20261126_213040/timing.json",
+          "tag": "primary",
+          "request_id": "71cabf68-2f24-410d-b685-952ea6bb7e1d",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261126_213040/terminal_request.json",
+          "response": "api/r4_a1_VID_20261126_213040/terminal_response.json",
+          "timing": "api/r4_a1_VID_20261126_213040/terminal_timing.json",
+          "tag": "terminal",
+          "request_id": "891b308b-ba68-4f58-90cf-7bbb7a36cf74",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261126_213040/download_request.json",
+          "response": "api/r4_a1_VID_20261126_213040/download_response.json",
+          "timing": "api/r4_a1_VID_20261126_213040/download_timing.json",
+          "tag": "download",
+          "request_id": "60c07d22-4adb-4dbe-80b3-1299d19df479",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_a1_VID_20261126_213040/captions_request.json",
+          "response": "api/r4_a1_VID_20261126_213040/captions_response.json",
+          "timing": "api/r4_a1_VID_20261126_213040/captions_timing.json",
+          "tag": "captions",
+          "request_id": "2a0c0f87-e54e-4abb-afa3-01ad173f42bf",
+          "request_id_match": true
+        }
+      ],
+      "input": "input/nntv/VID_20261126_213040.mp4",
+      "technical_media_pass": true
+    },
+    {
+      "pair_id": "r4_trim_VID_20261126_213040",
+      "suite": "real_trim_override",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/r4_trim_VID_20261126_213040__binding.json",
+      "checks_passed": 29,
+      "checks_total": 29,
+      "transactions": [
+        {
+          "request": "api/r4_trim_VID_20261126_213040/health_request.json",
+          "response": "api/r4_trim_VID_20261126_213040/health_response.json",
+          "timing": "api/r4_trim_VID_20261126_213040/health_timing.json",
+          "tag": "health",
+          "request_id": "b5a1a168-58b9-420d-893c-a2fb3a8ac070",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_trim_VID_20261126_213040/upload_request.json",
+          "response": "api/r4_trim_VID_20261126_213040/upload_response.json",
+          "timing": "api/r4_trim_VID_20261126_213040/upload_timing.json",
+          "tag": "upload",
+          "request_id": "157acf1d-0744-4ca8-bd0a-bf0aa90472cd",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_trim_VID_20261126_213040/preview_request.json",
+          "response": "api/r4_trim_VID_20261126_213040/preview_response.json",
+          "timing": "api/r4_trim_VID_20261126_213040/preview_timing.json",
+          "tag": "preview",
+          "request_id": "0f206776-9df6-45ed-b895-4c041191dc9e",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_trim_VID_20261126_213040/request.json",
+          "response": "api/r4_trim_VID_20261126_213040/response.json",
+          "timing": "api/r4_trim_VID_20261126_213040/timing.json",
+          "tag": "primary",
+          "request_id": "c890a1ee-4f80-4073-88ef-0c21c94561bc",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_trim_VID_20261126_213040/terminal_request.json",
+          "response": "api/r4_trim_VID_20261126_213040/terminal_response.json",
+          "timing": "api/r4_trim_VID_20261126_213040/terminal_timing.json",
+          "tag": "terminal",
+          "request_id": "66a50b58-95cc-4bc3-82de-318869b4c444",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_trim_VID_20261126_213040/download_request.json",
+          "response": "api/r4_trim_VID_20261126_213040/download_response.json",
+          "timing": "api/r4_trim_VID_20261126_213040/download_timing.json",
+          "tag": "download",
+          "request_id": "3bd1345e-2853-4629-b163-ab2d3e7fdec9",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r4_trim_VID_20261126_213040/captions_request.json",
+          "response": "api/r4_trim_VID_20261126_213040/captions_response.json",
+          "timing": "api/r4_trim_VID_20261126_213040/captions_timing.json",
+          "tag": "captions",
+          "request_id": "14f19392-c13b-461c-a435-538bab0e744e",
+          "request_id_match": true
+        }
+      ],
+      "input": "input/nntv/VID_20261126_213040.mp4",
+      "technical_media_pass": true
+    },
+    {
+      "pair_id": "local_r4_reels",
+      "suite": "local_regression",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/local_r4_reels__binding.json",
+      "checks_passed": 15,
+      "checks_total": 15,
+      "transactions": [
+        {
+          "request": "api/local_r4_reels/health_request.json",
+          "response": "api/local_r4_reels/health_response.json",
+          "timing": "api/local_r4_reels/health_timing.json",
+          "tag": "health",
+          "request_id": "e19c28ea-9409-4224-8322-5e1d0570998b",
+          "request_id_match": true
+        },
+        {
+          "request": "api/local_r4_reels/upload_request.json",
+          "response": "api/local_r4_reels/upload_response.json",
+          "timing": "api/local_r4_reels/upload_timing.json",
+          "tag": "upload",
+          "request_id": "a53d13ca-f09b-4a64-96fc-473a41a08531",
+          "request_id_match": true
+        },
+        {
+          "request": "api/local_r4_reels/preview_request.json",
+          "response": "api/local_r4_reels/preview_response.json",
+          "timing": "api/local_r4_reels/preview_timing.json",
+          "tag": "preview",
+          "request_id": "5dc6deb6-b9c6-4068-b13f-330f7f222dc8",
+          "request_id_match": true
+        },
+        {
+          "request": "api/local_r4_reels/request.json",
+          "response": "api/local_r4_reels/response.json",
+          "timing": "api/local_r4_reels/timing.json",
+          "tag": "primary",
+          "request_id": "8c938eaa-b8a3-4452-bda3-163d732d23c5",
+          "request_id_match": true
+        },
+        {
+          "request": "api/local_r4_reels/terminal_request.json",
+          "response": "api/local_r4_reels/terminal_response.json",
+          "timing": "api/local_r4_reels/terminal_timing.json",
+          "tag": "terminal",
+          "request_id": "48a00c0b-672f-4e77-97e9-75bea1ae397c",
+          "request_id_match": true
+        },
+        {
+          "request": "api/local_r4_reels/download_request.json",
+          "response": "api/local_r4_reels/download_response.json",
+          "timing": "api/local_r4_reels/download_timing.json",
+          "tag": "download",
+          "request_id": "4245b91b-bd0a-47ca-878d-da94a8a72d62",
+          "request_id_match": true
+        }
+      ],
+      "input": null
+    },
+    {
+      "pair_id": "local_r4_invalid",
+      "suite": "local_regression",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/local_r4_invalid__binding.json",
+      "checks_passed": 8,
+      "checks_total": 8,
+      "transactions": [
+        {
+          "request": "api/local_r4_invalid/health_request.json",
+          "response": "api/local_r4_invalid/health_response.json",
+          "timing": "api/local_r4_invalid/health_timing.json",
+          "tag": "health",
+          "request_id": "435160d5-c4e1-4cfd-b256-40ceb1ea70f0",
+          "request_id_match": true
+        },
+        {
+          "request": "api/local_r4_invalid/request.json",
+          "response": "api/local_r4_invalid/response.json",
+          "timing": "api/local_r4_invalid/timing.json",
+          "tag": "primary",
+          "request_id": "e0dd2e61-43fb-4807-aa7d-570a7a9559e8",
+          "request_id_match": true
+        }
+      ],
+      "input": null
+    },
+    {
+      "pair_id": "local_r4_verify_gate",
+      "suite": "local_regression",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/local_r4_verify_gate__binding.json",
+      "checks_passed": 8,
+      "checks_total": 8,
+      "transactions": [
+        {
+          "request": "api/local_r4_verify_gate/health_request.json",
+          "response": "api/local_r4_verify_gate/health_response.json",
+          "timing": "api/local_r4_verify_gate/health_timing.json",
+          "tag": "health",
+          "request_id": "a94efdff-4497-4d2e-825b-acef0fe514c9",
+          "request_id_match": true
+        },
+        {
+          "request": "api/local_r4_verify_gate/upload_request.json",
+          "response": "api/local_r4_verify_gate/upload_response.json",
+          "timing": "api/local_r4_verify_gate/upload_timing.json",
+          "tag": "upload",
+          "request_id": "3406b11c-02fa-43ce-a99f-a6a3b521d123",
+          "request_id_match": true
+        },
+        {
+          "request": "api/local_r4_verify_gate/request.json",
+          "response": "api/local_r4_verify_gate/response.json",
+          "timing": "api/local_r4_verify_gate/timing.json",
+          "tag": "primary",
+          "request_id": "7e4d8fcf-1f1d-47ce-a8e3-8b89cc0fc110",
+          "request_id_match": true
+        },
+        {
+          "request": "api/local_r4_verify_gate/terminal_request.json",
+          "response": "api/local_r4_verify_gate/terminal_response.json",
+          "timing": "api/local_r4_verify_gate/terminal_timing.json",
+          "tag": "terminal",
+          "request_id": "d92b4a8e-53fe-47ac-9bf2-9bf0cd8f1604",
+          "request_id_match": true
+        },
+        {
+          "request": "api/local_r4_verify_gate/download_denied_request.json",
+          "response": "api/local_r4_verify_gate/download_denied_response.json",
+          "timing": "api/local_r4_verify_gate/download_denied_timing.json",
+          "tag": "download_denied",
+          "request_id": "2910149f-a015-4d64-9814-3f2643beab3c",
+          "request_id_match": true
+        }
+      ],
+      "input": null
+    }
+  ],
+  "attempt_history": {
+    "base_a1": [
+      {
+        "pair_id": "base_a1_VID_20261126_213040",
+        "verdict": "FAIL",
+        "binding": "pairs/base_a1_VID_20261126_213040__binding.json"
+      },
+      {
+        "pair_id": "base_a1_VID_20261201_125627",
+        "verdict": "FAIL",
+        "binding": "pairs/base_a1_VID_20261201_125627__binding.json"
+      },
+      {
+        "pair_id": "base_a1_VID_20261201_125847",
+        "verdict": "FAIL",
+        "binding": "pairs/base_a1_VID_20261201_125847__binding.json"
+      },
+      {
+        "pair_id": "base_a1_VID_20261201_130102",
+        "verdict": "FAIL",
+        "binding": "pairs/base_a1_VID_20261201_130102__binding.json"
+      },
+      {
+        "pair_id": "base_a1_VID_20261201_130200",
+        "verdict": "FAIL",
+        "binding": "pairs/base_a1_VID_20261201_130200__binding.json"
+      }
+    ],
+    "base_a2": [
+      {
+        "pair_id": "base_a2_VID_20261126_213040",
+        "verdict": "FAIL",
+        "binding": "pairs/base_a2_VID_20261126_213040__binding.json"
+      }
+    ]
+  }
+}

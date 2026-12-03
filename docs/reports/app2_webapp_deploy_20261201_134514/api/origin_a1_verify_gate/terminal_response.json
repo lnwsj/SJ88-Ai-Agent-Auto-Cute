@@ -1,0 +1,39 @@
+{
+  "pair_id": "origin_a1_verify_gate",
+  "request_id": "a4e40ae2-9aa6-44a9-8a6c-01402e7cabb9",
+  "status": 200,
+  "body": {
+    "jobs": [
+      {
+        "id": "7b51f555923542f2aa28d320c249470e",
+        "name": "black_clip.mp4",
+        "status": "failed",
+        "created_at": 1796109256.1194713,
+        "expires_at": 1796195657.4445064,
+        "input": {
+          "duration": 5.6,
+          "width": 360,
+          "height": 640,
+          "video_codec": "h264",
+          "audio_codec": "aac",
+          "has_audio": true,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "size_bytes": 60665,
+          "sha256": "15c5dcd94c00cd4fb94c9dd062c7aa90f7830c85b2c2b3b4101f2169a9d3c962"
+        },
+        "settings": {
+          "cover": false,
+          "cover_text": "",
+          "subtitles": false
+        },
+        "poster_url": "/api/jobs/7b51f555923542f2aa28d320c249470e/poster",
+        "error": "ตัดต่อไม่สำเร็จ ลองอีกครั้งหรือเลือกไฟล์ใหม่",
+        "video_url": null,
+        "download_url": null,
+        "verification": null,
+        "attempts": 1,
+        "error_code": null
+      }
+    ]
+  }
+}

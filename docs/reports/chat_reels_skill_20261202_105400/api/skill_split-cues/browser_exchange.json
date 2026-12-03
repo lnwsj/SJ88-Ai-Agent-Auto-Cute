@@ -1,0 +1,23 @@
+{
+  "request": {
+    "case": "split-cues",
+    "pair_id": "skill_split-cues",
+    "request_id": "cf2bd50c-632a-413e-8079-20fda314885f",
+    "mode": "cues",
+    "text": "แบ่งบทไทยเป็น cue และเก็บคำแปลไว้ให้ผู้เขียน"
+  },
+  "response": {
+    "pair_id": "skill_split-cues",
+    "request_id": "cf2bd50c-632a-413e-8079-20fda314885f",
+    "mode": "cues",
+    "text_sha256": "1525a5376ea72bff00ef24d3bc43215feca12198d713f8bb72d2126e71852dc4",
+    "http": 200,
+    "state": "script-only",
+    "message": "SUGGESTED 20 Thai cues. Translate each English slot and copy the pairs into content.json: C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88-skill-read-27936ad6\\qa-inputs\\split-cues\\evidence\\scripts\\VID_20261130_203532.suggested.json\r\n",
+    "detail": {
+      "thai_preserved": true,
+      "pending_english_cues": 20
+    }
+  },
+  "status": 200
+}

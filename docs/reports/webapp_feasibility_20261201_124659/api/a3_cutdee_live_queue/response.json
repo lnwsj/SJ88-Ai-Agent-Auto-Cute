@@ -1,0 +1,30 @@
+{
+  "pair_id": "a3_cutdee_live_queue",
+  "request_id": "191468.140",
+  "id_source": "Chromium CDP",
+  "url": "https://app.cutdee.com/api/stats/live-queue",
+  "http_status": 200,
+  "body": {
+    "schema_version": 1,
+    "source": "voice8_workflows",
+    "observed_at": "2026-12-01T12:54:09.723983+07:00",
+    "sites": {
+      "app": {
+        "waiting": 0,
+        "processing": 0
+      },
+      "voice8": {
+        "waiting": 0,
+        "processing": 1
+      }
+    },
+    "total": {
+      "waiting": 0,
+      "processing": 1
+    }
+  },
+  "headers": {
+    "content-type": "application/json",
+    "date": "Tue, 01 Dec 2026 05:54:14 GMT"
+  }
+}

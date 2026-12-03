@@ -1,0 +1,15 @@
+
+===== VID_20261201_103350  |  ชีสดิป ชีสโตะจัง  |  25 phrases
+  - tiktok 9:16 25.8s | cues 25/25 exact 25 min 0.60s | QA passed=True warn=[] | LUFS -14.6 | cover gold_editorial 51.14% x0.73 ov 0.24 | callouts 3 | voice x1.0841 tempo 1.0 | fx 2/2 | light out 131 src 119 brighten eq=gamma=1.18
+  - reels 9:16 25.8s | cues 25/25 exact 25 min 0.60s | QA passed=True warn=[] | LUFS -14.6 | cover gold_editorial 51.14% x0.73 ov 0.24 | callouts 3 | fx 2/2
+  - clean 1:1 25.8s | cues 25/25 exact 25 min 0.60s | QA passed=True warn=[] | LUFS -14.6 | cover gold_editorial 50.48% x0.73 ov 0.15 | callouts 3 | fx 1/2
+  - TTS: gemini_38 gemini-3.8-flash-tts voice Zephyr slot#7 25.44s  similarity 0.964
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261201_103350_moments.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261201_103350_fx.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261201_103350_sub_sync.jpg
+  - raw take: 25.4s  10.5 chars/s  similarity 0.962
+    transcript: ถ้ามีมันทอดอยู่ตรงหน้าลองชิมเทียบสักส่งคำคำแรกลองจิ้มบางๆแค่แตะชีสและลองกัดจะยังได้รับมันฟรั่งพอคำถัดมาเปลี่ยนเป็นจุ่มเกือบครึ่งชิ้นชีสดิบค้นของชีสโตจังเคลือบถึงรอนอยากได้กรอบหรือได้ชีสเลือกได้เลยตอนหยิบกินระหว่างนั่งเล่นถ้วยเดียวกันจิ้มต่างกันถ้าอยากลองกดตาก้าเลย
+  - final-mix sync: compared 17 cues  mean off 0.055s  max 0.200s  >0.5s: 0  worst [(0.1999999999999993, 'ถ้าอยากลอง'), (0.1999999999999993, 'จิ้มต่างกัน'), (0.14000000000000057, 'ถ้วยเดียวกัน')]
+  warn: clean: 1/2 product FX events drawn (others outside the clip or phrase not found)
+
+RESULT: PASS

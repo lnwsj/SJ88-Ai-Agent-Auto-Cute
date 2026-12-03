@@ -1,0 +1,99 @@
+VID_20261130_203814 checking and rendering
+VID_20261130_203814 checked-draft -> checked-draft-1796188474986023400.log
+VID_20261130_203814 new -> new-1796188475650808500.log
+VID_20261130_203814 retime -> retime-1796188577202781800.log
+VID_20261130_203814 visual-reuse -> visual-reuse-1796188577525212500.log
+VID_20261130_203814 verify -> verify-1796188673150044500.log
+VID_20261130_203814 READY FOR VISUAL REVIEW f5eb988a3a6d0cc3d4125f525131a218bcb6e991c11a0c6d734a3a45266ba8ca
+VID_20261130_204027 checking and rendering
+VID_20261130_204027 checked-draft -> checked-draft-1796188726412044300.log
+VID_20261130_204027 new -> new-1796188727634962100.log
+VID_20261130_204027 retime -> retime-1796188908503340700.log
+VID_20261130_204027 visual-reuse -> visual-reuse-1796188909456396400.log
+VID_20261130_204027 verify -> verify-1796189017213731100.log
+Traceback (most recent call last):
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 130, in <module>
+    main()
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 120, in main
+    if opt.action=="render": render(opt.stem)
+                             ^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 90, in render
+    invoke(stem,"verify","delivery.py","verify","--batch",job,"--stem",stem)
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 45, in invoke
+    raise RuntimeError(f"{stage} exited {rc}. Read {p}")
+RuntimeError: verify exited 1. Read C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\logs\VID_20261130_204027\verify-1796189017213731100.log
+VID_20261130_204101 checking and rendering
+VID_20261130_204101 checked-draft -> checked-draft-1796189039901617900.log
+Traceback (most recent call last):
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 130, in <module>
+    main()
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 120, in main
+    if opt.action=="render": render(opt.stem)
+                             ^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 76, in render
+    prepare(stem)
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 73, in prepare
+    invoke(stem,"checked-draft","chat_batch.py","script","--batch",job,"--stem",stem)
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 45, in invoke
+    raise RuntimeError(f"{stage} exited {rc}. Read {p}")
+RuntimeError: checked-draft exited 1. Read C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\logs\VID_20261130_204101\checked-draft-1796189039901617900.log
+VID_20261130_204423 checking and rendering
+VID_20261130_204423 checked-draft -> checked-draft-1796189040846684200.log
+Traceback (most recent call last):
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 130, in <module>
+    main()
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 120, in main
+    if opt.action=="render": render(opt.stem)
+                             ^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 76, in render
+    prepare(stem)
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 73, in prepare
+    invoke(stem,"checked-draft","chat_batch.py","script","--batch",job,"--stem",stem)
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 45, in invoke
+    raise RuntimeError(f"{stage} exited {rc}. Read {p}")
+RuntimeError: checked-draft exited 1. Read C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\logs\VID_20261130_204423\checked-draft-1796189040846684200.log
+VID_20261130_204520 checking and rendering
+VID_20261130_204520 checked-draft -> checked-draft-1796189041812513000.log
+VID_20261130_204520 new -> new-1796189042468422300.log
+VID_20261130_204520 retime -> retime-1796189126419011700.log
+VID_20261130_204520 visual-reuse -> visual-reuse-1796189126642771100.log
+VID_20261130_204520 verify -> verify-1796189213799817200.log
+VID_20261130_204520 READY FOR VISUAL REVIEW d98dafaf069ef49838ebfcfed350d522965d2f819fbc5d1614d41f1a37c378bb
+VID_20261130_205126 checking and rendering
+VID_20261130_205126 checked-draft -> checked-draft-1796189473899393400.log
+VID_20261130_205126 new -> new-1796189475366006100.log
+VID_20261130_205126 retime -> retime-1796189605820844300.log
+VID_20261130_205126 verify -> verify-1796189606199907200.log
+VID_20261130_205126 READY FOR VISUAL REVIEW ad112fe9c2f4530c87fb69c91e77f2cf674f3a703094536a40905ff29573db1f
+VID_20261130_205634 checking and rendering
+VID_20261130_205634 checked-draft -> checked-draft-1796189709105533200.log
+VID_20261130_205634 new -> new-1796189712902075400.log
+Traceback (most recent call last):
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 136, in <module>
+    if not (pair/"summary.json").exists():
+    ^^^^^^
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 126, in main
+    saved=load(job/"evidence/saved"/(stem+".json"))
+                                 ^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 83, in render
+    last_check=group/"evidence"/("check-"+stem+".log")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 46, in invoke
+    try:
+^^^^^^^^^
+RuntimeError: new exited 1. Read C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\logs\VID_20261130_205634\new-1796189712902075400.log
+VID_20261130_205952 checking and rendering
+VID_20261130_205952 checked-draft -> checked-draft-1796190032035998600.log
+VID_20261130_205952 new -> new-1796190033486927300.log
+Traceback (most recent call last):
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 159, in <module>
+    main()
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 149, in main
+    if opt.action=="render": render(opt.stem)
+                             ^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 106, in render
+    invoke(stem,mode,"timed_take.py","--batch",job,"--stem",stem,"--mode",mode)
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 69, in invoke
+    raise RuntimeError(f"{stage} exited {rc}. Read {p}")
+RuntimeError: new exited 1. Read C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\logs\VID_20261130_205952\new-1796190033486927300.log
+VID_20261130_205952 all current TTS attempts failed, holding new calls for inspection

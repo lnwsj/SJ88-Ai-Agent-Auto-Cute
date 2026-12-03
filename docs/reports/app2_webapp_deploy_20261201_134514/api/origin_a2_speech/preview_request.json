@@ -1,0 +1,11 @@
+{
+  "pair_id": "origin_a2_speech",
+  "request_id": "c5832b5c-9d95-4ad5-91b8-0c116f7d3959",
+  "method": "POST",
+  "url": "http://127.0.0.1:62358/api/jobs/353dc343d4844a03b3b07b241173813f/preview",
+  "data": {
+    "cover": true,
+    "subtitles": true,
+    "cover_text": "คลิปสาธิต"
+  }
+}

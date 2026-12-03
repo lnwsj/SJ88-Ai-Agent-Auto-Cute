@@ -1,0 +1,29 @@
+VID_20261130_203532 FAIL ('13', '0.017', '0.171')
+VID_20261130_203814 FAIL ('17', '0.092', '0.320')
+VID_20261130_204027 FAIL ('16', '0.012', '0.040')
+VID_20261130_204101 FAIL ('10', '0.005', '0.022')
+VID_20261130_204423 FAIL ('9', '0.025', '0.169')
+VID_20261130_204520 PASS ('12', '0.045', '0.257')
+VID_20261130_205126 FAIL ('20', '0.052', '0.595')
+VID_20261130_205634 PASS ('7', '0.049', '0.252')
+VID_20261130_205952 PASS ('17', '0.074', '0.280')
+VID_20261130_210041 PASS ('17', '0.019', '0.105')
+VID_20261201_102842 PASS ('18', '0.041', '0.168')
+VID_20261201_102953 PASS ('11', '0.061', '0.256')
+VID_20261201_103350 PASS ('17', '0.055', '0.200')
+Traceback (most recent call last):
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\verify_final.py", line 33, in <module>
+    status=check.main()
+           ^^^^^^^^^^^^
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\.agents\skills\sj88-auto-cute\scripts\tts_only_verify.py", line 366, in main
+    asr_failures, asr_warnings = asr_report(stem, out_dir, manifest, asr, speech=speech)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\.agents\skills\sj88-auto-cute\scripts\tts_only_verify.py", line 254, in asr_report
+    text = compact(str(recognise(asr, wav, **extra).get("text", "")))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\.agents\skills\sj88-auto-cute\scripts\tts_only_asr.py", line 111, in transcribe
+    return _on_inference_thread(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\.agents\skills\sj88-auto-cute\scripts\tts_only_asr.py", line 59, in _on_inference_thread
+    raise TimeoutError(f"the local speech model did not return within {timeout:.0f}s — stuck GPU call")
+TimeoutError: the local speech model did not return within 240s — stuck GPU call

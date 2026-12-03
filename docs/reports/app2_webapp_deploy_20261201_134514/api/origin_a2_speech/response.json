@@ -1,0 +1,35 @@
+{
+  "pair_id": "origin_a2_speech",
+  "request_id": "b2e098a8-5b79-4e68-8e13-acdda4973e47",
+  "status": 202,
+  "body": {
+    "id": "353dc343d4844a03b3b07b241173813f",
+    "name": "speech_with_cover.mp4",
+    "status": "queued",
+    "created_at": 1796109374.9782476,
+    "expires_at": 1796195775.9333935,
+    "input": {
+      "duration": 9.0,
+      "width": 360,
+      "height": 640,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 62138,
+      "sha256": "be8b3a43252b184b9665d69c6abe17a24c9a693b4bb63c83bdbe265c4a8ca6bf"
+    },
+    "settings": {
+      "cover": true,
+      "cover_text": "คลิปสาธิต",
+      "subtitles": true
+    },
+    "poster_url": "/api/jobs/353dc343d4844a03b3b07b241173813f/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

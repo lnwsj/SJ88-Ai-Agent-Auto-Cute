@@ -1,0 +1,21 @@
+{
+  "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_210041",
+  "request_id": "1fd4499daf5940b99c876ae9a6de9408",
+  "mode": "tts",
+  "text_sha256": "8930963f78a34f8950da7f028e26b89f57f4bfb044f8ac2dbad46307320949ca",
+  "source_sha256": "6d904fdca555d532e23e42162f5288a77079acc0f240ba4684222f5d4f0ff4be",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "method": "POST",
+  "text": "ปลายฟรายส์จุ่ม ลงซอสชีส สีส้ม ยกขึ้นมา เห็นซอสเกาะ ตรงร่อง ซอสชีสโตะจัง ใช้จิ้ม กับเฟรนช์ฟรายส์ และของทอด รสชีส จุ่ม แค่ปลาย ให้ซอสเคลือบ บางๆ หรือเพิ่ม อีกนิด ให้ชุ่มตาม ลอนก็เลือก ได้ ถ้วยนี้ วางข้างจาน หยิบฟรายส์มา จิ้มแบ่งกัน ของทอด กับชีส ลอง จิ้มดูนะ",
+  "model": "gemini-3.8-flash-tts",
+  "response_format": {
+    "type": "audio",
+    "mime_type": "audio/wav",
+    "sample_rate": 24000
+  },
+  "voice": [
+    {
+      "voice": "Zephyr"
+    }
+  ]
+}

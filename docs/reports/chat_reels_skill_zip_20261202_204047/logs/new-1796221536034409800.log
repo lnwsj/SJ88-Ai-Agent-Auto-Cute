@@ -1,0 +1,12 @@
+SUMMARY: 1 clip(s)  hard problems=0  warnings=0
+CHECKED 1 source(s). Full check: C:\Users\sj88888888\Reels QA\20261202_204047-r3\sj88-chat-reels\output\demo\evidence\check-cheese-dip.log
+[asr] loading bundled model from C:\Users\sj88888888\Reels QA\20261202_204047-r3\sj88-chat-reels\runtime\whisper-large-v3-turbo
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 310/587 [00:00<00:00, 3096.78it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 3367.10it/s]
+=========== cheese-dip  21:25:50  gold_editorial / slide_alt / hormozi_pill / cut
+[1/1] Extracting frames for Vision & ROI analysis...
+[1/1] Running compliance guard & auto-safe rewrite (tiktok_shop)...
+[1/1] Synthesizing Google TTS 3.8 (Zephyr, lang=th)...
+[tts] cheese-dip: TTS 3.8 call #1 slot#3 http=200 audio=18.88s
+[1/1] Aligning words with Whisper (th)...
+[transformers] A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> to see related `.generate()` flags.
+[transformers] A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> to see related `.generate()` flags.

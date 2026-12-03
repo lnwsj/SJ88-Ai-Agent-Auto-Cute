@@ -1,0 +1,9 @@
+{
+  "pair_id": "product_review_VID_20261201_130102",
+  "request_id": "29e09486-1dc9-438e-973a-9ef45dce69bb",
+  "method": "GET",
+  "url": "https://app2.cutdee.com/api/jobs/7b958163f211451eb87708d129cc1e74",
+  "data": {
+    "linked_job": "7b958163f211451eb87708d129cc1e74"
+  }
+}

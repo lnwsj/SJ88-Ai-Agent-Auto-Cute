@@ -1,0 +1,16 @@
+{
+  "pair_id": "r7_render_pure_foods",
+  "request_id": "b0d48aa6-08ce-4d47-9316-6447f0764334",
+  "collected_at": "2026-12-01T17:41:24.659+07:00",
+  "timing": {
+    "startTime": 1796121684624.55,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.314,
+    "responseStart": 27.481,
+    "responseEnd": 28.134
+  }
+}

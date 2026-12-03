@@ -1,0 +1,7 @@
+{
+  "pair_id": "local_a5_verify_gate",
+  "request_id": "8f81678c-0398-481e-afb2-5d438f69b537",
+  "method": "GET",
+  "url": "http://127.0.0.1:59311/api/health",
+  "data": null
+}

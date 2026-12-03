@@ -1,0 +1,400 @@
+{
+  "parallel_session_count": 2,
+  "passed": true,
+  "records": [
+    {
+      "source": "VID_20261126_213040.mp4",
+      "http": 200,
+      "duration_seconds": 12.266,
+      "receipt": {
+        "schema_version": 2,
+        "title": "ซอสเคลือบไก่ เพียวฟู้ดส์ สูตรเผ็ดคูณสอง",
+        "cover": "ปีกไก่ฉ่ำซอส สายเผ็ด",
+        "evidence": {
+          "model": "pp-ocrv5-mobile-th-onnx",
+          "source_seconds": 19.6739,
+          "sampled_seconds": [
+            0.3,
+            0.95,
+            1.65,
+            2.2,
+            2.459,
+            3.689,
+            4.918,
+            6.148,
+            6.558,
+            7.378,
+            8.607,
+            9.837,
+            11.067,
+            12.296,
+            13.116,
+            13.526,
+            14.755,
+            15.985,
+            17.215,
+            18.444
+          ],
+          "requested_seek_seconds": [
+            0.3,
+            0.95,
+            1.65,
+            2.2,
+            2.459,
+            3.689,
+            4.918,
+            6.148,
+            6.558,
+            7.378,
+            8.607,
+            9.837,
+            11.067,
+            12.296,
+            13.116,
+            13.526,
+            14.755,
+            15.985,
+            17.215,
+            18.444
+          ],
+          "observed_frame_seconds": [
+            0.332,
+            0.963,
+            1.661,
+            2.225,
+            2.491,
+            3.72,
+            4.948,
+            6.177,
+            6.576,
+            7.406,
+            9.864,
+            11.093,
+            12.321,
+            13.118,
+            13.55,
+            14.779,
+            16.008,
+            17.237,
+            18.465
+          ],
+          "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+          "product": {
+            "class": "chicken_coating",
+            "label": "ซอสเคลือบไก่",
+            "observations": [
+              {
+                "observed": "ซอสเคลือบใก",
+                "confidence": 0.856,
+                "at_seconds": 4.948,
+                "box": [
+                  0.3149,
+                  0.3042,
+                  0.6515,
+                  0.3572
+                ],
+                "recognizer_language": "th"
+              },
+              {
+                "observed": "ซอสเคลือบไก่",
+                "confidence": 0.852,
+                "at_seconds": 2.491,
+                "box": [
+                  0.3564,
+                  0.3258,
+                  0.6816,
+                  0.3778
+                ],
+                "recognizer_language": "th"
+              },
+              {
+                "observed": "ซอสเคลือบใก",
+                "confidence": 0.85,
+                "at_seconds": 3.72,
+                "box": [
+                  0.3726,
+                  0.2636,
+                  0.6761,
+                  0.3111
+                ],
+                "recognizer_language": "th"
+              }
+            ]
+          },
+          "brand": {
+            "label": "เพียวฟู้ดส์",
+            "observations": [
+              {
+                "observed": "PURE",
+                "confidence": 0.999,
+                "at_seconds": 1.661,
+                "box": [
+                  0.5093,
+                  0.2418,
+                  0.5828,
+                  0.2619
+                ],
+                "recognizer_language": "th"
+              },
+              {
+                "observed": "FoodS",
+                "confidence": 0.786,
+                "at_seconds": 1.661,
+                "box": [
+                  0.4907,
+                  0.2559,
+                  0.5855,
+                  0.2766
+                ],
+                "recognizer_language": "th"
+              }
+            ]
+          },
+          "qualifiers": {
+            "hot_double": {
+              "observed": "สูตรเผ็ดX2",
+              "confidence": 0.892,
+              "at_seconds": 4.948,
+              "box": [
+                0.3885,
+                0.347,
+                0.6333,
+                0.378
+              ],
+              "recognizer_language": "th",
+              "used_in_copy": true
+            },
+            "hot": {
+              "observed": "สูตรเย็ดX",
+              "confidence": 0.932,
+              "at_seconds": 2.491,
+              "box": [
+                0.4215,
+                0.3638,
+                0.6132,
+                0.3971
+              ],
+              "recognizer_language": "th",
+              "used_in_copy": false
+            }
+          },
+          "menu_basis": "culinary recommendations based on product class"
+        },
+        "id": "fed252cbea134c7183702a4a71d3ff5f",
+        "text": "อยากกินปีกไก่ฉ่ำซอสสักจานไหม? ใช้ซอสเคลือบไก่ เพียวฟู้ดส์ สูตรเผ็ดคูณสอง ลองคลุกไก่ทอดตอนร้อน ๆ ให้ซอสเคลือบทั่ว กินคู่บะหมี่ร้อน ๆ หรือข้าวสวยก็น่าลอง ใครอยากลองกดตะกร้าเหลืองเลย!",
+        "source_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+        "script_sha256": "adfa8ce62c4cf9e0cd31b1fb6d5bcb7c867512cbf4511c164b6aca03e4d54f70",
+        "generator": "local_food_review",
+        "version": 2,
+        "tts_requests": 0
+      }
+    },
+    {
+      "source": "VID_20261129_140916.mp4",
+      "http": 200,
+      "duration_seconds": 45.641,
+      "receipt": {
+        "schema_version": 2,
+        "title": "น้ำจิ้มงาคั่ว เพียวฟู้ดส์ รสหม่าล่า",
+        "cover": "ชาบูจิ้มหม่าล่า",
+        "evidence": {
+          "model": "pp-ocrv5-mobile-th-onnx",
+          "source_seconds": 26.8559,
+          "sampled_seconds": [
+            0.3,
+            0.95,
+            1.65,
+            2.2,
+            3.357,
+            5.035,
+            6.714,
+            8.378,
+            8.392,
+            8.698,
+            8.952,
+            8.978,
+            10.071,
+            11.749,
+            12.857,
+            13.177,
+            13.428,
+            13.457,
+            15.106,
+            16.785,
+            17.896,
+            17.904,
+            18.216,
+            18.463,
+            18.496,
+            19.576,
+            19.896,
+            20.142,
+            20.176,
+            21.82,
+            23.499,
+            25.177
+          ],
+          "requested_seek_seconds": [
+            0.3,
+            0.95,
+            1.65,
+            2.2,
+            3.357,
+            5.035,
+            6.714,
+            8.378,
+            8.392,
+            8.698,
+            8.952,
+            8.978,
+            10.071,
+            11.749,
+            12.857,
+            13.177,
+            13.428,
+            13.457,
+            15.106,
+            16.785,
+            17.896,
+            17.904,
+            18.216,
+            18.463,
+            18.496,
+            19.576,
+            19.896,
+            20.142,
+            20.176,
+            21.82,
+            23.499,
+            25.177
+          ],
+          "observed_frame_seconds": [
+            1.682,
+            2.203,
+            5.047,
+            6.738,
+            8.418,
+            8.738,
+            8.978,
+            9.018,
+            10.098,
+            11.777,
+            12.897,
+            13.217,
+            13.457,
+            13.497,
+            15.136,
+            16.816,
+            17.936,
+            18.256,
+            18.496,
+            18.536,
+            19.616,
+            19.936,
+            20.176,
+            20.216,
+            21.856,
+            23.536,
+            25.216
+          ],
+          "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+          "product": {
+            "class": "sesame_dip",
+            "label": "น้ำจิ้มงาคั่ว",
+            "observations": [
+              {
+                "observed": "นายิมงาคา รAH์",
+                "confidence": 0.671,
+                "at_seconds": 18.536,
+                "box": [
+                  0.7056,
+                  0.1785,
+                  1.0,
+                  0.2354
+                ],
+                "recognizer_language": "th"
+              },
+              {
+                "observed": "มาขิมงาค",
+                "confidence": 0.702,
+                "at_seconds": 13.457,
+                "box": [
+                  0.7633,
+                  0.1585,
+                  0.9542,
+                  0.1979
+                ],
+                "recognizer_language": "th"
+              },
+              {
+                "observed": "นาอมงาค",
+                "confidence": 0.691,
+                "at_seconds": 18.496,
+                "box": [
+                  0.7092,
+                  0.1805,
+                  0.9056,
+                  0.2205
+                ],
+                "recognizer_language": "th"
+              }
+            ]
+          },
+          "brand": {
+            "label": "เพียวฟู้ดส์",
+            "observations": [
+              {
+                "observed": "ตราเพียวฟัดส์",
+                "confidence": 0.914,
+                "at_seconds": 20.176,
+                "box": [
+                  0.724,
+                  0.1889,
+                  0.8242,
+                  0.2111
+                ],
+                "recognizer_language": "th"
+              }
+            ]
+          },
+          "qualifiers": {
+            "mala": {
+              "observed": "รสหม่าล่า",
+              "confidence": 0.847,
+              "at_seconds": 8.978,
+              "box": [
+                0.5338,
+                0.2703,
+                0.7373,
+                0.3248
+              ],
+              "recognizer_language": "th",
+              "used_in_copy": true
+            },
+            "hot_pot": {
+              "observed": "และชาบู",
+              "confidence": 0.856,
+              "at_seconds": 10.098,
+              "box": [
+                0.6374,
+                0.3213,
+                0.7495,
+                0.3613
+              ],
+              "recognizer_language": "th",
+              "used_in_copy": false
+            }
+          },
+          "menu_basis": "culinary recommendations based on product class"
+        },
+        "id": "0570edbf088848d0a0d4b157c7f2208f",
+        "text": "ชวนทำมื้อปิ้งย่างกับเพื่อน! ใช้น้ำจิ้มงาคั่ว เพียวฟู้ดส์ รสหม่าล่า ลองจิ้มหมูย่างกับน้ำจิ้มทีละนิด จะกินคู่ชาบูร้อน ๆ ก็เข้ากัน ใครอยากลองกดตะกร้าเหลืองเลย!",
+        "source_sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+        "script_sha256": "45cc2d9498d0bc49403c13302479b28a301e871e322a07d76d139af717aebab7",
+        "generator": "local_food_review",
+        "version": 2,
+        "tts_requests": 0
+      }
+    }
+  ]
+}

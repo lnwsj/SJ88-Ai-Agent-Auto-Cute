@@ -1,0 +1,1389 @@
+{
+  "project": "SJ88-Ai-Agent-Auto-Cute",
+  "writer": "gpt-6-luna",
+  "user_approved_alias_change": true,
+  "status": "PASS",
+  "inputs": 14,
+  "reels_passed": 14,
+  "checks_total": 350,
+  "checks_passed": 350,
+  "failed": {},
+  "pending": {},
+  "critical_errors": 0,
+  "pair_completeness_percent": 100.0,
+  "pair_consistency_percent": 100.0,
+  "new_voices": 14,
+  "cuts_ts_total": 100,
+  "fx_total": 28,
+  "total_cues": 303,
+  "zip": {
+    "path": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\dip2_luna_chat_20261202_120222\\dip2_Luna_Reels_14_MP4.zip",
+    "sha256": "95107d8d084e8ec8d4e2eeadef25a946db53a290c6e65bf7e5ea08abaa645506",
+    "bytes": 531082992,
+    "entries": 14
+  },
+  "first_9_zip": null,
+  "voices_received": 14,
+  "awaiting_voice": [],
+  "provider_retry_local": null,
+  "scope": "CLI/chat production and real TTS. Each browser inspection button tests and plays the already-saved file.",
+  "literal_web_editing_generate": "not performed; marked FAIL by the individual stock reports",
+  "rows": [
+    {
+      "stem": "VID_20261130_203532",
+      "archive": "00074",
+      "file": "VID_20261130_203532_reels.mp4",
+      "source_sha256": "ca3a84b6f844cf79517691303e96f7efb13dc80f1e3c8ba50a5d75343ebac892",
+      "sha256": "f91bb62b4f7ea25080c275d7b93d0cca8dc5a887cff8f8b823d6a6d2f9273e35",
+      "audio_sha256": "04dbfb645b51c5cbc39b44f1d6a503234a3462f65ce52c591c423c4c4c3b5ce1",
+      "request_id": "ca240ee610434a4a826c2f67ac99735a",
+      "duration": 21.1,
+      "voice": "Zephyr",
+      "provider_http": 200,
+      "provider_attempts": {
+        "429": 5,
+        "200": 1
+      },
+      "script": "ชีสดิป เนื้อเนียน บีบลงถ้วย แล้วเป็นสาย เงาสวยเลย ถ้ามีเฟรนช์ ฟรายส์ร้อน ๆ จิ้มตรงร่อง หยักให้รับ ซอสได้เต็ม คำ ซอสชีส สำหรับของทอด จะจุ่มปลาย บาง ๆ หรือปาด ให้ทั่วชิ้น ก็เลือกได้ ตามชอบ จัด ถ้วยเล็กไว้ ข้างจาน แล้วหยิบจิ้ม แบ่งกันเพลิน ๆ",
+      "cover": [
+        "ซอสชีสเนื้อเนียน",
+        "บีบลงถ้วย",
+        "จิ้มของทอดเพลิน"
+      ],
+      "notes": "0–4s บีบซอสสีส้มเนื้อข้นเป็นสายลงถ้วยขาว เห็นซอง Cheesy Dip อยู่ด้านหลัง; 5.8–12.9s ซูมฉลากและบีบซอสเพิ่มลงถ้วย; 15.2–17.6s ซอสยังไหลจากขวดลงถ้วย เห็นผิวซอสเงา; ไม่เห็นการชิมหรือ QR ในด้านซองที่หันเข้ากล้อง",
+      "cues": 21,
+      "shots": 7,
+      "fx": 2,
+      "matched_zoom_samples": 14,
+      "scale_min": 1.131,
+      "scale_max": 1.473,
+      "sync_max": 0.098,
+      "aligned_cues": 21,
+      "asr_similarity": 0.925,
+      "lufs": -14.6,
+      "warnings": [],
+      "verify_warnings": [],
+      "failures_before_final": [],
+      "checks": {
+        "source_matches": true,
+        "writer_model": true,
+        "new_script": true,
+        "new_google_voice": true,
+        "real_tts_pair": true,
+        "saved_reel_hash": true,
+        "transcoded_and_verified": true,
+        "portrait_h264_aac": true,
+        "cuts": true,
+        "fx": true,
+        "zoom_measured": true,
+        "volume": true,
+        "asr": true,
+        "sync": true,
+        "qr_audit": true,
+        "local_inspection_pair": true,
+        "visually_reviewed": true,
+        "browser_five_browser_stages": true,
+        "browser_png_bytes_match": true,
+        "browser_real_browser_exchange": true,
+        "browser_paired_identity": true,
+        "browser_provider_delivered_voice": true,
+        "browser_reel_sha_matches": true,
+        "browser_request_times": true,
+        "browser_reel_decoded": true
+      },
+      "pair": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203532",
+      "video": "../../../output/dip2_luna_chat_20261202_120222/Reels/VID_20261130_203532_reels.mp4",
+      "packet": "../../../output/Real/00074/VID_20261130_203532_reels.mp4",
+      "visual": "visual/VID_20261130_203532.jpg",
+      "verify": "../../../output/dip2_luna_chat_20261202_120222/takes/203532/evidence/verify/VID_20261130_203532/b298caaed1a04a84ac42cbeb42a2153a/verify.log",
+      "thumbnail": "../../../output/dip2_luna_chat_20261202_120222/takes/203532/VID_20261130_203532/VID_20261130_203532_reels_thumbnail.jpg",
+      "cue_count": 21,
+      "screenshots": [
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203532__01_open_page.png",
+          "sha256": "9d76a96c6ba86b1efc8e2b32f77c3d8acf14b2ed65d492ecb6a6cb0d27ee0fbb"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203532__02_input_ready.png",
+          "sha256": "8dcad2a474904f86e6a83255d470862cf114d1b5a355a1098ded6cca9b473f57"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203532__03_click_generate.png",
+          "sha256": "1d9e7996a731f95e451fe408282cbb23e06a24d643954eddd626638b7e568367"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203532__04_result_state.png",
+          "sha256": "709583e884dc422d239fffef4930fd943b593e0b74687387d2ae1c337b90321b"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203532__05_audio_ready_or_error.png",
+          "sha256": "a6b8e3b2644709e7184cd6fadfc0efb0508ae848429c7242edb771bef2e11faa"
+        }
+      ],
+      "production_content": "../../../output/dip2_luna_chat_20261202_120222/takes/203532/content.json",
+      "author_receipt": "../../../output/dip2_luna_chat_20261202_120222/takes/203532/authored.json"
+    },
+    {
+      "stem": "VID_20261130_203814",
+      "archive": "00077",
+      "file": "VID_20261130_203814_reels.mp4",
+      "source_sha256": "4d2cbd8129166364ce911a33e4668a64d124314e6420ee29d8908842d5f6bb69",
+      "sha256": "50037e91d81e148cbdf0ee125ed12a223c75ec0b97cda07e153962c1e669c802",
+      "audio_sha256": "39948c5e1d4e9c5801f3d949006a2c6a4d00ec73aff8aafd37849a723374cf4e",
+      "request_id": "826dc8f9497747da9eed9f0b5f6ab54c",
+      "duration": 19.77,
+      "voice": "Zephyr",
+      "provider_http": 200,
+      "provider_attempts": {
+        "429": 6,
+        "200": 1
+      },
+      "script": "มันฝรั่งลอน ๆ ลงทอด ให้ร้อนกรอบ ชิ้นหนา ๆ สีทองพอ ขึ้นจากกระทะ ก็ชวนหยิบ ถ้าอยากเพิ่ม ชีส ซองชีสดิป นี้ทำไว้ จิ้มเฟรนช์ฟรายส์ และของทอด เตรียมถ้วยเล็ก ไว้ข้างจาน แล้วจุ่ม แค่ปลาย ให้ยังเห็น ลอนกรอบ หยิบจิ้มแบ่ง กัน กินเพลิน ๆ ได้เลย",
+      "cover": [
+        "เฟรนช์ฟรายส์ลอนกรอบ",
+        "จับคู่ชีสดิป",
+        "จิ้มเพลินทุกคำ"
+      ],
+      "notes": "0–6.2s เฟรนช์ฟรายส์ลอนกำลังทอดในกระทะ มีฟองน้ำมันและชิ้นหนาสีอ่อน; 8.1–10.4s ยกซอง Cheesy Dip ให้เห็นฉลากด้านหน้า; 12.7–15.1s ใช้พายพลิกและคนเฟรนช์ฟรายส์ในกระทะ; 17.4s กลับมาที่ซองกับกระทะ. ยังไม่เห็นจิ้มซอสหรือชิมจริง และไม่เห็น QR บนด้านหน้าซอง",
+      "cues": 21,
+      "shots": 6,
+      "fx": 2,
+      "matched_zoom_samples": 12,
+      "scale_min": 1.016,
+      "scale_max": 1.142,
+      "sync_max": 0.256,
+      "aligned_cues": 21,
+      "asr_similarity": 0.892,
+      "lufs": -14.7,
+      "warnings": [],
+      "verify_warnings": [],
+      "failures_before_final": [],
+      "checks": {
+        "source_matches": true,
+        "writer_model": true,
+        "new_script": true,
+        "new_google_voice": true,
+        "real_tts_pair": true,
+        "saved_reel_hash": true,
+        "transcoded_and_verified": true,
+        "portrait_h264_aac": true,
+        "cuts": true,
+        "fx": true,
+        "zoom_measured": true,
+        "volume": true,
+        "asr": true,
+        "sync": true,
+        "qr_audit": true,
+        "local_inspection_pair": true,
+        "visually_reviewed": true,
+        "browser_five_browser_stages": true,
+        "browser_png_bytes_match": true,
+        "browser_real_browser_exchange": true,
+        "browser_paired_identity": true,
+        "browser_provider_delivered_voice": true,
+        "browser_reel_sha_matches": true,
+        "browser_request_times": true,
+        "browser_reel_decoded": true
+      },
+      "pair": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814",
+      "video": "../../../output/dip2_luna_chat_20261202_120222/Reels/VID_20261130_203814_reels.mp4",
+      "packet": "../../../output/Real/00077/VID_20261130_203814_reels.mp4",
+      "visual": "visual/VID_20261130_203814.jpg",
+      "verify": "../../../output/dip2_luna_chat_20261202_120222/takes/203814/evidence/verify/VID_20261130_203814/01c7a75cb06545fcb7db8709246ef86a/verify.log",
+      "thumbnail": "../../../output/dip2_luna_chat_20261202_120222/takes/203814/VID_20261130_203814/VID_20261130_203814_reels_thumbnail.jpg",
+      "cue_count": 21,
+      "screenshots": [
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814__01_open_page.png",
+          "sha256": "7627f02f01e6c5f2b5078a785388315c4bfb660ac128ba9d0ceac8698591fdea"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814__02_input_ready.png",
+          "sha256": "4bd1ece63d00f666e68967b370f2a75e9a6da158b32a9f82f0de02bc55fae4af"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814__03_click_generate.png",
+          "sha256": "f9487150b836d90740a34a5c5207659b33c6d8cca064f8431dd45526b1633366"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814__04_result_state.png",
+          "sha256": "6023a82c09e93de5a000bb4717fe0f2b10e479a11e26b1fdf7c3c146dd90a8ff"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814__05_audio_ready_or_error.png",
+          "sha256": "ab8ddc26977b2743fc3e39d69995a516aa6e514b2ad5d2f08a2dabb72d7a2866"
+        }
+      ],
+      "production_content": "../../../output/dip2_luna_chat_20261202_120222/takes/203814/content.json",
+      "author_receipt": "../../../output/dip2_luna_chat_20261202_120222/takes/203814/authored.json"
+    },
+    {
+      "stem": "VID_20261130_204027",
+      "archive": "00076",
+      "file": "VID_20261130_204027_reels.mp4",
+      "source_sha256": "2938a484e739b160afdcbeab0af0298504b1cb5195218b3ec1b30d83e2448855",
+      "sha256": "a085361137868ed09befff1fa8bdae4d5d9cb3086509fef23bbe27ebc393045a",
+      "audio_sha256": "ed262f51029120991a145711188715f22b5f413785f51ba9c3900425bceef204",
+      "request_id": "61e2be4c6f1344b190ebf801d03cf579",
+      "duration": 20.63,
+      "voice": "Zephyr",
+      "provider_http": 200,
+      "provider_attempts": {
+        "200": 1,
+        "429": 3
+      },
+      "script": "เฟรนช์ฟรายส์ลอน ๆ กำลังทอด ในกระทะ ซอสชีส ก็เตรียมรอ ข้าง ๆ เนื้อซอส ข้นสีส้ม จัดใส่ถ้วย เล็กไว้ ให้จิ้มง่าย ซองชีสดิปทำ ไว้กินคู่ เฟรนช์ฟรายส์ และของทอด พอทอดเสร็จ ค่อยจุ่มทีละ ชิ้น ให้ชีส เกาะตามร่อง หยัก อยากแบ่ง ก็กะถ้วย ไว้ตรงกลาง หยิบจิ้มกัน ได้เพลิน ๆ",
+      "cover": [
+        "เฟรนช์ฟรายส์ลอน",
+        "มีชีสดิปรอข้าง ๆ",
+        "จิ้มแล้วเพลิน"
+      ],
+      "notes": "1.2–6.2s เฟรนช์ฟรายส์ลอนกำลังทอดในกระทะและเห็นถ้วยซอสอยู่มุมหลัง; 8.7s เป็นถ้วยชีสสีส้มระยะใกล้; 11.2–13.7s กลับไปที่กระทะแล้วมือยกซอง Cheesy Dip ให้กล้อง; 16.2–18.7s กระทะกับซอสอยู่ในเฟรมกว้าง. ยังไม่เห็นการจิ้ม/ชิมหรือ QR บนหน้าซอง",
+      "cues": 23,
+      "shots": 7,
+      "fx": 2,
+      "matched_zoom_samples": 14,
+      "scale_min": 0.999,
+      "scale_max": 1.16,
+      "sync_max": 0.02,
+      "aligned_cues": 23,
+      "asr_similarity": 0.84,
+      "lufs": -14.5,
+      "warnings": [
+        [
+          "tiktok",
+          [
+            "cover_product_overlap_0.30"
+          ]
+        ],
+        [
+          "reels",
+          [
+            "cover_product_overlap_0.30"
+          ]
+        ]
+      ],
+      "verify_warnings": [
+        "tiktok: cover covers 30% of a product box",
+        "reels: cover covers 30% of a product box"
+      ],
+      "failures_before_final": [
+        {
+          "log": "../../../output/dip2_luna_chat_20261202_120222/takes/204027/evidence/verify/VID_20261130_204027/50b9fed80e2c4ee2b132fba78343c4f5/verify.log",
+          "reasons": [
+            "FAIL: subtitle off by 9.17s ('เฟรนช์ฟรายส์')"
+          ]
+        }
+      ],
+      "checks": {
+        "source_matches": true,
+        "writer_model": true,
+        "new_script": true,
+        "new_google_voice": true,
+        "real_tts_pair": true,
+        "saved_reel_hash": true,
+        "transcoded_and_verified": true,
+        "portrait_h264_aac": true,
+        "cuts": true,
+        "fx": true,
+        "zoom_measured": true,
+        "volume": true,
+        "asr": true,
+        "sync": true,
+        "qr_audit": true,
+        "local_inspection_pair": true,
+        "visually_reviewed": true,
+        "browser_five_browser_stages": true,
+        "browser_png_bytes_match": true,
+        "browser_real_browser_exchange": true,
+        "browser_paired_identity": true,
+        "browser_provider_delivered_voice": true,
+        "browser_reel_sha_matches": true,
+        "browser_request_times": true,
+        "browser_reel_decoded": true
+      },
+      "pair": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204027",
+      "video": "../../../output/dip2_luna_chat_20261202_120222/Reels/VID_20261130_204027_reels.mp4",
+      "packet": "../../../output/Real/00076/VID_20261130_204027_reels.mp4",
+      "visual": "visual/VID_20261130_204027.jpg",
+      "verify": "../../../output/dip2_luna_chat_20261202_120222/takes/204027/evidence/verify/VID_20261130_204027/6dc6e8203d054463a90cc442e6a5ff37/verify.log",
+      "thumbnail": "../../../output/dip2_luna_chat_20261202_120222/takes/204027/VID_20261130_204027/VID_20261130_204027_reels_thumbnail.jpg",
+      "cue_count": 23,
+      "screenshots": [
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204027__01_open_page.png",
+          "sha256": "a94d7ed9098891feb3b7df86ef1a8adf5f869f04638e74709e790a5d7ced172c"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204027__02_input_ready.png",
+          "sha256": "d4257fa655b83d0501fa629c40a93d446d91de8e5eb1ac874359bed692d68945"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204027__03_click_generate.png",
+          "sha256": "3c36cc44c6fc6f2d7df41ded91d5ee45cdac3b1d642967c780aecb9395b54579"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204027__04_result_state.png",
+          "sha256": "4ec23a58e307996bde7c844162788b2584b08d569f5e237201c919dd75313237"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204027__05_audio_ready_or_error.png",
+          "sha256": "ab49d394f9ab07671ff4f8a6fb6c627ef0072dc9e8c3b02ce3254e4e9f28348f"
+        }
+      ],
+      "production_content": "../../../output/dip2_luna_chat_20261202_120222/takes/204027/content.json",
+      "author_receipt": "../../../output/dip2_luna_chat_20261202_120222/takes/204027/authored.json"
+    },
+    {
+      "stem": "VID_20261130_204101",
+      "archive": "00073",
+      "file": "VID_20261130_204101_reels.mp4",
+      "source_sha256": "1664b375e1993e717528b61c21bd7c60ba992abc5e810fce87c14d62c9e4a6f3",
+      "sha256": "d4e785329216d5bf820a3e883229ad4a9cb28d10508694f01c21ee5dd563505e",
+      "audio_sha256": "a1f29d7ee26d1ee53e5cb691d74c61af7476b69543d54be2895b15b0d12dc222",
+      "request_id": "34f0570bd88341ab8919adbb91bb5620",
+      "duration": 19.9,
+      "voice": "Zephyr",
+      "provider_http": 200,
+      "provider_attempts": {
+        "429": 13,
+        "200": 1
+      },
+      "script": "พายไม้พลิก มันฝรั่งลอน ในกระทะ เห็นร่องหยัก ชัดทุกชิ้น ค่อยคน ให้โดนความร้อน ทั่วกัน มีถ้วย ซอสชีสสีส้ม วางรอข้าง ๆ ซอสชีสถุง นี้ไว้จิ้ม กับของทอด จุ่มแค่ปลาย ให้ติดซอส หรือปาดเพิ่ม ตามชอบ แบ่ง กันหยิบ กินเพลิน ๆ ได้เลย",
+      "cover": [
+        "พายไม้พลิกลอนกรอบ",
+        "ซอสชีสรอข้างกัน",
+        "จิ้มคำไหนดีนะ"
+      ],
+      "notes": "1.1–6.2s มันฝรั่งลอนทอดอยู่ในกระทะ มีถ้วยซอสสีส้มอยู่มุมบนหลัง; 7.7–9.9s มือยกซอง Cheesy Dip ให้เห็นฉลากชัด; 9.9s มีช็อตซองใกล้; 12.1–14.3s ใช้พายไม้พลิกมันฝรั่งในกระทะ; 16.4s เห็นมือพายและกระทะ. ไม่เห็นการจุ่มหรือชิม และไม่เห็น QR บนหน้าซอง",
+      "cues": 20,
+      "shots": 6,
+      "fx": 2,
+      "matched_zoom_samples": 12,
+      "scale_min": 1.022,
+      "scale_max": 1.164,
+      "sync_max": 0.051,
+      "aligned_cues": 20,
+      "asr_similarity": 0.942,
+      "lufs": -14.5,
+      "warnings": [
+        [
+          "tiktok",
+          [
+            "cover_product_overlap_0.28"
+          ]
+        ],
+        [
+          "reels",
+          [
+            "cover_product_overlap_0.28"
+          ]
+        ]
+      ],
+      "verify_warnings": [
+        "tiktok: cover covers 28% of a product box",
+        "reels: cover covers 28% of a product box"
+      ],
+      "failures_before_final": [],
+      "checks": {
+        "source_matches": true,
+        "writer_model": true,
+        "new_script": true,
+        "new_google_voice": true,
+        "real_tts_pair": true,
+        "saved_reel_hash": true,
+        "transcoded_and_verified": true,
+        "portrait_h264_aac": true,
+        "cuts": true,
+        "fx": true,
+        "zoom_measured": true,
+        "volume": true,
+        "asr": true,
+        "sync": true,
+        "qr_audit": true,
+        "local_inspection_pair": true,
+        "visually_reviewed": true,
+        "browser_five_browser_stages": true,
+        "browser_png_bytes_match": true,
+        "browser_real_browser_exchange": true,
+        "browser_paired_identity": true,
+        "browser_provider_delivered_voice": true,
+        "browser_reel_sha_matches": true,
+        "browser_request_times": true,
+        "browser_reel_decoded": true
+      },
+      "pair": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204101",
+      "video": "../../../output/dip2_luna_chat_20261202_120222/Reels/VID_20261130_204101_reels.mp4",
+      "packet": "../../../output/Real/00073/VID_20261130_204101_reels.mp4",
+      "visual": "visual/VID_20261130_204101.jpg",
+      "verify": "../../../output/dip2_luna_chat_20261202_120222/takes/204101/evidence/verify/VID_20261130_204101/010d4c7e1b844348848ccb85726d9d84/verify.log",
+      "thumbnail": "../../../output/dip2_luna_chat_20261202_120222/takes/204101/VID_20261130_204101/VID_20261130_204101_reels_thumbnail.jpg",
+      "cue_count": 20,
+      "screenshots": [
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204101__01_open_page.png",
+          "sha256": "041ed999094dfa10a2f4faf1a6041bc966948e7b6cebf7f7b991ece87b708d8b"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204101__02_input_ready.png",
+          "sha256": "c3a29da554afbfb107685b89c89f7414e7dbd6fae24ce0917ce904702a043955"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204101__03_click_generate.png",
+          "sha256": "7496bd4e43d867b5319d788ce40ec4287f3d59db10694c61e3e1119b3101de96"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204101__04_result_state.png",
+          "sha256": "14347c83b1dfcd2a576f5b0ddfb5420bd7a71ac889d6ccac4884766039b42891"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204101__05_audio_ready_or_error.png",
+          "sha256": "b05466dbaca3ab60c88cbe26b7dfe733e107de4903ce52c71ae699df5cbe3291"
+        }
+      ],
+      "production_content": "../../../output/dip2_luna_chat_20261202_120222/takes/204101/content.json",
+      "author_receipt": "../../../output/dip2_luna_chat_20261202_120222/takes/204101/authored.json"
+    },
+    {
+      "stem": "VID_20261130_204423",
+      "archive": "00082",
+      "file": "VID_20261130_204423_reels.mp4",
+      "source_sha256": "6d08f3ff5297a5bfdacda30ee131edf31eb35e0b8945880db9da942e794841e3",
+      "sha256": "6405f0f630ec3a5469b6e7d36532fad458779b050ca7bd4ee4099eb8a39d4726",
+      "audio_sha256": "94b2412eae11a25e7c2fc2980f1cb12c398db08a7009b935c57a1f1c4cad2bc4",
+      "request_id": "913f65c7c4c94cd9b9c0202f590590a8",
+      "duration": 18.9,
+      "voice": "Zephyr",
+      "provider_http": 200,
+      "provider_attempts": {
+        "200": 1,
+        "429": 14
+      },
+      "script": "มันฝรั่งลอนกรอบ ใส่ตะกร้า มีถ้วยซอส ชีสวางข้าง กันพอดี จุ่มตรงร่อง ให้ชีสติด ปลาย ซอสสีส้ม เนื้อข้นเคลือบ พอ ยังเห็น ลอนมันฝรั่ง จุ่มทีละชิ้น หรือวางถ้วย ไว้กลางวง แบ่งกันง่าย หยิบจิ้ม พร้อมกันได้เลย ชวนกันกินเพลิน ๆ",
+      "cover": [
+        "มันฝรั่งลอนกรอบ",
+        "ถ้วยซอสชีสข้างกัน",
+        "ของว่างพร้อมจิ้ม"
+      ],
+      "notes": "1.06s ตะกร้ากระดาษใส่มันฝรั่งลอนกับถ้วยซอสชีสวางคู่กัน; 3.18s close-up ถ้วยซอส; 5.30s, 7.42s, 9.55s และ 15.91s มีซองสีส้ม Cheesy Dip ในเฟรม มือบังฉลากด้านหน้าบางส่วน; 11.67–13.79s กลับมาที่ตะกร้าและถ้วยชีสระยะใกล้. ไม่เห็น QR และไม่มีช็อตจิ้มหรือชิมจริง",
+      "cues": 18,
+      "shots": 7,
+      "fx": 2,
+      "matched_zoom_samples": 14,
+      "scale_min": 1.116,
+      "scale_max": 1.582,
+      "sync_max": 0.24,
+      "aligned_cues": 18,
+      "asr_similarity": 0.949,
+      "lufs": -14.5,
+      "warnings": [],
+      "verify_warnings": [],
+      "failures_before_final": [],
+      "checks": {
+        "source_matches": true,
+        "writer_model": true,
+        "new_script": true,
+        "new_google_voice": true,
+        "real_tts_pair": true,
+        "saved_reel_hash": true,
+        "transcoded_and_verified": true,
+        "portrait_h264_aac": true,
+        "cuts": true,
+        "fx": true,
+        "zoom_measured": true,
+        "volume": true,
+        "asr": true,
+        "sync": true,
+        "qr_audit": true,
+        "local_inspection_pair": true,
+        "visually_reviewed": true,
+        "browser_five_browser_stages": true,
+        "browser_png_bytes_match": true,
+        "browser_real_browser_exchange": true,
+        "browser_paired_identity": true,
+        "browser_provider_delivered_voice": true,
+        "browser_reel_sha_matches": true,
+        "browser_request_times": true,
+        "browser_reel_decoded": true
+      },
+      "pair": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204423",
+      "video": "../../../output/dip2_luna_chat_20261202_120222/Reels/VID_20261130_204423_reels.mp4",
+      "packet": "../../../output/Real/00082/VID_20261130_204423_reels.mp4",
+      "visual": "visual/VID_20261130_204423.jpg",
+      "verify": "../../../output/dip2_luna_chat_20261202_120222/takes/204423/evidence/verify/VID_20261130_204423/33e9c553afc04a488c339f1ecdf62c99/verify.log",
+      "thumbnail": "../../../output/dip2_luna_chat_20261202_120222/takes/204423/VID_20261130_204423/VID_20261130_204423_reels_thumbnail.jpg",
+      "cue_count": 18,
+      "screenshots": [
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204423__01_open_page.png",
+          "sha256": "0d9840dc55245b6f9079c943650c97985992a5c6329e7b3a6f147482250c73a9"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204423__02_input_ready.png",
+          "sha256": "34b01f5e94b3498cc8fbc5f9e9ddafcda8d20a0f4988a8d8119037caa7136a09"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204423__03_click_generate.png",
+          "sha256": "a04da4f8cf68ef6c7dfbd1c7752a63257e6695bdd70b4daec9a53a9d6af6f38f"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204423__04_result_state.png",
+          "sha256": "85471b07ddcf998067cbff0b83780e1f6d47086f8355658a813d36e52fcd8992"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204423__05_audio_ready_or_error.png",
+          "sha256": "8d7f3e9d83a3353386d07f99d367369cc1f6e92f6a0b6fc73974fcddfaa01222"
+        }
+      ],
+      "production_content": "../../../output/dip2_luna_chat_20261202_120222/takes/204423/content.json",
+      "author_receipt": "../../../output/dip2_luna_chat_20261202_120222/takes/204423/authored.json"
+    },
+    {
+      "stem": "VID_20261130_204520",
+      "archive": "00075",
+      "file": "VID_20261130_204520_reels.mp4",
+      "source_sha256": "d77296b532ac15f7cb6fbe5400ba285a04ada4ad4d04f3454fa121f9eae29241",
+      "sha256": "eae90b3fd2f53a55e2b885a9ae0dc3e287bb41736a8b05877209f101501410d8",
+      "audio_sha256": "d6cb9e98cbf0b98b7a18c95cfd2de9acdfd5c3745d5e661f76ba56f8be26533b",
+      "request_id": "a55312d093dc443585549863a728aa2d",
+      "duration": 19.5,
+      "voice": "Zephyr",
+      "provider_http": 200,
+      "provider_attempts": {
+        "429": 5,
+        "200": 1
+      },
+      "script": "ฟรายส์ลอนกรอบ จุ่มชีสพอดี ชีสดิป ของชีสโตะจัง เป็นซอสจิ้ม ของทอด ซอส เนียนเกาะปลาย ฟรายส์ จุ่มเพิ่ม ได้ตามชอบ ถ้าจะจิ้ม แค่ปลาย ให้ซอสเคลือบ บางๆ หรือจุ่ม อีกสักนิด ให้ชีสเกาะ ตามร่องฟรายส์ ก็ได้ วางถ้วย ไว้ข้างจาน ชวนกันจิ้ม",
+      "cover": [
+        "ฟรายส์ลอนกรอบ",
+        "คู่ชีสดิปสีส้ม",
+        "จุ่มพอดีคำ"
+      ],
+      "notes": "0.0–3.3s: ชามเฟรนช์ฟรายส์ลอนกับถ้วยซอสชีสสีส้ม; 3.3–7.7s: ครอปใกล้ซอสและฟรายส์, ปลายชิ้นฟรายส์เข้ามาเหนือถ้วย; 9.9–14.4s: มือถือฟรายส์เหนือถ้วยและจุ่มลงในซอส; 16.6s: ยกซองหน้าฉลาก “Cheesy Dip” ให้เห็น. ไม่พบ QR ในเฟรมที่ตรวจ.",
+      "cues": 19,
+      "shots": 8,
+      "fx": 2,
+      "matched_zoom_samples": 16,
+      "scale_min": 1.02,
+      "scale_max": 1.158,
+      "sync_max": 0.2,
+      "aligned_cues": 19,
+      "asr_similarity": 0.931,
+      "lufs": -14.4,
+      "warnings": [],
+      "verify_warnings": [],
+      "failures_before_final": [],
+      "checks": {
+        "source_matches": true,
+        "writer_model": true,
+        "new_script": true,
+        "new_google_voice": true,
+        "real_tts_pair": true,
+        "saved_reel_hash": true,
+        "transcoded_and_verified": true,
+        "portrait_h264_aac": true,
+        "cuts": true,
+        "fx": true,
+        "zoom_measured": true,
+        "volume": true,
+        "asr": true,
+        "sync": true,
+        "qr_audit": true,
+        "local_inspection_pair": true,
+        "visually_reviewed": true,
+        "browser_five_browser_stages": true,
+        "browser_png_bytes_match": true,
+        "browser_real_browser_exchange": true,
+        "browser_paired_identity": true,
+        "browser_provider_delivered_voice": true,
+        "browser_reel_sha_matches": true,
+        "browser_request_times": true,
+        "browser_reel_decoded": true
+      },
+      "pair": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204520",
+      "video": "../../../output/dip2_luna_chat_20261202_120222/Reels/VID_20261130_204520_reels.mp4",
+      "packet": "../../../output/Real/00075/VID_20261130_204520_reels.mp4",
+      "visual": "visual/VID_20261130_204520.jpg",
+      "verify": "../../../output/dip2_luna_chat_20261202_120222/takes/204520/evidence/verify/VID_20261130_204520/251ab8da559446acb5534bd4885a9bc3/verify.log",
+      "thumbnail": "../../../output/dip2_luna_chat_20261202_120222/takes/204520/VID_20261130_204520/VID_20261130_204520_reels_thumbnail.jpg",
+      "cue_count": 19,
+      "screenshots": [
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204520__01_open_page.png",
+          "sha256": "aa6cd4525f0e2f1dc78ea76c9ec90000579d0ac68c8d3c9653ef6ceedb4db238"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204520__02_input_ready.png",
+          "sha256": "e37c211b15fb2cce8dde7e8976725eb6f6e7ddc998d93ec049e862bef94454f9"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204520__03_click_generate.png",
+          "sha256": "c402ad55e46564f34bad8b9648b269818cbea07ae9c3126d5d19f2515c566ee9"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204520__04_result_state.png",
+          "sha256": "dce674c9a88822cd43eac6b1cd2b292ea249af43aa2f311b8be94947026eff50"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204520__05_audio_ready_or_error.png",
+          "sha256": "24e5e0a13ea20771eedb204cf76052fadd3dec605d5605c99505d917a69b9a60"
+        }
+      ],
+      "production_content": "../../../output/dip2_luna_chat_20261202_120222/takes/204520/content.json",
+      "author_receipt": "../../../output/dip2_luna_chat_20261202_120222/takes/204520/authored.json"
+    },
+    {
+      "stem": "VID_20261130_205126",
+      "archive": "00072",
+      "file": "VID_20261130_205126_reels.mp4",
+      "source_sha256": "cec7d1719136f1a53a9fd37aae76fae41aa2844f9167bbdaf8ab77d48e25b91b",
+      "sha256": "ad112fe9c2f4530c87fb69c91e77f2cf674f3a703094536a40905ff29573db1f",
+      "audio_sha256": "2c7f5d3641d3d9be015c9413a36fd4851dd2eed6cef30829be55457e23f847af",
+      "request_id": "92e89c94b1f6415fab2869afc78acbea",
+      "duration": 22.03,
+      "voice": "Zephyr",
+      "provider_http": 200,
+      "provider_attempts": {
+        "429": 6,
+        "200": 1
+      },
+      "script": "เพิ่มชีส ให้จาน ของทอดด้วย ชีสดิป ชีสโตะจัง หน้า ซองระบุ ว่าใช้กับเฟรนช์ ฟรายส์ และ ของทอด รส ชีส จุ่ม ปลาย ฟรายส์ ให้ซอส สีส้ม เกาะตาม ลอน จะเคลือบ บางๆ หรือเพิ่ม อีกนิด ก็เลือกได้ แบ่งใส่ถ้วย เล็กวางข้าง จาน หยิบมา จิ้มทีละชิ้น ใครชอบฟรายส์ คู่ชีส ลองดูนะ ชวนกันจิ้มเลย",
+      "cover": [
+        "ชีสดิปของทอด",
+        "จุ่มกับฟรายส์",
+        "รสชีสเต็มคำ"
+      ],
+      "notes": "1.3s: เห็นถุงหน้าซอง Cheesy Dip ทางซ้ายและเฟรนช์ฟรายส์กับถ้วยซอสทางขวา; 4.0–9.3s: มือจุ่มเฟรนช์ฟรายส์ลอนลงในซอสสีส้ม; 12.0s: เห็นทั้งถุง จานฟรายส์ และถ้วยดิป; 14.7s: ฉลากสินค้าใกล้กล้อง อ่านคำว่า “Cheesy Dip” และ “Sauce for French Fries and Fried Food with Cheese Taste”; 17.4–20.0s: ภาพใกล้ซอสแล้วกลับเป็นภาพรวม. ไม่พบ QR ในเฟรมที่ตรวจ.",
+      "cues": 24,
+      "shots": 7,
+      "fx": 2,
+      "matched_zoom_samples": 14,
+      "scale_min": 0.984,
+      "scale_max": 1.163,
+      "sync_max": 0.086,
+      "aligned_cues": 24,
+      "asr_similarity": 0.939,
+      "lufs": -14.5,
+      "warnings": [],
+      "verify_warnings": [],
+      "failures_before_final": [],
+      "checks": {
+        "source_matches": true,
+        "writer_model": true,
+        "new_script": true,
+        "new_google_voice": true,
+        "real_tts_pair": true,
+        "saved_reel_hash": true,
+        "transcoded_and_verified": true,
+        "portrait_h264_aac": true,
+        "cuts": true,
+        "fx": true,
+        "zoom_measured": true,
+        "volume": true,
+        "asr": true,
+        "sync": true,
+        "qr_audit": true,
+        "local_inspection_pair": true,
+        "visually_reviewed": true,
+        "browser_five_browser_stages": true,
+        "browser_png_bytes_match": true,
+        "browser_real_browser_exchange": true,
+        "browser_paired_identity": true,
+        "browser_provider_delivered_voice": true,
+        "browser_reel_sha_matches": true,
+        "browser_request_times": true,
+        "browser_reel_decoded": true
+      },
+      "pair": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205126",
+      "video": "../../../output/dip2_luna_chat_20261202_120222/Reels/VID_20261130_205126_reels.mp4",
+      "packet": "../../../output/Real/00072/VID_20261130_205126_reels.mp4",
+      "visual": "visual/VID_20261130_205126.jpg",
+      "verify": "../../../output/dip2_luna_chat_20261202_120222/takes/205126/evidence/verify/VID_20261130_205126/97f920f0a642434a8da23141f15a3361/verify.log",
+      "thumbnail": "../../../output/dip2_luna_chat_20261202_120222/takes/205126/VID_20261130_205126/VID_20261130_205126_reels_thumbnail.jpg",
+      "cue_count": 24,
+      "screenshots": [
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205126__01_open_page.png",
+          "sha256": "e9eee83d4e2c241269f2005e086dcede5f3a165b974d10618402bf74a0af4637"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205126__02_input_ready.png",
+          "sha256": "256db3e2abf22546351f113d03b22b8d94b851ca63e5b877ae4dce55be2c77e9"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205126__03_click_generate.png",
+          "sha256": "7d1964dd720e7d81e37bbf4ffbf7f3a2bf62368f3b4ae9bd08f655ce1f1ed5ad"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205126__04_result_state.png",
+          "sha256": "e916d5e5e01338b8afd8d56e82fe5a430a9ac3dd9aa4fe0d854d8ceebf558341"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205126__05_audio_ready_or_error.png",
+          "sha256": "03aa2014e853702027478691ed2d75cfe82d056a790a98d5c2a753849bb3a499"
+        }
+      ],
+      "production_content": "../../../output/dip2_luna_chat_20261202_120222/takes/205126/content.json",
+      "author_receipt": "../../../output/dip2_luna_chat_20261202_120222/takes/205126/authored.json"
+    },
+    {
+      "stem": "VID_20261130_205634",
+      "archive": "00078",
+      "file": "VID_20261130_205634_reels.mp4",
+      "source_sha256": "895d7d00a15617556c9eafb2eaecc043c9de444d5dab775d3750995d44aff788",
+      "sha256": "fdbc27e8b7eebde97f5efd10c64f3369dffeedef691e0069be2c0bc621ae914b",
+      "audio_sha256": "13275826849d64b57ed7fac18212d2e89459d8296d9effb9ad3a3f3b4faa39f9",
+      "request_id": "22e3ba663b8d4ef7967c5a2cd0063752",
+      "duration": 19.1,
+      "voice": "Zephyr",
+      "provider_http": 200,
+      "provider_attempts": {
+        "200": 1,
+        "429": 6
+      },
+      "script": "ถ้วยชีสสีส้ม ข้างจานฟรายส์ ชวนหยิบมา จิ้ม ซอส ชีสโตะจัง สำหรับ เฟรนช์ฟรายส์ และของทอด แตะปลายฟรายส์ ให้ซอสเนียน เกาะตามลอน จุ่มบางๆ หรือเพิ่มได้ ตามชอบ ตั้ง ถ้วยไว้กลาง โต๊ะ หยิบแบ่ง กันคนละชิ้น ชีสกับ ของทอด ลอง จิ้มดูนะ",
+      "cover": [
+        "ถ้วยชีสสีส้ม",
+        "คู่จานฟรายส์",
+        "แบ่งกันจิ้ม"
+      ],
+      "notes": "1.1s: ภาพรวมถุงชีสดิป จานฟรายส์ และถ้วยซอสสีส้ม; 3.3–7.8s: ครอปใกล้ถ้วยและเห็นมือหยิบฟรายส์มาแตะซอส; 10.0s: ภาพใกล้ซอสในถ้วย; 12.2–16.6s: กลับมาเห็นถุงสินค้าอยู่ข้างจานและภาพรวม. ไม่พบ QR ในเฟรมที่ตรวจ.",
+      "cues": 19,
+      "shots": 6,
+      "fx": 2,
+      "matched_zoom_samples": 12,
+      "scale_min": 1.02,
+      "scale_max": 1.16,
+      "sync_max": 0.202,
+      "aligned_cues": 19,
+      "asr_similarity": 0.885,
+      "lufs": -14.7,
+      "warnings": [],
+      "verify_warnings": [],
+      "failures_before_final": [],
+      "checks": {
+        "source_matches": true,
+        "writer_model": true,
+        "new_script": true,
+        "new_google_voice": true,
+        "real_tts_pair": true,
+        "saved_reel_hash": true,
+        "transcoded_and_verified": true,
+        "portrait_h264_aac": true,
+        "cuts": true,
+        "fx": true,
+        "zoom_measured": true,
+        "volume": true,
+        "asr": true,
+        "sync": true,
+        "qr_audit": true,
+        "local_inspection_pair": true,
+        "visually_reviewed": true,
+        "browser_five_browser_stages": true,
+        "browser_png_bytes_match": true,
+        "browser_real_browser_exchange": true,
+        "browser_paired_identity": true,
+        "browser_provider_delivered_voice": true,
+        "browser_reel_sha_matches": true,
+        "browser_request_times": true,
+        "browser_reel_decoded": true
+      },
+      "pair": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634",
+      "video": "../../../output/dip2_luna_chat_20261202_120222/Reels/VID_20261130_205634_reels.mp4",
+      "packet": "../../../output/Real/00078/VID_20261130_205634_reels.mp4",
+      "visual": "visual/VID_20261130_205634.jpg",
+      "verify": "../../../output/dip2_luna_chat_20261202_120222/takes/205634/evidence/verify/VID_20261130_205634/42f154b9a37f4f819899c120039e51c9/verify.log",
+      "thumbnail": "../../../output/dip2_luna_chat_20261202_120222/takes/205634/VID_20261130_205634/VID_20261130_205634_reels_thumbnail.jpg",
+      "cue_count": 19,
+      "screenshots": [
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634__01_open_page.png",
+          "sha256": "5544f1655bbd87aadc7da83067ea28e8e85e76b3fccd26151387dcd126565aed"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634__02_input_ready.png",
+          "sha256": "175276ce673a9a4ab0203d0bbb648ac15ccc92812d1eb5b96e1d8d126a29d315"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634__03_click_generate.png",
+          "sha256": "f8a76f9871bb46b935fc466be4eec925ff8d887a89f0638fd0b1990b5b9cfc72"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634__04_result_state.png",
+          "sha256": "9dabffd0a7ae940b22dc2fbdc1dca6e8e1424cbeec0d1e95d09020bc07f092e2"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634__05_audio_ready_or_error.png",
+          "sha256": "3b73a4476315960ca49179ec0919cf1570dc9f3ce97a8abfd4a527dbe50543e1"
+        }
+      ],
+      "production_content": "../../../output/dip2_luna_chat_20261202_120222/takes/205634/content.json",
+      "author_receipt": "../../../output/dip2_luna_chat_20261202_120222/takes/205634/authored.json"
+    },
+    {
+      "stem": "VID_20261130_205952",
+      "archive": "00083",
+      "file": "VID_20261130_205952_reels.mp4",
+      "source_sha256": "0f55b9907bfec6d4127ef72941e189e702cf06a66170d2092a28ef9a73f63d93",
+      "sha256": "a6a05edb64b051fbcb2dee1628ee40b60872f4989a05814d08faee728dfe68f2",
+      "audio_sha256": "4dd9c72d2bbc26311f9660bdcf324f8592458852bc0652727671d901566c1929",
+      "request_id": "12a309cffeb04464ab323b55e8d3f411",
+      "duration": 21.93,
+      "voice": "Zephyr",
+      "provider_http": 200,
+      "provider_attempts": {
+        "200": 1,
+        "429": 14
+      },
+      "script": "ฟรายส์ชิ้นเล็ก แตะซอสชีส สีส้ม เคลือบตรง ปลายพอดี ซอสชีสโตะจัง ใช้จิ้มเฟรนช์ ฟรายส์ และ ของทอด รส ชีส จะจุ่ม เบาๆ ให้เคลือบ พอประมาณ หรือเพิ่มอีก นิดให้เกาะ ตามลอน ก็เลือกได้ ตั้งถ้วยไว้ ข้างจาน หยิบมาจิ้ม ได้เรื่อยๆ ใครชอบฟรายส์ กับชีส ลอง แบ่งกันจิ้มดู",
+      "cover": [
+        "ฟรายส์แตะชีส",
+        "จุ่มพอดีคำ",
+        "แบ่งกันได้เลย"
+      ],
+      "notes": "1.3s: มือยกฟรายส์ชิ้นเล็กขึ้นเหนือถ้วยชีสและเห็นซองสินค้า; 3.8–6.4s: ฟรายส์แตะและจุ่มลงซอสสีส้ม; 9.0–11.5s: มือยกชิ้นขึ้นแล้วจุ่มซ้ำ; 14.1s: ฟรายส์จุ่มซอสใกล้ถ้วย; 16.6–19.2s: ภาพใกล้ซองและกลับมาภาพรวม. ไม่พบ QR ในเฟรมที่ตรวจ.",
+      "cues": 23,
+      "shots": 8,
+      "fx": 2,
+      "matched_zoom_samples": 16,
+      "scale_min": 1.174,
+      "scale_max": 1.679,
+      "sync_max": 0.084,
+      "aligned_cues": 23,
+      "asr_similarity": 0.953,
+      "lufs": -14.5,
+      "warnings": [],
+      "verify_warnings": [],
+      "failures_before_final": [],
+      "checks": {
+        "source_matches": true,
+        "writer_model": true,
+        "new_script": true,
+        "new_google_voice": true,
+        "real_tts_pair": true,
+        "saved_reel_hash": true,
+        "transcoded_and_verified": true,
+        "portrait_h264_aac": true,
+        "cuts": true,
+        "fx": true,
+        "zoom_measured": true,
+        "volume": true,
+        "asr": true,
+        "sync": true,
+        "qr_audit": true,
+        "local_inspection_pair": true,
+        "visually_reviewed": true,
+        "browser_five_browser_stages": true,
+        "browser_png_bytes_match": true,
+        "browser_real_browser_exchange": true,
+        "browser_paired_identity": true,
+        "browser_provider_delivered_voice": true,
+        "browser_reel_sha_matches": true,
+        "browser_request_times": true,
+        "browser_reel_decoded": true
+      },
+      "pair": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205952",
+      "video": "../../../output/dip2_luna_chat_20261202_120222/Reels/VID_20261130_205952_reels.mp4",
+      "packet": "../../../output/Real/00083/VID_20261130_205952_reels.mp4",
+      "visual": "visual/VID_20261130_205952.jpg",
+      "verify": "../../../output/dip2_luna_chat_20261202_120222/takes/205952/evidence/verify/VID_20261130_205952/81e75463d24443e7a657f8ae9b079922/verify.log",
+      "thumbnail": "../../../output/dip2_luna_chat_20261202_120222/takes/205952/VID_20261130_205952/VID_20261130_205952_reels_thumbnail.jpg",
+      "cue_count": 23,
+      "screenshots": [
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205952__01_open_page.png",
+          "sha256": "690a446d5481f329efb20ad76ceaafcfda837164966e0a32b9df5a73def63b9e"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205952__02_input_ready.png",
+          "sha256": "d543dc4a5a180a051cb2268b660d3425ddcf4f98fb4e9299056638ca9fb5304f"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205952__03_click_generate.png",
+          "sha256": "1954ccb4fee552230c3fc0ef6cb7dc4132d672fa234fc888ab2729ba2deb7560"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205952__04_result_state.png",
+          "sha256": "dcdeb828aef378347a3a606710da560eec415d14adc7efc9f49b80d2fa2ff0e9"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205952__05_audio_ready_or_error.png",
+          "sha256": "003987b30fa7256da9dfa6826fc1df41eed937ec146188309d0c611ef10974d9"
+        }
+      ],
+      "production_content": "../../../output/dip2_luna_chat_20261202_120222/takes/205952/content.json",
+      "author_receipt": "../../../output/dip2_luna_chat_20261202_120222/takes/205952/authored.json"
+    },
+    {
+      "stem": "VID_20261130_210041",
+      "archive": "00084",
+      "file": "VID_20261130_210041_reels.mp4",
+      "source_sha256": "6d904fdca555d532e23e42162f5288a77079acc0f240ba4684222f5d4f0ff4be",
+      "sha256": "17fe62c79fbc529fb47947afb584ccb98bbe8be2b2e189fff08293de37287a07",
+      "audio_sha256": "4f2c54ce4cc4a6d3b2d4f9dffc6dd1bb0a94b2e3cc48686a10bf226da4455e36",
+      "request_id": "1fd4499daf5940b99c876ae9a6de9408",
+      "duration": 23.1,
+      "voice": "Zephyr",
+      "provider_http": 200,
+      "provider_attempts": {
+        "200": 1
+      },
+      "script": "ปลายฟรายส์จุ่ม ลงซอสชีส สีส้ม ยกขึ้นมา เห็นซอสเกาะ ตรงร่อง ซอสชีสโตะจัง ใช้จิ้ม กับเฟรนช์ฟรายส์ และของทอด รสชีส จุ่ม แค่ปลาย ให้ซอสเคลือบ บางๆ หรือเพิ่ม อีกนิด ให้ชุ่มตาม ลอนก็เลือก ได้ ถ้วยนี้ วางข้างจาน หยิบฟรายส์มา จิ้มแบ่งกัน ของทอด กับชีส ลอง จิ้มดูนะ",
+      "cover": [
+        "ชีสเกาะปลายฟรายส์",
+        "จุ่มเท่าไหน",
+        "เลือกได้ตามชอบ"
+      ],
+      "notes": "1.3s: มือจุ่มฟรายส์ชิ้นเล็กลงในซอสสีส้ม; 3.9s: ถุงชีสดิปและถ้วยซอสอยู่ในภาพเดียวกัน; 6.6–9.2s: จานฟรายส์และมือจิ้มซอส; 11.8s: ซองสินค้าชัดทางซ้าย; 14.5–17.1s: ยกฟรายส์ที่มีซอสขึ้นใกล้กล้อง; 19.7s: ภาพถ้วยดิปกับฟรายส์. ไม่พบ QR ในเฟรมที่ตรวจ.",
+      "cues": 23,
+      "shots": 8,
+      "fx": 2,
+      "matched_zoom_samples": 16,
+      "scale_min": 1.112,
+      "scale_max": 1.625,
+      "sync_max": 0.091,
+      "aligned_cues": 23,
+      "asr_similarity": 0.947,
+      "lufs": -14.5,
+      "warnings": [],
+      "verify_warnings": [
+        "tiktok: voice sped up to x1.12 (script longer than the clip)"
+      ],
+      "failures_before_final": [],
+      "checks": {
+        "source_matches": true,
+        "writer_model": true,
+        "new_script": true,
+        "new_google_voice": true,
+        "real_tts_pair": true,
+        "saved_reel_hash": true,
+        "transcoded_and_verified": true,
+        "portrait_h264_aac": true,
+        "cuts": true,
+        "fx": true,
+        "zoom_measured": true,
+        "volume": true,
+        "asr": true,
+        "sync": true,
+        "qr_audit": true,
+        "local_inspection_pair": true,
+        "visually_reviewed": true,
+        "browser_five_browser_stages": true,
+        "browser_png_bytes_match": true,
+        "browser_real_browser_exchange": true,
+        "browser_paired_identity": true,
+        "browser_provider_delivered_voice": true,
+        "browser_reel_sha_matches": true,
+        "browser_request_times": true,
+        "browser_reel_decoded": true
+      },
+      "pair": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_210041",
+      "video": "../../../output/dip2_luna_chat_20261202_120222/Reels/VID_20261130_210041_reels.mp4",
+      "packet": "../../../output/Real/00084/VID_20261130_210041_reels.mp4",
+      "visual": "visual/VID_20261130_210041.jpg",
+      "verify": "../../../output/dip2_luna_chat_20261202_120222/takes/210041/evidence/verify/VID_20261130_210041/8d5a5317c4a54524a572b2d92c251896/verify.log",
+      "thumbnail": "../../../output/dip2_luna_chat_20261202_120222/takes/210041/VID_20261130_210041/VID_20261130_210041_reels_thumbnail.jpg",
+      "cue_count": 23,
+      "screenshots": [
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_210041__01_open_page.png",
+          "sha256": "9a5797bca91ad4fe636b0f66fe5eaae344aff3d6001ccbddca5f278e640f1c00"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_210041__02_input_ready.png",
+          "sha256": "270a8cd9481311a1abf8eb0d974e918f5573c2d119f475bc803b685495282f4e"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_210041__03_click_generate.png",
+          "sha256": "094ed8adaac1e530aa8df7c3ed8998f160e1b6c042646997e09390397701f2cc"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_210041__04_result_state.png",
+          "sha256": "981724fdf331724759cebd228267ee2960eec079216887b37cb0fef06e930b17"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_210041__05_audio_ready_or_error.png",
+          "sha256": "36797003a50384a2259555fa6a2a29ce947de0dda92c166b4de7476529674cc5"
+        }
+      ],
+      "production_content": "../../../output/dip2_luna_chat_20261202_120222/takes/210041/content.json",
+      "author_receipt": "../../../output/dip2_luna_chat_20261202_120222/takes/210041/authored.json"
+    },
+    {
+      "stem": "VID_20261201_102842",
+      "archive": "00085",
+      "file": "VID_20261201_102842_reels.mp4",
+      "source_sha256": "c3c56865bba2bcc31d6a58bdfb715b309dc2b7c360d47040fa91b2fa97ac146e",
+      "sha256": "139f93f5f3eb81da030d8748d05cec9f5cf047ee4ede295e6a4121b4e1a9364b",
+      "audio_sha256": "3f4b1fced378dde5aac33b9661726c9c85360e60223706ad01d5139f5fd374a4",
+      "request_id": "f0bb2c03899044f7a2e37fc3ed958725",
+      "duration": 21.77,
+      "voice": "Zephyr",
+      "provider_http": 200,
+      "provider_attempts": {
+        "200": 1
+      },
+      "script": "ถ้ามี เฟรนช์ฟรายส์ ลอง จิ้มชีสดิป ชีสโตะจัง แตะ ปลายชิ้น ให้ซอสส้ม เคลือบบาง ๆ ก่อนกัด จะได้ทั้ง ซอสเนียน ๆ กับขอบกรอบ ๆ ในคำเดียว ชอบชีสเต็มคำ ค่อยจุ่มเพิ่ม อีกนิด แบ่ง ถ้วยเล็กไว้กิน ด้วยกัน อยากชิม หลายแบบก็จิ้ม ทีละคำ เติม ชีส วางคู่ ของทอดแล้ว กดตะกร้าเลย",
+      "cover": [
+        "จิ้มเฟรนช์ฟรายส์",
+        "ชีสดิปข้น ๆ",
+        "กัดเพลินทุกคำ"
+      ],
+      "notes": "1.29s เห็นถุงกับถ้วย; 3.87–6.44s มันฝรั่งจุ่มซอส; 9.02–11.60s ยกชิ้นทอดแล้วซอสไหลเป็นสาย; 14.18–19.33s ซองตั้งชัด; ไม่มีคนชิมและไม่เห็น QR/เบอร์โทร; ฉลาก CHEESY DIP และ ชีสดิป อ่านได้.",
+      "cues": 22,
+      "shots": 8,
+      "fx": 2,
+      "matched_zoom_samples": 15,
+      "scale_min": 1.106,
+      "scale_max": 1.486,
+      "sync_max": 0.3,
+      "aligned_cues": 22,
+      "asr_similarity": 0.901,
+      "lufs": -14.5,
+      "warnings": [],
+      "verify_warnings": [],
+      "failures_before_final": [],
+      "checks": {
+        "source_matches": true,
+        "writer_model": true,
+        "new_script": true,
+        "new_google_voice": true,
+        "real_tts_pair": true,
+        "saved_reel_hash": true,
+        "transcoded_and_verified": true,
+        "portrait_h264_aac": true,
+        "cuts": true,
+        "fx": true,
+        "zoom_measured": true,
+        "volume": true,
+        "asr": true,
+        "sync": true,
+        "qr_audit": true,
+        "local_inspection_pair": true,
+        "visually_reviewed": true,
+        "browser_five_browser_stages": true,
+        "browser_png_bytes_match": true,
+        "browser_real_browser_exchange": true,
+        "browser_paired_identity": true,
+        "browser_provider_delivered_voice": true,
+        "browser_reel_sha_matches": true,
+        "browser_request_times": true,
+        "browser_reel_decoded": true
+      },
+      "pair": "f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102842",
+      "video": "../../../output/dip2_luna_chat_20261202_120222/Reels/VID_20261201_102842_reels.mp4",
+      "packet": "../../../output/Real/00085/VID_20261201_102842_reels.mp4",
+      "visual": "visual/VID_20261201_102842.jpg",
+      "verify": "../../../output/dip2_luna_chat_20261202_120222/takes/102842/evidence/verify/VID_20261201_102842/91712dfee8364937b445f85efc3ac9d1/verify.log",
+      "thumbnail": "../../../output/dip2_luna_chat_20261202_120222/takes/102842/VID_20261201_102842/VID_20261201_102842_reels_thumbnail.jpg",
+      "cue_count": 22,
+      "screenshots": [
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102842__01_open_page.png",
+          "sha256": "02f12f92772e666e89e5bc372fc14fa92a998a7f51f1ce4a80e47a0471931d14"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102842__02_input_ready.png",
+          "sha256": "a3482de7bf455db42f9d0141fe53199d87f4a48477e1bdb4cf86f5cee3ed5219"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102842__03_click_generate.png",
+          "sha256": "0d18bdc692c59e4d8eb55cfb506c6d3e24ff8fd16b9f2e546cda8d9fea0ef466"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102842__04_result_state.png",
+          "sha256": "c9773f39b37f89160338f4bb24f51579a43342ddca839f0e0d9f3c17a641d430"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102842__05_audio_ready_or_error.png",
+          "sha256": "2717f6361cd2af77c6b6e446708e83cabb990e589470879d96089c167edc7d51"
+        }
+      ],
+      "production_content": "../../../output/dip2_luna_chat_20261202_120222/takes/102842/content.json",
+      "author_receipt": "../../../output/dip2_luna_chat_20261202_120222/takes/102842/authored.json"
+    },
+    {
+      "stem": "VID_20261201_102953",
+      "archive": "00086",
+      "file": "VID_20261201_102953_reels.mp4",
+      "source_sha256": "ce1000f6f8c8793ecb169e423bc8f14d35db5aa9dc836712161ab703199f82c8",
+      "sha256": "9b73ba022e0803628af3b5372e5a790fcbbfef747d67719d53bb90c0398f0906",
+      "audio_sha256": "114676ba948e41d8d7a275d7f763101e1fe8a69341c6fc4676c18845dc48df9d",
+      "request_id": "c8abb7ab120e4f3caa1e4383c74236f0",
+      "duration": 20.57,
+      "voice": "Zephyr",
+      "provider_http": 200,
+      "provider_attempts": {
+        "200": 1
+      },
+      "script": "ของทอดเต็ม จานแบบนี้ มีชีสดิปถ้วย เล็กวางกลาง โต๊ะ หยิบ เฟรนช์ฟรายส์จิ้ม แค่ปลาย ให้ซอสเกาะ พอดี ยังเห็น ปลายกรอบ ๆ ยังมีอยู่ ถ้าชอบซอสชีส ค่อยจิ้มซ้ำ ถ้วยเดียวแบ่ง กันได้ทั้ง วง จะกิน เล่นคนเดียว หรือชวนเพื่อน ก็เข้ากัน ลองกับ ของทอด กด ตะกร้าเลย",
+      "cover": [
+        "ของทอดเต็มจาน",
+        "เพิ่มถ้วยชีส",
+        "แบ่งกันจิ้ม"
+      ],
+      "notes": "1.19s เห็นมือกับถ้วยและชิ้นมันทอด; 3.58–5.97s จุ่มเฟรนช์ฟรายส์ในซอส; 8.35–10.74s ถ้วยกับกองฟรายส์; 13.12–17.90s ซองตั้งหลังจานและนิ้วชี้ชิ้นที่จุ่ม; ไม่มีใบหน้าหรือการกัดที่เห็นชัดและไม่เห็น QR/เบอร์โทร; CHEESY DIP อ่านได้บนซอง.",
+      "cues": 22,
+      "shots": 8,
+      "fx": 2,
+      "matched_zoom_samples": 14,
+      "scale_min": 1.229,
+      "scale_max": 1.544,
+      "sync_max": 0.04,
+      "aligned_cues": 22,
+      "asr_similarity": 0.902,
+      "lufs": -14.1,
+      "warnings": [],
+      "verify_warnings": [],
+      "failures_before_final": [],
+      "checks": {
+        "source_matches": true,
+        "writer_model": true,
+        "new_script": true,
+        "new_google_voice": true,
+        "real_tts_pair": true,
+        "saved_reel_hash": true,
+        "transcoded_and_verified": true,
+        "portrait_h264_aac": true,
+        "cuts": true,
+        "fx": true,
+        "zoom_measured": true,
+        "volume": true,
+        "asr": true,
+        "sync": true,
+        "qr_audit": true,
+        "local_inspection_pair": true,
+        "visually_reviewed": true,
+        "browser_five_browser_stages": true,
+        "browser_png_bytes_match": true,
+        "browser_real_browser_exchange": true,
+        "browser_paired_identity": true,
+        "browser_provider_delivered_voice": true,
+        "browser_reel_sha_matches": true,
+        "browser_request_times": true,
+        "browser_reel_decoded": true
+      },
+      "pair": "f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102953",
+      "video": "../../../output/dip2_luna_chat_20261202_120222/Reels/VID_20261201_102953_reels.mp4",
+      "packet": "../../../output/Real/00086/VID_20261201_102953_reels.mp4",
+      "visual": "visual/VID_20261201_102953.jpg",
+      "verify": "../../../output/dip2_luna_chat_20261202_120222/takes/102953/evidence/verify/VID_20261201_102953/df59b32650eb41c6b4c22a811ba03bba/verify.log",
+      "thumbnail": "../../../output/dip2_luna_chat_20261202_120222/takes/102953/VID_20261201_102953/VID_20261201_102953_reels_thumbnail.jpg",
+      "cue_count": 22,
+      "screenshots": [
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102953__01_open_page.png",
+          "sha256": "154779592c30f1f6ff261eaa28a548bcafedd0da787a007c79431683c820f086"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102953__02_input_ready.png",
+          "sha256": "e8de434c830f2c541e60d851f51e4489a2f660fead91f860a22abbccfee15fd2"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102953__03_click_generate.png",
+          "sha256": "02379149008489e6a8bd6b159e8848bd774e44431476de3e7963143c3097b7ca"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102953__04_result_state.png",
+          "sha256": "bf4c5f5a4c4638c1c13aa32098487753cd146c5e0b99a7f516035576c65896a6"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102953__05_audio_ready_or_error.png",
+          "sha256": "4c129c41141df5d7d15463eeaa02215eeb0fd0888d375290740fa9af3ce0200d"
+        }
+      ],
+      "production_content": "../../../output/dip2_luna_chat_20261202_120222/takes/102953/content.json",
+      "author_receipt": "../../../output/dip2_luna_chat_20261202_120222/takes/102953/authored.json"
+    },
+    {
+      "stem": "VID_20261201_103350",
+      "archive": "00081",
+      "file": "VID_20261201_103350_reels.mp4",
+      "source_sha256": "65f19c9a0cefbeadc03581af8438e485ba412b0471db35088728ac698e485e69",
+      "sha256": "a2a56a6ef96dd0a76be3784d6e1e0b16a5fbef24cb7a628da09afe2e2f3829f1",
+      "audio_sha256": "9be43b68f21c5b8964d2b7f95809267eecc27c27310ee2c32e73986257a481f9",
+      "request_id": "889fbbafe1114516b386e7cee5b4ce47",
+      "duration": 24.17,
+      "voice": "Zephyr",
+      "provider_http": 200,
+      "provider_attempts": {
+        "429": 6,
+        "200": 1
+      },
+      "script": "ถ้าชอบชีส ลองจิ้ม เฟรนช์ฟรายส์ ให้ซอสติด ตรงปลายก่อน จะได้เคี้ยว ขอบมันทอด ไปพร้อมชีส ข้น ๆ ชีสดิป ชีสโตะจัง ใส่ ถ้วยเล็กแบ่ง กันได้ ชอบ เข้มแค่ไหน ค่อยเพิ่มทีละ นิด เหมาะวาง คู่ของทอด ตอนพักบ่าย เทใส่ถ้วย เล็กแล้ววาง คู่จาน แค่จิ้มปลาย ให้พอติด ซอส ค่อยเติม เพิ่มทีละนิด ตามชอบ ลอง หยิบไปกิน กับเพื่อนแล้ว กดตะกร้าเลย",
+      "cover": [
+        "ปลายกรอบ",
+        "เคลือบชีสข้น",
+        "คำนี้น่าลอง"
+      ],
+      "notes": "1.50s มือจุ่มของทอด; 4.51–10.52s ใบหน้าผู้ชายครึ่งบนพร้อมชิม; 13.52s ยกซองขึ้น; 16.53–22.54s ใบหน้ากับท่าทางหลังชิม; วางกราฟิกหลบใบหน้าและถ้วย; ไม่เห็น QR/เบอร์โทร; ฉลาก CHEESY DIP อ่านได้.",
+      "cues": 28,
+      "shots": 8,
+      "fx": 2,
+      "matched_zoom_samples": 16,
+      "scale_min": 1.029,
+      "scale_max": 1.153,
+      "sync_max": 0.02,
+      "aligned_cues": 28,
+      "asr_similarity": 0.906,
+      "lufs": -15.0,
+      "warnings": [],
+      "verify_warnings": [
+        "clean: 1/2 product FX events drawn (others outside the clip or phrase not found)"
+      ],
+      "failures_before_final": [],
+      "checks": {
+        "source_matches": true,
+        "writer_model": true,
+        "new_script": true,
+        "new_google_voice": true,
+        "real_tts_pair": true,
+        "saved_reel_hash": true,
+        "transcoded_and_verified": true,
+        "portrait_h264_aac": true,
+        "cuts": true,
+        "fx": true,
+        "zoom_measured": true,
+        "volume": true,
+        "asr": true,
+        "sync": true,
+        "qr_audit": true,
+        "local_inspection_pair": true,
+        "visually_reviewed": true,
+        "browser_five_browser_stages": true,
+        "browser_png_bytes_match": true,
+        "browser_real_browser_exchange": true,
+        "browser_paired_identity": true,
+        "browser_provider_delivered_voice": true,
+        "browser_reel_sha_matches": true,
+        "browser_request_times": true,
+        "browser_reel_decoded": true
+      },
+      "pair": "f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103350",
+      "video": "../../../output/dip2_luna_chat_20261202_120222/Reels/VID_20261201_103350_reels.mp4",
+      "packet": "../../../output/Real/00081/VID_20261201_103350_reels.mp4",
+      "visual": "visual/VID_20261201_103350.jpg",
+      "verify": "../../../output/dip2_luna_chat_20261202_120222/takes/103350/evidence/verify/VID_20261201_103350/1e1bbed518ff483d8a563694de664df7/verify.log",
+      "thumbnail": "../../../output/dip2_luna_chat_20261202_120222/takes/103350/VID_20261201_103350/VID_20261201_103350_reels_thumbnail.jpg",
+      "cue_count": 28,
+      "screenshots": [
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103350__01_open_page.png",
+          "sha256": "7d2c52e326af19a0691867cfecfbbbed1e8697ef6a85314fc58a5aa9797e662c"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103350__02_input_ready.png",
+          "sha256": "3e603c5d0c3d4881f6f84b5b557a70a75e2abb602ca8083ebb36ed7b54d824b6"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103350__03_click_generate.png",
+          "sha256": "60a7b6bba91655d110cdf44dfacb2833e8e14f0f3d51ecbf1536b0677a109866"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103350__04_result_state.png",
+          "sha256": "5229db37837650857dfc54c543695fadf922ed497b8184e100c4db7d7d7b882a"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103350__05_audio_ready_or_error.png",
+          "sha256": "50e198d9a19ecf098c3cd82adf9636d899e546da769bacd514292cd92058295c"
+        }
+      ],
+      "production_content": "../../../output/dip2_luna_chat_20261202_120222/takes/103350/content.json",
+      "author_receipt": "../../../output/dip2_luna_chat_20261202_120222/takes/103350/authored.json"
+    },
+    {
+      "stem": "VID_20261201_103530",
+      "archive": "00079",
+      "file": "VID_20261201_103530_reels.mp4",
+      "source_sha256": "b8ed37dcb85eb3bc62fe8978fe81fcb3e4c9635fc6c4f3f43a4dc6d85ae76ee0",
+      "sha256": "68ce1d5177d1ff3427de461d2838f8e49aa6b08d365f5ee9f944e95820dcdff2",
+      "audio_sha256": "cc1fa088bd3c70e07e5e2b17e093a11801f396dade5d63f80d7f139f2afa1b1e",
+      "request_id": "91cbb834b28541c785f5121b9b47e899",
+      "duration": 19.63,
+      "voice": "Zephyr",
+      "provider_http": 200,
+      "provider_attempts": {
+        "200": 1,
+        "429": 6
+      },
+      "script": "ของทอดกรอบ ๆ จิ้มชีส ให้เคลือบบาง ๆ หรือจุ่มเต็ม คำ เลือกได้ ตามชอบ ชีสดิป ชีสโตะจัง เข้ากับ เฟรนช์ฟรายส์ จิ้ม ปลายก่อน ให้ซอสข้น ติดพอดี ชอบชีสเข้ม เติมอีกนิด ถ้วยเล็กวาง กลางจาน แบ่งกันหยิบ มื้อต่อไปเพิ่ม ถ้วยนี้คู่ ของทอด กด ตะกร้าเลย",
+      "cover": [
+        "จิ้มบาง",
+        "จุ่มเต็มคำ",
+        "ชีสดิป"
+      ],
+      "notes": "1.14s เห็นผู้ชาย ถ้วย และซอง; 3.43s ยกของทอดเข้าปาก; 5.72–8.01s ชิมและมองถ้วย; 12.58–14.87s จิ้มซอสและเคี้ยว; 17.16s ยกนิ้วหลังชิม; รักษาตา/ปากและถ้วยให้โล่ง; ไม่เห็น QR/เบอร์โทร; CHEESY DIP อ่านได้.",
+      "cues": 20,
+      "shots": 6,
+      "fx": 2,
+      "matched_zoom_samples": 12,
+      "scale_min": 1.04,
+      "scale_max": 1.17,
+      "sync_max": 0.24,
+      "aligned_cues": 20,
+      "asr_similarity": 0.9,
+      "lufs": -14.6,
+      "warnings": [],
+      "verify_warnings": [],
+      "failures_before_final": [],
+      "checks": {
+        "source_matches": true,
+        "writer_model": true,
+        "new_script": true,
+        "new_google_voice": true,
+        "real_tts_pair": true,
+        "saved_reel_hash": true,
+        "transcoded_and_verified": true,
+        "portrait_h264_aac": true,
+        "cuts": true,
+        "fx": true,
+        "zoom_measured": true,
+        "volume": true,
+        "asr": true,
+        "sync": true,
+        "qr_audit": true,
+        "local_inspection_pair": true,
+        "visually_reviewed": true,
+        "browser_five_browser_stages": true,
+        "browser_png_bytes_match": true,
+        "browser_real_browser_exchange": true,
+        "browser_paired_identity": true,
+        "browser_provider_delivered_voice": true,
+        "browser_reel_sha_matches": true,
+        "browser_request_times": true,
+        "browser_reel_decoded": true
+      },
+      "pair": "f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103530",
+      "video": "../../../output/dip2_luna_chat_20261202_120222/Reels/VID_20261201_103530_reels.mp4",
+      "packet": "../../../output/Real/00079/VID_20261201_103530_reels.mp4",
+      "visual": "visual/VID_20261201_103530.jpg",
+      "verify": "../../../output/dip2_luna_chat_20261202_120222/takes/103530/evidence/verify/VID_20261201_103530/975472bc876b4220a7d9dc88521f2c86/verify.log",
+      "thumbnail": "../../../output/dip2_luna_chat_20261202_120222/takes/103530/VID_20261201_103530/VID_20261201_103530_reels_thumbnail.jpg",
+      "cue_count": 20,
+      "screenshots": [
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103530__01_open_page.png",
+          "sha256": "2aada66e457cc09ba3e1a92b24cae5860b559565f427632c80685e6af2e6a16d"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103530__02_input_ready.png",
+          "sha256": "85aff718e90952c380de81aed0ff7813d85eaab33a5fde7065884098a9808f1a"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103530__03_click_generate.png",
+          "sha256": "8611c81705aecf7cce02c9b701eecf0cd194cac7b821537525d148b430a26be2"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103530__04_result_state.png",
+          "sha256": "138c93287d7639d5a2ae79de5d862f62d9fd407aae2952081967789051096c85"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103530__05_audio_ready_or_error.png",
+          "sha256": "c1a2bb4af57c749b0fb1922d27d2aee0cb88280250e6912ad18e0223177491b1"
+        }
+      ],
+      "production_content": "../../../output/dip2_luna_chat_20261202_120222/takes/103530/content.json",
+      "author_receipt": "../../../output/dip2_luna_chat_20261202_120222/takes/103530/authored.json"
+    }
+  ]
+}

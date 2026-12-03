@@ -1,0 +1,13 @@
+{
+  "pair_id": "local_r4_verify_gate",
+  "request_id": "7e4d8fcf-1f1d-47ce-a8e3-8b89cc0fc110",
+  "method": "POST",
+  "url": "http://127.0.0.1:54429/api/jobs/db8c3af76fde489689d55b06f1803cbf/submit",
+  "data": {
+    "cover": false,
+    "subtitles": false,
+    "cover_text": "",
+    "edit_mode": "auto",
+    "caption_language": "auto"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "pair_id": "skill_handbook",
+  "request_id": "4c24603c-5ffc-4717-b7fe-fed0dfe43a46",
+  "mode": "handbook",
+  "text_sha256": "3878d587a59c391c68a23a6b4c6ac1b4419446907bf1dbba01bf8774da79cee4",
+  "http": 200,
+  "state": "script-only",
+  "message": "HANDBOOK PASS [{'view': 'desktop', 'width': 1280, 'scroll': 1280, 'sections': 5, 'tables': 7, 'samples': 15}, {'view': 'mobile', 'width': 390, 'scroll': 390, 'sections': 5, 'tables': 7, 'samples': 15}]\r\n",
+  "detail": {
+    "skill": "sj88-chat-reels",
+    "sizes": [
+      1280,
+      390
+    ]
+  }
+}

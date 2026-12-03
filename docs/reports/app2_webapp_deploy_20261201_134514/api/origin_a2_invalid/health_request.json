@@ -1,0 +1,7 @@
+{
+  "pair_id": "origin_a2_invalid",
+  "request_id": "146b34b1-6413-4ddb-b700-7fd88bb0c000",
+  "method": "GET",
+  "url": "http://127.0.0.1:62358/api/health",
+  "data": null
+}

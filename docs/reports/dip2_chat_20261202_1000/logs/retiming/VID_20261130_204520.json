@@ -1,0 +1,39 @@
+{
+  "stem": "VID_20261130_204520",
+  "initial_presentation": {
+    "tiktok": [],
+    "reels": [],
+    "clean": []
+  },
+  "cover": {
+    "position": "top",
+    "scale": 1.0
+  },
+  "retimed": [
+    {
+      "text": "จุ่มแล้วหมุน",
+      "anchor": "ลงชีสดิป",
+      "cue_start": 5.172,
+      "start": 5.02,
+      "end": 6.62
+    },
+    {
+      "text": "ซอสเกาะร่อง",
+      "anchor": "ชีสดิปข้น ๆ",
+      "cue_start": 9.6,
+      "start": 9.45,
+      "end": 11.05
+    },
+    {
+      "text": "กัดตอนกรอบ",
+      "anchor": "รสชีสนัว",
+      "cue_start": 14.614,
+      "start": 14.46,
+      "end": 16.06
+    }
+  ],
+  "source_sha256": "d77296b532ac15f7cb6fbe5400ba285a04ada4ad4d04f3454fa121f9eae29241",
+  "initial_reels_sha256": "6c2b104484d9e96ac815ab37a05b8404a20d84186d9d15250b650699a263594c",
+  "original_take_sha256": "c96887295d10e1c30f8c1de5320f4ef72e639ab8c177df73e0fcdc0ffb7fe8c1",
+  "first_cut_count": 7
+}

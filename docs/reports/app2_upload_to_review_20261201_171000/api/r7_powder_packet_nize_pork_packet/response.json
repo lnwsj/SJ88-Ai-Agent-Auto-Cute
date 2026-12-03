@@ -1,0 +1,249 @@
+{
+  "pair_id": "r7_powder_packet_nize_pork_packet",
+  "request_id": "e2fb36a1-782d-49a6-bcb0-8847d1cedb23",
+  "status": 200,
+  "body": {
+    "schema_version": 2,
+    "title": "ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรหมูกลมกล่อม",
+    "cover": "ซุปเห็ดร้อน ๆ สูตรหมูกลมกล่อม",
+    "evidence": {
+      "model": "pp-ocrv5-mobile-th-onnx",
+      "source_seconds": 17.8912,
+      "sampled_seconds": [
+        0.3,
+        0.95,
+        1.65,
+        2.2,
+        2.236,
+        3.108,
+        3.355,
+        3.388,
+        3.688,
+        3.988,
+        4.473,
+        5.591,
+        5.964,
+        6.709,
+        7.827,
+        8.946,
+        9.816,
+        10.064,
+        10.096,
+        10.396,
+        10.696,
+        10.912,
+        11.182,
+        11.192,
+        11.492,
+        11.792,
+        11.927,
+        12.3,
+        13.418,
+        14.537,
+        15.655,
+        16.773
+      ],
+      "requested_seek_seconds": [
+        0.3,
+        0.95,
+        1.65,
+        2.2,
+        2.236,
+        3.108,
+        3.355,
+        3.388,
+        3.688,
+        3.988,
+        4.473,
+        5.591,
+        5.964,
+        6.709,
+        7.827,
+        8.946,
+        9.816,
+        10.064,
+        10.096,
+        10.396,
+        10.696,
+        10.912,
+        11.182,
+        11.192,
+        11.492,
+        11.792,
+        11.927,
+        12.3,
+        13.418,
+        14.537,
+        15.655,
+        16.773
+      ],
+      "observed_frame_seconds": [
+        3.122,
+        3.388,
+        3.421,
+        3.72,
+        4.019,
+        5.613,
+        8.967,
+        9.83,
+        10.096,
+        10.428,
+        10.727,
+        10.927,
+        11.192,
+        11.823,
+        14.546,
+        15.676,
+        16.805
+      ],
+      "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+      "product": {
+        "class": "seasoning_powder",
+        "label": "ผงปรุงรส",
+        "observations": [
+          {
+            "observed": "Clean Seasonings",
+            "confidence": 0.997,
+            "at_seconds": 16.805,
+            "box": [
+              0.3418,
+              0.4405,
+              0.6045,
+              0.4755
+            ],
+            "recognizer_language": "th"
+          },
+          {
+            "observed": "Clean Seasonings",
+            "confidence": 0.997,
+            "at_seconds": 11.192,
+            "box": [
+              0.4658,
+              0.5085,
+              0.7121,
+              0.5409
+            ],
+            "recognizer_language": "th"
+          },
+          {
+            "observed": "Clean Seasonings",
+            "confidence": 0.973,
+            "at_seconds": 15.676,
+            "box": [
+              0.424,
+              0.4185,
+              0.6917,
+              0.4507
+            ],
+            "recognizer_language": "th"
+          }
+        ]
+      },
+      "brand": {
+        "label": "ไนซ์ ซีซันนิ่ง",
+        "observations": [
+          {
+            "observed": "DiZE",
+            "confidence": 0.773,
+            "at_seconds": 14.546,
+            "box": [
+              0.2439,
+              0.2734,
+              0.4702,
+              0.3244
+            ],
+            "recognizer_language": "th"
+          },
+          {
+            "observed": "Seasonings",
+            "confidence": 0.999,
+            "at_seconds": 14.546,
+            "box": [
+              0.3335,
+              0.365,
+              0.5474,
+              0.4047
+            ],
+            "recognizer_language": "th"
+          }
+        ]
+      },
+      "qualifiers": {
+        "no_sugar_added": {
+          "observed": "ไม่ใส่น้ำตาล",
+          "confidence": 0.966,
+          "at_seconds": 10.428,
+          "box": [
+            0.2188,
+            0.3551,
+            0.3065,
+            0.382
+          ],
+          "recognizer_language": "th",
+          "used_in_copy": false
+        },
+        "pork": {
+          "observed": "สลิตจากเน็้วหมแท",
+          "confidence": 0.741,
+          "at_seconds": 16.805,
+          "box": [
+            0.6603,
+            0.4196,
+            0.802,
+            0.4411
+          ],
+          "recognizer_language": "th",
+          "used_in_copy": true
+        },
+        "balanced": {
+          "observed": "กลมกล่อม",
+          "confidence": 0.789,
+          "at_seconds": 16.805,
+          "box": [
+            0.7042,
+            0.3823,
+            0.7827,
+            0.4012
+          ],
+          "recognizer_language": "th",
+          "corroborating": [
+            {
+              "observed": "กลมกล่อม",
+              "confidence": 0.901,
+              "at_seconds": 10.727,
+              "box": [
+                0.6897,
+                0.4141,
+                0.7616,
+                0.4304
+              ],
+              "recognizer_language": "th"
+            }
+          ],
+          "used_in_copy": true
+        },
+        "stir_fry": {
+          "observed": "แมัก.ผัด.ปรุงนา",
+          "confidence": 0.819,
+          "at_seconds": 4.019,
+          "box": [
+            0.5177,
+            0.494,
+            0.7189,
+            0.5755
+          ],
+          "recognizer_language": "th",
+          "used_in_copy": false
+        }
+      },
+      "menu_basis": "culinary recommendations based on product class"
+    },
+    "id": "9b860b109dc643dbacb09b9ba7346204",
+    "text": "ซุปเห็ดร้อน ๆ กับข้าวสวยสักถ้วย มื้อนี้ลงตัวเลย! ใช้ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรหมูกลมกล่อม เติมทีละนิดแล้วชิมให้พอดี โรยต้นหอมก่อนตัก น่าจะเข้ากับน้ำซุปร้อน ๆ",
+    "source_sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526",
+    "script_sha256": "5d1f19544fb027faab957e3a6e75943c42536d3cf12b8dd9ee81eec532a890f4",
+    "generator": "local_food_review",
+    "version": 2,
+    "tts_requests": 0
+  }
+}

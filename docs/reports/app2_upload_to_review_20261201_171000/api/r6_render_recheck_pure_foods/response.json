@@ -1,0 +1,9 @@
+{
+  "pair_id": "r6_render_recheck_pure_foods",
+  "request_id": "d59826f9-893e-49f2-92bb-670b49f3f5a4",
+  "status": 429,
+  "body": {
+    "error": "REVIEW_BUSY",
+    "detail": "ระบบกำลังอ่านคลิปอื่นอยู่ ลองสร้างบทอีกครั้ง"
+  }
+}

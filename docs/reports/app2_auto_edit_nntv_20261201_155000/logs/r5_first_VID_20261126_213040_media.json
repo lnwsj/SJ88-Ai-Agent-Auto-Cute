@@ -1,0 +1,454 @@
+{
+  "pair_id": "r5_first_VID_20261126_213040",
+  "job_id": "da5717ef019f462aa2b239ddc807e169",
+  "mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_auto_edit_nntv_20261201_155000\\r5_first\\VID_20261126_213040\\VID_20261126_213040_creative.mp4",
+  "mp4_sha256": "2937109ca70b470264d133465c7ed1a6f45dd09dde1f67e3f67411972edceab5",
+  "srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_auto_edit_nntv_20261201_155000\\r5_first\\VID_20261126_213040\\VID_20261126_213040_creative.srt",
+  "srt_sha256": "490a0ce0556b88b424edd01dda3d99678303845fdbd213e2d86791c61fd6ba4a",
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    ],
+    "format": {
+      "duration": "7.366667",
+      "size": "15131098"
+    }
+  },
+  "cues": [
+    {
+      "from": 0.0,
+      "to": 0.66,
+      "text": "มาดูจาน"
+    },
+    {
+      "from": 0.66,
+      "to": 1.16,
+      "text": "นี้ใกล้ ๆ"
+    },
+    {
+      "from": 1.16,
+      "to": 2.1,
+      "text": "กัน เส้น"
+    },
+    {
+      "from": 2.1,
+      "to": 2.82,
+      "text": "กับไก่เคลือบ"
+    },
+    {
+      "from": 2.82,
+      "to": 3.32,
+      "text": "ซอสอยู่"
+    },
+    {
+      "from": 3.32,
+      "to": 4.52,
+      "text": "ในจานเดียวกัน"
+    },
+    {
+      "from": 4.52,
+      "to": 5.22,
+      "text": "ตะเกียบคีบไก่"
+    },
+    {
+      "from": 5.22,
+      "to": 5.72,
+      "text": "ขึ้นมา"
+    },
+    {
+      "from": 5.72,
+      "to": 6.65,
+      "text": "ให้เห็นซอสชัด ๆ"
+    }
+  ],
+  "audio": {
+    "method": "compare nonsilent bandpassed output windows anywhere in original PCM",
+    "source_pcm_sha256": "c802e9040cb8e4d672a16219af29029ab7c7010ffe166d557e5dd05e9f9897c7",
+    "output_pcm_sha256": "ff1a014754f7d5f5141a9e43db497a78e80fb4226e1280a12cfea1ec8409f7c4",
+    "different_waveform": true,
+    "source_matching_windows": 0,
+    "output_windows": [
+      {
+        "output_at": 0.0,
+        "closest_source_at": 13.408,
+        "correlation": 0.26
+      },
+      {
+        "output_at": 0.812,
+        "closest_source_at": 13.604,
+        "correlation": 0.354
+      },
+      {
+        "output_at": 1.625,
+        "closest_source_at": 13.198,
+        "correlation": 0.441
+      },
+      {
+        "output_at": 2.438,
+        "closest_source_at": 13.298,
+        "correlation": 0.256
+      },
+      {
+        "output_at": 3.25,
+        "closest_source_at": 14.938,
+        "correlation": 0.256
+      }
+    ],
+    "output_seconds": 7.36,
+    "integrated_lufs": -15.3,
+    "true_peak_dbtp": -4.35
+  },
+  "visuals": {
+    "samples": [
+      {
+        "shot": 0,
+        "framing": "wide",
+        "at": 0.496,
+        "correlation": 0.983,
+        "optimal_zoom": 1.04,
+        "source_at": 0.496,
+        "unity_zoom_correlation": 0.844,
+        "crop_gain": 0.14
+      },
+      {
+        "shot": 0,
+        "framing": "wide",
+        "at": 1.612,
+        "correlation": 0.965,
+        "optimal_zoom": 1.16,
+        "source_at": 1.612,
+        "unity_zoom_correlation": 0.535,
+        "crop_gain": 0.43
+      },
+      {
+        "shot": 1,
+        "framing": "close",
+        "at": 2.4667,
+        "correlation": 0.992,
+        "optimal_zoom": 1.48,
+        "source_at": 6.6001,
+        "unity_zoom_correlation": 0.183,
+        "crop_gain": 0.809
+      },
+      {
+        "shot": 1,
+        "framing": "close",
+        "at": 3.3666,
+        "correlation": 0.974,
+        "optimal_zoom": 1.4,
+        "source_at": 7.4666,
+        "unity_zoom_correlation": 0.333,
+        "crop_gain": 0.641
+      },
+      {
+        "shot": 2,
+        "framing": "wide",
+        "at": 4.1973,
+        "correlation": 0.986,
+        "optimal_zoom": 1.04,
+        "source_at": 12.364,
+        "unity_zoom_correlation": 0.869,
+        "crop_gain": 0.117
+      },
+      {
+        "shot": 2,
+        "framing": "wide",
+        "at": 5.2414,
+        "correlation": 0.983,
+        "optimal_zoom": 1.16,
+        "source_at": 13.4414,
+        "unity_zoom_correlation": 0.616,
+        "crop_gain": 0.367
+      },
+      {
+        "shot": 3,
+        "framing": "close",
+        "at": 6.0747,
+        "correlation": 0.984,
+        "optimal_zoom": 1.48,
+        "source_at": 18.3413,
+        "unity_zoom_correlation": 0.223,
+        "crop_gain": 0.761
+      },
+      {
+        "shot": 3,
+        "framing": "close",
+        "at": 6.9927,
+        "correlation": 0.982,
+        "optimal_zoom": 1.4,
+        "source_at": 19.2593,
+        "unity_zoom_correlation": 0.36,
+        "crop_gain": 0.622
+      }
+    ],
+    "cuts": [
+      {
+        "at": 2.0667,
+        "source_jump_s": 4.1,
+        "left_match": {
+          "correlation": 0.935,
+          "optimal_zoom": 1.2,
+          "source_at": 1.9717,
+          "unity_zoom_correlation": 0.384,
+          "crop_gain": 0.551
+        },
+        "right_match": {
+          "correlation": 0.991,
+          "optimal_zoom": 1.52,
+          "source_at": 6.2617,
+          "unity_zoom_correlation": 0.132,
+          "crop_gain": 0.86
+        },
+        "frame_change": 0.772,
+        "physical_cut": true
+      },
+      {
+        "at": 3.7333,
+        "source_jump_s": 4.067,
+        "left_match": {
+          "correlation": 0.978,
+          "optimal_zoom": 1.36,
+          "source_at": 7.7383,
+          "unity_zoom_correlation": 0.408,
+          "crop_gain": 0.57
+        },
+        "right_match": {
+          "correlation": 0.982,
+          "optimal_zoom": 1.0,
+          "source_at": 11.995,
+          "unity_zoom_correlation": 0.982,
+          "crop_gain": 0.0
+        },
+        "frame_change": 0.662,
+        "physical_cut": true
+      },
+      {
+        "at": 5.6667,
+        "source_jump_s": 4.1,
+        "left_match": {
+          "correlation": 0.956,
+          "optimal_zoom": 1.2,
+          "source_at": 13.8051,
+          "unity_zoom_correlation": 0.496,
+          "crop_gain": 0.46
+        },
+        "right_match": {
+          "correlation": 0.989,
+          "optimal_zoom": 1.52,
+          "source_at": 18.0283,
+          "unity_zoom_correlation": 0.084,
+          "crop_gain": 0.905
+        },
+        "frame_change": 0.766,
+        "physical_cut": true
+      }
+    ],
+    "effects": [
+      {
+        "type": "amber_sweep",
+        "at": 2.1617,
+        "region": [
+          0.0954,
+          0.1552,
+          0.2556,
+          0.163
+        ],
+        "warm_pixel_fraction": 0.724,
+        "physical_effect": true
+      },
+      {
+        "type": "amber_sweep",
+        "at": 5.7617,
+        "region": [
+          0.7444,
+          0.1552,
+          0.9046,
+          0.163
+        ],
+        "warm_pixel_fraction": 0.676,
+        "physical_effect": true
+      }
+    ],
+    "physical_zoom_samples": 6,
+    "physical_ramp_shots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "checks": {
+      "verified_dynamic_zoom": true,
+      "verified_cuts": true,
+      "verified_effect": true
+    },
+    "contact_sheet": "screenshots/r5_first_VID_20261126_213040__physical_frames.jpg"
+  },
+  "local_asr": {
+    "status": "COMPLETE",
+    "device": "cuda:0",
+    "character_agreement": 0.9333,
+    "transcript": "มาดูจารณ์นี้ใกล้ๆกันเส้นกับไก่เคลือบซอสอยู่ในจารณ์เดียวกันแต่เกียบคลีบไก่ขึ้นมาให้เห็นซอสชัดๆ",
+    "word_anchors": [
+      [
+        0.0,
+        0.113,
+        "มา"
+      ],
+      [
+        0.113,
+        0.225,
+        "ดู"
+      ],
+      [
+        0.225,
+        0.506,
+        "จารณ์"
+      ],
+      [
+        0.506,
+        0.675,
+        "นี้"
+      ],
+      [
+        0.675,
+        0.9,
+        "ใกล้"
+      ],
+      [
+        0.9,
+        1.1,
+        "ๆ"
+      ],
+      [
+        1.1,
+        1.46,
+        "กัน"
+      ],
+      [
+        1.8,
+        2.112,
+        "เส้น"
+      ],
+      [
+        2.112,
+        2.346,
+        "กับ"
+      ],
+      [
+        2.346,
+        2.58,
+        "ไก่"
+      ],
+      [
+        2.58,
+        2.901,
+        "เคลือบ"
+      ],
+      [
+        2.901,
+        3.062,
+        "ซอส"
+      ],
+      [
+        3.062,
+        3.276,
+        "อยู่"
+      ],
+      [
+        3.276,
+        3.384,
+        "ใน"
+      ],
+      [
+        3.384,
+        3.651,
+        "จารณ์"
+      ],
+      [
+        3.651,
+        4.08,
+        "เดียวกัน"
+      ],
+      [
+        4.36,
+        4.528,
+        "แต่"
+      ],
+      [
+        4.528,
+        4.751,
+        "เกีย"
+      ],
+      [
+        4.751,
+        4.807,
+        "บ"
+      ],
+      [
+        4.807,
+        4.975,
+        "คลี"
+      ],
+      [
+        4.975,
+        5.031,
+        "บ"
+      ],
+      [
+        5.031,
+        5.198,
+        "ไก่"
+      ],
+      [
+        5.198,
+        5.422,
+        "ขึ้น"
+      ],
+      [
+        5.422,
+        5.534,
+        "มา"
+      ],
+      [
+        5.534,
+        5.701,
+        "ให้"
+      ],
+      [
+        5.701,
+        5.925,
+        "เห็น"
+      ],
+      [
+        5.925,
+        6.092,
+        "ซอส"
+      ],
+      [
+        6.092,
+        6.26,
+        "ชัด"
+      ],
+      [
+        6.26,
+        6.42,
+        "ๆ"
+      ]
+    ],
+    "passed": true,
+    "manual_listening": "not performed"
+  }
+}

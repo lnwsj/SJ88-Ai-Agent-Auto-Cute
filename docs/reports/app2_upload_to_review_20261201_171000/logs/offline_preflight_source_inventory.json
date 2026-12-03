@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "name": "pure_foods",
+      "kind": "product",
+      "path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261126_213040.mp4",
+      "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+      "size_bytes": 39724133
+    },
+    {
+      "name": "nize_sauce",
+      "kind": "product",
+      "path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261201_125847.mp4",
+      "sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72",
+      "size_bytes": 138054850
+    },
+    {
+      "name": "misleading_filename",
+      "kind": "alias",
+      "path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\app2_upload_to_review_20261201_171000\\green_tea_shoes_demo.mp4",
+      "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+      "size_bytes": 39724133
+    },
+    {
+      "name": "unsupported_control",
+      "kind": "unsupported",
+      "path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\app2_upload_to_review_20261201_171000\\unknown_visual_control.mp4",
+      "sha256": "4669062bcc0ceae6d8961d5f68d2970bfe89d84815437fe7be97de6547a79465",
+      "size_bytes": 2764147
+    }
+  ],
+  "mode": "offline_preflight"
+}

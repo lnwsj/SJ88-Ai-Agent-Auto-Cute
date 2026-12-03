@@ -1,0 +1,32 @@
+[
+  {
+    "file": "input/nntv/VID_20261126_213040.mp4",
+    "bytes": 39724133,
+    "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+    "duration": 19.673854,
+    "video": {
+      "codec_name": "hevc",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "90000/2989",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "side_data_list": [
+        {
+          "side_data_type": "Display Matrix",
+          "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+          "rotation": -90
+        }
+      ]
+    },
+    "audio": {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "channel_layout": "stereo",
+      "duration": "19.671250"
+    }
+  }
+]

@@ -1,0 +1,259 @@
+{
+  "scope": "loopback documentation/skill acceptance, no live TTS",
+  "cases": [
+    {
+      "pair_id": "skill_archive",
+      "case": "เก็บไฟล์เดิมซ้ำและเปิด Reels ที่ตรวจแล้ว",
+      "mode": "save",
+      "checks": {
+        "decoded_audio_and_frames": true,
+        "files": true,
+        "pair_id": true,
+        "request_id": true,
+        "mode_text_hash": true,
+        "genuine_browser_exchange": true,
+        "expected_http": true,
+        "effect": true,
+        "timing": true
+      },
+      "error": "",
+      "screenshots": [
+        {
+          "file": "screenshots/skill_archive__01_open_page.png",
+          "sha256": "f3cf68c8cbb4e4a6cb3e0e2e426a2a66f5c2420df68125733e25212c0b73953d"
+        },
+        {
+          "file": "screenshots/skill_archive__02_input_ready.png",
+          "sha256": "38b59c237b0c1ff7c8b28723de3d36365c6dea568b82c757b4e30727138e1ba7"
+        },
+        {
+          "file": "screenshots/skill_archive__03_click_generate.png",
+          "sha256": "2e4b99ed6089703e6e9f2158af3e20d66ad6a0105e9f1145b10bb35b8254d4f0"
+        },
+        {
+          "file": "screenshots/skill_archive__04_result_state.png",
+          "sha256": "fee98541ea870194839d3ed2a01eb9b42ece6d8ce4446740c46cf10d7caee19b"
+        },
+        {
+          "file": "screenshots/skill_archive__05_audio_ready_or_error.png",
+          "sha256": "e6b3cb40ff325eba033f666e4f2408214109970e7775cedb2925758c6b7516ae"
+        }
+      ],
+      "request": "api/skill_archive/request.json",
+      "response": "api/skill_archive/response.json",
+      "timing": "api/skill_archive/timing.json",
+      "request_id_match": true,
+      "mode_text_hash_match": true,
+      "pair_verdict": "PASS"
+    },
+    {
+      "pair_id": "skill_wrong-source",
+      "case": "ตรวจต้นฉบับเมื่อ SHA ในบทผิด",
+      "mode": "check",
+      "checks": {
+        "files": true,
+        "pair_id": true,
+        "request_id": true,
+        "mode_text_hash": true,
+        "genuine_browser_exchange": true,
+        "expected_http": true,
+        "effect": true,
+        "timing": true
+      },
+      "error": "",
+      "screenshots": [
+        {
+          "file": "screenshots/skill_wrong-source__01_open_page.png",
+          "sha256": "640b6c05921788d71cdbefe05df670c4566689beeadc85e9b7b927f9c3198d3f"
+        },
+        {
+          "file": "screenshots/skill_wrong-source__02_input_ready.png",
+          "sha256": "de7b786e637fa520941a968f17de0ed0e192542367c93f8674f2c9dca1a96688"
+        },
+        {
+          "file": "screenshots/skill_wrong-source__03_click_generate.png",
+          "sha256": "a8ba90f634f4d5f9af950af429412fe633332b983990b262dcbe6470920115f5"
+        },
+        {
+          "file": "screenshots/skill_wrong-source__04_result_state.png",
+          "sha256": "159b176714fb91d0f8b54d370a046bd6abb56b659c288b79be0ae412466c2206"
+        },
+        {
+          "file": "screenshots/skill_wrong-source__05_audio_ready_or_error.png",
+          "sha256": "ecf91cfcb779f76d69a6c117eb8071d92f5c90905b14d8bc74eb915ea9a18fc6"
+        }
+      ],
+      "request": "api/skill_wrong-source/request.json",
+      "response": "api/skill_wrong-source/response.json",
+      "timing": "api/skill_wrong-source/timing.json",
+      "request_id_match": true,
+      "mode_text_hash_match": true,
+      "pair_verdict": "PASS"
+    },
+    {
+      "pair_id": "skill_no-take",
+      "case": "แก้ภาพเมื่อไม่มีเทกพากย์ของคลิป",
+      "mode": "reuse",
+      "checks": {
+        "files": true,
+        "pair_id": true,
+        "request_id": true,
+        "mode_text_hash": true,
+        "genuine_browser_exchange": true,
+        "expected_http": true,
+        "effect": true,
+        "timing": true
+      },
+      "error": "",
+      "screenshots": [
+        {
+          "file": "screenshots/skill_no-take__01_open_page.png",
+          "sha256": "a10b2f3dea990498504546b5dcccf5ab6fab8c790c7c1e086c291b24f8b56b8a"
+        },
+        {
+          "file": "screenshots/skill_no-take__02_input_ready.png",
+          "sha256": "c945c4d89dfe01fa0cb79558b66f37470f75a6bffa7be05104557979c41647d6"
+        },
+        {
+          "file": "screenshots/skill_no-take__03_click_generate.png",
+          "sha256": "653226e07ac00ec66efe0cdf7919c07027c2c29a88af5892f1a448dabddaca6a"
+        },
+        {
+          "file": "screenshots/skill_no-take__04_result_state.png",
+          "sha256": "59a66e2c2d25558cccad0d87dd017bbbb63509d23ae31dcdfd8ce1d2faf6c8ae"
+        },
+        {
+          "file": "screenshots/skill_no-take__05_audio_ready_or_error.png",
+          "sha256": "c45dc979456a69be103e392f4e90127b25490a654955fc224432b788c245e33b"
+        }
+      ],
+      "request": "api/skill_no-take/request.json",
+      "response": "api/skill_no-take/response.json",
+      "timing": "api/skill_no-take/timing.json",
+      "request_id_match": true,
+      "mode_text_hash_match": true,
+      "pair_verdict": "PASS"
+    },
+    {
+      "pair_id": "skill_stale-review",
+      "case": "เก็บไฟล์ด้วย SHA ที่ไม่ได้ตรวจ",
+      "mode": "save",
+      "checks": {
+        "files": true,
+        "pair_id": true,
+        "request_id": true,
+        "mode_text_hash": true,
+        "genuine_browser_exchange": true,
+        "expected_http": true,
+        "effect": true,
+        "timing": true
+      },
+      "error": "",
+      "screenshots": [
+        {
+          "file": "screenshots/skill_stale-review__01_open_page.png",
+          "sha256": "f719ce0bd7157a99c3e4eafd9a83d0f9de30ddd53b7f853b99245f52229ff6cb"
+        },
+        {
+          "file": "screenshots/skill_stale-review__02_input_ready.png",
+          "sha256": "0f36b7946cb1b005e1e11995d80201731cdf7a388bd6629542de72c010b5ec66"
+        },
+        {
+          "file": "screenshots/skill_stale-review__03_click_generate.png",
+          "sha256": "e6abd88c116c17a5e5f1b8b428c9dc02ed48be02b3f5460896d12ee373dfc922"
+        },
+        {
+          "file": "screenshots/skill_stale-review__04_result_state.png",
+          "sha256": "ee83cb362142481f23b4d48cc92ceb46ba07a47b71aaafd0ce1cb78d873eacc0"
+        },
+        {
+          "file": "screenshots/skill_stale-review__05_audio_ready_or_error.png",
+          "sha256": "8b253a6641b992c25c2fddcc5a45dc8ab4dcf163e516413db1d97111cac1d9cf"
+        }
+      ],
+      "request": "api/skill_stale-review/request.json",
+      "response": "api/skill_stale-review/response.json",
+      "timing": "api/skill_stale-review/timing.json",
+      "request_id_match": true,
+      "mode_text_hash_match": true,
+      "pair_verdict": "PASS"
+    },
+    {
+      "pair_id": "skill_repeated",
+      "case": "ตรวจบทที่คัดสามวลีมาวนซ้ำ",
+      "mode": "script",
+      "checks": {
+        "files": true,
+        "pair_id": true,
+        "request_id": true,
+        "mode_text_hash": true,
+        "genuine_browser_exchange": true,
+        "expected_http": true,
+        "effect": true,
+        "timing": true
+      },
+      "error": "",
+      "screenshots": [
+        {
+          "file": "screenshots/skill_repeated__01_open_page.png",
+          "sha256": "e36c312c7f53679afbe2df4127f6266a16fde0ff85c1e426238ad66b33135a83"
+        },
+        {
+          "file": "screenshots/skill_repeated__02_input_ready.png",
+          "sha256": "8e2e214144c5610b335acf36abd6df14a8881c3cd82c7885553dd98a047c95f8"
+        },
+        {
+          "file": "screenshots/skill_repeated__03_click_generate.png",
+          "sha256": "cd6d6c3592d4c452dc030c36fadcd51b35b7360df1df8cd1cb77e527e579ff2d"
+        },
+        {
+          "file": "screenshots/skill_repeated__04_result_state.png",
+          "sha256": "9b2e7b9c332e6d357bc217313cad410b4e513c5fd25e74d85ddbdf8ac5f49230"
+        },
+        {
+          "file": "screenshots/skill_repeated__05_audio_ready_or_error.png",
+          "sha256": "456377ef6594c077bd69ec49728a96132ec975208b2fc7affced3a2e08930267"
+        }
+      ],
+      "request": "api/skill_repeated/request.json",
+      "response": "api/skill_repeated/response.json",
+      "timing": "api/skill_repeated/timing.json",
+      "request_id_match": true,
+      "mode_text_hash_match": true,
+      "pair_verdict": "PASS"
+    },
+    {
+      "pair_id": "skill_full-script",
+      "case": "อ่านบทจากผลงานของผู้ทดสอบ Luna",
+      "mode": "script",
+      "checks": {
+        "completed": false
+      },
+      "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+      "screenshots": [
+        {
+          "file": "screenshots/skill_full-script__01_open_page.png",
+          "sha256": "3810a633573a979b008c7676771de0fde93ff52e4e9a959cbcd5f467a611c1eb"
+        },
+        {
+          "file": "screenshots/skill_full-script__02_input_ready.png",
+          "sha256": "0370bc7998f5eea7f3394f446b291a503f31959187b2b14435fbc5b41585dd0c"
+        },
+        {
+          "file": "screenshots/skill_full-script__03_click_generate.png",
+          "sha256": "c9fab7cfa9e726831f86bf73c2d0b6a151f873678709ac8fa4ae3d313c9147cf"
+        },
+        {
+          "file": "screenshots/skill_full-script__04_result_state.png",
+          "sha256": "23fdded4395505594834dcf91d0df1742a65fcb017fe7320d1f83a3d14226dc0"
+        }
+      ],
+      "request": "api/skill_full-script/request.json",
+      "response": "api/skill_full-script/response.json",
+      "timing": "api/skill_full-script/timing.json",
+      "request_id_match": false,
+      "mode_text_hash_match": false,
+      "pair_verdict": "FAIL"
+    }
+  ]
+}

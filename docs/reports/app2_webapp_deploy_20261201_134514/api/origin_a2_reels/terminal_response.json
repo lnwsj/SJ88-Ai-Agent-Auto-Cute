@@ -1,0 +1,86 @@
+{
+  "pair_id": "origin_a2_reels",
+  "request_id": "6502e6c0-94ca-4428-9bd6-2ba93c1bab91",
+  "status": 200,
+  "body": {
+    "jobs": [
+      {
+        "id": "09b2e1b9ca77490683d1231b7a6128c1",
+        "name": "original_tone.mp4",
+        "status": "ready",
+        "created_at": 1796109354.4702039,
+        "expires_at": 1796195764.233439,
+        "input": {
+          "duration": 5.6,
+          "width": 360,
+          "height": 640,
+          "video_codec": "h264",
+          "audio_codec": "aac",
+          "has_audio": true,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "size_bytes": 60849,
+          "sha256": "fc4d0fba741f651999b7f3189437030a35c7a36c63ac4991ead6c681bb219be2"
+        },
+        "settings": {
+          "cover": true,
+          "cover_text": "คลิปสาธิต",
+          "subtitles": false
+        },
+        "poster_url": "/api/jobs/09b2e1b9ca77490683d1231b7a6128c1/poster",
+        "error": null,
+        "video_url": "/api/jobs/09b2e1b9ca77490683d1231b7a6128c1/video",
+        "download_url": "/api/jobs/09b2e1b9ca77490683d1231b7a6128c1/download",
+        "verification": {
+          "verified": true,
+          "checks": {
+            "portrait_h264": true,
+            "duration": true,
+            "original_audio": true,
+            "cover_burned": true,
+            "cue_order": true,
+            "brightness": true,
+            "speech_cleanup": true
+          },
+          "media": {
+            "duration": 5.6,
+            "width": 1080,
+            "height": 1920,
+            "video_codec": "h264",
+            "audio_codec": "aac",
+            "has_audio": true,
+            "container": "mov,mp4,m4a,3gp,3g2,mj2"
+          },
+          "cover": {
+            "checked": true,
+            "early_second": 1.0,
+            "early_cover_changed_ratio": 0.3624,
+            "cover_visible_early": true,
+            "late_second": 3.55,
+            "late_zone_changed_ratio": 0.0,
+            "cover_cleared_after_intro": true
+          },
+          "luma": {
+            "input": 156.1,
+            "footage": 155.19,
+            "output": 147.12,
+            "target": 156.1
+          },
+          "subtitle_cues": 0,
+          "audio": "original",
+          "tts_requests": 0,
+          "denoise": {},
+          "sha256": "89d732a36b0ade4c2ecdf0126f941aa0b1bcf7176be16901293fd0794f567198",
+          "size_bytes": 174336,
+          "encoder": "h264_nvenc",
+          "build": "app2-20261201-134514-r2",
+          "qr_sampled_frames": 11,
+          "source_sha256": "fc4d0fba741f651999b7f3189437030a35c7a36c63ac4991ead6c681bb219be2",
+          "speech": false,
+          "audio_seconds_kept": 5.6
+        },
+        "attempts": 1,
+        "error_code": null
+      }
+    ]
+  }
+}

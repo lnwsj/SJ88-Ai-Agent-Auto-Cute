@@ -1,0 +1,42 @@
+{
+  "pair_id": "chat_VID_20261201_103350",
+  "request_id": "56e21f0bd28148ce9726465555f8c015",
+  "mode": "tts",
+  "text_sha256": "b79454692d25339db00c02884bdb161056351d510f0d69e5a7a213a2dedbe12b",
+  "method": "POST",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "body": {
+    "model": "gemini-3.8-flash-tts",
+    "store": false,
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "ถ้ามีมันทอด อยู่ตรงหน้า ลองชิมเทียบ สักสองคำ คำแรกลอง จิ้มบาง ๆ แค่แตะชีส แล้วลองกัด จะยังได้ รสมันฝรั่ง พอคำถัดมา เปลี่ยนเป็นจุ่ม เกือบครึ่งชิ้น ชีสดิปข้น ของชีสโตะจัง เคลือบถึงลอน อยากได้กรอบ หรือได้ชีส เลือกได้เลย ตอนหยิบกิน ระหว่างนั่งเล่น ถ้วยเดียวกัน จิ้มต่างกัน ถ้าอยากลอง กดตะกร้าเลย",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "Natural contemporary Central Thai speech with clear Thai tones. Thai food creator, warm conversational voice. Speak at a relaxed steady pace, articulate the full Thai sentences, keep the middle smooth across short caption groups, and say the brand clearly. No added words."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio",
+      "mime_type": "audio/wav",
+      "sample_rate": 24000
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Zephyr"
+        }
+      ]
+    }
+  },
+  "started_utc": "2026-12-02T03:25:01.783539+00:00"
+}

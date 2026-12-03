@@ -1,0 +1,85 @@
+{
+  "finding": "Thai dictionary tokenizer split unfamiliar product names and a formulation, then grouping allowed cue breaks inside them.",
+  "browser_pair": "product_review_VID_20261201_130200",
+  "job_id": "5bb5f0af069a450db4c204df5949e968",
+  "mp4_sha256": "27494fbd6591956dd2506e1094a5b84f48c16a1f7e3e4ec7c5c56d05e2ce242d",
+  "caption_srt_sha256": "3b38f29577f424f70ecd80b8de99bb67a861a86f32a1a76b233c612079e5e000",
+  "same_mp4_cue_midpoints": [
+    {
+      "cue": 8,
+      "midpoint_seconds": 6.39,
+      "burned_caption": "ผงปรุงรสไน",
+      "actual_token_group": [
+        "ผง",
+        "ปรุงรส",
+        "ไน"
+      ]
+    },
+    {
+      "cue": 9,
+      "midpoint_seconds": 7.77,
+      "burned_caption": "ซ์ ซีซัน",
+      "actual_token_group": [
+        "ซ์",
+        "ซี",
+        "ซัน"
+      ]
+    },
+    {
+      "cue": 10,
+      "midpoint_seconds": 8.59,
+      "burned_caption": "นิ่ง สูตร",
+      "actual_token_group": [
+        "นิ่ง",
+        "สูตร"
+      ]
+    },
+    {
+      "cue": 13,
+      "midpoint_seconds": 10.09,
+      "burned_caption": "ผงเป็นสูต",
+      "actual_token_group": [
+        "ผง",
+        "เป็น",
+        "สูต"
+      ]
+    },
+    {
+      "cue": 14,
+      "midpoint_seconds": 10.64,
+      "burned_caption": "รวีแกน วัน",
+      "actual_token_group": [
+        "รวี",
+        "แกน",
+        "วัน"
+      ]
+    }
+  ],
+  "caption_frame_evidence": "screenshots/product_review_VID_20261201_130200__caption_frames.png",
+  "offline_substrings": {
+    "ผงปรุงรสไนซ์": [
+      "ผง",
+      "ปรุงรส",
+      "ไน",
+      "ซ์"
+    ],
+    "ซีซันนิ่ง": [
+      "ซี",
+      "ซัน",
+      "นิ่ง"
+    ],
+    "เป็นสูตรวีแกน": [
+      "เป็น",
+      "สูต",
+      "รวี",
+      "แกน"
+    ]
+  },
+  "source_locations": [
+    "app2/narration.py:158",
+    "src/sj88_autocute/subtitles/lexicon.py:42",
+    "src/sj88_autocute/subtitles/chunker.py:104"
+  ],
+  "technical_text_scope": "All authored non-whitespace characters are in the same order, with readable rendered captions at sampled midpoints. This finding concerns individual cue boundaries.",
+  "provider_calls": 0
+}

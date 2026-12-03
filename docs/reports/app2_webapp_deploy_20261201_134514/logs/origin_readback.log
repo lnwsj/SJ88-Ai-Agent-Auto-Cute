@@ -1,0 +1,46 @@
+MainPID=714172
+User=sj88app2
+ActiveState=active
+UnitFileState=enabled
+MainPID=714152
+User=sj88app2
+ActiveState=active
+UnitFileState=enabled
+current=/opt/sj88-app2/releases/app2-20261201-134514-r2
+nginx_master_pid=1864
+app2_vhost=/etc/nginx/sites-available/app2.cutdee.com
+app2_certificate=absent
+certbot_timer=active
+health={"app":"sj88-autocute-app2","build":"app2-20261201-134514-r2","ok":true,"worker":true,"features":{"original_audio":true,"subtitles":true,"opening_cover":true},"limits":{"upload_mib":256,"seconds":120,"keep_hours":24},"queue":{"waiting":0,"processing":0}}
+
+Recent app2 worker events
+2026-12-01T07:15:22+00:00 limitrack systemd[1]: Stopping sj88-app2-worker.service - SJ88 AutoCute Studio media worker (app2)...
+2026-12-01T07:15:22+00:00 limitrack systemd[1]: sj88-app2-worker.service: Deactivated successfully.
+2026-12-01T07:15:22+00:00 limitrack systemd[1]: Stopped sj88-app2-worker.service - SJ88 AutoCute Studio media worker (app2).
+2026-12-01T07:15:22+00:00 limitrack systemd[1]: sj88-app2-worker.service: Consumed 2.790s CPU time, 88.9M memory peak, 0B memory swap peak.
+2026-12-01T07:15:22+00:00 limitrack systemd[1]: Started sj88-app2-worker.service - SJ88 AutoCute Studio media worker (app2).
+2026-12-01T07:16:04+00:00 limitrack python[714152]: 2026-12-01 07:16:04,240 INFO 09b2e1b9ca77490683d1231b7a6128c1 verified sha256=89d732a36b0ade4c2ecdf0126f941aa0b1bcf7176be16901293fd0794f567198
+2026-12-01T07:16:13+00:00 limitrack python[714152]: 2026-12-01 07:16:13,232 WARNING 69636a457db54bed9327ee0d7a5c6969 verify rejected brightness luma={'input': 1.0, 'footage': 0.0, 'output': 0.0, 'target': 1.5} cover={}
+2026-12-01T07:16:13+00:00 limitrack python[714152]: 2026-12-01 07:16:13,233 INFO 69636a457db54bed9327ee0d7a5c6969 failed VERIFY_FAILED
+2026-12-01T07:16:18+00:00 limitrack python[714152]: 2026-12-01 07:16:18,022 ERROR 353dc343d4844a03b3b07b241173813f worker error
+2026-12-01T07:16:18+00:00 limitrack python[714152]: Traceback (most recent call last):
+2026-12-01T07:16:18+00:00 limitrack python[714152]:   File "/opt/sj88-app2/releases/app2-20261201-134514-r2/app2/worker.py", line 43, in run_job
+2026-12-01T07:16:18+00:00 limitrack python[714152]:     sound, denoise = clean_source_voice(source, scratch, sections) if has_speech else (None, {})
+2026-12-01T07:16:18+00:00 limitrack python[714152]:                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:16:18+00:00 limitrack python[714152]:   File "/opt/sj88-app2/releases/app2-20261201-134514-r2/app2/voice.py", line 41, in clean_source_voice
+2026-12-01T07:16:18+00:00 limitrack python[714152]:     raise RuntimeError("DeepFilterNet3: " + proc.stderr[-550:])
+2026-12-01T07:16:18+00:00 limitrack python[714152]: RuntimeError: DeepFilterNet3: >
+2026-12-01T07:16:18+00:00 limitrack python[714152]:     from .enhance import enhance, init_df
+2026-12-01T07:16:18+00:00 limitrack python[714152]:   File "/opt/sj88-app2/denoise/lib/python3.11/site-packages/df/enhance.py", line 16, in <module>
+2026-12-01T07:16:18+00:00 limitrack python[714152]:     from df.io import load_audio, resample, save_audio
+2026-12-01T07:16:18+00:00 limitrack python[714152]:   File "/opt/sj88-app2/denoise/lib/python3.11/site-packages/df/io.py", line 80, in <module>
+2026-12-01T07:16:18+00:00 limitrack python[714152]:     from torchaudio.compliance.kaldi import resample_waveform as ta_resample  # type: ignore
+2026-12-01T07:16:18+00:00 limitrack python[714152]:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:16:18+00:00 limitrack python[714152]: ModuleNotFoundError: No module named 'torchaudio.compliance'; 'torchaudio' is not a package
+2026-12-01T07:17:32+00:00 limitrack python[714152]: 2026-12-01 07:17:32,829 INFO d9b256fbbc024268a265a3ff4eea6a4d verified sha256=89d732a36b0ade4c2ecdf0126f941aa0b1bcf7176be16901293fd0794f567198
+2026-12-01T07:17:42+00:00 limitrack python[714152]: 2026-12-01 07:17:42,320 WARNING 8d55a200d4c948868547e21ad9563047 verify rejected brightness luma={'input': 1.0, 'footage': 0.0, 'output': 0.0, 'target': 1.5} cover={}
+2026-12-01T07:17:42+00:00 limitrack python[714152]: 2026-12-01 07:17:42,320 INFO 8d55a200d4c948868547e21ad9563047 failed VERIFY_FAILED
+2026-12-01T07:17:51+00:00 limitrack python[714152]: 2026-12-01 07:17:51,806 INFO Processing audio with duration 00:09.009
+2026-12-01T07:17:51+00:00 limitrack python[714152]: 2026-12-01 07:17:51,827 INFO VAD filter removed 00:02.401 of audio
+2026-12-01T07:18:01+00:00 limitrack python[714152]: 2026-12-01 07:18:01,308 INFO Detected language 'en' with probability 1.00
+2026-12-01T07:18:19+00:00 limitrack python[714152]: 2026-12-01 07:18:19,427 INFO da18f37e72484d1eb00de2464bfaa368 verified sha256=0350214068274ceb2a9f4de7001ee11ce54dd817c48a949f7b98bba184ca67f7

@@ -1,0 +1,13 @@
+{
+  "pair_id": "r4_trim_VID_20261126_213040",
+  "request_id": "c890a1ee-4f80-4073-88ef-0c21c94561bc",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/jobs/0549d8993e9a48f7a1bb2ab211778de8/submit",
+  "data": {
+    "cover": true,
+    "subtitles": true,
+    "cover_text": "ไก่เคลือบซอส",
+    "edit_mode": "trim",
+    "caption_language": "th"
+  }
+}

@@ -1,0 +1,3 @@
+In-app browser bootstrap failed: privileged native pipe bridge was unavailable. Unified browser retry was denied by the Windows cursor API.
+Recovered with a fresh profile in locally installed Chrome 157 (headless) and Chromium CDP network captures.
+Live reference requests were restricted to read-only traffic. The candidate was launched from an isolated snapshot without .env, customer media or Google keys.

@@ -1,0 +1,23 @@
+{
+  "command": [
+    "C:\\Users\\sj88888888\\AppData\\Local\\OpenAI\\Codex\\bin\\05cc0fd428644ef6\\codex.EXE",
+    "exec",
+    "--skip-git-repo-check",
+    "--ephemeral",
+    "--json",
+    "-m",
+    "gpt-6-luna",
+    "-s",
+    "danger-full-access",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-C",
+    "D:\\SJ88 Reels QA\\portable-20261202-204047\\sj88-chat-reels",
+    "--output-last-message",
+    "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\chat_reels_skill_zip_20261202_204047\\logs\\luna-shipping-answer.txt",
+    "-"
+  ],
+  "cwd": "D:\\SJ88 Reels QA\\portable-20261202-204047\\sj88-chat-reels",
+  "log": "codex-shipping-1796222928850113900.log",
+  "exit": 0
+}

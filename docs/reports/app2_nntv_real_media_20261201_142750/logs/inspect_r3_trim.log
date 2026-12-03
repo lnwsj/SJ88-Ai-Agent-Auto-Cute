@@ -1,0 +1,1 @@
+r3_trim_VID_20261126_213040 input=19.674s output=5.385s LUFS=-26.07 offset=0.0032 matched=4/4 checks={'peak_below_zero': True, 'audio_delay_under_one_second': True, 'portrait_frame_agreement': True, 'subtitle_time_and_count': True}

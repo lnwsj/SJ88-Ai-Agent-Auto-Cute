@@ -1,0 +1,16 @@
+{
+  "pair_id": "r3_a1_VID_20261201_130200",
+  "request_id": "bb60ef81-cffc-4f4c-af7c-bdda71994ece",
+  "collected_at": "2026-12-01T14:48:22.196+07:00",
+  "timing": {
+    "startTime": 1796111302154.542,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.366,
+    "responseStart": 35.468,
+    "responseEnd": 36.096
+  }
+}

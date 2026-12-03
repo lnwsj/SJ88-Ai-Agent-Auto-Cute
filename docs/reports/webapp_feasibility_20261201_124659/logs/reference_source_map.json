@@ -1,0 +1,30 @@
+{
+  "architecture_and_same_origin_gateway": {
+    "file": "E:\\Voice-GPU\\app.cutdee.com\\docs\\DEPLOY.md",
+    "line": 19
+  },
+  "split_upload_and_reconnect_contract": {
+    "file": "E:\\Voice-GPU\\app.cutdee.com\\docs\\DEPLOY.md",
+    "line": 29
+  },
+  "four_step_workflow": {
+    "file": "E:\\Voice-GPU\\app.cutdee.com\\web\\index.html",
+    "line": 61
+  },
+  "mobile_action_bar": {
+    "file": "E:\\Voice-GPU\\app.cutdee.com\\web\\index.html",
+    "line": 259
+  },
+  "recover_uploaded_file": {
+    "file": "E:\\Voice-GPU\\app.cutdee.com\\src\\studio\\auto-transfer.js",
+    "line": 37
+  },
+  "restore_jobs": {
+    "file": "E:\\Voice-GPU\\app.cutdee.com\\src\\studio\\auto-recovery.js",
+    "line": 132
+  },
+  "live_queue_readback": {
+    "file": "E:\\Voice-GPU\\app.cutdee.com\\src\\studio\\app-live-queue.js",
+    "line": 94
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "pair_id": "local_a3_reels",
+  "request_id": "e79f5eee-f6f7-4226-9e88-8456cac6b40a",
+  "method": "POST",
+  "url": "http://127.0.0.1:57457/api/uploads",
+  "data": {
+    "filename": "original_tone.mp4",
+    "size": 60849,
+    "local_sha256": "fc4d0fba741f651999b7f3189437030a35c7a36c63ac4991ead6c681bb219be2"
+  }
+}

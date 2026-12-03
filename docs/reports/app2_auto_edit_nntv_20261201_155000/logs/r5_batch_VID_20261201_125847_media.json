@@ -1,0 +1,408 @@
+{
+  "pair_id": "r5_batch_VID_20261201_125847",
+  "job_id": "1389f0ad5fce44959430a2c7b84e5780",
+  "mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_auto_edit_nntv_20261201_155000\\r5_batch\\VID_20261201_125847\\VID_20261201_125847_creative.mp4",
+  "mp4_sha256": "bcdbbfd47638be0cfdd78fcc660f47590cb7f2173da90c52af3fbfb0f703dbdc",
+  "srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_auto_edit_nntv_20261201_155000\\r5_batch\\VID_20261201_125847\\VID_20261201_125847_creative.srt",
+  "srt_sha256": "854fc95daa4b25a3c2b395ece5d7fd6861e9b5ba3965dd5e3df82d67a069114e",
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    ],
+    "format": {
+      "duration": "7.133333",
+      "size": "15173141"
+    }
+  },
+  "cues": [
+    {
+      "from": 0.0,
+      "to": 0.68,
+      "text": "มาดูขวด"
+    },
+    {
+      "from": 0.68,
+      "to": 2.2800000000000002,
+      "text": "ฝาสีเหลืองกัน"
+    },
+    {
+      "from": 2.2800000000000002,
+      "to": 3.66,
+      "text": "ใกล้ ๆ กล้องพา"
+    },
+    {
+      "from": 3.66,
+      "to": 4.16,
+      "text": "กลับมาที่หม้อ"
+    },
+    {
+      "from": 4.16,
+      "to": 5.28,
+      "text": "ซุป กระบวยตัก"
+    },
+    {
+      "from": 5.28,
+      "to": 5.82,
+      "text": "ให้เห็นน้ำ"
+    },
+    {
+      "from": 5.82,
+      "to": 6.65,
+      "text": "ซุปในหม้อ"
+    }
+  ],
+  "audio": {
+    "method": "compare nonsilent bandpassed output windows anywhere in original PCM",
+    "source_pcm_sha256": "b3b3d85628192f6fc2422def0d36fbfbcaff948027eeb7c763570cbe828e6eeb",
+    "output_pcm_sha256": "76b8d47c1469db3ab8f173312d3d364c57c3116b651b9fa1a112164e22a9800e",
+    "different_waveform": true,
+    "source_matching_windows": 0,
+    "output_windows": [
+      {
+        "output_at": 0.0,
+        "closest_source_at": 15.657,
+        "correlation": 0.179
+      },
+      {
+        "output_at": 0.812,
+        "closest_source_at": 2.601,
+        "correlation": 0.215
+      },
+      {
+        "output_at": 4.875,
+        "closest_source_at": 5.149,
+        "correlation": 0.206
+      },
+      {
+        "output_at": 5.688,
+        "closest_source_at": 2.33,
+        "correlation": 0.197
+      }
+    ],
+    "output_seconds": 7.125,
+    "integrated_lufs": -15.3,
+    "true_peak_dbtp": -4.38
+  },
+  "visuals": {
+    "samples": [
+      {
+        "shot": 0,
+        "framing": "wide",
+        "at": 0.48,
+        "correlation": 0.983,
+        "optimal_zoom": 1.04,
+        "source_at": 0.48,
+        "unity_zoom_correlation": 0.82,
+        "crop_gain": 0.163
+      },
+      {
+        "shot": 0,
+        "framing": "wide",
+        "at": 1.56,
+        "correlation": 0.99,
+        "optimal_zoom": 1.16,
+        "source_at": 1.56,
+        "unity_zoom_correlation": 0.664,
+        "crop_gain": 0.326
+      },
+      {
+        "shot": 1,
+        "framing": "close",
+        "at": 2.392,
+        "correlation": 0.989,
+        "optimal_zoom": 1.48,
+        "source_at": 6.892,
+        "unity_zoom_correlation": 0.411,
+        "crop_gain": 0.578
+      },
+      {
+        "shot": 1,
+        "framing": "close",
+        "at": 3.274,
+        "correlation": 0.969,
+        "optimal_zoom": 1.36,
+        "source_at": 7.774,
+        "unity_zoom_correlation": 0.327,
+        "crop_gain": 0.643
+      },
+      {
+        "shot": 2,
+        "framing": "wide",
+        "at": 4.0733,
+        "correlation": 0.982,
+        "optimal_zoom": 1.04,
+        "source_at": 13.1401,
+        "unity_zoom_correlation": 0.861,
+        "crop_gain": 0.121
+      },
+      {
+        "shot": 2,
+        "framing": "wide",
+        "at": 5.0634,
+        "correlation": 0.989,
+        "optimal_zoom": 1.16,
+        "source_at": 14.1301,
+        "unity_zoom_correlation": 0.644,
+        "crop_gain": 0.344
+      },
+      {
+        "shot": 3,
+        "framing": "close",
+        "at": 5.8667,
+        "correlation": 0.996,
+        "optimal_zoom": 1.48,
+        "source_at": 19.4334,
+        "unity_zoom_correlation": 0.266,
+        "crop_gain": 0.73
+      },
+      {
+        "shot": 3,
+        "framing": "close",
+        "at": 6.7666,
+        "correlation": 0.967,
+        "optimal_zoom": 1.4,
+        "source_at": 20.3,
+        "unity_zoom_correlation": 0.362,
+        "crop_gain": 0.605
+      }
+    ],
+    "cuts": [
+      {
+        "at": 2,
+        "source_jump_s": 4.5,
+        "left_match": {
+          "correlation": 0.965,
+          "optimal_zoom": 1.2,
+          "source_at": 1.905,
+          "unity_zoom_correlation": 0.541,
+          "crop_gain": 0.424
+        },
+        "right_match": {
+          "correlation": 0.994,
+          "optimal_zoom": 1.52,
+          "source_at": 6.595,
+          "unity_zoom_correlation": 0.176,
+          "crop_gain": 0.818
+        },
+        "frame_change": 1.045,
+        "physical_cut": true
+      },
+      {
+        "at": 3.6333,
+        "source_jump_s": 4.533,
+        "left_match": {
+          "correlation": 0.978,
+          "optimal_zoom": 1.36,
+          "source_at": 8.0383,
+          "unity_zoom_correlation": 0.267,
+          "crop_gain": 0.711
+        },
+        "right_match": {
+          "correlation": 0.978,
+          "optimal_zoom": 1.0,
+          "source_at": 12.7617,
+          "unity_zoom_correlation": 0.978,
+          "crop_gain": 0.0
+        },
+        "frame_change": 0.952,
+        "physical_cut": true
+      },
+      {
+        "at": 5.4667,
+        "source_jump_s": 4.5,
+        "left_match": {
+          "correlation": 0.983,
+          "optimal_zoom": 1.16,
+          "source_at": 14.4384,
+          "unity_zoom_correlation": 0.568,
+          "crop_gain": 0.414
+        },
+        "right_match": {
+          "correlation": 0.976,
+          "optimal_zoom": 1.52,
+          "source_at": 19.1284,
+          "unity_zoom_correlation": 0.212,
+          "crop_gain": 0.764
+        },
+        "frame_change": 1.074,
+        "physical_cut": true
+      }
+    ],
+    "effects": [
+      {
+        "type": "amber_sweep",
+        "at": 2.146,
+        "after_at": 2.268,
+        "region": [
+          0.0954,
+          0.1552,
+          0.2556,
+          0.163
+        ],
+        "amber_share_during": 0.676,
+        "amber_share_after": 0.0,
+        "physical_effect": true
+      },
+      {
+        "type": "amber_sweep",
+        "at": 5.6127,
+        "after_at": 5.7347,
+        "region": [
+          0.7444,
+          0.1552,
+          0.9046,
+          0.163
+        ],
+        "amber_share_during": 0.971,
+        "amber_share_after": 0.79,
+        "physical_effect": false
+      }
+    ],
+    "physical_zoom_samples": 6,
+    "physical_ramp_shots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "checks": {
+      "verified_dynamic_zoom": true,
+      "verified_cuts": true,
+      "verified_effect": true
+    },
+    "contact_sheet": "screenshots/r5_batch_VID_20261201_125847__physical_frames.jpg"
+  },
+  "local_asr": {
+    "status": "COMPLETE",
+    "device": "cuda:0",
+    "character_agreement": 0.96,
+    "transcript": "มาดูขวดฝาสีเหลืองกันใกล้ๆกล้องพากลับมาที่ม่อซุปกระบวยตักให้เห็นน้ำซุปในม่อ",
+    "word_anchors": [
+      [
+        0.0,
+        0.148,
+        "มา"
+      ],
+      [
+        0.148,
+        0.297,
+        "ดู"
+      ],
+      [
+        0.297,
+        0.519,
+        "ขวด"
+      ],
+      [
+        0.519,
+        0.667,
+        "ฝา"
+      ],
+      [
+        0.667,
+        1.261,
+        "สีเหลือง"
+      ],
+      [
+        1.261,
+        1.483,
+        "กัน"
+      ],
+      [
+        1.483,
+        1.78,
+        "ใกล้"
+      ],
+      [
+        1.78,
+        1.8,
+        "ๆ"
+      ],
+      [
+        2.94,
+        3.267,
+        "กล้อง"
+      ],
+      [
+        3.267,
+        3.398,
+        "พา"
+      ],
+      [
+        3.398,
+        3.791,
+        "กลับมา"
+      ],
+      [
+        3.791,
+        3.987,
+        "ที่"
+      ],
+      [
+        3.987,
+        4.184,
+        "ม่อ"
+      ],
+      [
+        4.184,
+        4.38,
+        "ซุป"
+      ],
+      [
+        4.7,
+        5.073,
+        "กระบวย"
+      ],
+      [
+        5.073,
+        5.26,
+        "ตัก"
+      ],
+      [
+        5.26,
+        5.447,
+        "ให้"
+      ],
+      [
+        5.447,
+        5.696,
+        "เห็น"
+      ],
+      [
+        5.696,
+        5.882,
+        "น้ำ"
+      ],
+      [
+        5.882,
+        6.069,
+        "ซุป"
+      ],
+      [
+        6.069,
+        6.193,
+        "ใน"
+      ],
+      [
+        6.193,
+        6.38,
+        "ม่อ"
+      ]
+    ],
+    "passed": true,
+    "manual_listening": "not performed"
+  }
+}

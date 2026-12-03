@@ -1,0 +1,117 @@
+{
+  "scope": "local file playback with voice exchange",
+  "cases": [
+    {
+      "stem": "VID_20261130_203532",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203532",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_203532 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_203814",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_203814 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_204027",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204027",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_204027 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_204101",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204101",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_204101 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_204423",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204423",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_204423 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_204520",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204520",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_204520 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_205126",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205126",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_205126 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_205634",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_205634 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_205952",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205952",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_205952 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_210041",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_210041",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_210041 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261201_102842",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102842",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261201_102842 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261201_102953",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102953",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261201_102953 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261201_103350",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103350",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261201_103350 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261201_103530",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103530",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261201_103530 in this batch. Inspect the original attempt."
+    }
+  ]
+}

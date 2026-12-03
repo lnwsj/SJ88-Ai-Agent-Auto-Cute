@@ -1,0 +1,131 @@
+{
+  "pair_id": "r6_review_nize_sauce",
+  "request_id": "a83cb747-7093-4e47-9e8f-2d9abe62325b",
+  "status": 200,
+  "body": {
+    "schema_version": 1,
+    "title": "ซอสปรุงรสอเนกประสงค์ ไนซ์ ซีซันนิ่ง สูตรไม่ใส่น้ำตาล",
+    "cover": "ซุปเห็ดก็ได้ ผัดผักก็เข้า",
+    "evidence": {
+      "model": "pp-ocrv5-mobile-th-onnx",
+      "source_seconds": 20.7333,
+      "sampled_seconds": [
+        0.3,
+        0.95,
+        1.65,
+        2.2,
+        2.592,
+        3.887,
+        5.183,
+        6.479,
+        6.911,
+        7.775,
+        9.071,
+        10.367,
+        11.662,
+        12.958,
+        13.822,
+        14.254,
+        15.55,
+        16.846,
+        18.142,
+        19.437
+      ],
+      "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+      "product": {
+        "class": "all_purpose_sauce",
+        "label": "ซอสปรุงรสอเนกประสงค์",
+        "observations": [
+          {
+            "observed": "อเนกประสงค์",
+            "confidence": 0.988,
+            "at_seconds": 9.1,
+            "box": [
+              0.3301,
+              0.431,
+              0.5882,
+              0.4687
+            ],
+            "recognizer_language": "th"
+          },
+          {
+            "observed": "อเนกประสงค์",
+            "confidence": 0.996,
+            "at_seconds": 7.805,
+            "box": [
+              0.325,
+              0.4193,
+              0.511,
+              0.4549
+            ],
+            "recognizer_language": "th"
+          },
+          {
+            "observed": "ALL PURPOSE SAUCE",
+            "confidence": 0.998,
+            "at_seconds": 9.1,
+            "box": [
+              0.3345,
+              0.4882,
+              0.5672,
+              0.5143
+            ],
+            "recognizer_language": "th"
+          }
+        ]
+      },
+      "brand": {
+        "label": "ไนซ์ ซีซันนิ่ง",
+        "observations": [
+          {
+            "observed": "(ตรา ในซ ซีซันนิ่ง)",
+            "confidence": 0.946,
+            "at_seconds": 9.1,
+            "box": [
+              0.3307,
+              0.4645,
+              0.5801,
+              0.4932
+            ],
+            "recognizer_language": "th"
+          },
+          {
+            "observed": "SEASONINGS",
+            "confidence": 1.0,
+            "at_seconds": 9.1,
+            "box": [
+              0.3739,
+              0.3811,
+              0.5651,
+              0.4054
+            ],
+            "recognizer_language": "th"
+          }
+        ]
+      },
+      "qualifiers": {
+        "no_sugar_added": {
+          "observed": "NO SUGAR ADDED",
+          "confidence": 0.996,
+          "at_seconds": 9.1,
+          "box": [
+            0.3442,
+            0.5029,
+            0.5539,
+            0.5269
+          ],
+          "recognizer_language": "th",
+          "used_in_copy": true
+        }
+      },
+      "menu_basis": "culinary recommendations based on product class"
+    },
+    "id": "da9452bdda794d5e87665c36875a34d3",
+    "text": "ซุปเห็ดร้อน ๆ หรือผัดผักมื้อนี้ เลือกได้ทั้งสอง! ใช้ซอสปรุงรสอเนกประสงค์ ไนซ์ ซีซันนิ่ง สูตรไม่ใส่น้ำตาล ค่อย ๆ เติมในหม้อซุปแล้วชิม วันไหนอยากผัดผักก็หยิบซอสขวดเดิมมาปรุงได้ ใครอยากลองกดตะกร้าเหลืองเลย!",
+    "source_sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72",
+    "script_sha256": "9adc6c3694f8e07296c930d07b96178481884deb4e4e812a876b313aa2b60c33",
+    "generator": "local_food_review",
+    "version": 1,
+    "tts_requests": 0
+  }
+}

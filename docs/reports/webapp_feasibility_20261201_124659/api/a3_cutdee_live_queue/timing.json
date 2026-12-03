@@ -1,0 +1,18 @@
+{
+  "pair_id": "a3_cutdee_live_queue",
+  "request_id": "191468.140",
+  "id_source": "Chromium CDP",
+  "captured_at": "2026-12-01T12:54:14.000+07:00",
+  "elapsed_to_headers_ms": 32.287,
+  "browser_timing": {
+    "startTime": 1796104453287.446,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 1.238,
+    "responseStart": 20.142,
+    "responseEnd": 31.885
+  }
+}

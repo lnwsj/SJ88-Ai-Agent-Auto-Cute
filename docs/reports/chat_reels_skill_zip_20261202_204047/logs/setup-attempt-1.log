@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+NameError: name 'P' is not defined
+Python exited with code 1. See the output above.
+At C:\Users\sj88888888\Reels QA\20261202_204047\sj88-chat-reels\setup.ps1:17 char:32
++ ... DE -ne 0) { throw "Python exited with code $LASTEXITCODE. See the out ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Python exited w...e output above.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Python exited with code 1. See the output above.
+ 

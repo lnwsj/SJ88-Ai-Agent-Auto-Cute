@@ -1,0 +1,11 @@
+{
+  "pair_id": "origin_a3_qr",
+  "request_id": "18ab53a6-5e73-4c97-b353-7b54c3a44119",
+  "method": "POST",
+  "url": "http://127.0.0.1:64991/api/uploads",
+  "data": {
+    "filename": "qr_fixture.mp4",
+    "size": 8877,
+    "local_sha256": "4864115890eb025eda80ad8df3900a400042001fefe054224bf7d73642681e5c"
+  }
+}

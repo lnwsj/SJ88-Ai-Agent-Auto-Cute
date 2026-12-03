@@ -1,0 +1,45 @@
+{
+  "pair_id": "tts_keyring_3ab3cdbe84dd",
+  "request_id": "da0e5ec6df4540c8a62b92cab3969c00",
+  "screenshots": [
+    {
+      "file": "screenshots/01_open_page.png",
+      "sha256": "ca500480f4069c6f40452d24a031f256b35175bec8a4d72bfa8804e1d3f60c69"
+    },
+    {
+      "file": "screenshots/02_input_ready.png",
+      "sha256": "95c1b05ebb9cd7051f13ec9bd0cf60f390812b0599ad0ee1cb9f2688a4600a5c"
+    },
+    {
+      "file": "screenshots/03_click_generate.png",
+      "sha256": "85c5c8a3cbeee8c9b1c726364dca6a3ee4f673e337dcd1408e6dcbb602bd3ac6"
+    },
+    {
+      "file": "screenshots/04_result_state.png",
+      "sha256": "5cd2664ebec9510a5595e89d268d97269b60684b863f30793d88c5bb0fa96091"
+    },
+    {
+      "file": "screenshots/05_audio_ready_or_error.png",
+      "sha256": "f065b5ebdab6721d2637611122815701596cb8eb3279ad80834c7911d3760411"
+    }
+  ],
+  "request": "api/request.json",
+  "response": "api/response.json",
+  "timing": "api/timing.json",
+  "cli": "api/cli.json",
+  "request_id_match": true,
+  "mode_text_hash_match": true,
+  "pair_verdict": "PASS",
+  "checks": {
+    "real_local_api": true,
+    "all_supplied_present": true,
+    "effective_count": true,
+    "original_order": true,
+    "ignored_by_git": true,
+    "request_id": true,
+    "pair_binding": true,
+    "mode_and_text": true,
+    "offline_cli": true,
+    "screenshots": true
+  }
+}

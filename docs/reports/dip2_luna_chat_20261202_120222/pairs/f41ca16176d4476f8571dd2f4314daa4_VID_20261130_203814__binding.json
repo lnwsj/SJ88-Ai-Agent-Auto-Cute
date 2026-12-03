@@ -1,0 +1,44 @@
+{
+  "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814",
+  "stem": "VID_20261130_203814",
+  "case": "inspect and play chat-produced Reel via loopback QA API",
+  "screenshots": [
+    {
+      "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814__01_open_page.png",
+      "sha256": "7627f02f01e6c5f2b5078a785388315c4bfb660ac128ba9d0ceac8698591fdea"
+    },
+    {
+      "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814__02_input_ready.png",
+      "sha256": "4bd1ece63d00f666e68967b370f2a75e9a6da158b32a9f82f0de02bc55fae4af"
+    },
+    {
+      "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814__03_click_generate.png",
+      "sha256": "f9487150b836d90740a34a5c5207659b33c6d8cca064f8431dd45526b1633366"
+    },
+    {
+      "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814__04_result_state.png",
+      "sha256": "6023a82c09e93de5a000bb4717fe0f2b10e479a11e26b1fdf7c3c146dd90a8ff"
+    },
+    {
+      "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814__05_audio_ready_or_error.png",
+      "sha256": "ab8ddc26977b2743fc3e39d69995a516aa6e514b2ad5d2f08a2dabb72d7a2866"
+    }
+  ],
+  "request": "api/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814/request.json",
+  "response": "api/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814/response.json",
+  "timing": "api/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814/timing.json",
+  "request_id_match": true,
+  "mode_text_hash_match": true,
+  "checks": {
+    "five_browser_stages": true,
+    "png_bytes_match": true,
+    "real_browser_exchange": true,
+    "paired_identity": true,
+    "provider_delivered_voice": true,
+    "reel_sha_matches": true,
+    "request_times": true,
+    "reel_decoded": true
+  },
+  "error": "",
+  "pair_verdict": "PASS"
+}

@@ -1,0 +1,39 @@
+{
+  "stem": "VID_20261201_102842",
+  "initial_presentation": {
+    "tiktok": [],
+    "reels": [],
+    "clean": []
+  },
+  "cover": {
+    "position": "top",
+    "scale": 1.0
+  },
+  "retimed": [
+    {
+      "text": "เคลือบปลายมัน",
+      "anchor": "คือชีสโตะจัง",
+      "cue_start": 4.56,
+      "start": 4.41,
+      "end": 6.01
+    },
+    {
+      "text": "พักเหนือถ้วย",
+      "anchor": "เหนือปากถ้วย",
+      "cue_start": 10.509,
+      "start": 10.36,
+      "end": 11.96
+    },
+    {
+      "text": "จิ้มคำต่อคำ",
+      "anchor": "จิ้มคำต่อคำ",
+      "cue_start": 16.8,
+      "start": 16.65,
+      "end": 18.25
+    }
+  ],
+  "source_sha256": "c3c56865bba2bcc31d6a58bdfb715b309dc2b7c360d47040fa91b2fa97ac146e",
+  "initial_reels_sha256": "6198d420a6b493e88a566f14e280e6effb930b87b6f6e99dfd7cffd615e64a00",
+  "original_take_sha256": "229188cc0c290c3cdf1a7bf929eee16e42086a7e3552ace6e1009377f96a0f9b",
+  "first_cut_count": 7
+}

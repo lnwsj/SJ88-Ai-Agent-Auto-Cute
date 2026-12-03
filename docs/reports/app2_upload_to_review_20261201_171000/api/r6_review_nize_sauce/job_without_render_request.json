@@ -1,0 +1,9 @@
+{
+  "pair_id": "r6_review_nize_sauce",
+  "request_id": "05b547b4-195c-4359-b42f-655cd2536bd4",
+  "method": "GET",
+  "url": "https://app2.cutdee.com/api/jobs/da9452bdda794d5e87665c36875a34d3",
+  "data": {
+    "linked_job": "da9452bdda794d5e87665c36875a34d3"
+  }
+}

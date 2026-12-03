@@ -1,0 +1,16 @@
+{
+  "pair_id": "local_r5_invalid",
+  "request_id": "a9c79df1-a64b-45e9-991e-0bc3d2649389",
+  "collected_at": "2026-12-01T15:56:00.207+07:00",
+  "timing": {
+    "startTime": 1796115360146.998,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.24,
+    "responseStart": 3.941,
+    "responseEnd": 4.727
+  }
+}

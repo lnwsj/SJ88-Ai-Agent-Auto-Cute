@@ -1,0 +1,79 @@
+<!doctype html><html lang=th><meta charset=utf-8><title>ตรวจ ZIP และการเรียกสกิล</title><style>body{max-width:1050px;margin:35px auto;padding:0 20px;font:17px/1.65 'Leelawadee UI',sans-serif;color:#203428}img{border:1px solid #bbc8ba;margin:4px}a{color:#19553c}code{overflow-wrap:anywhere}</style><h1>ตรวจชุดสกิลตัด Reels ผ่านแชท</h1>
+<p>PASS · 46/46 ข้อ · 2/2 คู่ UI/API</p>
+<p>การเรียกสกิล การตัดต่อและพากย์เกิดใน workspace ที่แตก ZIP ผ่านแชทและ CLI ปุ่มบนหน้าตรวจเรียก HTTP บนเครื่องเพื่ออ่านผลจากไฟล์ที่ส่งมอบ</p>
+<p>ZIP มี 270 รายการ 4,845,144,829 ไบต์ SHA-256 <code>1968bbfb2de54a20e241b58bf13317acf207d5b99eb288f36920c2f415eb5b52</code></p>
+<p><a href="../../../output/skill-distribution/sj88-chat-reels-windows-x64.zip">ดาวน์โหลด ZIP รุ่นส่งมอบ</a> · <a href="../../CHAT_REELS_LUNA.html">คู่มือภาษาไทย</a> · <a href="../../../distribution/chat-reels/example/finished/cheese-dip_reels.mp4">เปิด MP4 ตัวอย่าง</a></p>
+<p>คลิปชีสดิปยาว 20.4 วินาที ที่ 1080 × 1920 มี 8 ช็อต ซับ 22 วลี ความคลาดสูงสุด 0.193 วินาที ระดับเสียง -14.5 LUFS</p>
+<p>ทดสอบติดตั้ง Python wheels ใน virtual environment ใหม่จาก ZIP บน Windows เครื่องเดียวกันสองไดรฟ์ เทียบแฮชโปรแกรมตัดต่อกับรอบที่เรนเดอร์จริงทุกไฟล์ และเปิดคลิปพร้อมเสียงจากภายในชุดที่แตกแล้ว</p>
+<h2>ตรวจชุด ZIP และการติดตั้งออฟไลน์</h2>
+<p>PASS · <a href="pairs/archive-07ea68497478__binding.json">archive-07ea68497478</a></p>
+<ul>
+<li>✓ archive_digest</li>
+<li>✓ archive_size</li>
+<li>✓ exact_members</li>
+<li>✓ manifest_identity</li>
+<li>✓ all_extracted_sha</li>
+<li>✓ new_environment</li>
+<li>✓ offline_install_completed</li>
+<li>✓ portable_model_and_tools</li>
+<li>✓ no_user_credentials</li>
+<li>✓ handbook_links_resolve</li>
+<li>✓ example_and_manual</li>
+<li>✓ bundled_final_mp4</li>
+<li>✓ tested_runtime_identical</li>
+<li>✓ fresh_machine_path</li>
+<li>✓ final_archive_chat_invoked</li>
+<li>✓ separate_checkout</li>
+<li>✓ bound_request</li>
+<li>✓ bound_response</li>
+<li>✓ request_id_match</li>
+<li>✓ mode_text_hash_match</li>
+<li>✓ actual_output</li>
+<li>✓ five_screens</li>
+<li>✓ api_success</li>
+</ul>
+<p><a href="screenshots/archive-07ea68497478__01_open_page.png">01_open_page</a>
+<a href="screenshots/archive-07ea68497478__02_input_ready.png">02_input_ready</a>
+<a href="screenshots/archive-07ea68497478__03_click_generate.png">03_click_generate</a>
+<a href="screenshots/archive-07ea68497478__04_result_state.png">04_result_state</a>
+<a href="screenshots/archive-07ea68497478__05_audio_ready_or_error.png">05_audio_ready_or_error</a></p>
+<h2>ตรวจการเรียกสกิลและเล่น Reel ที่ส่งมอบ</h2>
+<p>PASS · <a href="pairs/invocation-b718dda5f4ee__binding.json">invocation-b718dda5f4ee</a></p>
+<ul>
+<li>✓ codex_completed</li>
+<li>✓ requested_skill_and_model</li>
+<li>✓ actual_codex_tool_run</li>
+<li>✓ direct_image_input</li>
+<li>✓ chat_script_matches_render</li>
+<li>✓ demo_identity</li>
+<li>✓ provider_receipt</li>
+<li>✓ provider_pair</li>
+<li>✓ provider_text</li>
+<li>✓ voice_identity</li>
+<li>✓ media_checks</li>
+<li>✓ audio_and_dimensions</li>
+<li>✓ cut_and_effects</li>
+<li>✓ final_mix_sync</li>
+<li>✓ for_bot_copy</li>
+<li>✓ delivered_hashes</li>
+<li>✓ bound_request</li>
+<li>✓ bound_response</li>
+<li>✓ request_id_match</li>
+<li>✓ mode_text_hash_match</li>
+<li>✓ actual_output</li>
+<li>✓ five_screens</li>
+<li>✓ api_success</li>
+</ul>
+<p><a href="screenshots/invocation-b718dda5f4ee__01_open_page.png">01_open_page</a>
+<a href="screenshots/invocation-b718dda5f4ee__02_input_ready.png">02_input_ready</a>
+<a href="screenshots/invocation-b718dda5f4ee__03_click_generate.png">03_click_generate</a>
+<a href="screenshots/invocation-b718dda5f4ee__04_result_state.png">04_result_state</a>
+<a href="screenshots/invocation-b718dda5f4ee__05_audio_ready_or_error.png">05_audio_ready_or_error</a></p>
+<h2>ปัญหาที่พบและผลหลังแก้</h2>
+<p>รอบแรกหยุดก่อนติดตั้งเพราะ Windows PowerShell 5 ตัดเครื่องหมายคำพูดในคำสั่งตรวจ Python จึงปรับคำสั่งตรวจสถาปัตยกรรม แล้วสร้าง ZIP และทดสอบจากโฟลเดอร์ว่างอีกครั้ง <a href="logs/setup-attempt-1.log">หลักฐานรอบแรก</a> · <a href="logs/setup-release.log">บันทึกติดตั้งรอบแก้</a></p>
+<p>รอบสองติดตั้ง wheels สำเร็จ แต่ doctor รายงานว่ายังไม่ตั้งคีย์ ทำให้ตัวติดตั้งจบด้วยข้อผิดพลาดทั้งที่งานดูบทใช้ 0 TTS ปรับตัวติดตั้งให้ยอมรับสถานะนี้โดยเฉพาะ แล้วทดสอบอีกครั้งจากโฟลเดอร์ว่าง <a href="logs/setup-attempt-2.log">หลักฐานรอบสอง</a></p>
+<p>แชททดลองแรกสิ้นสุดก่อนรันตัวอย่าง จึงเปิดแชทใหม่กับรุ่นแจก ตรวจว่าคำสั่งรันสำเร็จ และส่งภาพที่มี SHA ตรงเข้าโมเดลโดยตรง ช่วงจัดเวลาเสียงของการเรนเดอร์ครั้งแรกโปรเซสจบด้วย 0xC0000005 หลังบันทึก WAV แล้ว จึงใช้เทกเดิมในโหมด reuse และตรวจใหม่ <a href="logs/new.json">สถานะโปรเซส</a> · <a href="logs/reuse.json">ผลรอบกู้</a></p>
+<h2>หลักฐานจากการใช้งาน</h2>
+<p><a href="logs/luna-shipping-answer.txt">คำตอบจาก ZIP รุ่นส่งมอบ</a> · <a href="logs/visual-input.json">การเปิดภาพจริง</a> · <a href="api/tts/response.json">ใบรับเสียง</a> · <a href="logs/setup-shipping.log">บันทึกติดตั้งรุ่นส่งมอบ</a> · <a href="summary.json">ผลตรวจละเอียด</a></p>
+<p>รายงานมาตรฐานของตัวตัดต่อให้ media_evidence เป็น PASS และ strict_web_generate เป็น FAIL เพราะงานนี้สร้างวิดีโอผ่านแชท การทดสอบสองกรณีในรายงานนี้ใช้หน้าเบราว์เซอร์สร้างผลตรวจบนเครื่อง พร้อมบันทึกคำขอและผลตอบจริง</p>
+<p>ตรวจคำอ่านและน้ำเสียงด้วย Whisper และข้อมูลเสียงที่ถอดรหัส การรับรองความไพเราะและการออกเสียงชื่อการค้าเป็นการฟังของผู้ใช้</p><h2>ตรวจชุด ZIP และการติดตั้งออฟไลน์</h2><a href="screenshots/archive-07ea68497478__01_open_page.png"><img loading=lazy src="screenshots/archive-07ea68497478__01_open_page.png" width=275></a><a href="screenshots/archive-07ea68497478__02_input_ready.png"><img loading=lazy src="screenshots/archive-07ea68497478__02_input_ready.png" width=275></a><a href="screenshots/archive-07ea68497478__03_click_generate.png"><img loading=lazy src="screenshots/archive-07ea68497478__03_click_generate.png" width=275></a><a href="screenshots/archive-07ea68497478__04_result_state.png"><img loading=lazy src="screenshots/archive-07ea68497478__04_result_state.png" width=275></a><a href="screenshots/archive-07ea68497478__05_audio_ready_or_error.png"><img loading=lazy src="screenshots/archive-07ea68497478__05_audio_ready_or_error.png" width=275></a><h2>ตรวจการเรียกสกิลและเล่น Reel ที่ส่งมอบ</h2><a href="screenshots/invocation-b718dda5f4ee__01_open_page.png"><img loading=lazy src="screenshots/invocation-b718dda5f4ee__01_open_page.png" width=275></a><a href="screenshots/invocation-b718dda5f4ee__02_input_ready.png"><img loading=lazy src="screenshots/invocation-b718dda5f4ee__02_input_ready.png" width=275></a><a href="screenshots/invocation-b718dda5f4ee__03_click_generate.png"><img loading=lazy src="screenshots/invocation-b718dda5f4ee__03_click_generate.png" width=275></a><a href="screenshots/invocation-b718dda5f4ee__04_result_state.png"><img loading=lazy src="screenshots/invocation-b718dda5f4ee__04_result_state.png" width=275></a><a href="screenshots/invocation-b718dda5f4ee__05_audio_ready_or_error.png"><img loading=lazy src="screenshots/invocation-b718dda5f4ee__05_audio_ready_or_error.png" width=275></a></html>

@@ -1,0 +1,35 @@
+{
+  "pair_id": "local_r3_reels",
+  "request_id": "38757d2d-c760-417e-838d-952c7082c3ac",
+  "status": 201,
+  "body": {
+    "id": "c4db74e388bc4fb2b50055ee942a9840",
+    "name": "original_tone.mp4",
+    "status": "draft",
+    "created_at": 1796110913.1798387,
+    "expires_at": 1796197313.2547634,
+    "input": {
+      "duration": 5.6,
+      "width": 360,
+      "height": 640,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "rotation": 0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 60849,
+      "sha256": "fc4d0fba741f651999b7f3189437030a35c7a36c63ac4991ead6c681bb219be2"
+    },
+    "settings": {},
+    "poster_url": "/api/jobs/c4db74e388bc4fb2b50055ee942a9840/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

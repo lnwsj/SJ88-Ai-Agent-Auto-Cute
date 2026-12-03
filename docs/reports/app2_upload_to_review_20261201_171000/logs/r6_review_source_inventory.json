@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "name": "pure_foods",
+      "kind": "product",
+      "path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261126_213040.mp4",
+      "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+      "size_bytes": 39724133
+    },
+    {
+      "name": "nize_sauce",
+      "kind": "product",
+      "path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261201_125847.mp4",
+      "sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72",
+      "size_bytes": 138054850
+    },
+    {
+      "name": "misleading_filename",
+      "kind": "alias",
+      "path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\app2_upload_to_review_20261201_171000\\green_tea_shoes_demo.mp4",
+      "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+      "size_bytes": 39724133
+    },
+    {
+      "name": "unsupported_control",
+      "kind": "unsupported",
+      "path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\app2_upload_to_review_20261201_171000\\unknown_visual_control.mp4",
+      "sha256": "4669062bcc0ceae6d8961d5f68d2970bfe89d84815437fe7be97de6547a79465",
+      "size_bytes": 2764147
+    },
+    {
+      "name": "nize_pork_jar",
+      "kind": "product",
+      "path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261201_125627.mp4",
+      "sha256": "85681139d26172f517a726963611e067ae5a27e61683edbb9d9b3e04dd76f1cd",
+      "size_bytes": 129013489
+    },
+    {
+      "name": "nize_pork_packet",
+      "kind": "product",
+      "path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261201_130102.mp4",
+      "sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526",
+      "size_bytes": 142120024
+    },
+    {
+      "name": "nize_mellow_jar",
+      "kind": "product",
+      "path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261201_130200.mp4",
+      "sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f",
+      "size_bytes": 168438235
+    },
+    {
+      "name": "original_mode_bypass",
+      "kind": "original",
+      "path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\app2_upload_to_review_20261201_171000\\unknown_visual_control.mp4",
+      "sha256": "4669062bcc0ceae6d8961d5f68d2970bfe89d84815437fe7be97de6547a79465",
+      "size_bytes": 2764147
+    },
+    {
+      "name": "mala",
+      "kind": "holdout",
+      "path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\app2_upload_to_review_20261201_171000\\holdout_source_snapshot\\VID_20261129_140916.mp4",
+      "sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+      "size_bytes": 159893800
+    }
+  ],
+  "mode": "approved_live"
+}

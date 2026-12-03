@@ -1,0 +1,7 @@
+{
+  "pair_id": "origin_a3_verify_gate",
+  "request_id": "92f3d2ef-b7b6-486f-b84e-0d53ead7b8c9",
+  "method": "GET",
+  "url": "http://127.0.0.1:63233/api/health",
+  "data": null
+}

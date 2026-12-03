@@ -1,0 +1,39 @@
+{
+  "stem": "VID_20261201_103530",
+  "initial_presentation": {
+    "tiktok": [],
+    "reels": [],
+    "clean": []
+  },
+  "cover": {
+    "position": "bottom",
+    "scale": 0.73
+  },
+  "retimed": [
+    {
+      "text": "ชวนชิมคำแรก",
+      "anchor": "สักหนึ่งชิ้น",
+      "cue_start": 4.057,
+      "start": 3.91,
+      "end": 5.51
+    },
+    {
+      "text": "จิ้มที่ปลายมัน",
+      "anchor": "จิ้มอีกด้าน",
+      "cue_start": 8.62,
+      "start": 8.47,
+      "end": 10.07
+    },
+    {
+      "text": "ลองคู่ไส้กรอก",
+      "anchor": "มีไส้กรอก",
+      "cue_start": 13.26,
+      "start": 13.11,
+      "end": 14.71
+    }
+  ],
+  "source_sha256": "b8ed37dcb85eb3bc62fe8978fe81fcb3e4c9635fc6c4f3f43a4dc6d85ae76ee0",
+  "initial_reels_sha256": "c7d8bd03f71f0f777f89eee184359061b1915d94be3ac070094867f947d6065e",
+  "original_take_sha256": "6530ddec510ed5cb5d0312d2e56463bd0e80866256cd2a78b79050e6dfe35229",
+  "first_cut_count": 6
+}

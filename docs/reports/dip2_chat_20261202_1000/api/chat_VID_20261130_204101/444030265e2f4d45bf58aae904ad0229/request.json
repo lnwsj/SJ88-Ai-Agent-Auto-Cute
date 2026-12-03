@@ -1,0 +1,42 @@
+{
+  "pair_id": "chat_VID_20261130_204101",
+  "request_id": "444030265e2f4d45bf58aae904ad0229",
+  "mode": "tts",
+  "text_sha256": "ba6c43845d534893d3bf78f39fe3146bd4a12d469b99c4c390958b197e4633a7",
+  "method": "POST",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "body": {
+    "model": "gemini-3.8-flash-tts",
+    "store": false,
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "ใครอยากชิม มันทอดร้อน ๆ เตรียมถ้วยเล็ก ข้างจานร้อน ๆ ไว้ใส่ชีสดิป ตักมันทอด ขึ้นจากเตา พักสักครู่ แล้วค่อยจิ้ม ซอสถ้วยนี้ ใช้ชีสโตะจัง จุ่มครึ่งชิ้น ก็ได้ทั้ง ความกรอบ กับรสชีส ในคำเดียว ใครชอบจิ้ม ลองดูตะกร้า",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "Natural contemporary Central Thai speech with clear Thai tones. Thai food creator, warm conversational voice. Speak at a relaxed steady pace, articulate the full Thai sentences, keep the middle smooth across short caption groups, and say the brand clearly. No added words."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio",
+      "mime_type": "audio/wav",
+      "sample_rate": 24000
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Zephyr"
+        }
+      ]
+    }
+  },
+  "started_utc": "2026-12-02T03:10:34.221081+00:00"
+}

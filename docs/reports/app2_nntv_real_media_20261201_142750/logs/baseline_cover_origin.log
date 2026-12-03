@@ -1,0 +1,12 @@
+total 124M
+-rw------- 1 sj88app2 sj88app2  73K Dec  1 07:34 cover-aabe40523db22a86.jpg
+-rw------- 1 sj88app2 sj88app2 124M Dec  1 07:34 input.mp4
+-rw------- 1 sj88app2 sj88app2  58K Dec  1 07:34 poster.jpg
+/var/lib/sj88-app2/jobs/e490a0e77a744b6a92cc05e9fae96d6b/cover-aabe40523db22a86.jpg: JPEG image data, JFIF standard 1.02, aspect ratio, density 1x1, segment length 16, comment: "Lavc60.31.102", baseline, precision 8, 540x960, components 3
+/var/lib/sj88-app2/jobs/e490a0e77a744b6a92cc05e9fae96d6b/poster.jpg:                 JPEG image data, JFIF standard 1.02, aspect ratio, density 1x1, segment length 16, comment: "Lavc60.31.102", baseline, precision 8, 540x960, components 3
+cover-aabe40523db22a86.jpg  ff d8 ff e0 00 10 4a 46 49 46 00 01 02 00 00 01
+poster.jpg  ff d8 ff e0 00 10 4a 46 49 46 00 01 02 00 00 01
+2026-12-01T07:34:39+00:00 limitrack uvicorn[714172]: INFO:     171.97.194.216:0 - "POST /api/jobs/e490a0e77a744b6a92cc05e9fae96d6b/preview HTTP/1.1" 200 OK
+2026-12-01T07:34:39+00:00 limitrack uvicorn[714172]: INFO:     171.97.194.216:0 - "GET /api/jobs/e490a0e77a744b6a92cc05e9fae96d6b/cover/aabe40523db22a86 HTTP/1.1" 200 OK
+171.97.194.216 - - [01/Dec/2026:07:34:39 +0000] "POST /api/jobs/e490a0e77a744b6a92cc05e9fae96d6b/preview HTTP/2.0" 200 83 "https://app2.cutdee.com/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
+171.97.194.216 - - [01/Dec/2026:07:34:39 +0000] "GET /api/jobs/e490a0e77a744b6a92cc05e9fae96d6b/cover/aabe40523db22a86 HTTP/2.0" 200 73983 "https://app2.cutdee.com/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"

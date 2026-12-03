@@ -1,0 +1,7 @@
+{
+  "pair_id": "local_r4_reels",
+  "request_id": "e19c28ea-9409-4224-8322-5e1d0570998b",
+  "method": "GET",
+  "url": "http://127.0.0.1:54429/api/health",
+  "data": null
+}

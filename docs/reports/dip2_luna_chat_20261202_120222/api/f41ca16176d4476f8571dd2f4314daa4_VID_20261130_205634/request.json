@@ -1,0 +1,21 @@
+{
+  "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634",
+  "request_id": "22e3ba663b8d4ef7967c5a2cd0063752",
+  "mode": "tts",
+  "text_sha256": "555764491941f1766eac29bb0553498e2031a5242aa71f41202ad640fa459586",
+  "source_sha256": "895d7d00a15617556c9eafb2eaecc043c9de444d5dab775d3750995d44aff788",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "method": "POST",
+  "text": "ถ้วยชีสสีส้ม ข้างจานฟรายส์ ชวนหยิบมา จิ้ม ซอส ชีสโตะจัง สำหรับ เฟรนช์ฟรายส์ และของทอด แตะปลายฟรายส์ ให้ซอสเนียน เกาะตามลอน จุ่มบางๆ หรือเพิ่มได้ ตามชอบ ตั้ง ถ้วยไว้กลาง โต๊ะ หยิบแบ่ง กันคนละชิ้น ชีสกับ ของทอด ลอง จิ้มดูนะ",
+  "model": "gemini-3.8-flash-tts",
+  "response_format": {
+    "type": "audio",
+    "mime_type": "audio/wav",
+    "sample_rate": 24000
+  },
+  "voice": [
+    {
+      "voice": "Zephyr"
+    }
+  ]
+}

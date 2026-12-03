@@ -1,0 +1,8 @@
+{
+  "base": "https://app2.cutdee.com",
+  "system_dns": [
+    "110.164.203.216"
+  ],
+  "mapped_from_verified_authoritative_dns": "110.164.203.216",
+  "tls_errors_ignored": false
+}

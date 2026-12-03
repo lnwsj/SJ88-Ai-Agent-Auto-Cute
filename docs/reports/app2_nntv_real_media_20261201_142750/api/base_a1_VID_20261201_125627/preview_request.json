@@ -1,0 +1,11 @@
+{
+  "pair_id": "base_a1_VID_20261201_125627",
+  "request_id": "8dbeac84-51d8-4547-baeb-99de672f408e",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/jobs/e490a0e77a744b6a92cc05e9fae96d6b/preview",
+  "data": {
+    "cover": true,
+    "subtitles": true,
+    "cover_text": "ปรุงซุปหม้อนี้"
+  }
+}

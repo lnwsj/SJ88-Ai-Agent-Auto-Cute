@@ -1,0 +1,35 @@
+{
+  "pair_id": "r6_review_misleading_filename",
+  "request_id": "f53235cd-8f1c-4773-8a16-ad855b46b3d3",
+  "status": 201,
+  "body": {
+    "id": "40b49d79d9ac40d9a6bdb54a46755a75",
+    "name": "green_tea_shoes_demo.mp4",
+    "status": "draft",
+    "created_at": 1796120942.907983,
+    "expires_at": 1796207364.4874737,
+    "input": {
+      "duration": 19.6739,
+      "width": 1080,
+      "height": 1920,
+      "encoded_width": 1920,
+      "encoded_height": 1080,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 39724133,
+      "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2"
+    },
+    "settings": {},
+    "poster_url": "/api/jobs/40b49d79d9ac40d9a6bdb54a46755a75/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

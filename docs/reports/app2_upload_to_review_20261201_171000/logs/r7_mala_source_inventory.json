@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "name": "mala",
+      "kind": "holdout",
+      "path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\app2_upload_to_review_20261201_171000\\holdout_source_snapshot\\VID_20261129_140916.mp4",
+      "sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+      "size_bytes": 159893800
+    }
+  ],
+  "mode": "approved_live"
+}

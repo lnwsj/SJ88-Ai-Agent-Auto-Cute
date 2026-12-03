@@ -1,0 +1,21 @@
+{
+  "overlap_ms": 31843.97,
+  "windows": [
+    {
+      "pair_id": "r7_powder_jar_nize_pork_jar",
+      "request_id": "e3a9d25c-8455-4fba-8aa2-fe5af961238d",
+      "status": 200,
+      "begin_ms": 1796121873156.624,
+      "end_ms": 1796121911861.969,
+      "server_response_title": "ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรหมูครบรส"
+    },
+    {
+      "pair_id": "r7_powder_packet_nize_pork_packet",
+      "request_id": "e2fb36a1-782d-49a6-bcb0-8847d1cedb23",
+      "status": 200,
+      "begin_ms": 1796121880017.999,
+      "end_ms": 1796121942885.4321,
+      "server_response_title": "ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรหมูกลมกล่อม"
+    }
+  ]
+}

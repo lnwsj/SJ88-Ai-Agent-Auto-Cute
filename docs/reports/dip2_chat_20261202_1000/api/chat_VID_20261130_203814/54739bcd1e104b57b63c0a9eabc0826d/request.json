@@ -1,0 +1,42 @@
+{
+  "pair_id": "chat_VID_20261130_203814",
+  "request_id": "54739bcd1e104b57b63c0a9eabc0826d",
+  "mode": "tts",
+  "text_sha256": "c4c857bfde9bcd9b270aef72bc4ecb0c68f1561360beb697ef57a03ed9314408",
+  "method": "POST",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "body": {
+    "model": "gemini-3.8-flash-tts",
+    "store": false,
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "ระหว่างรอ มันฝรั่งสุก เตรียมถ้วยจิ้ม วันนี้ลอง ชีสดิปข้น ๆ ของชีสโตะจัง บีบใส่ถ้วย วางข้างจาน มันฝรั่งหยัก ทอดได้ที่ พักให้สะเด็ด สักนิดก่อน แล้วค่อยหยิบ ชิ้นร้อน ๆ มาจุ่มชีส ร่องมันทอด รับซอสข้น พร้อมทุกคำ ชอบแนวนี้ กดตะกร้าเลย",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "Natural contemporary Central Thai speech with clear Thai tones. Thai food creator, warm conversational voice. Speak at a relaxed steady pace, articulate the full Thai sentences, keep the middle smooth across short caption groups, and say the brand clearly. No added words."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio",
+      "mime_type": "audio/wav",
+      "sample_rate": 24000
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Zephyr"
+        }
+      ]
+    }
+  },
+  "started_utc": "2026-12-02T03:07:27.347707+00:00"
+}

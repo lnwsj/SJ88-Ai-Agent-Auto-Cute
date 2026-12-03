@@ -1,0 +1,39 @@
+{
+  "stem": "VID_20261130_204101",
+  "initial_presentation": {
+    "tiktok": [],
+    "reels": [],
+    "clean": []
+  },
+  "cover": {
+    "position": "top",
+    "scale": 1.0
+  },
+  "retimed": [
+    {
+      "text": "เพิ่งขึ้นจากเตา",
+      "anchor": "ตักมันทอด",
+      "cue_start": 4.54,
+      "start": 4.39,
+      "end": 5.99
+    },
+    {
+      "text": "ถ้วยชีสดิป",
+      "anchor": "ใช้ชีสโตะจัง",
+      "cue_start": 8.28,
+      "start": 8.13,
+      "end": 9.73
+    },
+    {
+      "text": "จิ้มก่อนกัด",
+      "anchor": "ในคำเดียว",
+      "cue_start": 12.998,
+      "start": 12.85,
+      "end": 14.45
+    }
+  ],
+  "source_sha256": "1664b375e1993e717528b61c21bd7c60ba992abc5e810fce87c14d62c9e4a6f3",
+  "initial_reels_sha256": "c40917cb777b92f5be49ab202d0b8c79481426d9da188c53e4ee56725232e082",
+  "original_take_sha256": "07604120dff85bb47257843e6f6d0cd9bea12721af868cd71424f079d2d0dfa4",
+  "first_cut_count": 6
+}

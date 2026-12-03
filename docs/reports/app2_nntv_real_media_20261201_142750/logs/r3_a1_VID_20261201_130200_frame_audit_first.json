@@ -1,0 +1,200 @@
+{
+  "pair_id": "r3_a1_VID_20261201_130200",
+  "timeline_basis": "worker receipt",
+  "source": "input/nntv/new/VID_20261201_130200.mp4",
+  "source_duration": 24.358854,
+  "output_duration": 16.504,
+  "source_to_output_ratio": 0.678,
+  "source_loudness": {
+    "integrated_lufs": -31.77,
+    "true_peak_dbtp": -7.71,
+    "loudness_range_lu": 11.4
+  },
+  "output_loudness": {
+    "integrated_lufs": -31.81,
+    "true_peak_dbtp": -11.37,
+    "loudness_range_lu": 7.6
+  },
+  "audio_alignment": {
+    "method": "normalized bandpassed audio correlation at mapped output times",
+    "matched": 12,
+    "examined": 12,
+    "max_abs_offset_s": 0.0227,
+    "windows": [
+      {
+        "at": 4.05,
+        "offset_s": 0.0227,
+        "correlation": 0.956
+      },
+      {
+        "at": 4.7,
+        "offset_s": 0.0227,
+        "correlation": 0.972
+      },
+      {
+        "at": 7.95,
+        "offset_s": 0.0227,
+        "correlation": 0.987
+      },
+      {
+        "at": 8.6,
+        "offset_s": 0.0227,
+        "correlation": 0.937
+      },
+      {
+        "at": 9.25,
+        "offset_s": 0.0227,
+        "correlation": 0.972
+      },
+      {
+        "at": 9.9,
+        "offset_s": 0.0227,
+        "correlation": 0.941
+      },
+      {
+        "at": 10.55,
+        "offset_s": 0.0227,
+        "correlation": 0.935
+      },
+      {
+        "at": 11.85,
+        "offset_s": 0.0227,
+        "correlation": 0.938
+      },
+      {
+        "at": 12.5,
+        "offset_s": 0.0227,
+        "correlation": 0.917
+      },
+      {
+        "at": 13.15,
+        "offset_s": 0.0227,
+        "correlation": 0.985
+      },
+      {
+        "at": 13.8,
+        "offset_s": 0.0227,
+        "correlation": 0.97
+      },
+      {
+        "at": 14.45,
+        "offset_s": 0.0227,
+        "correlation": 0.956
+      }
+    ]
+  },
+  "frames": [
+    {
+      "out": 0.3,
+      "source": 4.884,
+      "upper_frame_correlation": 1.0
+    },
+    {
+      "out": 1.2,
+      "source": 5.784,
+      "upper_frame_correlation": 1.0
+    },
+    {
+      "out": 2.75,
+      "source": 7.334,
+      "upper_frame_correlation": 0.955
+    },
+    {
+      "out": 3.55,
+      "source": 8.134,
+      "upper_frame_correlation": 0.146
+    },
+    {
+      "out": 7.757,
+      "source": 14.391,
+      "upper_frame_correlation": 0.898
+    },
+    {
+      "out": 12.048,
+      "source": 18.682,
+      "upper_frame_correlation": 0.271
+    },
+    {
+      "out": 16.164,
+      "source": 22.798,
+      "upper_frame_correlation": 0.951
+    }
+  ],
+  "moments": "screenshots/r3_a1_VID_20261201_130200_moments.jpg",
+  "subtitles": {
+    "cues": [
+      {
+        "start": 0.646,
+        "end": 1.706,
+        "text": "อย่างนนตัง"
+      },
+      {
+        "start": 1.726,
+        "end": 4.376,
+        "text": "กับดูดู"
+      },
+      {
+        "start": 4.376,
+        "end": 5.076,
+        "text": "อันนี้มนสะดวก"
+      },
+      {
+        "start": 5.076,
+        "end": 6.696,
+        "text": "ด้วย สูงสูง"
+      },
+      {
+        "start": 6.696,
+        "end": 7.916,
+        "text": "5Xโ้"
+      },
+      {
+        "start": 7.916,
+        "end": 9.276,
+        "text": "โอ้ดูน้ำ"
+      },
+      {
+        "start": 9.276,
+        "end": 10.296,
+        "text": "ซูป โชว์"
+      },
+      {
+        "start": 10.296,
+        "end": 10.936,
+        "text": "น้ำซูป"
+      },
+      {
+        "start": 10.936,
+        "end": 11.576,
+        "text": "โชว์น้ซู"
+      },
+      {
+        "start": 11.576,
+        "end": 12.475999999999999,
+        "text": "ปสูง 5"
+      },
+      {
+        "start": 12.496,
+        "end": 14.736,
+        "text": "Xได้มัตรง"
+      },
+      {
+        "start": 14.736,
+        "end": 15.236,
+        "text": "ไม่ไง"
+      }
+    ],
+    "count": 12,
+    "receipt_count_match": true,
+    "minimum_duration": 0.5,
+    "nonoverlap": true,
+    "within_video": true,
+    "sheet": "screenshots/r3_a1_VID_20261201_130200_sub_sync.jpg"
+  },
+  "qa_checks": {
+    "peak_below_zero": true,
+    "audio_delay_under_one_second": true,
+    "portrait_frame_agreement": false,
+    "subtitle_time_and_count": true
+  }
+}

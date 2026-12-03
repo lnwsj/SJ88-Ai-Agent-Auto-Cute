@@ -1,0 +1,42 @@
+{
+  "pair_id": "chat_VID_20261130_204027",
+  "request_id": "c7c15d9b9a8d42c09d6c537929d00589",
+  "mode": "tts",
+  "text_sha256": "a4c8d523087863d3df230a630f5c128056b851e82d9d05c2fa87148ee76b37e0",
+  "method": "POST",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "body": {
+    "model": "gemini-3.8-flash-tts",
+    "store": false,
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "มันฝรั่งลอน มีทีเด็ดอยู่ ลองจับปลาย ด้านที่แห้ง แล้วจุ่มชีส ตามร่องหยัก ซอสติดง่าย ใช้ชีสดิป ของชีสโตะจัง พอมันทอด เริ่มเหลืองสวย แบ่งซอสไว้ ในถ้วยจิ้ม ไม่ต้องราด หมดทั้งจาน จิ้มทีละชิ้น ข้างหนึ่งกรอบ อีกข้างนัว ใครชอบแบบนี้ ลองดูตะกร้า",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "Natural contemporary Central Thai speech with clear Thai tones. Thai food creator, warm conversational voice. Speak at a relaxed steady pace, articulate the full Thai sentences, keep the middle smooth across short caption groups, and say the brand clearly. No added words."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio",
+      "mime_type": "audio/wav",
+      "sample_rate": 24000
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Zephyr"
+        }
+      ]
+    }
+  },
+  "started_utc": "2026-12-02T03:09:05.668493+00:00"
+}

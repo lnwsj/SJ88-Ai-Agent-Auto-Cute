@@ -1,0 +1,66 @@
+2026-12-01T07:14:12+00:00 limitrack python[712460]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:14:12+00:00 limitrack python[712460]:   File "av/container/core.py", line 479, in av.container.core.open
+2026-12-01T07:14:12+00:00 limitrack python[712460]:     def open(
+2026-12-01T07:14:12+00:00 limitrack python[712460]: TypeError: open() got an unexpected keyword argument 'metadata_errors'
+2026-12-01T07:14:17+00:00 limitrack python[712460]: 2026-12-01 07:14:17,443 ERROR 7b51f555923542f2aa28d320c249470e worker error
+2026-12-01T07:14:17+00:00 limitrack python[712460]: Traceback (most recent call last):
+2026-12-01T07:14:17+00:00 limitrack python[712460]:   File "/opt/sj88-app2/releases/app2-20261201-134514-r1/app2/worker.py", line 40, in run_job
+2026-12-01T07:14:17+00:00 limitrack python[712460]:     speech_result = detect_sections(source, metadata["duration"], metadata["has_audio"])
+2026-12-01T07:14:17+00:00 limitrack python[712460]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:14:17+00:00 limitrack python[712460]:   File "/opt/sj88-app2/releases/app2-20261201-134514-r1/app2/voice.py", line 25, in detect_sections
+2026-12-01T07:14:17+00:00 limitrack python[712460]:     samples = decode_audio(str(source), sampling_rate=16000)
+2026-12-01T07:14:17+00:00 limitrack python[712460]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:14:17+00:00 limitrack python[712460]:   File "/opt/sj88-app2/venv/lib/python3.12/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+2026-12-01T07:14:17+00:00 limitrack python[712460]:     with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+2026-12-01T07:14:17+00:00 limitrack python[712460]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:14:17+00:00 limitrack python[712460]:   File "av/container/core.py", line 479, in av.container.core.open
+2026-12-01T07:14:17+00:00 limitrack python[712460]:     def open(
+2026-12-01T07:14:17+00:00 limitrack python[712460]: TypeError: open() got an unexpected keyword argument 'metadata_errors'
+2026-12-01T07:14:21+00:00 limitrack python[712460]: 2026-12-01 07:14:21,294 ERROR 935ae511a2634ba6b91ea64f883270a5 worker error
+2026-12-01T07:14:21+00:00 limitrack python[712460]: Traceback (most recent call last):
+2026-12-01T07:14:21+00:00 limitrack python[712460]:   File "/opt/sj88-app2/releases/app2-20261201-134514-r1/app2/worker.py", line 40, in run_job
+2026-12-01T07:14:21+00:00 limitrack python[712460]:     speech_result = detect_sections(source, metadata["duration"], metadata["has_audio"])
+2026-12-01T07:14:21+00:00 limitrack python[712460]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:14:21+00:00 limitrack python[712460]:   File "/opt/sj88-app2/releases/app2-20261201-134514-r1/app2/voice.py", line 25, in detect_sections
+2026-12-01T07:14:21+00:00 limitrack python[712460]:     samples = decode_audio(str(source), sampling_rate=16000)
+2026-12-01T07:14:21+00:00 limitrack python[712460]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:14:21+00:00 limitrack python[712460]:   File "/opt/sj88-app2/venv/lib/python3.12/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+2026-12-01T07:14:21+00:00 limitrack python[712460]:     with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+2026-12-01T07:14:21+00:00 limitrack python[712460]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:14:21+00:00 limitrack python[712460]:   File "av/container/core.py", line 479, in av.container.core.open
+2026-12-01T07:14:21+00:00 limitrack python[712460]:     def open(
+2026-12-01T07:14:21+00:00 limitrack python[712460]: TypeError: open() got an unexpected keyword argument 'metadata_errors'
+2026-12-01T07:15:22+00:00 limitrack systemd[1]: Stopping sj88-app2-worker.service - SJ88 AutoCute Studio media worker (app2)...
+2026-12-01T07:15:22+00:00 limitrack systemd[1]: sj88-app2-worker.service: Deactivated successfully.
+2026-12-01T07:15:22+00:00 limitrack systemd[1]: Stopped sj88-app2-worker.service - SJ88 AutoCute Studio media worker (app2).
+2026-12-01T07:15:22+00:00 limitrack systemd[1]: sj88-app2-worker.service: Consumed 2.790s CPU time, 88.9M memory peak, 0B memory swap peak.
+2026-12-01T07:15:22+00:00 limitrack systemd[1]: Started sj88-app2-worker.service - SJ88 AutoCute Studio media worker (app2).
+2026-12-01T07:16:04+00:00 limitrack python[714152]: 2026-12-01 07:16:04,240 INFO 09b2e1b9ca77490683d1231b7a6128c1 verified sha256=89d732a36b0ade4c2ecdf0126f941aa0b1bcf7176be16901293fd0794f567198
+2026-12-01T07:16:13+00:00 limitrack python[714152]: 2026-12-01 07:16:13,232 WARNING 69636a457db54bed9327ee0d7a5c6969 verify rejected brightness luma={'input': 1.0, 'footage': 0.0, 'output': 0.0, 'target': 1.5} cover={}
+2026-12-01T07:16:13+00:00 limitrack python[714152]: 2026-12-01 07:16:13,233 INFO 69636a457db54bed9327ee0d7a5c6969 failed VERIFY_FAILED
+2026-12-01T07:16:18+00:00 limitrack python[714152]: 2026-12-01 07:16:18,022 ERROR 353dc343d4844a03b3b07b241173813f worker error
+2026-12-01T07:16:18+00:00 limitrack python[714152]: Traceback (most recent call last):
+2026-12-01T07:16:18+00:00 limitrack python[714152]:   File "/opt/sj88-app2/releases/app2-20261201-134514-r2/app2/worker.py", line 43, in run_job
+2026-12-01T07:16:18+00:00 limitrack python[714152]:     sound, denoise = clean_source_voice(source, scratch, sections) if has_speech else (None, {})
+2026-12-01T07:16:18+00:00 limitrack python[714152]:                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:16:18+00:00 limitrack python[714152]:   File "/opt/sj88-app2/releases/app2-20261201-134514-r2/app2/voice.py", line 41, in clean_source_voice
+2026-12-01T07:16:18+00:00 limitrack python[714152]:     raise RuntimeError("DeepFilterNet3: " + proc.stderr[-550:])
+2026-12-01T07:16:18+00:00 limitrack python[714152]: RuntimeError: DeepFilterNet3: >
+2026-12-01T07:16:18+00:00 limitrack python[714152]:     from .enhance import enhance, init_df
+2026-12-01T07:16:18+00:00 limitrack python[714152]:   File "/opt/sj88-app2/denoise/lib/python3.11/site-packages/df/enhance.py", line 16, in <module>
+2026-12-01T07:16:18+00:00 limitrack python[714152]:     from df.io import load_audio, resample, save_audio
+2026-12-01T07:16:18+00:00 limitrack python[714152]:   File "/opt/sj88-app2/denoise/lib/python3.11/site-packages/df/io.py", line 80, in <module>
+2026-12-01T07:16:18+00:00 limitrack python[714152]:     from torchaudio.compliance.kaldi import resample_waveform as ta_resample  # type: ignore
+2026-12-01T07:16:18+00:00 limitrack python[714152]:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T07:16:18+00:00 limitrack python[714152]: ModuleNotFoundError: No module named 'torchaudio.compliance'; 'torchaudio' is not a package
+total 8512
+-rw-r--r-- 1 root root 8714073 Jan  1  1970 model_120.ckpt.best
+appdirs==1.4.4
+DeepFilterLib==0.5.6
+DeepFilterNet==0.5.6
+loguru==0.8.0
+numpy==1.26.4
+packaging==26.4
+requests==2.34.2
+sympy==1.13.1
+torch==2.5.1+cpu

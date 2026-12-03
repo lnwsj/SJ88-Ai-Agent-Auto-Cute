@@ -1,0 +1,97 @@
+{
+  "pair_id": "r3_a1_VID_20261201_130102",
+  "local_model": "Whisper large-v3-turbo via local GPU",
+  "srt_transcript": "นั่นแบบนี้ นั่ั่น นไง ั่ไง",
+  "audio_asr": "ขอบคุณครับขอบคุณครับขอบคุณครับขอบคุณครับ",
+  "audio_asr_word_anchors": [
+    [
+      0.0,
+      0.372,
+      "ขอบคุณ"
+    ],
+    [
+      0.372,
+      0.62,
+      "ครับ"
+    ],
+    [
+      0.62,
+      1.22,
+      "ขอบคุณ"
+    ],
+    [
+      1.22,
+      1.62,
+      "ครับ"
+    ],
+    [
+      1.66,
+      2.44,
+      "ขอบคุณ"
+    ],
+    [
+      2.44,
+      2.96,
+      "ครับ"
+    ],
+    [
+      3.34,
+      4.528,
+      "ขอบคุณ"
+    ],
+    [
+      4.528,
+      5.32,
+      "ครับ"
+    ]
+  ],
+  "vad_on_download": "silero",
+  "speech_seconds": 4.768,
+  "speech_sections_on_mp4": [
+    [
+      2.712,
+      4.502
+    ],
+    [
+      4.888,
+      6.966
+    ],
+    [
+      7.448,
+      9.698
+    ]
+  ],
+  "recognition_input": "speech portions only",
+  "character_agreement": 0.19,
+  "check_by_ear": [
+    {
+      "srt": "น",
+      "local_asr": "ขอบคุณคร"
+    },
+    {
+      "srt": "่นแ",
+      "local_asr": ""
+    },
+    {
+      "srt": "",
+      "local_asr": "ขอ"
+    },
+    {
+      "srt": "นี้น",
+      "local_asr": "คุณคร"
+    },
+    {
+      "srt": "่",
+      "local_asr": "บขอบคุณคร"
+    },
+    {
+      "srt": "่นนไง",
+      "local_asr": "บขอบคุณคร"
+    },
+    {
+      "srt": "่ไง",
+      "local_asr": "บ"
+    }
+  ],
+  "human_acceptance": "pending"
+}

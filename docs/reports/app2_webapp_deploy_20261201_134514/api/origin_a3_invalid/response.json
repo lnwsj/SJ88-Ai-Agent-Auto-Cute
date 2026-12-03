@@ -1,0 +1,9 @@
+{
+  "pair_id": "origin_a3_invalid",
+  "request_id": "87d450a4-89a7-439f-ba72-1cea4412be81",
+  "status": 415,
+  "body": {
+    "error": "INVALID_TYPE",
+    "detail": "ไฟล์นี้ใช้ไม่ได้ กรุณาเลือกวิดีโอ MP4 หรือ MOV"
+  }
+}

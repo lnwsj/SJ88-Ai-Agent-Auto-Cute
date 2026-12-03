@@ -1,0 +1,109 @@
+{
+  "pair_id": "r4_a1_VID_20261201_130200",
+  "job_id": "6ada993821d14a5b8f0aa06a808b3370",
+  "input_sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f",
+  "output_sha256": "c02aa190f20fe6977353858ea12e5668548addc98d38263f4f1d1d00458d1178",
+  "file": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_nntv_real_media_20261201_142750\\r4_a1\\VID_20261201_130200\\VID_20261201_130200_reels.mp4",
+  "bytes": 33628908,
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    ],
+    "format": {
+      "duration": "16.504000",
+      "size": "33628908"
+    }
+  },
+  "receipt": {
+    "verified": true,
+    "checks": {
+      "portrait_h264": true,
+      "duration": true,
+      "original_audio": true,
+      "cover_burned": true,
+      "cue_order": true,
+      "brightness": true,
+      "speech_cleanup": true
+    },
+    "media": {
+      "duration": 16.504,
+      "width": 1080,
+      "height": 1920,
+      "encoded_width": 1080,
+      "encoded_height": 1920,
+      "rotation": 0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    "cover": {
+      "checked": true,
+      "early_second": 1,
+      "early_cover_changed_ratio": 0.1812,
+      "cover_visible_early": true,
+      "late_second": 3.55,
+      "late_zone_changed_ratio": 0.0083,
+      "cover_cleared_after_intro": true
+    },
+    "luma": {
+      "input": 128.5,
+      "footage": 134.88,
+      "output": 127.69,
+      "target": 132
+    },
+    "subtitle_cues": 12,
+    "audio": "original",
+    "tts_requests": 0,
+    "denoise": {
+      "tool": "deepfilternet3",
+      "model": "DeepFilterNet3",
+      "seconds": 16.504,
+      "gain_db": 0,
+      "device": "cpu",
+      "noise_floor_before_dbfs": -48.2,
+      "noise_floor_after_dbfs": -101.2
+    },
+    "sha256": "c02aa190f20fe6977353858ea12e5668548addc98d38263f4f1d1d00458d1178",
+    "size_bytes": 33628908,
+    "encoder": "h264_nvenc",
+    "build": "app2-20261201_142750-r4",
+    "qr_sampled_frames": 49,
+    "source_sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f",
+    "speech": true,
+    "audio_seconds_kept": 16.52,
+    "timeline": {
+      "mode": "trim",
+      "reason": "speech_pauses",
+      "sections": [
+        [
+          4.584,
+          8.134
+        ],
+        [
+          10.184,
+          23.154
+        ]
+      ],
+      "kept_seconds": 16.52
+    },
+    "speech_seconds": 15.52,
+    "subtitle_language": "th",
+    "subtitle_sha256": "0a7ea04bf7d91bd96422dac7508f577bb88113416507c8c052b90f70ecf61aa3"
+  },
+  "captions": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_nntv_real_media_20261201_142750\\r4_a1\\VID_20261201_130200\\VID_20261201_130200_reels.srt",
+  "captions_sha256": "0a7ea04bf7d91bd96422dac7508f577bb88113416507c8c052b90f70ecf61aa3"
+}

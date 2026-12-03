@@ -1,0 +1,175 @@
+{
+  "verified": 14,
+  "poster_images_decoded": 14,
+  "source": "offline HTML report bound to the numbered archive and grouped Reels",
+  "files": [
+    {
+      "file": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261202_dip2_chat\\Reels\\VID_20261130_203532_reels.mp4",
+      "canonical": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00058\\VID_20261130_203532_reels.mp4",
+      "sha256": "a9c658d08b4993f94df14427dc1b00ef07e68da4ff854e7295c103fe8bffd921",
+      "player": {
+        "seconds": 21.766667,
+        "played": 0.428853,
+        "muted": false,
+        "decoded_audio_bytes": 17877,
+        "decoded_frames": 18
+      }
+    },
+    {
+      "file": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261202_dip2_chat\\Reels\\VID_20261130_203814_reels.mp4",
+      "canonical": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00059\\VID_20261130_203814_reels.mp4",
+      "sha256": "c91fb01e1c9d3df918e1033354f39807555eee1bd1592a708e0dbfec71634df7",
+      "player": {
+        "seconds": 21.233333,
+        "played": 0.413685,
+        "muted": false,
+        "decoded_audio_bytes": 17550,
+        "decoded_frames": 17
+      }
+    },
+    {
+      "file": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261202_dip2_chat\\Reels\\VID_20261130_204027_reels.mp4",
+      "canonical": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00060\\VID_20261130_204027_reels.mp4",
+      "sha256": "d0936d10d16b7565ec1e6c9fe56738fdae32dc0a702fe4d96abe80f06d342755",
+      "player": {
+        "seconds": 21.633333,
+        "played": 0.435066,
+        "muted": false,
+        "decoded_audio_bytes": 18068,
+        "decoded_frames": 18
+      }
+    },
+    {
+      "file": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261202_dip2_chat\\Reels\\VID_20261130_204101_reels.mp4",
+      "canonical": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00061\\VID_20261130_204101_reels.mp4",
+      "sha256": "a86cfb179aad4047e5bc3449a16ac5f92c881594cb7d9c2a01812854dfadd85a",
+      "player": {
+        "seconds": 18.4,
+        "played": 0.435344,
+        "muted": false,
+        "decoded_audio_bytes": 17621,
+        "decoded_frames": 18
+      }
+    },
+    {
+      "file": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261202_dip2_chat\\Reels\\VID_20261130_204423_reels.mp4",
+      "canonical": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00062\\VID_20261130_204423_reels.mp4",
+      "sha256": "67c0534144c48e1bc640e7d1b41fa291c2cbf817e7b9e2e5296ad236a9adc417",
+      "player": {
+        "seconds": 20.033333,
+        "played": 0.412613,
+        "muted": false,
+        "decoded_audio_bytes": 17779,
+        "decoded_frames": 18
+      }
+    },
+    {
+      "file": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261202_dip2_chat\\Reels\\VID_20261130_204520_reels.mp4",
+      "canonical": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00063\\VID_20261130_204520_reels.mp4",
+      "sha256": "047853a7907bf205a9843c4705d4a73251e1f924234b9c3227534c3e46a31912",
+      "player": {
+        "seconds": 20.7,
+        "played": 0.41262,
+        "muted": false,
+        "decoded_audio_bytes": 17761,
+        "decoded_frames": 17
+      }
+    },
+    {
+      "file": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261202_dip2_chat\\Reels\\VID_20261130_205126_reels.mp4",
+      "canonical": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00064\\VID_20261130_205126_reels.mp4",
+      "sha256": "457c789501589ab36115296cb531f89913f315b57c73e01e7dc3b168b5a9a7ce",
+      "player": {
+        "seconds": 24.033333,
+        "played": 0.410335,
+        "muted": false,
+        "decoded_audio_bytes": 17888,
+        "decoded_frames": 17
+      }
+    },
+    {
+      "file": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261202_dip2_chat\\Reels\\VID_20261130_205634_reels.mp4",
+      "canonical": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00065\\VID_20261130_205634_reels.mp4",
+      "sha256": "13e28c15c77414e8cd20e98bdbd742b65f1aae3731a4aeb869cb2ed1f91d4731",
+      "player": {
+        "seconds": 19.966667,
+        "played": 0.421358,
+        "muted": false,
+        "decoded_audio_bytes": 17884,
+        "decoded_frames": 18
+      }
+    },
+    {
+      "file": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261202_dip2_chat\\Reels\\VID_20261130_205952_reels.mp4",
+      "canonical": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00066\\VID_20261130_205952_reels.mp4",
+      "sha256": "9f2efbffa7eb047f9d1b0ba7ccec2aa3fd81372dbdd221896d6afc0f0da4a1db",
+      "player": {
+        "seconds": 22.166667,
+        "played": 0.432921,
+        "muted": false,
+        "decoded_audio_bytes": 18030,
+        "decoded_frames": 18
+      }
+    },
+    {
+      "file": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261202_dip2_chat\\Reels\\VID_20261130_210041_reels.mp4",
+      "canonical": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00067\\VID_20261130_210041_reels.mp4",
+      "sha256": "7d45c647b3df56078de702785ab3c496b26a67898a4185fb47b05c99146d4579",
+      "player": {
+        "seconds": 22.166667,
+        "played": 0.406617,
+        "muted": false,
+        "decoded_audio_bytes": 17651,
+        "decoded_frames": 17
+      }
+    },
+    {
+      "file": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261202_dip2_chat\\Reels\\VID_20261201_102842_reels.mp4",
+      "canonical": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00068\\VID_20261201_102842_reels.mp4",
+      "sha256": "aef63a2d645a74548905e7a9a39050f0c3e4a4ecb8974b94a8c899805c4ec99f",
+      "player": {
+        "seconds": 22.7,
+        "played": 0.417438,
+        "muted": false,
+        "decoded_audio_bytes": 17799,
+        "decoded_frames": 18
+      }
+    },
+    {
+      "file": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261202_dip2_chat\\Reels\\VID_20261201_102953_reels.mp4",
+      "canonical": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00069\\VID_20261201_102953_reels.mp4",
+      "sha256": "53563c54be9a4e21b2199713a7589217a5cfe6f58f1dc0b909963c9de26ba895",
+      "player": {
+        "seconds": 21.366667,
+        "played": 0.438586,
+        "muted": false,
+        "decoded_audio_bytes": 17906,
+        "decoded_frames": 18
+      }
+    },
+    {
+      "file": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261202_dip2_chat\\Reels\\VID_20261201_103350_reels.mp4",
+      "canonical": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00070\\VID_20261201_103350_reels.mp4",
+      "sha256": "08ec64580f0b3a6f6729275a048c37e954c41bb4f66762c4fb85950859855bd3",
+      "player": {
+        "seconds": 25.766667,
+        "played": 0.413817,
+        "muted": false,
+        "decoded_audio_bytes": 17766,
+        "decoded_frames": 18
+      }
+    },
+    {
+      "file": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261202_dip2_chat\\Reels\\VID_20261201_103530_reels.mp4",
+      "canonical": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00071\\VID_20261201_103530_reels.mp4",
+      "sha256": "50a924aa1161dd7bf8206395725532b892b075014b7b703cac915a552202d79c",
+      "player": {
+        "seconds": 19.5,
+        "played": 0.423129,
+        "muted": false,
+        "decoded_audio_bytes": 17679,
+        "decoded_frames": 18
+      }
+    }
+  ]
+}

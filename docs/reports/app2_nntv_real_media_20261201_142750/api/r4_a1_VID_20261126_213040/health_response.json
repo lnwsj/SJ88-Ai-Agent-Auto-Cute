@@ -1,0 +1,25 @@
+{
+  "pair_id": "r4_a1_VID_20261126_213040",
+  "request_id": "b2a59305-03f3-4bdf-8f42-99b6d48becf4",
+  "status": 200,
+  "body": {
+    "app": "sj88-autocute-app2",
+    "build": "app2-20261201_142750-r4",
+    "ok": true,
+    "worker": true,
+    "features": {
+      "original_audio": true,
+      "subtitles": true,
+      "opening_cover": true
+    },
+    "limits": {
+      "upload_mib": 256,
+      "seconds": 120,
+      "keep_hours": 24
+    },
+    "queue": {
+      "waiting": 1,
+      "processing": 1
+    }
+  }
+}

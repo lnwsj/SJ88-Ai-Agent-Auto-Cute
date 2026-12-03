@@ -1,0 +1,16 @@
+{
+  "pair_id": "r5_batch_VID_20261201_125847",
+  "request_id": "cac059e4-230b-487c-95ca-a3a7f79499f5",
+  "collected_at": "2026-12-01T16:00:52.984+07:00",
+  "timing": {
+    "startTime": 1796115652952.957,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.202,
+    "responseStart": 25.777,
+    "responseEnd": 26.28
+  }
+}

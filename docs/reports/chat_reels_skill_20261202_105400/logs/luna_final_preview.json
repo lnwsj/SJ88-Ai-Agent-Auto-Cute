@@ -1,0 +1,91 @@
+{
+  "stage": "full_script_preview",
+  "product": "KAEW OAT CRACKERS SEA SALT",
+  "source_sha256": "23277e0c596f0d60e43ec8ea3d22ceb8010caf02a0048e8ce7178fc56f087271",
+  "shot_notes": "ภาพเป็นกราฟิกฉลากนิ่ง อ่านได้ว่า KAEW / OAT CRACKERS / SEA SALT; ไม่มีภาพขนมจริง จึงบทนี้อิงเฉพาะชื่อและรสบนฉลากกับคำแนะนำการเสิร์ฟทั่วไป ไม่อ้างรสสัมผัส",
+  "thai": "ช่วงพักบ่าย อยากหาอะไร ทานเล่น ลองโอ๊ตแครกเกอร์ รสซีซอลต์ จัดจานไว้ แบ่งกัน จับคู่กับชาร้อน หรือกาแฟ เป็นของว่างไว้ ทานระหว่างวัน หยิบมาแบ่ง กันตอนพัก คุย แล้วกลับ ไปทำงานต่อ มีเวลาพัก สบายระหว่างวัน ลองเลือกไว้ พักเบรกครั้งหน้า",
+  "phrases": [
+    [
+      "ช่วงพักบ่าย",
+      "During an afternoon break"
+    ],
+    [
+      "อยากหาอะไร",
+      "Want something"
+    ],
+    [
+      "ทานเล่น",
+      "to snack on"
+    ],
+    [
+      "ลองโอ๊ตแครกเกอร์",
+      "Try oat crackers"
+    ],
+    [
+      "รสซีซอลต์",
+      "with sea salt"
+    ],
+    [
+      "จัดจานไว้",
+      "Set a plate"
+    ],
+    [
+      "แบ่งกัน",
+      "to share"
+    ],
+    [
+      "จับคู่กับชาร้อน",
+      "Pair with hot tea"
+    ],
+    [
+      "หรือกาแฟ",
+      "or coffee"
+    ],
+    [
+      "เป็นของว่างไว้",
+      "Keep it as a snack"
+    ],
+    [
+      "ทานระหว่างวัน",
+      "for daytime breaks"
+    ],
+    [
+      "หยิบมาแบ่ง",
+      "Grab some to share"
+    ],
+    [
+      "กันตอนพัก",
+      "during a break"
+    ],
+    [
+      "คุย แล้วกลับ",
+      "chat, then"
+    ],
+    [
+      "ไปทำงานต่อ",
+      "return to work"
+    ],
+    [
+      "มีเวลาพัก",
+      "Make room for a break"
+    ],
+    [
+      "สบายระหว่างวัน",
+      "and feel at ease during the day"
+    ],
+    [
+      "ลองเลือกไว้",
+      "Consider it"
+    ],
+    [
+      "พักเบรกครั้งหน้า",
+      "for your next break"
+    ]
+  ],
+  "chars": 209,
+  "natural_fit_window": [
+    195,
+    212
+  ],
+  "fits_window": true
+}

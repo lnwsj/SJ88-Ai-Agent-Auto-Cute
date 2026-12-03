@@ -1,0 +1,39 @@
+{
+  "stem": "VID_20261130_205952",
+  "initial_presentation": {
+    "tiktok": [],
+    "reels": [],
+    "clean": []
+  },
+  "cover": {
+    "position": "top",
+    "scale": 1.0
+  },
+  "retimed": [
+    {
+      "text": "เก็บไว้คำสุดท้าย",
+      "anchor": "ให้พอจิ้ม",
+      "cue_start": 4.624,
+      "start": 4.47,
+      "end": 6.07
+    },
+    {
+      "text": "ชีสเกาะที่ปลาย",
+      "anchor": "ของชีสโตะจัง",
+      "cue_start": 10.47,
+      "start": 10.32,
+      "end": 11.92
+    },
+    {
+      "text": "จุ่มอีกรอบ",
+      "anchor": "ลองจุ่มซ้ำ",
+      "cue_start": 17.183,
+      "start": 17.03,
+      "end": 18.63
+    }
+  ],
+  "source_sha256": "0f55b9907bfec6d4127ef72941e189e702cf06a66170d2092a28ef9a73f63d93",
+  "initial_reels_sha256": "ba9f5a68cb2a79d5fbc156d61b1b7af44c7cf65e11e6e63221dd1aa8145e58da",
+  "original_take_sha256": "8084dd1756f6b093ba554a76b67e157bcba9050814f360877816a806cbcd25c9",
+  "first_cut_count": 7
+}

@@ -1,0 +1,25 @@
+Origin probe using explicit hostname-to-IP mapping
+$ curl --resolve app2.cutdee.com:80:110.164.203.216 http://app2.cutdee.com/.well-known/acme-challenge/app2-preflight-134514
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 01 Dec 2026 07:19:10 GMT
+Content-Type: text/plain
+Content-Length: 27
+Last-Modified: Tue, 01 Dec 2026 07:08:39 GMT
+Connection: keep-alive
+ETag: "6b0e7277-1b"
+Accept-Ranges: bytes
+
+sj88-app2-webroot-20261201
+curl_exit=0
+
+App root before HTTPS
+HTTP/1.1 503 Service Temporarily Unavailable
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 01 Dec 2026 07:19:10 GMT
+Content-Type: text/html
+Content-Length: 206
+Connection: keep-alive
+X-App2-Status: awaiting-https
+
+curl_exit=0

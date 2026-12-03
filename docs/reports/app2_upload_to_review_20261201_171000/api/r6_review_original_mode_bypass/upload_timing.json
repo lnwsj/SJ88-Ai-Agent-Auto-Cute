@@ -1,0 +1,16 @@
+{
+  "pair_id": "r6_review_original_mode_bypass",
+  "request_id": "10fa51e1-83cc-4ac3-95b9-507cacf7fab7",
+  "collected_at": "2026-12-01T17:36:34.877+07:00",
+  "timing": {
+    "startTime": 1796121393604.8062,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.237,
+    "responseStart": 1253.39,
+    "responseEnd": 1254.137
+  }
+}

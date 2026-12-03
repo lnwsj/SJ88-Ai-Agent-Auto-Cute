@@ -1,0 +1,42 @@
+{
+  "pair_id": "chat_VID_20261130_210041",
+  "request_id": "bd81bfb4da6b43dfb652c0e2c5f2e3e5",
+  "mode": "tts",
+  "text_sha256": "3aa27d8fa28b22a520658bf8146f30927a06558110bbd9d4d277c3120c12a97e",
+  "method": "POST",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "body": {
+    "model": "gemini-3.8-flash-tts",
+    "store": false,
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "ชอบทั้งกรอบ ทั้งชีสนัว มีวิธีจิ้ม จับมันฝรั่ง ตรงกลางชิ้น แล้วเอียงปลาย ลงในถ้วย ค่อยกลิ้งลอน บนเนื้อซอส เพียงด้านเดียว ด้านที่เคลือบ ได้รสชีส อีกด้านเหลือ ขอบกรอบ ๆ พอกัดพร้อมกัน ได้สองรสเลย สำหรับถ้วยนี้ ใช้ชีสโตะจัง จิ้มแล้วกิน ตอนยังอุ่น ลองดูตะกร้า",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "Natural contemporary Central Thai speech with clear Thai tones. Thai food creator, warm conversational voice. Speak at a relaxed steady pace, articulate the full Thai sentences, keep the middle smooth across short caption groups, and say the brand clearly. No added words."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio",
+      "mime_type": "audio/wav",
+      "sample_rate": 24000
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Zephyr"
+        }
+      ]
+    }
+  },
+  "started_utc": "2026-12-02T03:20:03.633572+00:00"
+}

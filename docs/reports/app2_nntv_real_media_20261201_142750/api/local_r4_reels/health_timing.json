@@ -1,0 +1,16 @@
+{
+  "pair_id": "local_r4_reels",
+  "request_id": "e19c28ea-9409-4224-8322-5e1d0570998b",
+  "collected_at": "2026-12-01T14:59:41.930+07:00",
+  "timing": {
+    "startTime": 1796111981841.454,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.299,
+    "responseStart": 4.576,
+    "responseEnd": 5.462
+  }
+}

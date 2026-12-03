@@ -1,0 +1,25 @@
+{
+  "pair_id": "origin_a3_verify_gate",
+  "request_id": "92f3d2ef-b7b6-486f-b84e-0d53ead7b8c9",
+  "status": 200,
+  "body": {
+    "app": "sj88-autocute-app2",
+    "build": "app2-20261201-134514-r2",
+    "ok": true,
+    "worker": true,
+    "features": {
+      "original_audio": true,
+      "subtitles": true,
+      "opening_cover": true
+    },
+    "limits": {
+      "upload_mib": 256,
+      "seconds": 120,
+      "keep_hours": 24
+    },
+    "queue": {
+      "waiting": 0,
+      "processing": 0
+    }
+  }
+}

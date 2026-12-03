@@ -1,0 +1,21 @@
+{
+  "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102842",
+  "request_id": "f0bb2c03899044f7a2e37fc3ed958725",
+  "mode": "tts",
+  "text_sha256": "8a34b703bb69f04492e476d70778d279667a4007353537aa6bede2964f435823",
+  "source_sha256": "c3c56865bba2bcc31d6a58bdfb715b309dc2b7c360d47040fa91b2fa97ac146e",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "method": "POST",
+  "text": "ถ้ามี เฟรนช์ฟรายส์ ลอง จิ้มชีสดิป ชีสโตะจัง แตะ ปลายชิ้น ให้ซอสส้ม เคลือบบาง ๆ ก่อนกัด จะได้ทั้ง ซอสเนียน ๆ กับขอบกรอบ ๆ ในคำเดียว ชอบชีสเต็มคำ ค่อยจุ่มเพิ่ม อีกนิด แบ่ง ถ้วยเล็กไว้กิน ด้วยกัน อยากชิม หลายแบบก็จิ้ม ทีละคำ เติม ชีส วางคู่ ของทอดแล้ว กดตะกร้าเลย",
+  "model": "gemini-3.8-flash-tts",
+  "response_format": {
+    "type": "audio",
+    "mime_type": "audio/wav",
+    "sample_rate": 24000
+  },
+  "voice": [
+    {
+      "voice": "Zephyr"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "required_checkpoints": [
+    "01_open_page",
+    "02_input_ready",
+    "03_click_generate",
+    "04_result_state",
+    "05_audio_ready_or_error"
+  ],
+  "cases": [
+    {
+      "pair_id": "product_review_VID_20261126_213040",
+      "stem": "VID_20261126_213040",
+      "binding": "pairs/product_review_VID_20261126_213040__binding.json",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true
+    },
+    {
+      "pair_id": "product_review_VID_20261201_125627",
+      "stem": "VID_20261201_125627",
+      "binding": "pairs/product_review_VID_20261201_125627__binding.json",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true
+    },
+    {
+      "pair_id": "product_review_VID_20261201_125847",
+      "stem": "VID_20261201_125847",
+      "binding": "pairs/product_review_VID_20261201_125847__binding.json",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true
+    },
+    {
+      "pair_id": "product_review_VID_20261201_130102",
+      "stem": "VID_20261201_130102",
+      "binding": "pairs/product_review_VID_20261201_130102__binding.json",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true
+    },
+    {
+      "pair_id": "product_review_VID_20261201_130200",
+      "stem": "VID_20261201_130200",
+      "binding": "pairs/product_review_VID_20261201_130200__binding.json",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true
+    }
+  ],
+  "attempts": [
+    {
+      "status": "FAIL",
+      "class": "content",
+      "text": "รอบเดิมผ่านการตรวจเชิงเทคนิค แต่ข้อความเปิดเล่าการเคลื่อนกล้องและสิ่งที่ปรากฏในเฟรม ผู้ใช้ต้องการบทรีวิวสินค้าเชิงชวนกิน รอบนี้แก้ข้อความทุกคลิปและทดสอบผ่านทางเข้าปกติของเว็บ"
+    },
+    {
+      "status": "FAIL",
+      "class": "runtime",
+      "text": "ตัวตรวจหลังดาวน์โหลดพบว่าไฟล์ต้นฉบับหายจากพาธ input/nntv ระหว่างรัน จึงอ่านเฟรมและเทียบคลื่นเสียงไม่ครบ งานเว็บที่รับบทและสร้างไฟล์ไว้มีหลักฐานเดิมครบ ดึงสำเนาต้นฉบับของแต่ละงานจากเซิร์ฟเวอร์แบบอ่านอย่างเดียว แล้วตรวจ SHA-256 ตรงกับก่อนอัปโหลด 5/5 เพื่อรันตัวตรวจเดิมกับ MP4 และ SRT ที่ดาวน์โหลดไว้"
+    }
+  ]
+}

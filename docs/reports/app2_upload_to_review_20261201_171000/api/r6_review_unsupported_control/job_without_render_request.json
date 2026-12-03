@@ -1,0 +1,9 @@
+{
+  "pair_id": "r6_review_unsupported_control",
+  "request_id": "88a7b85d-e399-41a6-ab7b-a3a9df6fc759",
+  "method": "GET",
+  "url": "https://app2.cutdee.com/api/jobs/9578c816aef344c6b5eab97481b40263",
+  "data": {
+    "linked_job": "9578c816aef344c6b5eab97481b40263"
+  }
+}

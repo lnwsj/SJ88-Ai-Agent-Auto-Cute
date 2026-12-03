@@ -1,0 +1,206 @@
+{
+  "batch": "dip2_luna_chat_20261202_120222",
+  "extra_tokens": [],
+  "pronunciation": {},
+  "clips": {
+    "VID_20261130_204423": {
+      "input": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\nntv\\dip2\\VID_20261130_204423.mp4",
+      "source_sha256": "6d08f3ff5297a5bfdacda30ee131edf31eb35e0b8945880db9da942e794841e3",
+      "duration": 16.97,
+      "product": "Cheesy Dip ชีสดิปซอสชีสสำหรับเฟรนช์ฟรายส์และของทอด",
+      "end_card_sub": "จุ่มชีสแล้วแบ่งกัน",
+      "shot_notes": "1.06s ตะกร้ากระดาษใส่มันฝรั่งลอนกับถ้วยซอสชีสวางคู่กัน; 3.18s close-up ถ้วยซอส; 5.30s, 7.42s, 9.55s และ 15.91s มีซองสีส้ม Cheesy Dip ในเฟรม มือบังฉลากด้านหน้าบางส่วน; 11.67–13.79s กลับมาที่ตะกร้าและถ้วยชีสระยะใกล้. ไม่เห็น QR และไม่มีช็อตจิ้มหรือชิมจริง",
+      "phrases": [
+        [
+          "มันฝรั่งลอนกรอบ",
+          "Crinkle-cut potatoes"
+        ],
+        [
+          "ใส่ตะกร้า",
+          "are crisp in a basket"
+        ],
+        [
+          "มีถ้วยซอส",
+          "A bowl of sauce"
+        ],
+        [
+          "ชีสวางข้าง",
+          "cheese sits beside them"
+        ],
+        [
+          "กันพอดี",
+          "just right"
+        ],
+        [
+          "จุ่มตรงร่อง",
+          "Dip into the ridges"
+        ],
+        [
+          "ให้ชีสติด",
+          "so the cheese clings"
+        ],
+        [
+          "ปลาย ซอสสีส้ม",
+          "to the tip. The orange sauce"
+        ],
+        [
+          "เนื้อข้นเคลือบ",
+          "is thick and coats"
+        ],
+        [
+          "พอ ยังเห็น",
+          "just enough. You can still see"
+        ],
+        [
+          "ลอนมันฝรั่ง",
+          "the potato ridges"
+        ],
+        [
+          "จุ่มทีละชิ้น",
+          "Dip one piece at a time"
+        ],
+        [
+          "หรือวางถ้วย",
+          "or set the bowl"
+        ],
+        [
+          "ไว้กลางวง",
+          "in the middle"
+        ],
+        [
+          "แบ่งกันง่าย",
+          "to share easily"
+        ],
+        [
+          "หยิบจิ้ม",
+          "Pick one and dip"
+        ],
+        [
+          "พร้อมกันได้เลย",
+          "and enjoy it together"
+        ],
+        [
+          "ชวนกันกินเพลิน ๆ",
+          "Share a relaxed snack"
+        ]
+      ],
+      "cover_lines": [
+        "มันฝรั่งลอนกรอบ",
+        "ถ้วยซอสชีสข้างกัน",
+        "ของว่างพร้อมจิ้ม"
+      ],
+      "callouts": [
+        {
+          "text": "จิ้มตรงร่องหยัก",
+          "anchor": "จุ่มตรงร่อง",
+          "start": 3.45,
+          "end": 5.05,
+          "style": "gold_editorial"
+        },
+        {
+          "text": "ซอสชีสเนื้อข้น",
+          "anchor": "เนื้อข้นเคลือบ",
+          "start": 8.75,
+          "end": 10.35,
+          "style": "gold_editorial"
+        },
+        {
+          "text": "ตั้งกลางวงแบ่งกัน",
+          "anchor": "ไว้กลางวง",
+          "start": 13.3,
+          "end": 14.9,
+          "style": "gold_editorial"
+        }
+      ],
+      "product_boxes": [
+        {
+          "kind": "product",
+          "label": "ตะกร้าเฟรนช์ฟรายส์",
+          "box": [
+            0.02,
+            0.15,
+            0.73,
+            0.78
+          ]
+        },
+        {
+          "kind": "product",
+          "label": "ถ้วยชีสดิปสีส้ม",
+          "box": [
+            0.66,
+            0.29,
+            0.99,
+            0.74
+          ]
+        }
+      ],
+      "social_pack": {
+        "reels_caption": "เฟรนช์ฟรายส์ลอนกรอบใส่ตะกร้า มีถ้วยชีสดิปวางข้างกัน จุ่มให้ชีสติดปลายหรือปาดเพิ่มตามชอบ",
+        "tiktok_caption": "ตะกร้าของทอดกับถ้วยชีสสีส้ม จัดเป็นของว่างไว้หยิบจิ้มแบ่งกัน",
+        "youtube_title": "เฟรนช์ฟรายส์ลอนกรอบกับชีสดิปถ้วยเล็ก",
+        "hashtags": [
+          "ชีสดิป",
+          "เฟรนช์ฟรายส์",
+          "ของว่าง",
+          "ของทอด"
+        ]
+      },
+      "fx": [
+        {
+          "kind": "shine",
+          "at": "เนื้อข้นเคลือบ",
+          "dur": 0.72,
+          "count": 4,
+          "box": [
+            0.69,
+            0.35,
+            0.99,
+            0.73
+          ]
+        },
+        {
+          "kind": "sparkle",
+          "at": "ลอนมันฝรั่ง",
+          "dur": 0.72,
+          "count": 4,
+          "box": [
+            0.04,
+            0.2,
+            0.69,
+            0.75
+          ]
+        }
+      ],
+      "tts_style": "Thai food creator, warm and conversational with a bright inviting tone. Keep sentences connected, articulate clearly, and do not add words.",
+      "args": [
+        "--audio-mode",
+        "ai",
+        "--mix",
+        "replace",
+        "--voice",
+        "Zephyr",
+        "--motion",
+        "dynamic",
+        "--punch-zoom",
+        "--zoom-max",
+        "1.9",
+        "--exposure",
+        "auto",
+        "--cut-mode",
+        "autocute",
+        "--seg-min",
+        "2.5",
+        "--seg-max",
+        "3.0",
+        "--cover-style",
+        "gold_editorial",
+        "--callout-bg",
+        "#C81D25",
+        "--cover-position",
+        "top",
+        "--look",
+        "appetizing_warm"
+      ]
+    }
+  }
+}

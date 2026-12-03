@@ -1,0 +1,13 @@
+{
+  "pair_id": "local_r5_a2_reels",
+  "request_id": "8b38ac49-f545-4477-9a5a-13cbcbcaaf30",
+  "method": "POST",
+  "url": "http://127.0.0.1:53221/api/jobs/14c4314c67014393aae257b4512d5edd/submit",
+  "data": {
+    "cover": true,
+    "subtitles": false,
+    "cover_text": "คลิปสาธิต",
+    "edit_mode": "auto",
+    "caption_language": "auto"
+  }
+}

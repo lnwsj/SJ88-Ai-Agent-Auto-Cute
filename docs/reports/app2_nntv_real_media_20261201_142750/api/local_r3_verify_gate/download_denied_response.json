@@ -1,0 +1,9 @@
+{
+  "pair_id": "local_r3_verify_gate",
+  "request_id": "1b2ec21f-c1de-4ea5-8a23-95c8211f4180",
+  "status": 409,
+  "body": {
+    "error": "NOT_VERIFIED",
+    "detail": "ดาวน์โหลดได้หลังตรวจคุณภาพผ่าน"
+  }
+}

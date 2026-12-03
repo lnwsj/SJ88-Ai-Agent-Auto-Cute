@@ -1,0 +1,24 @@
+{
+  "verdict": "FAIL",
+  "build": "app2-20261201_171000-r6",
+  "planned": 9,
+  "pass": 2,
+  "checkpoints": [
+    "01_open_page",
+    "02_input_ready",
+    "03_click_generate",
+    "04_result_state",
+    "05_audio_ready_or_error"
+  ],
+  "checks_passed": 194,
+  "checks_total": 216,
+  "critical_errors": 7,
+  "complete_pct": 88.88888888888889,
+  "consistent_pct": 88.88888888888889,
+  "verified_at": "2026-12-01T17:39:02.224+07:00",
+  "cross_checks": {
+    "distinct_products_have_distinct_drafts": true,
+    "same_bytes_new_filename_preserves_product_copy": true,
+    "same_bytes_new_filename_preserves_grounding_evidence": true
+  }
+}

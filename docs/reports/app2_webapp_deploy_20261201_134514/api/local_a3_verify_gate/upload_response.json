@@ -1,0 +1,31 @@
+{
+  "pair_id": "local_a3_verify_gate",
+  "request_id": "0b0b5d44-e4f6-4b9e-906f-5f88be9ce843",
+  "status": 201,
+  "body": {
+    "id": "c46939f2c9844445bf3657d70445f318",
+    "name": "black_clip.mp4",
+    "status": "draft",
+    "created_at": 1796108832.7435417,
+    "expires_at": 1796195232.8465765,
+    "input": {
+      "duration": 5.6,
+      "width": 360,
+      "height": 640,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 60665,
+      "sha256": "15c5dcd94c00cd4fb94c9dd062c7aa90f7830c85b2c2b3b4101f2169a9d3c962"
+    },
+    "settings": {},
+    "poster_url": "/api/jobs/c46939f2c9844445bf3657d70445f318/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

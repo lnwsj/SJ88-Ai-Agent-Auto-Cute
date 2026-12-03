@@ -1,0 +1,282 @@
+{
+  "pair_id": "r7_render_pure_foods",
+  "request_id": "7b722920-9651-4c52-9ced-50fe1e88751c",
+  "status": 200,
+  "body": {
+    "id": "020b048454dc4673b81b1084f9f25fee",
+    "name": "VID_20261126_213040.mp4",
+    "status": "ready",
+    "created_at": 1796121684.9959047,
+    "expires_at": 1796208182.397047,
+    "input": {
+      "duration": 19.6739,
+      "width": 1080,
+      "height": 1920,
+      "encoded_width": 1920,
+      "encoded_height": 1080,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 39724133,
+      "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2"
+    },
+    "settings": {
+      "caption_language": "auto",
+      "cover": false,
+      "cover_text": "",
+      "edit_mode": "auto",
+      "narration_text": "อยากกินปีกไก่ฉ่ำซอสสักจานไหม? ใช้ซอสเคลือบไก่ เพียวฟู้ดส์ สูตรเผ็ดคูณสอง ลองคลุกไก่ทอดตอนร้อน ๆ ให้ซอสเคลือบทั่ว กินคู่บะหมี่ร้อน ๆ หรือข้าวสวยก็น่าลอง ใครอยากลองกดตะกร้าเหลืองเลย!",
+      "review_draft": {
+        "generator": "local_food_review",
+        "script_sha256": "adfa8ce62c4cf9e0cd31b1fb6d5bcb7c867512cbf4511c164b6aca03e4d54f70",
+        "source_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+        "version": 2
+      },
+      "subtitles": true,
+      "workflow": "creative"
+    },
+    "poster_url": "/api/jobs/020b048454dc4673b81b1084f9f25fee/poster",
+    "error": null,
+    "video_url": "/api/jobs/020b048454dc4673b81b1084f9f25fee/video",
+    "download_url": "/api/jobs/020b048454dc4673b81b1084f9f25fee/download",
+    "captions_url": "/api/jobs/020b048454dc4673b81b1084f9f25fee/captions",
+    "verification": {
+      "verified": true,
+      "checks": {
+        "portrait_h264": true,
+        "duration": true,
+        "cover_burned": true,
+        "cue_order": true,
+        "brightness": true,
+        "narrated_audio": true,
+        "cuts_zoom_and_effects": true
+      },
+      "media": {
+        "duration": 14.8333,
+        "width": 1080,
+        "height": 1920,
+        "encoded_width": 1080,
+        "encoded_height": 1920,
+        "rotation": 0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "has_audio": true,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "cover": {},
+      "luma": {
+        "input": 131.7,
+        "footage": 126.9,
+        "output": 136.18,
+        "target": 132
+      },
+      "subtitle_cues": 14,
+      "audio": "narration",
+      "tts_requests": 1,
+      "denoise": {},
+      "workflow": "creative",
+      "speech": true,
+      "subtitle_language": "th",
+      "encoder": "h264_nvenc",
+      "narration": {
+        "provider": "gemini_38",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "http": 200,
+        "api_key_slot": 2,
+        "raw_duration_seconds": 14.34,
+        "script_sha256": "adfa8ce62c4cf9e0cd31b1fb6d5bcb7c867512cbf4511c164b6aca03e4d54f70",
+        "tts_text_sha256": "adfa8ce62c4cf9e0cd31b1fb6d5bcb7c867512cbf4511c164b6aca03e4d54f70",
+        "audio_sha256": "503a099e617a3e122903a8a29a8cdb900b2b6a59e0ec4e65299cccf44697a143",
+        "raw_bytes": 696028,
+        "duration_seconds": 14.69,
+        "tts_requests": 1,
+        "cache_hit": false,
+        "voice_mix_sha256": "8cf1035c6b53571aee56e5b9d21787408e59f3a072563f88b4bc8acd22e79f80",
+        "alignment": "local_whisper_words",
+        "script_similarity": 0.861,
+        "cue_text_matches_script": true,
+        "master_preset": "tiktok_punch",
+        "target_lufs": -14.5
+      },
+      "creative": {
+        "duration": 14.8333,
+        "shots": [
+          {
+            "index": 0,
+            "source_start": 0,
+            "source_end": 2.3333,
+            "output_start": 0,
+            "output_end": 2.3333,
+            "framing": "wide",
+            "zoom_start": 1,
+            "zoom_end": 1.19,
+            "zoom_min": 1,
+            "zoom_max": 1.19
+          },
+          {
+            "index": 1,
+            "source_start": 3.1333,
+            "source_end": 5.0667,
+            "output_start": 2.3333,
+            "output_end": 4.2667,
+            "framing": "close",
+            "zoom_start": 1.537,
+            "zoom_end": 1.346,
+            "zoom_min": 1.346,
+            "zoom_max": 1.537
+          },
+          {
+            "index": 2,
+            "source_start": 5.8667,
+            "source_end": 8.0333,
+            "output_start": 4.2667,
+            "output_end": 6.4333,
+            "framing": "wide",
+            "zoom_start": 1,
+            "zoom_end": 1.19,
+            "zoom_min": 1,
+            "zoom_max": 1.19
+          },
+          {
+            "index": 3,
+            "source_start": 8.8333,
+            "source_end": 10.8,
+            "output_start": 6.4333,
+            "output_end": 8.4,
+            "framing": "close",
+            "zoom_start": 1.537,
+            "zoom_end": 1.346,
+            "zoom_min": 1.346,
+            "zoom_max": 1.537
+          },
+          {
+            "index": 4,
+            "source_start": 11.6,
+            "source_end": 13.9333,
+            "output_start": 8.4,
+            "output_end": 10.7333,
+            "framing": "wide",
+            "zoom_start": 1,
+            "zoom_end": 1.19,
+            "zoom_min": 1,
+            "zoom_max": 1.19
+          },
+          {
+            "index": 5,
+            "source_start": 14.7333,
+            "source_end": 16.6667,
+            "output_start": 10.7333,
+            "output_end": 12.6667,
+            "framing": "close",
+            "zoom_start": 1.537,
+            "zoom_end": 1.346,
+            "zoom_min": 1.346,
+            "zoom_max": 1.537
+          },
+          {
+            "index": 6,
+            "source_start": 17.4667,
+            "source_end": 19.6333,
+            "output_start": 12.6667,
+            "output_end": 14.8333,
+            "framing": "wide",
+            "zoom_start": 1,
+            "zoom_end": 1.19,
+            "zoom_min": 1,
+            "zoom_max": 1.19
+          }
+        ],
+        "cut_count": 6,
+        "cut_times": [
+          2.3333,
+          4.2667,
+          6.4333,
+          8.4,
+          10.7333,
+          12.6667
+        ],
+        "source_jump_count": 6,
+        "zoom_range": [
+          1,
+          1.537
+        ],
+        "effects": [
+          {
+            "type": "amber_sweep",
+            "at": 2.3333,
+            "end": 2.5333,
+            "side": "left",
+            "region": [
+              0.0954,
+              0.1552,
+              0.2556,
+              0.163
+            ]
+          },
+          {
+            "type": "amber_sweep",
+            "at": 6.4333,
+            "end": 6.6333,
+            "side": "right",
+            "region": [
+              0.7444,
+              0.1552,
+              0.9046,
+              0.163
+            ]
+          },
+          {
+            "type": "amber_sweep",
+            "at": 10.7333,
+            "end": 10.9333,
+            "side": "left",
+            "region": [
+              0.0954,
+              0.1552,
+              0.2556,
+              0.163
+            ]
+          }
+        ],
+        "color_look": "standard",
+        "exposure": "auto",
+        "sound_effects": {
+          "sfx_used": true,
+          "event_count": 3,
+          "sfx_volume": 0.13,
+          "events": [
+            [
+              2.3333,
+              "whoosh"
+            ],
+            [
+              6.4333,
+              "whoosh"
+            ],
+            [
+              10.7333,
+              "whoosh"
+            ]
+          ]
+        }
+      },
+      "review_draft": {
+        "generator": "local_food_review",
+        "script_sha256": "adfa8ce62c4cf9e0cd31b1fb6d5bcb7c867512cbf4511c164b6aca03e4d54f70",
+        "source_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+        "version": 2
+      },
+      "sha256": "c14b8e43b8873ba8886358cdc97c02e7b22e36abbb0fc21d0f3cb8b3ec22a4e5",
+      "size_bytes": 30317776,
+      "build": "app2-20261201_171000-r7",
+      "qr_sampled_frames": 39,
+      "source_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+      "subtitle_sha256": "c3fbfa43bb2dd4dc7f4ffc3afb6cb65af4f9f74d02e8662e09738cd47e9305dd"
+    },
+    "attempts": 1,
+    "error_code": null
+  }
+}

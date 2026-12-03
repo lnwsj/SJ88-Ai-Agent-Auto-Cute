@@ -1,0 +1,37 @@
+{
+  "VID_20261130_204423": {
+    "source_sha256": "6d08f3ff5297a5bfdacda30ee131edf31eb35e0b8945880db9da942e794841e3",
+    "script_sha256": "55dfd547156a8f707dbae1c226440a66404d0ac5255c5227c6a7416e6225c52a",
+    "board": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\dip2_luna_chat_20261202_120222\\storyboards\\VID_20261130_204423.jpg",
+    "cues": 18,
+    "author_note": "Luna corrected directly in take before any HTTP request"
+  },
+  "VID_20261130_205952": {
+    "source_sha256": "0f55b9907bfec6d4127ef72941e189e702cf06a66170d2092a28ef9a73f63d93",
+    "script_sha256": "6fd27d0b8b52f07f6cd3730458617121d261d2a9a9d11e299c681bc25ac2a4ab",
+    "board": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\dip2_luna_chat_20261202_120222\\storyboards\\VID_20261130_205952.jpg",
+    "cues": 23,
+    "author_note": "Luna group draft"
+  },
+  "VID_20261130_210041": {
+    "source_sha256": "6d904fdca555d532e23e42162f5288a77079acc0f240ba4684222f5d4f0ff4be",
+    "script_sha256": "8930963f78a34f8950da7f028e26b89f57f4bfb044f8ac2dbad46307320949ca",
+    "board": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\dip2_luna_chat_20261202_120222\\storyboards\\VID_20261130_210041.jpg",
+    "cues": 23,
+    "author_note": "Luna group draft"
+  },
+  "VID_20261201_102842": {
+    "source_sha256": "c3c56865bba2bcc31d6a58bdfb715b309dc2b7c360d47040fa91b2fa97ac146e",
+    "script_sha256": "8a34b703bb69f04492e476d70778d279667a4007353537aa6bede2964f435823",
+    "board": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\dip2_luna_chat_20261202_120222\\storyboards\\VID_20261201_102842.jpg",
+    "cues": 22,
+    "author_note": "Luna group draft"
+  },
+  "VID_20261201_102953": {
+    "source_sha256": "ce1000f6f8c8793ecb169e423bc8f14d35db5aa9dc836712161ab703199f82c8",
+    "script_sha256": "b5ac0cde59e4c701ea931e2bbe5dd5b422ca5d309aa465a6bbc5fc10680cbcdd",
+    "board": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\dip2_luna_chat_20261202_120222\\storyboards\\VID_20261201_102953.jpg",
+    "cues": 22,
+    "author_note": "Luna group draft"
+  }
+}

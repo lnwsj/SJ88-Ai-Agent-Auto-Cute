@@ -1,0 +1,50 @@
+{
+  "pair_id": "local_a2_verify_gate",
+  "verdict": "FAIL",
+  "url": "http://127.0.0.1:56778",
+  "complete": false,
+  "consistent": false,
+  "screenshots": [
+    {
+      "file": "screenshots/local_a2_verify_gate__01_open_page.png",
+      "checkpoint": "01_open_page",
+      "description": "เปิดหน้า Studio และอ่าน runtime health",
+      "url": "http://127.0.0.1:56778/",
+      "sha256": "ebeb0748c6cb9a1125c20eef4f630d684a59ff49d49c12a979b37f8acdc0210b",
+      "at": "2026-12-01T14:05:39.286+07:00"
+    },
+    {
+      "file": "screenshots/local_a2_verify_gate__diagnostic.png",
+      "checkpoint": "diagnostic",
+      "description": "หน้าเว็บขณะเกิดข้อผิดพลาด",
+      "url": "http://127.0.0.1:56778/",
+      "sha256": "2ce9b695fe9a325ab2b3b0018a264c5cfa44e107a4158d9e935140c77125993a",
+      "at": "2026-12-01T14:05:39.545+07:00"
+    }
+  ],
+  "transactions": [
+    {
+      "request": "api/local_a2_verify_gate/health_request.json",
+      "response": "api/local_a2_verify_gate/health_response.json",
+      "timing": "api/local_a2_verify_gate/health_timing.json",
+      "tag": "health",
+      "request_id": "957877e8-dff0-4457-99e8-0720c7ad0110",
+      "request_id_match": true
+    }
+  ],
+  "checks": {
+    "app_identity": true,
+    "worker_ready": true,
+    "no_script_errors": false
+  },
+  "started_at": "2026-12-01T14:05:38.963+07:00",
+  "finished_at": "2026-12-01T14:05:39.567+07:00",
+  "observed_ui": {
+    "build": "local_a2"
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 297, in run\n    action()\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 346, in <lambda>\n    verdicts.append(current.run(lambda:action(current)))\n                                       ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 338, in <lambda>\n    (\"verify_gate\",1440,960,lambda c:c.black_gate(sample(\"black_clip\",dark=True))),\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 267, in black_gate\n    job=self.upload(p)\n        ^^^^^^^^^^^^^^\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 166, in upload\n    receipt=self.packet(response,\"upload\",{\"filename\":file.name,\"size\":file.stat().st_size,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 135, in packet\n    self.page.wait_for_function(\"id => window.app2UploadReceipts[id] !== undefined\",arg=serverid)\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 11942, in wait_for_function\n    self._sync(\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_page.py\", line 1122, in wait_for_function\n    return await self._main_frame.wait_for_function(**locals_to_params(locals()))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 878, in wait_for_function\n    await self._channel.send(\"waitForFunction\", self._timeout, params)\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 69, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 559, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Page.wait_for_function: TypeError: Cannot read properties of undefined (reading '625acd36-b8c3-462b-a908-74363b11d5dc')\n    at eval (eval at predicate (eval at evaluate (:302:30)), <anonymous>:1:32)\n    at predicate (eval at evaluate (:302:30), <anonymous>:13:25)\n    at next (eval at evaluate (:302:30), <anonymous>:29:29)\n    at eval (eval at evaluate (:302:30), <anonymous>:42:9)\n    at UtilityScript.evaluate (<anonymous>:304:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n",
+  "browser_errors": [
+    "Cannot read properties of undefined (reading '625acd36-b8c3-462b-a908-74363b11d5dc')"
+  ],
+  "console_errors": []
+}

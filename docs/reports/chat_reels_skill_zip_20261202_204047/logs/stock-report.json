@@ -1,0 +1,13 @@
+{
+  "command": [
+    "C:\\Users\\sj88888888\\Reels QA\\20261202_204047-r3\\sj88-chat-reels\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\sj88888888\\Reels QA\\20261202_204047-r3\\sj88-chat-reels\\.agents\\skills\\sj88-chat-reels\\scripts\\report.py",
+    "--batch",
+    "C:\\Users\\sj88888888\\Reels QA\\20261202_204047-r3\\sj88-chat-reels\\output\\demo",
+    "--out",
+    "C:\\Users\\sj88888888\\Reels QA\\20261202_204047-r3\\sj88-chat-reels\\output\\demo\\report"
+  ],
+  "cwd": "C:\\Users\\sj88888888\\Reels QA\\20261202_204047-r3\\sj88-chat-reels",
+  "log": "stock-report-1796222435870693100.log",
+  "exit": 0
+}

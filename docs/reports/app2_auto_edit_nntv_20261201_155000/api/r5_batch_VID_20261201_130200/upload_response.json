@@ -1,0 +1,35 @@
+{
+  "pair_id": "r5_batch_VID_20261201_130200",
+  "request_id": "ddef2e49-7906-4550-be5f-1ce31831aeba",
+  "status": 201,
+  "body": {
+    "id": "3fa4ac2580c44fac945a785f55b98369",
+    "name": "VID_20261201_130200.mp4",
+    "status": "draft",
+    "created_at": 1796115731.0461237,
+    "expires_at": 1796202219.3278506,
+    "input": {
+      "duration": 24.3589,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 168438235,
+      "sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f"
+    },
+    "settings": {},
+    "poster_url": "/api/jobs/3fa4ac2580c44fac945a785f55b98369/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

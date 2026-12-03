@@ -1,0 +1,20 @@
+{
+  "verdict": "PASS",
+  "build": "app2-20261201_171000-r7",
+  "planned": 1,
+  "pass": 1,
+  "checkpoints": [
+    "01_open_page",
+    "02_input_ready",
+    "03_click_generate",
+    "04_result_state",
+    "05_audio_ready_or_error"
+  ],
+  "checks_passed": 53,
+  "checks_total": 53,
+  "critical_errors": 0,
+  "complete_pct": 100.0,
+  "consistent_pct": 100.0,
+  "verified_at": "2026-12-01T17:43:45.478+07:00",
+  "cross_checks": {}
+}

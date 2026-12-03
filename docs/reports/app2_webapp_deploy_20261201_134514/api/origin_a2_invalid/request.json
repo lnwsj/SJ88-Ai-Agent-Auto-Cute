@@ -1,0 +1,9 @@
+{
+  "pair_id": "origin_a2_invalid",
+  "request_id": "393093cd-b395-4f5f-992d-c81dbf8b8287",
+  "method": "POST",
+  "url": "http://127.0.0.1:62358/api/uploads",
+  "data": {
+    "filename": "invalid.txt"
+  }
+}

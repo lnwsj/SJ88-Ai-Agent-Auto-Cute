@@ -1,0 +1,15 @@
+{
+  "pair_id": "skill_no-take",
+  "request_id": "6ce8cd20-a4ec-4808-bfd4-9a13dffa527e",
+  "mode": "reuse",
+  "text_sha256": "a59fb283163531981451363bacf2365ebc31746d1d77184ad1c905487ab31252",
+  "method": "POST",
+  "path": "/api/check",
+  "body": {
+    "case": "no-take",
+    "pair_id": "skill_no-take",
+    "request_id": "6ce8cd20-a4ec-4808-bfd4-9a13dffa527e",
+    "mode": "reuse",
+    "text": "แก้ภาพเมื่อไม่มีเทกพากย์ของคลิป"
+  }
+}

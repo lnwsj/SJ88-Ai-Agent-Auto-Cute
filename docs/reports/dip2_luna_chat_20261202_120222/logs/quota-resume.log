@@ -1,0 +1,39 @@
+VID_20261130_210041 checked-draft -> checked-draft-1796190728979761500.log
+VID_20261201_102842 checked-draft -> checked-draft-1796190730265468100.log
+VID_20261201_102953 checked-draft -> checked-draft-1796190731536738200.log
+waiting until 2026-12-02T15:00:33.909654+07:00
+VID_20261130_204423 preserved 14 HTTP 429 receipts
+VID_20261130_204423 new -> new-1796198434249225900.log
+VID_20261130_204423 retime -> retime-1796198544070783600.log
+VID_20261130_204423 verify -> verify-1796198544550124900.log
+VID_20261130_204423 READY FOR VISUAL REVIEW 6405f0f630ec3a5469b6e7d36532fad458779b050ca7bd4ee4099eb8a39d4726
+VID_20261130_204423 verified
+VID_20261130_205952 preserved 14 HTTP 429 receipts
+VID_20261130_205952 new -> new-1796198661392003200.log
+Traceback (most recent call last):
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 159, in <module>
+    main()
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 149, in main
+    if opt.action=="render": render(opt.stem)
+                             ^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 106, in render
+    invoke(stem,mode,"timed_take.py","--batch",job,"--stem",stem,"--mode",mode)
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\produce.py", line 69, in invoke
+    raise RuntimeError(f"{stage} exited {rc}. Read {p}")
+RuntimeError: new exited 1. Read C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\dip2_luna_chat_20261202_120222\logs\VID_20261130_205952\new-1796198661392003200.log
+VID_20261130_205952 new voice; review render
+VID_20261130_210041 new -> new-1796198916736976300.log
+VID_20261130_210041 retime -> retime-1796199037487713900.log
+VID_20261130_210041 verify -> verify-1796199037929973700.log
+VID_20261130_210041 READY FOR VISUAL REVIEW 17fe62c79fbc529fb47947afb584ccb98bbe8be2b2e189fff08293de37287a07
+VID_20261130_210041 verified
+VID_20261201_102842 new -> new-1796199212487424500.log
+VID_20261201_102842 retime -> retime-1796199299073706700.log
+VID_20261201_102842 verify -> verify-1796199299351247600.log
+VID_20261201_102842 READY FOR VISUAL REVIEW 139f93f5f3eb81da030d8748d05cec9f5cf047ee4ede295e6a4121b4e1a9364b
+VID_20261201_102842 verified
+VID_20261201_102953 new -> new-1796199325902663700.log
+VID_20261201_102953 retime -> retime-1796199416771082900.log
+VID_20261201_102953 verify -> verify-1796199417054552000.log
+VID_20261201_102953 READY FOR VISUAL REVIEW c9a8328f169845872be18605f34d048cbe0c435b4c46ebb38e4fc3837d7a8ba1
+VID_20261201_102953 verified

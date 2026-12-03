@@ -1,0 +1,144 @@
+{
+  "pair_id": "r6_review_pure_foods",
+  "request_id": "ec14ed2f-7a9e-47bb-9797-ce41d5f55f3f",
+  "status": 200,
+  "body": {
+    "schema_version": 1,
+    "title": "ซอสเคลือบไก่ เพียวฟู้ดส์ สูตรเผ็ดคูณสอง",
+    "cover": "ปีกไก่ฉ่ำซอส สายเผ็ด",
+    "evidence": {
+      "model": "pp-ocrv5-mobile-th-onnx",
+      "source_seconds": 19.6739,
+      "sampled_seconds": [
+        0.3,
+        0.95,
+        1.65,
+        2.2,
+        2.459,
+        3.689,
+        4.918,
+        6.148,
+        6.558,
+        7.378,
+        8.607,
+        9.837,
+        11.067,
+        12.296,
+        13.116,
+        13.526,
+        14.755,
+        15.985,
+        17.215,
+        18.444
+      ],
+      "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+      "product": {
+        "class": "chicken_coating",
+        "label": "ซอสเคลือบไก่",
+        "observations": [
+          {
+            "observed": "ซอสเคลีอขไก",
+            "confidence": 0.925,
+            "at_seconds": 1.661,
+            "box": [
+              0.3797,
+              0.2762,
+              0.6731,
+              0.3236
+            ],
+            "recognizer_language": "th"
+          },
+          {
+            "observed": "ซอสเคลือบใก",
+            "confidence": 0.898,
+            "at_seconds": 3.72,
+            "box": [
+              0.3734,
+              0.2654,
+              0.6751,
+              0.3105
+            ],
+            "recognizer_language": "th"
+          },
+          {
+            "observed": "ซอสเคลือบไก่",
+            "confidence": 0.879,
+            "at_seconds": 2.491,
+            "box": [
+              0.3565,
+              0.3258,
+              0.6801,
+              0.3775
+            ],
+            "recognizer_language": "th"
+          }
+        ]
+      },
+      "brand": {
+        "label": "เพียวฟู้ดส์",
+        "observations": [
+          {
+            "observed": "PURE",
+            "confidence": 0.999,
+            "at_seconds": 1.661,
+            "box": [
+              0.5091,
+              0.2414,
+              0.5843,
+              0.2621
+            ],
+            "recognizer_language": "th"
+          },
+          {
+            "observed": "FooDS",
+            "confidence": 0.846,
+            "at_seconds": 1.661,
+            "box": [
+              0.4892,
+              0.2558,
+              0.5856,
+              0.2764
+            ],
+            "recognizer_language": "th"
+          }
+        ]
+      },
+      "qualifiers": {
+        "hot_double": {
+          "observed": "สูตรเผ็ดX2",
+          "confidence": 0.918,
+          "at_seconds": 3.72,
+          "box": [
+            0.4445,
+            0.3044,
+            0.6635,
+            0.3324
+          ],
+          "recognizer_language": "th",
+          "used_in_copy": true
+        },
+        "hot": {
+          "observed": "สูตรเผ็ดX",
+          "confidence": 0.931,
+          "at_seconds": 2.491,
+          "box": [
+            0.4215,
+            0.3638,
+            0.6145,
+            0.397
+          ],
+          "recognizer_language": "th",
+          "used_in_copy": false
+        }
+      },
+      "menu_basis": "culinary recommendations based on product class"
+    },
+    "id": "99afcbdba0f34cda981f2dd9f7e741c1",
+    "text": "อยากกินปีกไก่ฉ่ำซอสสักจานไหม? ใช้ซอสเคลือบไก่ เพียวฟู้ดส์ สูตรเผ็ดคูณสอง ลองคลุกไก่ทอดตอนร้อน ๆ ให้ซอสเคลือบทั่ว กินคู่บะหมี่ร้อน ๆ หรือข้าวสวยก็น่าลอง ใครอยากลองกดตะกร้าเหลืองเลย!",
+    "source_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+    "script_sha256": "adfa8ce62c4cf9e0cd31b1fb6d5bcb7c867512cbf4511c164b6aca03e4d54f70",
+    "generator": "local_food_review",
+    "version": 1,
+    "tts_requests": 0
+  }
+}

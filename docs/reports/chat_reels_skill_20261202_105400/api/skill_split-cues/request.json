@@ -1,0 +1,15 @@
+{
+  "pair_id": "skill_split-cues",
+  "request_id": "cf2bd50c-632a-413e-8079-20fda314885f",
+  "mode": "cues",
+  "text_sha256": "1525a5376ea72bff00ef24d3bc43215feca12198d713f8bb72d2126e71852dc4",
+  "method": "POST",
+  "path": "/api/check",
+  "body": {
+    "case": "split-cues",
+    "pair_id": "skill_split-cues",
+    "request_id": "cf2bd50c-632a-413e-8079-20fda314885f",
+    "mode": "cues",
+    "text": "แบ่งบทไทยเป็น cue และเก็บคำแปลไว้ให้ผู้เขียน"
+  }
+}

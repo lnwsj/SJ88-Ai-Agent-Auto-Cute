@@ -1,0 +1,22 @@
+HTTP/1.1 308 Permanent Redirect
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 01 Dec 2026 08:01:29 GMT
+Content-Type: text/html
+Content-Length: 180
+Connection: keep-alive
+Location: https://app2.cutdee.com/
+
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 01 Dec 2026 08:01:30 GMT
+Content-Type: application/json
+Content-Length: 254
+Connection: keep-alive
+x-request-id: 3b39851af06c4274a9b05333d524f6d1
+x-content-type-options: nosniff
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+cache-control: private, no-store
+Strict-Transport-Security: max-age=86400
+
+{"app":"sj88-autocute-app2","build":"app2-20261201_142750-r4","ok":true,"worker":true,"features":{"original_audio":true,"subtitles":true,"opening_cover":true},"limits":{"upload_mib":256,"seconds":120,"keep_hours":24},"queue":{"waiting":0,"processing":0}}

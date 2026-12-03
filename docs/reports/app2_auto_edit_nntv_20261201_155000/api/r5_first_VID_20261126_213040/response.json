@@ -1,0 +1,43 @@
+{
+  "pair_id": "r5_first_VID_20261126_213040",
+  "request_id": "ed73ce46-9545-4e12-9808-918224f6717d",
+  "status": 202,
+  "body": {
+    "id": "da5717ef019f462aa2b239ddc807e169",
+    "name": "VID_20261126_213040.mp4",
+    "status": "queued",
+    "created_at": 1796115361.9903357,
+    "expires_at": 1796201782.376324,
+    "input": {
+      "duration": 19.6739,
+      "width": 1080,
+      "height": 1920,
+      "encoded_width": 1920,
+      "encoded_height": 1080,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 39724133,
+      "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2"
+    },
+    "settings": {
+      "caption_language": "auto",
+      "cover": true,
+      "cover_text": "ไก่เคลือบซอส",
+      "edit_mode": "auto",
+      "narration_text": "มาดูจานนี้ใกล้ ๆ กัน\nเส้นกับไก่เคลือบซอสอยู่ในจานเดียวกัน\nตะเกียบคีบไก่ขึ้นมาให้เห็นซอสชัด ๆ",
+      "subtitles": true,
+      "workflow": "creative"
+    },
+    "poster_url": "/api/jobs/da5717ef019f462aa2b239ddc807e169/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

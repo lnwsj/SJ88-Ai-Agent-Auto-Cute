@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-01T14:25:53.0932931+07:00",
+  "answers": [
+    {
+      "server": "bella.ns.cloudflare.com",
+      "error": "DNS_ERROR_RCODE_NAME_ERROR"
+    },
+    {
+      "server": "oswald.ns.cloudflare.com",
+      "error": "DNS_ERROR_RCODE_NAME_ERROR"
+    },
+    {
+      "server": "1.1.1.1",
+      "error": "DNS_ERROR_RCODE_NAME_ERROR"
+    },
+    {
+      "server": "8.8.8.8",
+      "error": "DNS_ERROR_RCODE_NAME_ERROR"
+    }
+  ]
+}

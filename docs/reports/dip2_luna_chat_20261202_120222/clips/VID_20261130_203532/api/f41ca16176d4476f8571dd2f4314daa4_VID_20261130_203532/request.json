@@ -1,0 +1,21 @@
+{
+  "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203532",
+  "request_id": "ca240ee610434a4a826c2f67ac99735a",
+  "mode": "tts",
+  "text_sha256": "78a56ea2b4716aaba1e1edea0717a1c29f029d18bdaed69015edb377fd807a91",
+  "source_sha256": "ca3a84b6f844cf79517691303e96f7efb13dc80f1e3c8ba50a5d75343ebac892",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "method": "POST",
+  "text": "ชีสดิป เนื้อเนียน บีบลงถ้วย แล้วเป็นสาย เงาสวยเลย ถ้ามีเฟรนช์ ฟรายส์ร้อน ๆ จิ้มตรงร่อง หยักให้รับ ซอสได้เต็ม คำ ซอสชีส สำหรับของทอด จะจุ่มปลาย บาง ๆ หรือปาด ให้ทั่วชิ้น ก็เลือกได้ ตามชอบ จัด ถ้วยเล็กไว้ ข้างจาน แล้วหยิบจิ้ม แบ่งกันเพลิน ๆ",
+  "model": "gemini-3.8-flash-tts",
+  "response_format": {
+    "type": "audio",
+    "mime_type": "audio/wav",
+    "sample_rate": 24000
+  },
+  "voice": [
+    {
+      "voice": "Zephyr"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "pair_id": "r5_first_VID_20261126_213040",
+  "request_id": "ed73ce46-9545-4e12-9808-918224f6717d",
+  "collected_at": "2026-12-01T15:56:22.359+07:00",
+  "timing": {
+    "startTime": 1796115382312.3328,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.156,
+    "responseStart": 40.52,
+    "responseEnd": 40.998
+  }
+}

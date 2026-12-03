@@ -1,0 +1,192 @@
+{
+  "pair_id": "origin_a3_reels",
+  "verdict": "PASS",
+  "url": "http://127.0.0.1:63233",
+  "complete": true,
+  "consistent": true,
+  "screenshots": [
+    {
+      "file": "screenshots/origin_a3_reels__01_open_page.png",
+      "checkpoint": "01_open_page",
+      "description": "เปิดหน้า Studio และอ่าน runtime health",
+      "url": "http://127.0.0.1:63233/",
+      "sha256": "9c7ae87967687331e2a35c084f392276b35e83a0299491918449a44103463e54",
+      "at": "2026-12-01T14:17:23.718+07:00"
+    },
+    {
+      "file": "screenshots/origin_a3_reels__02_input_ready.png",
+      "checkpoint": "02_input_ready",
+      "description": "อัปโหลดเสร็จ คงเสียงจริงและกรอกข้อความปก",
+      "url": "http://127.0.0.1:63233/",
+      "sha256": "f2c16202db53cd1a79b5ea328dab83278e13f67899fa09414f35d521e929f95d",
+      "at": "2026-12-01T14:17:24.396+07:00"
+    },
+    {
+      "file": "screenshots/origin_a3_reels__preview_cover.png",
+      "checkpoint": "preview_cover",
+      "description": "ภาพปกจากเฟรมจริงที่ API สร้าง",
+      "url": "http://127.0.0.1:63233/",
+      "sha256": "4114ad1ea03e19171d3858f00ad3e07acca1995f4bd23766af0cc8a7e277846a",
+      "at": "2026-12-01T14:17:24.760+07:00"
+    },
+    {
+      "file": "screenshots/origin_a3_reels__03_click_generate.png",
+      "checkpoint": "03_click_generate",
+      "description": "ส่งค่าตัดต่อและเห็นเลขงานในรายการ",
+      "url": "http://127.0.0.1:63233/",
+      "sha256": "29d5db995386595306104ef313fd7029f87fe8910cbabeb2fda2c94d353c1631",
+      "at": "2026-12-01T14:17:24.973+07:00"
+    },
+    {
+      "file": "screenshots/origin_a3_reels__04_result_state.png",
+      "checkpoint": "04_result_state",
+      "description": "ดูสถานะสุดท้ายหลังเปิดหน้าใหม่",
+      "url": "http://127.0.0.1:63233/",
+      "sha256": "e24ddd802d5b38bb5566c5bb38986ff14e098223c2351b461ba186ee4bba89b1",
+      "at": "2026-12-01T14:17:34.414+07:00"
+    },
+    {
+      "file": "screenshots/origin_a3_reels__05_audio_ready_or_error.png",
+      "checkpoint": "05_audio_ready_or_error",
+      "description": "เล่นไฟล์ Reels ที่ตรวจผ่านในเบราว์เซอร์",
+      "url": "http://127.0.0.1:63233/",
+      "sha256": "19e67d21f2318d7a35262a0657aa17283f7c7123537b4bf491cfc752b79e88d9",
+      "at": "2026-12-01T14:17:35.300+07:00"
+    }
+  ],
+  "transactions": [
+    {
+      "request": "api/origin_a3_reels/health_request.json",
+      "response": "api/origin_a3_reels/health_response.json",
+      "timing": "api/origin_a3_reels/health_timing.json",
+      "tag": "health",
+      "request_id": "58721dbd-48db-41da-9300-29ac502b118f",
+      "request_id_match": true
+    },
+    {
+      "request": "api/origin_a3_reels/upload_request.json",
+      "response": "api/origin_a3_reels/upload_response.json",
+      "timing": "api/origin_a3_reels/upload_timing.json",
+      "tag": "upload",
+      "request_id": "b58bee83-29d3-4990-90d8-6ac61844c1fe",
+      "request_id_match": true
+    },
+    {
+      "request": "api/origin_a3_reels/preview_request.json",
+      "response": "api/origin_a3_reels/preview_response.json",
+      "timing": "api/origin_a3_reels/preview_timing.json",
+      "tag": "preview",
+      "request_id": "3160708c-a560-41bf-b06c-d535982a62c0",
+      "request_id_match": true
+    },
+    {
+      "request": "api/origin_a3_reels/request.json",
+      "response": "api/origin_a3_reels/response.json",
+      "timing": "api/origin_a3_reels/timing.json",
+      "tag": "primary",
+      "request_id": "065f968f-d87c-4b8a-abb4-1cbad4b10f52",
+      "request_id_match": true
+    },
+    {
+      "request": "api/origin_a3_reels/terminal_request.json",
+      "response": "api/origin_a3_reels/terminal_response.json",
+      "timing": "api/origin_a3_reels/terminal_timing.json",
+      "tag": "terminal",
+      "request_id": "6b46d908-a8c2-4659-b472-615502701493",
+      "request_id_match": true
+    },
+    {
+      "request": "api/origin_a3_reels/download_request.json",
+      "response": "api/origin_a3_reels/download_response.json",
+      "timing": "api/origin_a3_reels/download_timing.json",
+      "tag": "download",
+      "request_id": "2775617d-cc50-4521-954c-c179251a2dcd",
+      "request_id_match": true
+    }
+  ],
+  "checks": {
+    "app_identity": true,
+    "worker_ready": true,
+    "input_identity": true,
+    "real_cover_preview": true,
+    "submit_accepted_and_queued": true,
+    "mode_match": true,
+    "text_sha256_match": true,
+    "job_recovered_after_reload": true,
+    "verification_gate": true,
+    "speech_evidence": true,
+    "no_tts": true,
+    "video_advances": true,
+    "original_audio_present": true,
+    "download_bound_to_job": true,
+    "no_script_errors": true
+  },
+  "started_at": "2026-12-01T14:17:23.281+07:00",
+  "finished_at": "2026-12-01T14:17:35.642+07:00",
+  "observed_ui": {
+    "build": "app2-20261201-134514-r2",
+    "job_id": "d9b256fbbc024268a265a3ff4eea6a4d",
+    "ui_text_sha256": "2603faa8c5cf0ed05686fe41c6465cd199a2c743de17b4e92303042596a64fd0",
+    "request_text_sha256": "2603faa8c5cf0ed05686fe41c6465cd199a2c743de17b4e92303042596a64fd0",
+    "terminal_status": "ready",
+    "player": {
+      "time": 0.580613,
+      "width": 1080,
+      "height": 1920,
+      "paused": false,
+      "muted": false,
+      "ready": 4
+    },
+    "verification": {
+      "verified": true,
+      "checks": {
+        "portrait_h264": true,
+        "duration": true,
+        "original_audio": true,
+        "cover_burned": true,
+        "cue_order": true,
+        "brightness": true,
+        "speech_cleanup": true
+      },
+      "media": {
+        "duration": 5.6,
+        "width": 1080,
+        "height": 1920,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "has_audio": true,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "cover": {
+        "checked": true,
+        "early_second": 1.0,
+        "early_cover_changed_ratio": 0.3624,
+        "cover_visible_early": true,
+        "late_second": 3.55,
+        "late_zone_changed_ratio": 0.0,
+        "cover_cleared_after_intro": true
+      },
+      "luma": {
+        "input": 156.1,
+        "footage": 155.19,
+        "output": 147.12,
+        "target": 156.1
+      },
+      "subtitle_cues": 0,
+      "audio": "original",
+      "tts_requests": 0,
+      "denoise": {},
+      "sha256": "89d732a36b0ade4c2ecdf0126f941aa0b1bcf7176be16901293fd0794f567198",
+      "size_bytes": 174336,
+      "encoder": "h264_nvenc",
+      "build": "app2-20261201-134514-r2",
+      "qr_sampled_frames": 11,
+      "source_sha256": "fc4d0fba741f651999b7f3189437030a35c7a36c63ac4991ead6c681bb219be2",
+      "speech": false,
+      "audio_seconds_kept": 5.6
+    }
+  },
+  "error": null,
+  "browser_errors": [],
+  "console_errors": []
+}

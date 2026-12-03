@@ -1,0 +1,65 @@
+{
+  "task_slug": "chat_editing_workflow",
+  "run_timestamp": "20261202_085125",
+  "timezone": "Asia/Bangkok",
+  "project": "SJ88-Ai-Agent-Auto-Cute",
+  "status": "ANALYSIS_COMPLETE_NOT_TESTED",
+  "objective": "ศึกษาไฟล์ล่าสุด ไล่ workflow ตัดต่อผ่านแชท และเขียนเอกสารภาษาไทย",
+  "latest_render": {
+    "path": "output/batch_20261202_nntv_nga/VID_20261129_142018/VID_20261129_142018_reels.mp4",
+    "modified_at": "2026-12-02T08:55:21+07:00",
+    "sha256": "9e0fe384e98c751c941ee85a6b54c34c0697d0cd11d275f80ddd575587a7af"
+  },
+  "source": {
+    "path": "input/nntv/nga/VID_20261129_142018.mp4",
+    "sha256": "979fdebd6c95d56565be6f5ffdbcd3908f94a47d0af16a0c2a729890f71ec9dc",
+    "duration_seconds": 17.38,
+    "width": 2160,
+    "height": 3840,
+    "fps": 30
+  },
+  "observed_artifacts": [
+    "output/batch_20261202_nntv_nga/content.json",
+    "output/batch_20261202_nntv_nga/_tts_only_stats.json",
+    "output/batch_20261202_nntv_nga/VID_20261129_142018/.usage_log.jsonl",
+    "output/batch_20261202_nntv_nga/VID_20261129_142018/manifest.json",
+    "output/batch_20261202_nntv_nga/VID_20261129_142018/report.html",
+    "output/batch_20261202_nntv_nga/VID_20261129_142018/VID_20261129_142018_script.txt",
+    "output/batch_20261202_nntv_nga/VID_20261129_142018/VID_20261129_142018_reels.srt",
+    "output/batch_20261202_nntv_nga/VID_20261129_142018/VID_20261129_142018_timeline.json",
+    "output/batch_20261202_nntv_nga/VID_20261129_142018_qraudit.jpg",
+    "output/_frames/verify/VID_20261129_142018_moments.jpg",
+    "output/_frames/verify/VID_20261129_142018_sub_sync.jpg",
+    "output/_frames/verify/VID_20261129_142018_censor.jpg",
+    "output/_frames/verify/VID_20261129_142018_fx.jpg",
+    "docs/WORKFLOW_TTS_ONLY.md",
+    "docs/MCP_AND_AGENT_GUIDE.md",
+    ".agents/skills/sj88-auto-cute/SKILL.md"
+  ],
+  "observations": {
+    "existing_manifest_qa": "passed=true; errors=0; warnings=0; not rerun during this documentation task",
+    "batch_tts": "5 TTS calls for 5 clips; Gemini text attempts=0",
+    "single_clip_voice": "Aoede; one TTS call recorded",
+    "manual_visual_issue": "reaction sticker and fire effects overlap the sauce bowl in several frames",
+    "verifier_stdout": "No saved RESULT: PASS log found in inspected evidence"
+  },
+  "test_execution": {
+    "testcases_total": 0,
+    "ui_api_pairs_total": 0,
+    "checks_passed": 0,
+    "checks_total": 0,
+    "critical_errors": null,
+    "status": "NOT_RUN",
+    "reason": "Artifact and documentation analysis only; no browser or API testcase was executed"
+  },
+  "gates": {
+    "pair_completeness": "NOT_APPLICABLE",
+    "pair_consistency": "NOT_APPLICABLE",
+    "artifacts": "CREATED_AND_VERIFIED"
+  },
+  "tracker": {
+    "start_activity_id": 20424,
+    "midpoint_activity_id": 20425,
+    "closeout_activity_id": 20426
+  }
+}

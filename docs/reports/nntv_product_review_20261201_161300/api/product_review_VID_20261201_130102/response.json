@@ -1,0 +1,43 @@
+{
+  "pair_id": "product_review_VID_20261201_130102",
+  "request_id": "9e93c59c-6617-45cb-9b6b-38edf8c68d9f",
+  "status": 202,
+  "body": {
+    "id": "7b958163f211451eb87708d129cc1e74",
+    "name": "VID_20261201_130102.mp4",
+    "status": "queued",
+    "created_at": 1796119074.8392694,
+    "expires_at": 1796205542.729062,
+    "input": {
+      "duration": 17.8912,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 142120024,
+      "sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526"
+    },
+    "settings": {
+      "caption_language": "auto",
+      "cover": false,
+      "cover_text": "",
+      "edit_mode": "auto",
+      "narration_text": "ซุปเห็ดร้อน ๆ กับข้าวสวยสักถ้วย มื้อนี้ลงตัวเลย ใช้ผงปรุงรสไนซ์ ซีซันนิ่ง สูตรหมูกลมกล่อมแบบซอง เติมทีละนิด โรยต้นหอมก่อนตัก กดตะกร้าเหลืองเลย!",
+      "subtitles": true,
+      "workflow": "creative"
+    },
+    "poster_url": "/api/jobs/7b958163f211451eb87708d129cc1e74/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

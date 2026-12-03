@@ -1,0 +1,3 @@
+2026-12-01 15:55:56,863 INFO d9430edf27404288885b2afe1b1f0908 verified sha256=8800007af4e61d4b4b9c170e0dae5eda7ceefc171322fa97fd97c43c845ba7a3
+2026-12-01 15:56:03,454 WARNING 5031f747fd3f4ef1af211bbd57d96337 verify rejected brightness luma={'input': 0.0, 'footage': 0.0, 'output': 0.0, 'target': 0} cover={}
+2026-12-01 15:56:03,455 INFO 5031f747fd3f4ef1af211bbd57d96337 failed VERIFY_FAILED

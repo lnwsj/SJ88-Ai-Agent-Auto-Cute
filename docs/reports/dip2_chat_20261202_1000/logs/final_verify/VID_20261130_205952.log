@@ -1,0 +1,15 @@
+
+===== VID_20261130_205952  |  ชีสดิป ชีสโตะจัง  |  21 phrases
+  - tiktok 9:16 22.2s | cues 21/21 exact 21 min 0.60s | QA passed=True warn=[] | LUFS -14.6 | cover gold_editorial 7.2% x1.0 ov 0.11 | callouts 3 | voice x1.1167 tempo 1.0 | fx 2/2 | light out 129 src 122 brighten eq=gamma=1.29
+  - reels 9:16 22.2s | cues 21/21 exact 21 min 0.60s | QA passed=True warn=[] | LUFS -14.6 | cover gold_editorial 6.8% x1.0 ov 0.10 | callouts 3 | fx 2/2
+  - clean 1:1 22.2s | cues 21/21 exact 21 min 0.60s | QA passed=True warn=[] | LUFS -14.6 | cover gold_editorial 3.5% x0.72 ov 0.00 | callouts 3 | fx 2/2
+  - TTS: gemini_38 gemini-3.8-flash-tts voice Zephyr slot#7 22.28s  similarity 0.935
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_205952_moments.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_205952_fx.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_205952_sub_sync.jpg
+  - raw take: 22.3s  10.1 chars/s  similarity 0.946
+    transcript: คำสุดท้ายอยากได้แบบไหนถ้าเป็นมันทอดต้องเผื่อชีสก้นทวยไว้ให้พอจิ้มหยิบมันฝรั่งชิ้นที่ชอบปาดซอดขึ้นตรงขอบทวยชีสดีบถูงนี้ของชีสตะจังก็ปล้ายชิ้นกัดทีเดียวได้มาครบทั้งความกรอบทั้งรถชีสถ้ายังเหลือลองจุ่มซ้ำอยากลองไหมกดตะกล้าเลย
+  - final-mix sync: compared 17 cues  mean off 0.074s  max 0.280s  >0.5s: 0  worst [(0.28000000000000114, 'ทั้งรสชีส'), (0.28000000000000114, 'ถ้ายังเหลือ'), (0.16000000000000014, 'ได้มาครบ')]
+  warn: tiktok: voice sped up to x1.1167 (script longer than the clip)
+
+RESULT: PASS

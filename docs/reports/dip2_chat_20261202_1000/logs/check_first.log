@@ -1,0 +1,52 @@
+
+===== VID_20261130_203532  |  ชีสดิป ชีสโตะจัง  |  clip 18.76s  |  20 phrases, 208 chars (natural-fit window 203–221)
+   tokens 2: ของทอด | ร้อน ๆ  
+   tokens 3: ขาด | อะไร | นะ  
+   tokens 3: ลอง | เติม | ชีส  
+   tokens 3: ลง | ถ้วย | เล็ก  
+   tokens 3: ชีสดิป | ถุง | นี้  
+   tokens 2: ของ | ชีสโตะจัง  
+   tokens 2: เนื้อซอส | ข้น  
+   tokens 3: บีบ | ลง | ถ้วย  
+   tokens 3: แค่ | พอ | จิ้ม  
+   tokens 2: หยิบ | มันทอด  
+   tokens 3: จุ่ม | แค่ | ปลาย  
+   tokens 3: ให้ | ชีส | เคลือบ  
+   tokens 3: ยัง | ได้ | เคี้ยว  
+   tokens 2: ขอบ | กรอบ ๆ  
+   tokens 2: พร้อม | รสชีส  
+   tokens 3: ใน | คำ | เดียว  
+   tokens 3: ค่อย | จิ้ม | เพิ่ม  
+   tokens 2: ตามใจ | เรา  
+   tokens 3: อยาก | ลอง | บ้าง  
+   tokens 3: กด | ตะกร้า | เลย  
+           0.00  ของทอดร้อน ๆ             -> Hot fried bites
+           0.97  ขาดอะไรนะ                -> What's missing?
+           1.77  ลองเติมชีส               -> Try some cheese
+           2.65  ลงถ้วยเล็ก               -> in a little bowl.
+           3.54  ชีสดิปถุงนี้             -> This cheese dip
+           4.60  ของชีสโตะจัง             -> from Cheesetojung
+           5.66  เนื้อซอสข้น              -> has a thick texture.
+           6.64  บีบลงถ้วย                -> Squeeze some out
+           7.43  แค่พอจิ้ม                -> just enough for dipping.
+           8.23  หยิบมันทอด               -> Grab a fry,
+           9.12  จุ่มแค่ปลาย              -> dip just the tip,
+          10.09  ให้ชีสเคลือบ             -> and coat it in cheese.
+          11.15  ยังได้เคี้ยว             -> You still get
+          12.21  ขอบกรอบ ๆ                -> those crisp edges
+          12.92  พร้อมรสชีส               -> with cheesy flavor
+          13.81  ในคำเดียว                -> in one bite.
+          14.60  ค่อยจิ้มเพิ่ม            -> Dip again
+          15.75  ตามใจเรา                 -> to your liking.
+          16.46  อยากลองบ้าง              -> Want a taste?
+          17.43  กดตะกร้าเลย              -> Tap the basket.
+   cues: 20 (phrases 20)  mixed=0  untranslated=0
+   compliance[tiktok_shop]: passed=True blockers=0 warnings=0
+   TTS text (229 chars): ของทอดร้อน ๆ ขาดอะไรนะ ลองเติมชีส ลงถ้วยเล็ก ชีสดิปถุงนี้ ของชีสโตะจัง เนื้อซอสข้น บีบลงถ้วย แค่พอจิ้ม หยิบมันทอด จุ่มแค่ปลาย ให้ชีสเคลือบ ยังได้เคี้ยว ขอบกรอบ ๆ พร้อมรสชีส ในคำเดียว ค่อยจิ้มเพิ่ม ตามใจเรา อยากลองบ้าง กดตะกร้าเลย
+   sfx plan: remap={'impact_sub': 'pop'} on_phrase=['จุ่มแค่ปลาย'] extra=1
+   fx[0] shine   at 'ของชีสโตะจัง'          dur 0.7s  box [0.15, 0.55, 0.78, 0.82]
+   fx[1] sparkle at 'จุ่มแค่ปลาย'           dur 0.8s  box [0.28, 0.6, 0.72, 0.76]
+   zoom-max 1.9  |  exposure auto
+   cover lines: ['ของทอดร้อน ๆ', 'มีถ้วยนี้', 'จิ้มเพลิน']  |  callouts: ['ชีสดิปสำหรับของทอด', 'จุ่มแค่ปลาย', 'จิ้มคำต่อคำ']  |  boxes: 2
+
+SUMMARY: 1 clip(s)  hard problems=0  warnings=0

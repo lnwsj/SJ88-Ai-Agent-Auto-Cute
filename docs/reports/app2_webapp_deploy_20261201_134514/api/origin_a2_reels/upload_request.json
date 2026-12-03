@@ -1,0 +1,11 @@
+{
+  "pair_id": "origin_a2_reels",
+  "request_id": "bdfc13b0-22af-41b3-b970-5c978b2d9080",
+  "method": "POST",
+  "url": "http://127.0.0.1:62358/api/uploads",
+  "data": {
+    "filename": "original_tone.mp4",
+    "size": 60849,
+    "local_sha256": "fc4d0fba741f651999b7f3189437030a35c7a36c63ac4991ead6c681bb219be2"
+  }
+}

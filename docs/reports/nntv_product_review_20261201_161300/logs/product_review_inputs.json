@@ -1,0 +1,152 @@
+[
+  {
+    "file": "input/nntv/VID_20261126_213040.mp4",
+    "bytes": 39724133,
+    "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+    "duration": 19.673854,
+    "video": {
+      "codec_name": "hevc",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "90000/2989",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "side_data_list": [
+        {
+          "side_data_type": "Display Matrix",
+          "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+          "rotation": -90
+        }
+      ]
+    },
+    "audio": {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "channel_layout": "stereo",
+      "duration": "19.671250"
+    }
+  },
+  {
+    "file": "input/nntv/new/VID_20261201_125627.mp4",
+    "bytes": 129013489,
+    "sha256": "85681139d26172f517a726963611e067ae5a27e61683edbb9d9b3e04dd76f1cd",
+    "duration": 17.735792,
+    "video": {
+      "codec_name": "hevc",
+      "width": 3840,
+      "height": 2160,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "90000/2989",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "side_data_list": [
+        {
+          "side_data_type": "Display Matrix",
+          "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+          "rotation": -90
+        }
+      ]
+    },
+    "audio": {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "channel_layout": "stereo",
+      "duration": "17.724187"
+    }
+  },
+  {
+    "file": "input/nntv/new/VID_20261201_125847.mp4",
+    "bytes": 138054850,
+    "sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72",
+    "duration": 20.733333,
+    "video": {
+      "codec_name": "hevc",
+      "width": 3840,
+      "height": 2160,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "90000/2989",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "side_data_list": [
+        {
+          "side_data_type": "Display Matrix",
+          "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+          "rotation": -90
+        }
+      ]
+    },
+    "audio": {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "channel_layout": "stereo",
+      "duration": "20.729833"
+    }
+  },
+  {
+    "file": "input/nntv/new/VID_20261201_130102.mp4",
+    "bytes": 142120024,
+    "sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526",
+    "duration": 17.891229,
+    "video": {
+      "codec_name": "hevc",
+      "width": 3840,
+      "height": 2160,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "90000/2989",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "side_data_list": [
+        {
+          "side_data_type": "Display Matrix",
+          "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+          "rotation": -90
+        }
+      ]
+    },
+    "audio": {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "channel_layout": "stereo",
+      "duration": "17.881833"
+    }
+  },
+  {
+    "file": "input/nntv/new/VID_20261201_130200.mp4",
+    "bytes": 168438235,
+    "sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f",
+    "duration": 24.358854,
+    "video": {
+      "codec_name": "hevc",
+      "width": 3840,
+      "height": 2160,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "765000/25487",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "side_data_list": [
+        {
+          "side_data_type": "Display Matrix",
+          "displaymatrix": "\n00000000:            0       65536           0\n00000001:       -65536           0           0\n00000002:            0           0  1073741824\n",
+          "rotation": -90
+        }
+      ]
+    },
+    "audio": {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "channel_layout": "stereo",
+      "duration": "24.339250"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+
+===== VID_20261130_204027  |  ชีสดิป ชีสโตะจัง  |  20 phrases
+  - tiktok 9:16 21.6s | cues 20/20 exact 20 min 0.57s | QA passed=True warn=[] | LUFS -14.6 | cover gold_editorial 7.2% x1.0 ov 0.19 | callouts 3 | voice x1.04 tempo 1.0 | fx 2/2 | light out 140 src 113 brighten eq=gamma=1.49
+  - reels 9:16 21.6s | cues 20/20 exact 20 min 0.57s | QA passed=True warn=[] | LUFS -14.6 | cover gold_editorial 6.8% x1.0 ov 0.18 | callouts 3 | fx 2/2
+  - clean 1:1 21.6s | cues 20/20 exact 20 min 0.57s | QA passed=True warn=[] | LUFS -14.6 | cover gold_editorial 4.8% x1.0 ov 0.10 | callouts 3 | fx 2/2
+  - TTS: gemini_38 gemini-3.8-flash-tts voice Zephyr slot#3 20.09s  similarity 0.961
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_204027_moments.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_204027_fx.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_204027_sub_sync.jpg
+  - raw take: 20.1s  10.8 chars/s  similarity 0.961
+    transcript: มันฝรั่งล่อนมีทีเด็ดอยู่ลองจับปลายด้านที่แห้งแล้วจุ่มชีสตามร่องอยักซอสติดง่ายใช้ชีสดิบของชีสโตจังพอมันทอดเริ่มเหลืองสวยแบ่งซอสไว้ในท่วยจิ้มไม่ต้องราดหมดทางจานจิ้มทีละชิ้นข้างนึงกรอบอีกข้างนัวใครชอบแบบนี้ลองดูตะกล้า
+  - final-mix sync: compared 16 cues  mean off 0.012s  max 0.040s  >0.5s: 0  worst [(0.040000000000000036, 'แล้วจุ่มชีส'), (0.040000000000000036, 'ด้านที่แห้ง'), (0.019999999999999574, 'ใครชอบแบบนี้')]
+
+RESULT: PASS

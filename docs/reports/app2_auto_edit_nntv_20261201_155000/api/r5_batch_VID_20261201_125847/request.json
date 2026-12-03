@@ -1,0 +1,15 @@
+{
+  "pair_id": "r5_batch_VID_20261201_125847",
+  "request_id": "5165d380-a5d5-49b1-b954-d8a4c4252e9b",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/jobs/1389f0ad5fce44959430a2c7b84e5780/submit",
+  "data": {
+    "cover": true,
+    "subtitles": true,
+    "cover_text": "ซอสปรุงรส",
+    "edit_mode": "auto",
+    "caption_language": "auto",
+    "workflow": "creative",
+    "narration_text": "มาดูขวดฝาสีเหลืองกันใกล้ ๆ\nกล้องพากลับมาที่หม้อซุป\nกระบวยตักให้เห็นน้ำซุปในหม้อ"
+  }
+}

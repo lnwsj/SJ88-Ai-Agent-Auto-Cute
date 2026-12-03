@@ -1,0 +1,21 @@
+{
+  "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204423",
+  "request_id": "913f65c7c4c94cd9b9c0202f590590a8",
+  "mode": "tts",
+  "text_sha256": "55dfd547156a8f707dbae1c226440a66404d0ac5255c5227c6a7416e6225c52a",
+  "source_sha256": "6d08f3ff5297a5bfdacda30ee131edf31eb35e0b8945880db9da942e794841e3",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "method": "POST",
+  "text": "มันฝรั่งลอนกรอบ ใส่ตะกร้า มีถ้วยซอส ชีสวางข้าง กันพอดี จุ่มตรงร่อง ให้ชีสติด ปลาย ซอสสีส้ม เนื้อข้นเคลือบ พอ ยังเห็น ลอนมันฝรั่ง จุ่มทีละชิ้น หรือวางถ้วย ไว้กลางวง แบ่งกันง่าย หยิบจิ้ม พร้อมกันได้เลย ชวนกันกินเพลิน ๆ",
+  "model": "gemini-3.8-flash-tts",
+  "response_format": {
+    "type": "audio",
+    "mime_type": "audio/wav",
+    "sample_rate": 24000
+  },
+  "voice": [
+    {
+      "voice": "Zephyr"
+    }
+  ]
+}

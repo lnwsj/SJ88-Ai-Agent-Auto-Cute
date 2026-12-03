@@ -1,0 +1,11 @@
+{
+  "pair_id": "03e6801431714245815aa0f0bc2b338b_cheese-dip",
+  "request_id": "d927109340f045ad930345db41700fd0",
+  "mode": "tts",
+  "text_sha256": "8a34b703bb69f04492e476d70778d279667a4007353537aa6bede2964f435823",
+  "http": 200,
+  "provider_request_id": null,
+  "audio_sha256": "4af9a38479298c907cace0c14ad8fddc05bc3ceeecca9f4fbf011f786837c9ee",
+  "audio_bytes": 914000,
+  "seconds": 18.88
+}

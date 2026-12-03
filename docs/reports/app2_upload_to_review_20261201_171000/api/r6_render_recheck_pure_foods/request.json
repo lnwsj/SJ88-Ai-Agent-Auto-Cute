@@ -1,0 +1,7 @@
+{
+  "pair_id": "r6_render_recheck_pure_foods",
+  "request_id": "d59826f9-893e-49f2-92bb-670b49f3f5a4",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/jobs/9562e6c51da844d7905696d6894a806d/review-draft",
+  "data": {}
+}

@@ -1,0 +1,191 @@
+{
+  "pair_id": "r5_batch_VID_20261201_125847",
+  "mp4_sha256": "bcdbbfd47638be0cfdd78fcc660f47590cb7f2173da90c52af3fbfb0f703dbdc",
+  "analysis": "Native RGB frame crop, checking stripe color plus adjacent-row discontinuity as the band expands and clears",
+  "original_palette_measurement": [
+    {
+      "type": "amber_sweep",
+      "at": 2.146,
+      "after_at": 2.268,
+      "region": [
+        0.0954,
+        0.1552,
+        0.2556,
+        0.163
+      ],
+      "amber_share_during": 0.676,
+      "amber_share_after": 0.0,
+      "physical_effect": true
+    },
+    {
+      "type": "amber_sweep",
+      "at": 5.6127,
+      "after_at": 5.7347,
+      "region": [
+        0.7444,
+        0.1552,
+        0.9046,
+        0.163
+      ],
+      "amber_share_during": 0.971,
+      "amber_share_after": 0.79,
+      "physical_effect": false
+    }
+  ],
+  "effects": [
+    {
+      "event": {
+        "type": "amber_sweep",
+        "at": 2,
+        "end": 2.2,
+        "side": "left",
+        "region": [
+          0.0954,
+          0.1552,
+          0.2556,
+          0.163
+        ]
+      },
+      "stages": [
+        {
+          "stage": "one third",
+          "time": 2.024,
+          "coverage": 0.321,
+          "coverage_in_thirds_from_outer_edge": [
+            0.964,
+            0.0,
+            0.0
+          ],
+          "median_rgb": [
+            159,
+            165,
+            153
+          ]
+        },
+        {
+          "stage": "two thirds",
+          "time": 2.087,
+          "coverage": 0.673,
+          "coverage_in_thirds_from_outer_edge": [
+            1.0,
+            1.0,
+            0.018
+          ],
+          "median_rgb": [
+            247,
+            218,
+            155
+          ]
+        },
+        {
+          "stage": "full",
+          "time": 2.145,
+          "coverage": 1.0,
+          "coverage_in_thirds_from_outer_edge": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_rgb": [
+            247,
+            218,
+            155
+          ]
+        },
+        {
+          "stage": "after",
+          "time": 2.268,
+          "coverage": 0.0,
+          "coverage_in_thirds_from_outer_edge": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_rgb": [
+            101,
+            70,
+            73
+          ]
+        }
+      ],
+      "expanding_stripe_established": true
+    },
+    {
+      "event": {
+        "type": "amber_sweep",
+        "at": 5.4667,
+        "end": 5.6667,
+        "side": "right",
+        "region": [
+          0.7444,
+          0.1552,
+          0.9046,
+          0.163
+        ]
+      },
+      "stages": [
+        {
+          "stage": "one third",
+          "time": 5.4907,
+          "coverage": 0.321,
+          "coverage_in_thirds_from_outer_edge": [
+            0.964,
+            0.0,
+            0.0
+          ],
+          "median_rgb": [
+            203,
+            165,
+            130
+          ]
+        },
+        {
+          "stage": "two thirds",
+          "time": 5.5537,
+          "coverage": 0.673,
+          "coverage_in_thirds_from_outer_edge": [
+            1.0,
+            1.0,
+            0.018
+          ],
+          "median_rgb": [
+            250,
+            221,
+            158
+          ]
+        },
+        {
+          "stage": "full",
+          "time": 5.6117,
+          "coverage": 1.0,
+          "coverage_in_thirds_from_outer_edge": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_rgb": [
+            250,
+            221,
+            158
+          ]
+        },
+        {
+          "stage": "after",
+          "time": 5.7347,
+          "coverage": 0.0,
+          "coverage_in_thirds_from_outer_edge": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_rgb": [
+            238,
+            219,
+            95
+          ]
+        }
+      ],
+      "expanding_stripe_established": true
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "project": "SJ88-Ai-Agent-Auto-Cute",
+  "batch": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\dip2_luna_chat_20261202_120222",
+  "batch_id": "f41ca16176d4476f8571dd2f4314daa4",
+  "scope": "local file playback with voice exchange",
+  "transport_test_fixture": false,
+  "case_count": 14,
+  "checks_total": 14,
+  "checks_passed": 0,
+  "critical_errors": 14,
+  "offline_pair_completeness": 0.0,
+  "offline_pair_consistency": 0.0,
+  "media_evidence": "BLOCKED",
+  "blocker": "Codex ปฏิเสธ gpt-6.1-luna สำหรับบัญชีนี้ ต้องใช้บัญชีที่เรียกโมเดลนี้ได้ หรือให้ผู้ใช้ยืนยันรุ่นอื่น ก่อนสร้างบทและเทกพากย์ใหม่",
+  "strict_web_generate": "FAIL",
+  "strict_web_complete": 0,
+  "cases": [
+    {
+      "stem": "VID_20261130_203532",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203532",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_203532 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_203814",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_203814",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_203814 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_204027",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204027",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_204027 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_204101",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204101",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_204101 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_204423",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204423",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_204423 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_204520",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204520",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_204520 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_205126",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205126",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_205126 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_205634",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_205634 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_205952",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205952",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_205952 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261130_210041",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_210041",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261130_210041 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261201_102842",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102842",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261201_102842 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261201_102953",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261201_102953",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261201_102953 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261201_103350",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103350",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261201_103350 in this batch. Inspect the original attempt."
+    },
+    {
+      "stem": "VID_20261201_103530",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261201_103530",
+      "media": "UNVERIFIED",
+      "offline_playback_pair": "FAIL",
+      "pair_verdict": "FAIL",
+      "reason": "No complete voice receipt for VID_20261201_103530 in this batch. Inspect the original attempt."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "id": 20427,
+    "keys": "item,ok",
+    "project": "SJ88-Ai-Agent-Auto-Cute",
+    "status": "in_progress",
+    "title": "Run real TTS-only product review batch from nntv dip2"
+  },
+  {
+    "id": 20428,
+    "keys": "item,ok",
+    "project": "SJ88-Ai-Agent-Auto-Cute",
+    "status": "in_progress",
+    "title": "Inventory confirmed: 14 fresh dip2 source clips"
+  },
+  {
+    "id": 20429,
+    "keys": "item,ok",
+    "project": "SJ88-Ai-Agent-Auto-Cute",
+    "status": "in_progress",
+    "title": "ตัดต่อคลิป dip2 ใหม่ 14 ไฟล์จากแชทในเครื่อง"
+  },
+  {
+    "id": 20430,
+    "keys": "item,ok",
+    "project": "SJ88-Ai-Agent-Auto-Cute",
+    "status": "in_progress",
+    "title": "ตรวจบท dip2 ทั้ง 14 คลิปและผลิตผ่าน CLI"
+  },
+  {
+    "id": 20431,
+    "keys": "item,ok",
+    "project": "SJ88-Ai-Agent-Auto-Cute",
+    "status": "in_progress",
+    "title": "ตัด dip2 จากแชทครบ 14 ไฟล์และปรับจังหวะช็อตคนชิม"
+  }
+]

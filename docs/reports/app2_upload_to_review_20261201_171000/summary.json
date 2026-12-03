@@ -1,0 +1,69 @@
+{
+  "verdict": "PASS",
+  "build": "app2-20261201_171000-r7",
+  "builds_covered": [
+    "app2-20261201_171000-r6",
+    "app2-20261201_171000-r7"
+  ],
+  "planned": 9,
+  "pass": 9,
+  "checks_passed": 256,
+  "checks_total": 256,
+  "complete_pct": 100.0,
+  "consistent_pct": 100.0,
+  "checkpoints": [
+    "01_open_page",
+    "02_input_ready",
+    "03_click_generate",
+    "04_result_state",
+    "05_audio_ready_or_error"
+  ],
+  "critical_errors": 0,
+  "cross_checks": {
+    "same_bytes_new_filename_preserves_product_copy": true,
+    "same_bytes_new_filename_preserves_grounding_evidence": true,
+    "distinct_products_have_distinct_drafts": true,
+    "final_build_real_automatic_draft_to_voice": true
+  },
+  "verified_at": "2026-12-01T17:46:37+07:00",
+  "published_at": "2026-12-01T17:47:37+07:00",
+  "draft_success": 7,
+  "rendered_count": 1,
+  "tracker": {
+    "id": 20414,
+    "at": "2026-12-01T17:47:09.0517852+07:00",
+    "patches": [
+      {
+        "id": 20412,
+        "requested": "done",
+        "http": 200
+      },
+      {
+        "id": 20413,
+        "requested": "done",
+        "http": 200
+      }
+    ],
+    "http": 201
+  },
+  "attempts": [
+    {
+      "build": "app2-20261201_171000-r6",
+      "status": "FAIL",
+      "class": "code_test",
+      "description": "R6 ตัวตรวจรอบแรกเทียบเวลาเล็งเฟรมกับเวลา PTS ของเฟรมจริงแบบต้องเท่ากันพอดี จึงตกทั้งที่เปิดเฟรมได้ แก้ตัวตรวจให้ถอดเฟรมจากต้นฉบับที่เวลาเล็งและเทียบ PTS ที่ถอดได้จริง เก็บหลักฐานรอบแรกไว้ [บันทึกรอบแรก](logs/r6_review_runner.log) · [ผลตรวจซ้ำจากคู่เดิม](logs/r6_review_offline_audit.json)"
+    },
+    {
+      "build": "app2-20261201_171000-r6",
+      "status": "FAIL",
+      "class": "runtime",
+      "description": "R6 งานซ้อนชนช่อง OCR เดียวและตอบ REVIEW_BUSY HTTP 429 ยังไม่ส่งงานเสียง R7 ให้ประมวลผลพร้อมกันสองงานและรอคิวได้ 20 วินาที [API รอบที่ชนคิว](api/r6_render_recheck_pure_foods/response.json) · [ทดสอบสองเซสชันในเครื่อง](logs/local_r7_parallel_api.json)"
+    },
+    {
+      "build": "app2-20261201_171000-r6",
+      "status": "FAIL",
+      "class": "code_ocr",
+      "description": "R6 อ่านฉลากหลักได้แต่หลักฐานสูตรหมูและรสหม่าล่าไม่ถึงเกณฑ์ในสามคลิป R7 ตรวจป้ายสูตรจากเฟรมใกล้กัน ปรับคอนทราสต์และตรวจตำแหน่งคำบนฉลากเดียวกัน [หลักฐานกระปุกหมู](screenshots/r6_pork_jar_independent_label.png) · [หลักฐานซองหมู](screenshots/r6_pork_packet_independent_label.png) · [หลักฐานฉลากหม่าล่า](logs/holdout_ground_truth.json) · [ผลทดสอบสูตรหมูบนเซิร์ฟเวอร์](logs/native_r7_both_pork_candidates.json)"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "pair_id": "origin_a1_speech",
+  "verdict": "FAIL",
+  "url": "http://127.0.0.1:61436",
+  "complete": true,
+  "consistent": true,
+  "screenshots": [
+    {
+      "file": "screenshots/origin_a1_speech__01_open_page.png",
+      "checkpoint": "01_open_page",
+      "description": "เปิดหน้า Studio และอ่าน runtime health",
+      "url": "http://127.0.0.1:61436/",
+      "sha256": "618efde1f8870d3b0a99e1bd78ed11bbb429b546b8f03fbb8fd28f6cfb7d7471",
+      "at": "2026-12-01T14:14:19.812+07:00"
+    },
+    {
+      "file": "screenshots/origin_a1_speech__02_input_ready.png",
+      "checkpoint": "02_input_ready",
+      "description": "อัปโหลดเสร็จ คงเสียงจริงและกรอกข้อความปก",
+      "url": "http://127.0.0.1:61436/",
+      "sha256": "c34c6fc2f5411c66d93907d105e614a312823cdf903f11ba6041fef327c220c9",
+      "at": "2026-12-01T14:14:20.288+07:00"
+    },
+    {
+      "file": "screenshots/origin_a1_speech__preview_cover.png",
+      "checkpoint": "preview_cover",
+      "description": "ภาพปกจากเฟรมจริงที่ API สร้าง",
+      "url": "http://127.0.0.1:61436/",
+      "sha256": "c6575b0e5498d25ff937e26960209ed795d2a61a83cba88b6140e4b823c8854d",
+      "at": "2026-12-01T14:14:20.678+07:00"
+    },
+    {
+      "file": "screenshots/origin_a1_speech__03_click_generate.png",
+      "checkpoint": "03_click_generate",
+      "description": "ส่งค่าตัดต่อและเห็นเลขงานในรายการ",
+      "url": "http://127.0.0.1:61436/",
+      "sha256": "7d43d07b9ca45a011f3ffbc633ab8682edf9e9ab345f3f76ee42acd3003f8ff2",
+      "at": "2026-12-01T14:14:20.889+07:00"
+    },
+    {
+      "file": "screenshots/origin_a1_speech__04_result_state.png",
+      "checkpoint": "04_result_state",
+      "description": "ดูสถานะสุดท้ายหลังเปิดหน้าใหม่",
+      "url": "http://127.0.0.1:61436/",
+      "sha256": "de7405ea4b7c83713185baccac2a3110534a5419afff5146513f5f4cd532d777",
+      "at": "2026-12-01T14:14:23.289+07:00"
+    },
+    {
+      "file": "screenshots/origin_a1_speech__05_audio_ready_or_error.png",
+      "checkpoint": "05_audio_ready_or_error",
+      "description": "เห็นข้อผิดพลาดในการประมวลผล",
+      "url": "http://127.0.0.1:61436/",
+      "sha256": "de7405ea4b7c83713185baccac2a3110534a5419afff5146513f5f4cd532d777",
+      "at": "2026-12-01T14:14:23.351+07:00"
+    }
+  ],
+  "transactions": [
+    {
+      "request": "api/origin_a1_speech/health_request.json",
+      "response": "api/origin_a1_speech/health_response.json",
+      "timing": "api/origin_a1_speech/health_timing.json",
+      "tag": "health",
+      "request_id": "c9ec1419-30fa-4416-9bec-d888bf07a7f2",
+      "request_id_match": true
+    },
+    {
+      "request": "api/origin_a1_speech/upload_request.json",
+      "response": "api/origin_a1_speech/upload_response.json",
+      "timing": "api/origin_a1_speech/upload_timing.json",
+      "tag": "upload",
+      "request_id": "a40419ab-7d3d-4f5a-b90a-fa7fff3e9ae5",
+      "request_id_match": true
+    },
+    {
+      "request": "api/origin_a1_speech/preview_request.json",
+      "response": "api/origin_a1_speech/preview_response.json",
+      "timing": "api/origin_a1_speech/preview_timing.json",
+      "tag": "preview",
+      "request_id": "a2dd186b-9a55-4ced-b3a0-89d1b3dc89e7",
+      "request_id_match": true
+    },
+    {
+      "request": "api/origin_a1_speech/request.json",
+      "response": "api/origin_a1_speech/response.json",
+      "timing": "api/origin_a1_speech/timing.json",
+      "tag": "primary",
+      "request_id": "ae5e109a-4806-416c-888e-f4eca5b0b649",
+      "request_id_match": true
+    },
+    {
+      "request": "api/origin_a1_speech/terminal_request.json",
+      "response": "api/origin_a1_speech/terminal_response.json",
+      "timing": "api/origin_a1_speech/terminal_timing.json",
+      "tag": "terminal",
+      "request_id": "e36a765d-409d-468f-b6fd-b2637f2b66bc",
+      "request_id_match": true
+    }
+  ],
+  "checks": {
+    "app_identity": true,
+    "worker_ready": true,
+    "input_identity": true,
+    "real_cover_preview": true,
+    "submit_accepted_and_queued": true,
+    "mode_match": true,
+    "text_sha256_match": true,
+    "job_recovered_after_reload": true,
+    "verification_gate": false,
+    "no_script_errors": true
+  },
+  "started_at": "2026-12-01T14:14:19.231+07:00",
+  "finished_at": "2026-12-01T14:14:23.358+07:00",
+  "observed_ui": {
+    "build": "app2-20261201-134514-r1",
+    "job_id": "935ae511a2634ba6b91ea64f883270a5",
+    "ui_text_sha256": "2603faa8c5cf0ed05686fe41c6465cd199a2c743de17b4e92303042596a64fd0",
+    "request_text_sha256": "2603faa8c5cf0ed05686fe41c6465cd199a2c743de17b4e92303042596a64fd0",
+    "terminal_status": "failed",
+    "error": "ตัดต่อไม่สำเร็จ ลองอีกครั้งหรือเลือกไฟล์ใหม่"
+  },
+  "error": null,
+  "browser_errors": [],
+  "console_errors": []
+}

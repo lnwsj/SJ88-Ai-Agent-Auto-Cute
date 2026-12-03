@@ -1,0 +1,42 @@
+{
+  "pair_id": "chat_VID_20261130_205952",
+  "request_id": "5030c61f13d04c3ebf2dfc6fb5633557",
+  "mode": "tts",
+  "text_sha256": "e906735290cb2a32fad88c8ec4ed160485887822699a8c12cea582358637656f",
+  "method": "POST",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "body": {
+    "model": "gemini-3.8-flash-tts",
+    "store": false,
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "คำสุดท้าย อยากได้แบบไหน ถ้าเป็นมันทอด ต้องเผื่อชีส ก้นถ้วยไว้ ให้พอจิ้ม หยิบมันฝรั่ง ชิ้นที่ชอบ ปาดซอสขึ้น ตรงขอบถ้วย ชีสดิปถุงนี้ ของชีสโตะจัง เกาะปลายชิ้น กัดทีเดียว ได้มาครบ ทั้งความกรอบ ทั้งรสชีส ถ้ายังเหลือ ลองจุ่มซ้ำ อยากลองไหม กดตะกร้าเลย",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "Natural contemporary Central Thai speech with clear Thai tones. Thai food creator, warm conversational voice. Speak at a relaxed steady pace, articulate the full Thai sentences, keep the middle smooth across short caption groups, and say the brand clearly. No added words."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio",
+      "mime_type": "audio/wav",
+      "sample_rate": 24000
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Zephyr"
+        }
+      ]
+    }
+  },
+  "started_utc": "2026-12-02T03:17:53.396168+00:00"
+}

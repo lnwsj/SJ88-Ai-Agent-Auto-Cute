@@ -1,0 +1,9 @@
+{
+  "pair_id": "local_r5_a2_reels",
+  "request_id": "0d7b37df-657b-4ee0-8cd4-4925a899e3b6",
+  "method": "GET",
+  "url": "http://127.0.0.1:53221/api/jobs/14c4314c67014393aae257b4512d5edd/download",
+  "data": {
+    "linked_job": "14c4314c67014393aae257b4512d5edd"
+  }
+}

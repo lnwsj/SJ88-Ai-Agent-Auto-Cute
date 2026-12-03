@@ -1,0 +1,9 @@
+{
+  "pair_id": "local_a5_reels",
+  "request_id": "local_a5_reels-download",
+  "method": "GET",
+  "url": "http://127.0.0.1:59311/api/jobs/b2ec18c3b3c34615bc223d0b4d28870d/download",
+  "data": {
+    "linked_job": "b2ec18c3b3c34615bc223d0b4d28870d"
+  }
+}

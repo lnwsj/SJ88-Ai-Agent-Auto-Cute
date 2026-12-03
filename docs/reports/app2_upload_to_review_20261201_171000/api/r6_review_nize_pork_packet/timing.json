@@ -1,0 +1,16 @@
+{
+  "pair_id": "r6_review_nize_pork_packet",
+  "request_id": "33dea213-d4c2-435a-9849-b176b3429b7b",
+  "collected_at": "2026-12-01T17:34:23.891+07:00",
+  "timing": {
+    "startTime": 1796121200073.5623,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.354,
+    "responseStart": 63784.501,
+    "responseEnd": 63785.404
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "pair_id": "product_review_VID_20261201_130200",
+  "request_id": "1028c821-edc9-45c2-be23-55de830778a4",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/jobs/5bb5f0af069a450db4c204df5949e968/submit",
+  "data": {
+    "cover": false,
+    "subtitles": true,
+    "cover_text": "",
+    "edit_mode": "auto",
+    "caption_language": "auto",
+    "workflow": "creative",
+    "narration_text": "ซุปไก่เห็ดหอมสักชามไหม? ซดน้ำซุปร้อน ๆ สลับกับตักเห็ดเต็มคำ ลองปรุงด้วยผงปรุงรสไนซ์ ซีซันนิ่ง สูตรกลมกล่อม กระปุกสีฟ้า ตัวผงเป็นสูตรวีแกน วันไหนอยากทำซุปเห็ดล้วนก็ใช้ได้ กดตะกร้าเหลืองเลย!"
+  }
+}

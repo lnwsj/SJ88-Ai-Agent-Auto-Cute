@@ -1,0 +1,13 @@
+{
+  "pair_id": "local_r3_verify_gate",
+  "request_id": "21a624f1-55aa-420f-94b3-ccf05155c463",
+  "method": "POST",
+  "url": "http://127.0.0.1:60867/api/jobs/71c2aaca78b141c8bbd1ca05fc2f711b/submit",
+  "data": {
+    "cover": false,
+    "subtitles": false,
+    "cover_text": "",
+    "edit_mode": "auto",
+    "caption_language": "auto"
+  }
+}

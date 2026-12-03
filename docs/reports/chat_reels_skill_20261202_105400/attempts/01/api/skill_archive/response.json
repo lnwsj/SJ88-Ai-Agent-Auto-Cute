@@ -1,0 +1,13 @@
+{
+  "pair_id": "skill_archive",
+  "request_id": "7348ef23-e043-45e8-a246-d51d83c91bbb",
+  "mode": "save",
+  "text_sha256": "fa3ef0a2613c2ffaa1d792198401be69388101cc516de449a52b0e27a4cc6ce9",
+  "http": 200,
+  "state": "playable",
+  "message": "SAVED; SHA and idempotent copy verified",
+  "detail": {
+    "sha256": "85c76e0abca517dda802ccd38d291deb5b31ba66c8932520b2224a79c72015b9",
+    "numbered_folders": 1
+  }
+}

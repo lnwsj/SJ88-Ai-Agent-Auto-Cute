@@ -1,0 +1,176 @@
+{
+  "pair_id": "r3_a1_VID_20261126_213040",
+  "timeline_basis": "worker receipt",
+  "source": "input/nntv/VID_20261126_213040.mp4",
+  "source_duration": 19.673854,
+  "output_duration": 19.6667,
+  "source_to_output_ratio": 1.0,
+  "source_loudness": {
+    "integrated_lufs": -28.2,
+    "true_peak_dbtp": -7.0,
+    "loudness_range_lu": 16.4
+  },
+  "output_loudness": {
+    "integrated_lufs": -25.38,
+    "true_peak_dbtp": -11.28,
+    "loudness_range_lu": 19.6
+  },
+  "audio_alignment": {
+    "method": "normalized bandpassed audio correlation at mapped output times",
+    "matched": 13,
+    "examined": 13,
+    "max_abs_offset_s": 0.583,
+    "windows": [
+      {
+        "at": 0.15,
+        "offset_s": -0.0136,
+        "correlation": 0.753
+      },
+      {
+        "at": 0.8,
+        "offset_s": 0.0,
+        "correlation": 0.577
+      },
+      {
+        "at": 2.75,
+        "offset_s": 0.0,
+        "correlation": 0.697
+      },
+      {
+        "at": 3.4,
+        "offset_s": 0.0,
+        "correlation": 0.453
+      },
+      {
+        "at": 4.7,
+        "offset_s": 0.0,
+        "correlation": 0.448
+      },
+      {
+        "at": 5.35,
+        "offset_s": -0.583,
+        "correlation": 0.409
+      },
+      {
+        "at": 6.0,
+        "offset_s": 0.0,
+        "correlation": 0.739
+      },
+      {
+        "at": 6.65,
+        "offset_s": 0.0,
+        "correlation": 0.967
+      },
+      {
+        "at": 7.3,
+        "offset_s": 0.0,
+        "correlation": 0.995
+      },
+      {
+        "at": 7.95,
+        "offset_s": 0.0,
+        "correlation": 0.934
+      },
+      {
+        "at": 16.4,
+        "offset_s": 0.0,
+        "correlation": 0.744
+      },
+      {
+        "at": 17.05,
+        "offset_s": 0.0,
+        "correlation": 0.839
+      },
+      {
+        "at": 17.7,
+        "offset_s": 0.0,
+        "correlation": 0.402
+      }
+    ]
+  },
+  "frames": [
+    {
+      "out": 0.3,
+      "source": 0.3,
+      "nominal_frame_correlation": 0.967,
+      "match_source": 0.3,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 0.967
+    },
+    {
+      "out": 1.2,
+      "source": 1.2,
+      "nominal_frame_correlation": 0.957,
+      "match_source": 1.2,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 0.957
+    },
+    {
+      "out": 2.75,
+      "source": 2.75,
+      "nominal_frame_correlation": 1.0,
+      "match_source": 2.75,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 1.0
+    },
+    {
+      "out": 3.55,
+      "source": 3.55,
+      "nominal_frame_correlation": 1.0,
+      "match_source": 3.55,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 1.0
+    },
+    {
+      "out": 9.243,
+      "source": 9.243,
+      "nominal_frame_correlation": 1.0,
+      "match_source": 9.243,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 1.0
+    },
+    {
+      "out": 14.357,
+      "source": 14.357,
+      "nominal_frame_correlation": 1.0,
+      "match_source": 14.357,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 1.0
+    },
+    {
+      "out": 19.327,
+      "source": 19.327,
+      "nominal_frame_correlation": 1.0,
+      "match_source": 19.327,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 1.0
+    }
+  ],
+  "moments": "screenshots/r3_a1_VID_20261126_213040_moments.jpg",
+  "subtitles": {
+    "cues": [
+      {
+        "start": 7.09,
+        "end": 7.67,
+        "text": "ก้องไม่เห"
+      },
+      {
+        "start": 7.67,
+        "end": 8.24,
+        "text": "ก้องไม่เห็น"
+      }
+    ],
+    "count": 2,
+    "receipt_count_match": true,
+    "minimum_duration": 0.57,
+    "nonoverlap": true,
+    "within_video": true,
+    "sheet": "screenshots/r3_a1_VID_20261126_213040_sub_sync.jpg"
+  },
+  "qa_checks": {
+    "peak_below_zero": true,
+    "audio_delay_under_one_second": true,
+    "portrait_frame_agreement": true,
+    "subtitle_time_and_count": true
+  }
+}

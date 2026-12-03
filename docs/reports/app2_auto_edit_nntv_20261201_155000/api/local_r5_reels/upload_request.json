@@ -1,0 +1,11 @@
+{
+  "pair_id": "local_r5_reels",
+  "request_id": "e2b4cd57-679e-49ac-ac8a-9b811129cd6d",
+  "method": "POST",
+  "url": "http://127.0.0.1:52684/api/uploads",
+  "data": {
+    "filename": "original_tone.mp4",
+    "size": 60849,
+    "local_sha256": "fc4d0fba741f651999b7f3189437030a35c7a36c63ac4991ead6c681bb219be2"
+  }
+}

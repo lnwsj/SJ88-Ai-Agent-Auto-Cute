@@ -1,0 +1,9 @@
+{
+  "pair_id": "local_a6_reels",
+  "request_id": "925a1af3-5a24-4d1f-bf30-309cc7315592",
+  "method": "GET",
+  "url": "http://127.0.0.1:61443/api/jobs/f7fb2baa8e144f5e90f9b56676edbf12/download",
+  "data": {
+    "linked_job": "f7fb2baa8e144f5e90f9b56676edbf12"
+  }
+}

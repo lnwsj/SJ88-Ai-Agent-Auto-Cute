@@ -1,0 +1,48 @@
+{
+  "pair_id": "local_a1_verify_gate",
+  "verdict": "FAIL",
+  "url": "http://127.0.0.1:56104",
+  "complete": false,
+  "consistent": false,
+  "screenshots": [
+    {
+      "file": "screenshots/local_a1_verify_gate__01_open_page.png",
+      "checkpoint": "01_open_page",
+      "description": "เปิดหน้า Studio และอ่าน runtime health",
+      "url": "http://127.0.0.1:56104/",
+      "sha256": "8df2d30efbd68e8562be3cb0f280d1fb17e6ac702c06074b093233483572b75e",
+      "at": "2026-12-01T14:04:26.743+07:00"
+    },
+    {
+      "file": "screenshots/local_a1_verify_gate__diagnostic.png",
+      "checkpoint": "diagnostic",
+      "description": "หน้าเว็บขณะเกิดข้อผิดพลาด",
+      "url": "http://127.0.0.1:56104/",
+      "sha256": "2ce9b695fe9a325ab2b3b0018a264c5cfa44e107a4158d9e935140c77125993a",
+      "at": "2026-12-01T14:04:27.106+07:00"
+    }
+  ],
+  "transactions": [
+    {
+      "request": "api/local_a1_verify_gate/health_request.json",
+      "response": "api/local_a1_verify_gate/health_response.json",
+      "timing": "api/local_a1_verify_gate/health_timing.json",
+      "tag": "health",
+      "request_id": "84a9df47-42b6-4ce9-8369-cd0ca738f50a",
+      "request_id_match": true
+    }
+  ],
+  "checks": {
+    "app_identity": true,
+    "worker_ready": true,
+    "no_script_errors": true
+  },
+  "started_at": "2026-12-01T14:04:26.120+07:00",
+  "finished_at": "2026-12-01T14:04:27.117+07:00",
+  "observed_ui": {
+    "build": "local_a1"
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 280, in run\n    action()\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 329, in <lambda>\n    verdicts.append(current.run(lambda:action(current)))\n                                       ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 321, in <lambda>\n    (\"verify_gate\",1440,960,lambda c:c.black_gate(sample(\"black_clip\",dark=True))),\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 250, in black_gate\n    job=self.upload(p)\n        ^^^^^^^^^^^^^^\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 149, in upload\n    receipt=self.packet(response,\"upload\",{\"filename\":file.name,\"size\":file.stat().st_size,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 119, in packet\n    body=response.json()\n         ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 677, in json\n    return mapping.from_maybe_impl(self._sync(self._impl_obj.json()))\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_network.py\", line 924, in json\n    return json.loads(await self.text())\n                      ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_network.py\", line 920, in text\n    content = await self.body()\n              ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_network.py\", line 913, in body\n    binary = await self._channel.send(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 69, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 559, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Response.json: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache\n",
+  "browser_errors": [],
+  "console_errors": []
+}

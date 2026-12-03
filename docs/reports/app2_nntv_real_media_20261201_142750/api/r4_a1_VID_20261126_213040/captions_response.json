@@ -1,0 +1,10 @@
+{
+  "pair_id": "r4_a1_VID_20261126_213040",
+  "request_id": "2a0c0f87-e54e-4abb-afa3-01ad173f42bf",
+  "status": 200,
+  "body": {
+    "sha256": "2669a580988542a6a25c33748958da7ffcb0a85d9e9ba423ecf16dacf8063818",
+    "content_type": "application/x-subrip",
+    "text": "1\n00:00:07,090 --> 00:00:07,670\nก้องไม่เห็น\n\n2\n00:00:07,670 --> 00:00:08,240\nก้องไม่เห็น\n"
+  }
+}

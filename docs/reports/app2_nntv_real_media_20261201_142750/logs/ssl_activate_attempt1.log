@@ -1,0 +1,52 @@
+root_uid=0
+active_app=/opt/sj88-app2/releases/app2-20261201-134514-r2
+dns_at_origin=110.164.203.216
+acme_preflight=sj88-app2-webroot-20261201
+voice5.cutdee.com before=302
+vdotool.cutdee.com before=502
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Requesting a certificate for app2.cutdee.com
+
+Successfully received certificate.
+Certificate is saved at: /etc/letsencrypt/live/app2.cutdee.com/fullchain.pem
+Key is saved at:         /etc/letsencrypt/live/app2.cutdee.com/privkey.pem
+This certificate expires on 2027-03-01.
+These files will be updated when the certificate renews.
+Certbot has set up a scheduled task to automatically renew this certificate in the background.
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+If you like Certbot, please consider supporting our work by:
+ * Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+ * Donating to EFF:                    https://eff.org/donate-le
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+subject=CN = app2.cutdee.com
+issuer=C = US, O = Let's Encrypt, CN = YE2
+notBefore=Dec  1 06:31:02 2026 GMT
+notAfter=Mar  1 06:31:01 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:app2.cutdee.com
+sha256 Fingerprint=82:34:40:B7:E6:19:DA:09:40:59:49:F6:A5:BC:FF:67:41:60:EA:FF:2E:FA:88:ED:19:A3:28:3A:14:92:E6:53
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/game02.vibecode88.com:14
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/game02.vibecode88.com:15
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/genai.cutdee.com.conf:9
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/genai.cutdee.com.conf:10
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/nisit.vibecode88.com:31
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/nisit.vibecode88.com:32
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/pf.cutdee.com.conf:17
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/pf.cutdee.com.conf:18
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/spvip.cutdee.com.conf:9
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/spvip.cutdee.com.conf:10
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/status.cutdee.com:16
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/status.cutdee.com:17
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/ttvip.sj88ai.com.conf:29
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/vdo2.aiclasss.com:22
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/vdo2.aiclasss.com:23
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/voice-over.cutdee.com:8
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/voice5.cutdee.com:13
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/yt.sj88ai.com:23
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for [::]:443 in /etc/nginx/sites-enabled/yt.sj88ai.com:24
+2026/12/01 07:29:36 [warn] 721611#721611: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/yum.cutdee.com:129
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+active
+curl: (35) OpenSSL/3.0.13: error:0A000458:SSL routines::tlsv1 unrecognized name

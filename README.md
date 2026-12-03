@@ -11,7 +11,7 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](#ความต้องการระบบและการติดตั้ง)
 [![Google TTS 3.8](https://img.shields.io/badge/Google%20TTS-3.8%20(30%20Voices)-4285F4?logo=google&logoColor=white)](.agents/skills/sj88-auto-cute/references/catalog.md)
 [![MCP Server](https://img.shields.io/badge/MCP%20Server-9%20Typed%20Tools-10B981)](docs/MCP_AND_AGENT_GUIDE.md)
-[![Tests](https://img.shields.io/badge/Unit%20Tests-99%2F99%20Passing-22C55E)](#การทดสอบระบบ-unit-tests--qa)
+[![Tests](https://img.shields.io/badge/Unit%20Tests-100%2F100%20Passing-22C55E)](#การทดสอบระบบ-unit-tests--qa)
 
 ---
 
@@ -42,14 +42,14 @@
 | เอกสาร | รายละเอียด |
 | :--- | :--- |
 | **[README.md](README.md)** *(หน้านี้)* | ภาพรวมทั้งระบบ, **Workflow มาตรฐานแบบละเอียด (Gemini = เจนเสียงเท่านั้น)**, การติดตั้ง, 12 คำสั่งหลัก, สูตรใช้งานจริง 10 รูปแบบ และผังโปรเจกต์ |
-| **[docs/WORKFLOW_TTS_ONLY.md](docs/WORKFLOW_TTS_ONLY.md)** | ⭐ **เวิร์กโฟลว์ผลิตปัจจุบัน (Gemini = เจนเสียงเท่านั้น):** ขั้นตอนทีละสเต็ป ตั้งแต่รับคลิปจนได้ Reels, โควต้า TTS, กฎการเขียนบทพากย์ 1 วลี = 1 ซับ, การตรวจผล, การเซนเซอร์ QR ด้วยสติ๊กเกอร์ และบันทึกจริงของรอบ 2026-11-27 / 2026-11-28 (4K × 17) |
+| **[docs/WORKFLOW_TTS_ONLY.md](docs/WORKFLOW_TTS_ONLY.md)** | ⭐ **คู่มือ Production Playbook ฉบับสมบูรณ์ (Gemini = เจนเสียงเท่านั้น):** Master Checklist + Decision Tree, ขั้นตอนทีละสเต็ป (0–8), จัดการพื้นที่ C:/D: & PowerShell 5.1, โควต้า TTS, กฎบทพากย์ 1 วลี = 1 ซับ, Pre-Render QR Audit Gate (รวม QR ใต้เทปขุ่น/Line `@Purefoods`), Dark-Pouch/Frame-0 Playbook, การตรวจผล, SHA-256 Delivery และบันทึกจริง 2026-11-27 ถึง 2026-12-02 |
 | **[docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md)** | คู่มือคำสั่งและแฟล็กครบทุกตัว (100+ Flags) + โครงสร้างไฟล์ JSON/CSV ทั้งหมด |
 | **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** | สถาปัตยกรรมภายในเชิงลึกครบทั้ง 22 โมดูล, อัลกอริทึมเสียง/ภาพ/ซับ/อนิเมชั่น และ Smart 3-Tier Cache |
 | **[docs/MCP_AND_AGENT_GUIDE.md](docs/MCP_AND_AGENT_GUIDE.md)** | คู่มือเชื่อมต่อ MCP Server (9 Tools) สำหรับ Antigravity, Claude Desktop, Cursor, Codex และสคริปต์ |
 | **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)** | ตารางค่ามาตรฐาน QA Gate + วิธีแก้ปัญหาที่พบบ่อย (FFmpeg, CUDA, 429, ฟอนต์ไทย, Compliance) |
 | **[.agents/skills/sj88-auto-cute/SKILL.md](.agents/skills/sj88-auto-cute/SKILL.md)** | ไฟล์สกิลหลักสำหรับ AI Agent เรียกใช้งานอัตโนมัติ (เริ่มจาก TTS-only Workflow) |
 | **[.agents/skills/sj88-auto-cute/references/catalog.md](.agents/skills/sj88-auto-cute/references/catalog.md)** | แคตตาล็อกเต็ม: 30 เสียงพากย์, 55 ปก, 8 ซับ, 12 อนิเมชั่น, 7 โทนสี, 11 SFX, 3 Product FX, 4 Audio Master, 4 BGM, 7 ภาษา, 5 กฎ Compliance |
-| **[.agents/skills/sj88-auto-cute/scripts/](.agents/skills/sj88-auto-cute/scripts/)** + **[tts_only_example.content.json](.agents/skills/sj88-auto-cute/references/tts_only_example.content.json)** | Script ของ TTS-only Workflow (`tts_only_frames / check / render / verify / keys`) และไฟล์ content จริงที่ใช้เป็นแม่แบบ |
+| **[.agents/skills/sj88-auto-cute/scripts/](.agents/skills/sj88-auto-cute/scripts/)** + **[tts_only_example.content.json](.agents/skills/sj88-auto-cute/references/tts_only_example.content.json)** | Script ของ TTS-only Workflow (`tts_only_frames / speech / seed / qr_audit / check / render / verify / keys`) และไฟล์ content จริงที่ใช้เป็นแม่แบบ |
 
 ---
 
@@ -142,38 +142,53 @@ flowchart LR
 | `tts_only_qr_audit.py` | ตรวจอิสระว่าสติ๊กเกอร์เซนเซอร์ครอบเป้าหมายทุกเฟรม (ไม่เชื่อการตัดสินของ tracker) → `RESULT: PASS` | 0 |
 | `tts_only_speech.py` | คลิปที่พูดเอง: แผนตัดเดดแอร์ (ตารางเวลาต้นฉบับ ↔ เวลาผลลัพธ์ + จุดตัดทุกจุด) และถอดเสียงเป็นคำพร้อมเวลาบนไทม์ไลน์ผลลัพธ์ (`--asr --json`) ไว้เขียน transcript | 0 (`--asr` = GPU ในเครื่อง) |
 
-### ขั้นที่ 0 — เตรียมคีย์และตรวจคีย์
+### ขั้นที่ 0 — เตรียมคีย์, พื้นที่ดิสก์ และ Shell
 
-คีย์ที่ได้มา (เช่น วางในแชต) เขียนลง **`.env` เท่านั้น** (ไฟล์ถูก gitignore แล้ว): สำรองของเดิมเป็น `.env.<ชื่อรอบ>.local` (ถูก gitignore เช่นกัน) แล้ววางคีย์ใหม่ไว้หน้าสุดของ `GOOGLE_TTS_API_KEYS=k1,k2,...` ต่อด้วยคีย์เดิมเป็น backup
-**ห้ามพิมพ์ค่าคีย์ทุกกรณี** — รายงานเป็น "สล็อตที่ N / HTTP อะไร / ใช้ได้ไหม" เท่านั้น และตรวจว่า git ไม่เห็นไฟล์ด้วย `git status --short`
+1. **จัดการคีย์:** เขียนคีย์ลง **`.env` เท่านั้น** (ไฟล์ถูก gitignore แล้ว): สำรองของเดิมเป็น `.env.<ชื่อรอบ>.local` แล้ววางคีย์ใหม่ไว้หน้าสุดของ `GOOGLE_TTS_API_KEYS=k1,k2,...` ต่อด้วยคีย์เดิมเป็น backup · **ห้ามพิมพ์ค่าคีย์ทุกกรณี** — รายงานเป็น "สล็อตที่ N / HTTP อะไร / ใช้ได้ไหม" เท่านั้น และตรวจด้วย `git status --short`
+2. **พื้นที่ดิสก์ & `%TEMP%`:** คลิป 4K ใช้พื้นที่ชั่วคราวหลาย GB — ตรวจพื้นที่ว่างด้วย `Get-PSDrive C, D` และย้าย temp ไปไดรฟ์ `D:` ก่อน render เสมอ (แล้วลบทิ้งหลังส่งมอบ)
+3. **Windows PowerShell 5.1:** **ห้ามใช้ `&&`** เชื่อมคำสั่ง — ให้ใช้ `; if ($LASTEXITCODE -eq 0) { ... }` แทน
 
 ```powershell
+# ตรวจพื้นที่ดิสก์และย้าย TEMP ไป D: (กัน C: เต็มระหว่าง render 4K)
+Get-PSDrive C, D
+New-Item -ItemType Directory -Force -Path D:\autocute_tmp | Out-Null
+$env:TEMP = "D:\autocute_tmp"; $env:TMP = "D:\autocute_tmp"
+
 py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_keys.py          # ลิสต์จำนวนสล็อต (0 API)
 py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_keys.py --ping   # ทดสอบทุกสล็อต (ใช้โควต้า 1 ครั้ง/คีย์ → ทำครั้งเดียวก่อนเริ่ม batch)
 ```
 
-### ขั้นที่ 1 — รับคลิป และ สำรวจด้วยตา
+### ขั้นที่ 1 — รับคลิป, สำรวจด้วยตา, แยกโหมดเสียง (VAD+ASR) และตรวจ QR
 
 **ห้าม** ใช้ `draft` หรือ `render` ของ CLI ตรง ๆ (ทั้งสองเรียก Gemini Vision) และห้ามชี้ `--input input` เป็นโฟลเดอร์เมื่อมีหลายไฟล์ (จะกลายเป็นโหมด autocute รวมคลิป) — ทำ**ทีละไฟล์**
 
 ```powershell
 ffprobe -v error -show_entries format=duration:stream=codec_type,width,height:stream_side_data=rotation -of default=nw=1 input/<STEM>.mp4
 
-# 12 เฟรมเท่า ๆ กัน (2 contact sheets) + 4 เฟรมเปิด (เฟรมเดียวกับที่ pipeline ใช้วางปก) → output/_frames/<STEM>/
-py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_frames.py --input input/<STEM>.mp4
+# 24 เฟรมตลอดคลิป (เห็นทุกจังหวะที่ QR/ป้ายโผล่) + 4 เฟรมเปิด → output/_frames/<STEM>/
+py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_frames.py --input input/<STEM>.mp4 --count 24 --cols 5
 
-# ภาพเต็มจอ ณ เวลาหนึ่ง และ crop ฉลากคมชัด (พิกัด full-res ของเฟรมจอ เช่น 1080x1920 สำหรับคลิปแนวตั้ง)
+# ตรวจว่ามีเสียงพรีเซนเตอร์พูดจริงไหม (Silero VAD + Whisper large ในเครื่อง, 0 API)
+py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_speech.py --input input/<STEM>.mp4 --asr --json output/_frames/<STEM>/speech.json
+
+# ภาพเต็มจอ ณ เวลาหนึ่ง และ crop ฉลากคมชัด (พิกัด full-res ของเฟรมจอ)
 py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_frames.py --input input/<STEM>.mp4 --at 2.79 --name full_2s
 py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_frames.py --input input/<STEM>.mp4 --at 2.79 --crop 420 540 1080 800 --name title
 ```
 
-1. Agent เปิดดู `sheet_1.jpg`, `sheet_2.jpg` ด้วย Read tool → เข้าใจลำดับภาพ ฉาก มุมกล้อง และช่วงเวลาที่ฉลากชัด (ป้าย `t=…s` บนภาพใช้สั่ง crop)
-2. crop ซ้ำจน**อ่านข้อความบนฉลากได้ครบ**: ชื่อสินค้า แบรนด์ สูตร จุดเด่นที่พิมพ์ไว้ วิธีใช้ คำเตือน
-3. จด "ข้อเท็จจริงที่ยืนยันได้" ของแต่ละคลิป แยกให้ชัดว่าอะไร**อ่านได้จากฉลาก**กับอะไร**เป็นการบรรยาย/สมมติ** (เช่น "หอมเตะจมูก" ไม่ได้อยู่บนฉลาก → ต้องแจ้งผู้ใช้ให้ช่วยช็อต)
+1. **เปิดดู `sheet_1.jpg`..`sheet_N.jpg`** ด้วย Read tool → เข้าใจลำดับภาพ ฉาก มุมกล้อง และช่วงเวลาที่ฉลากชัด (crop ซ้ำจนอ่านชื่อสินค้า/แบรนด์/สูตรได้ครบ และจดแยกข้อเท็จจริงบนฉลาก vs คำบรรยายที่สมมติ)
+2. **แยกโหมดเสียง (`speech` vs `TTS`):** ใช้ผล `tts_only_speech.py --asr` แยกให้ชัดระหว่าง**พรีเซนเตอร์พูดขายของจริง** (`"audio": "speech"`, 0 TTS + DeepFilterNet3) กับ**เสียงคุยรอบฉาก/เสียงหม้อเดือดที่ Whisper หลอนคำซ้ำ** (เช่น `"ที่สุดที่สุด..."`) ซึ่งต้องทำเป็น b-roll ใช้ TTS
+3. **ตรวจ QR / Line `@Purefoods` / เบอร์โทร / โลโก้คู่แข่ง:** ถ้าพบต้องทำ `censor` ด้วย `tts_only_seed.py` บน**เฟรมต้นฉบับ** (`--centre X Y --half H` → `--box x1 y1 x2 y2`) ให้ครอบทั้งแผ่นป้าย/เทปขุ่น + `@Purefoods` + กรอบ QR โดยเว้นขอบชามขาว/ตะเกียบ/หูหม้อ (ดูรายละเอียดใน [docs/WORKFLOW_TTS_ONLY.md §5.3b](docs/WORKFLOW_TTS_ONLY.md))
 
 ### ขั้นที่ 2 — ออกแบบชุดอนิเมชันต่อคลิป
 
 เลือกตามสี/อารมณ์ของซองสินค้า และ**ให้ต่างกันระหว่างคลิป**ใน batch เดียวกัน (แคตตาล็อกเต็ม: [catalog.md](.agents/skills/sj88-auto-cute/references/catalog.md))
+
+- **กฎออกแบบจากการผลิตจริง (2026-12-02):**
+  - สลับเสียงหญิงใน batch (`Zephyr`, `Kore`, `Aoede`, `Leda`, `Despina`, `Vindemiatrix`, `Callirrhoe`, `Autonoe`) ไม่ซ้ำเสียงเดิมทุกคลิป
+  - **หลีกเลี่ยงปกแบบเก่า 2 บรรทัด (`market`, `comic`)** — ใช้ปก 3 บรรทัดสมัยใหม่ (`gold_editorial`, `quality_red_ticket`, `quality_noir_marquee`, `quality_lime_meter`, `quality_cloud_postcard`, `charcoal_mono`, …)
+  - **ซองสีเข้ม/ถ่ายกลางแจ้ง (Dark-Pouch Outdoor Profile):** ใช้ `--look teal_orange --motion kenburns --zoom-max 1.9 --exposure auto` + ใส่ `product_boxes` กว้างครอบซองและอาหาร
+  - **คลิปที่เฟรม 0 มืดมากจนฟ้อง `darker than its exposure target`:** แก้แบบ 0 API ด้วย `quality_cloud_postcard --cover-scale 0.72–0.78 --text-anim none` หรือ `--cut-mode smart --seg-min 4.5 --seg-max 6.0 --transition cut` (**ห้าม**ใช้ `--cut-mode keep`)
 
 | ธง | ตัวเลือกที่ใช้บ่อย | หมายเหตุ |
 | :--- | :--- | :--- |
@@ -261,10 +276,14 @@ py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_frames.py --input input/
 | `sfx` | (ไม่บังคับ) `remap` (สลับชนิด SFX ของ pipeline), `on_phrase` (ยิงเสียงเมื่อถึง cue ที่มีคำนั้น), `extra` (เหตุการณ์ตามเวลา), `on_phrase_offset` | `tts_only_check.py` ตรวจว่าชนิดมีจริงและคำที่ผูกมีอยู่ในบท |
 | `fx` | (ไม่บังคับ) list ของ `{kind, at \| start, offset, dur, count, size, box, box_end}` | เอฟเฟกต์บนภาพ: `sparkle` ประกายทอง / `shine` แสงเงาวาบ / `flame` เปลวไฟ — `at` = วลีในบทพากย์ (จับเวลาจาก cue ของเสียงจริง) หรือ `start` เป็นวินาที; `box` = `[x1, y1, x2, y2]` 0..1 ของเฟรมหลัก, `box_end` = กรอบปลายทางให้ตามวัตถุที่ขยับ |
 
-### ขั้นที่ 4 — ตรวจออฟไลน์ก่อนใช้โควต้า
+### ขั้นที่ 4 — ตรวจออฟไลน์ + Pre-Render QR Audit Gate (0 API)
 
 ```powershell
+# 1) ตรวจบทพากย์ ซับ คำแปล compliance และ schema — ต้องได้ hard problems=0
 py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_check.py --content output/<batch>/content.json --all
+
+# 2) คลิปที่มี censor: ตรวจ QR บนต้นฉบับก่อน render — ต้องได้ RESULT: PASS และ UNCOVERED: 0 ทุกคลิป
+py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_qr_audit.py --content output/<batch>/content.json --out output/<batch>
 ```
 
 รายงานต่อคลิป: ความยาวบทเทียบ window, การตัดคำของทุกวลี, **รายการซับที่จะเกิดจริง (ไทย + EN)**, compliance audit, ข้อความ TTS — **ผ่านเมื่อ** ท้ายงานเป็น `SUMMARY: N clip(s)  hard problems=0` (exit code 0)
@@ -323,11 +342,11 @@ py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_verify.py --content outp
 > **Agent ฟังเสียงไม่ได้** — การ "ตรวจเสียง" ทำได้ด้วยการถอดเสียงด้วย whisper-large ในเครื่องเท่านั้น (ตัวสะกดใน transcript อาจต่างจากบทแบบพ้องเสียง เช่น ซอง→สอง รส→รถ ถือว่าปกติ)
 > จึงต้องแจ้งผู้ใช้เสมอว่า**ขอให้ฟังยืนยันชื่อสินค้าและคำอ่านเองสักครั้ง**
 
-### ขั้นที่ 8 — ส่งมอบ
+### ขั้นที่ 8 — ส่งมอบ (ตรวจ manifest + SHA-256)
 
-1. คัดลอก `output/<batch>/<STEM>/<STEM>_reels.mp4` ของทุกคลิปไปที่ `output/Real/` — วางตามผังที่ผู้ใช้ใช้อยู่: **โฟลเดอร์ตัวเลขต่อ batch** (`00001` = batch ก่อนหน้า, `00002` = batch นี้, …) แล้วตรวจ sha256 ของสำเนากับต้นฉบับ
-2. ลบโฟลเดอร์ชั่วคราว (`output/_dry_*`, `output/_frames/`) · take ที่ถูกแทนเก็บไว้ใต้ `output/<batch>/_take*/`
-3. รายงานผู้ใช้เป็นภาษาไทย: ตารางต่อคลิป (สินค้า / ปก / อนิเมชัน / ซับ / QA), สิ่งที่ตรวจแล้ว, ข้อที่ผู้ใช้ต้องยืนยันเอง (รสชาติ / วิธีใช้ที่สมมติ / ชื่อสินค้าที่อ่านจากฉลากเบลอ / ให้ฟังเสียง), โควต้าที่ใช้, คีย์ (รายงานเฉพาะจำนวนสล็อต) และทางเลือกแก้ไขแบบไม่ใช้ TTS
+1. ตรวจ `manifest.json` ทุกคลิป (`outputs[i].qa.passed == true`, `errors == []`) แล้วคัดลอก `output/<batch>/<STEM>/<STEM>_reels.mp4` ไปยัง **`C:\Users\sj88888888\Videos\For bot\<ชื่อโฟลเดอร์สินค้า>\`** ทุกครั้งหลังทำเสร็จ (กฎถาวร 2026-12-02 — เว้นแต่ผู้ใช้ระบุปลายทางอื่น) พร้อมยืนยัน **SHA-256** ให้ตรงกัน 100% ทุกไฟล์ (ดูสคริปต์ PowerShell ใน [docs/WORKFLOW_TTS_ONLY.md §12.1](docs/WORKFLOW_TTS_ONLY.md))
+2. ลบโฟลเดอร์ชั่วคราว (`output/_dry_*`, `output/_frames/`, `D:\autocute_tmp`) · take ที่ถูกแทนเก็บไว้ใต้ `output/<batch>/_take*/`
+3. รายงานผู้ใช้เป็นภาษาไทย: ตารางต่อคลิป (สินค้า / ปก / อนิเมชัน / ซับ / QA / QR audit), สิ่งที่ตรวจแล้ว, ข้อที่ผู้ใช้ต้องยืนยันเอง (รสชาติ / วิธีใช้ที่สมมติ / ชื่อสินค้าที่อ่านจากฉลากเบลอ / ให้ฟังเสียง), โควต้าที่ใช้, คีย์ (รายงานเฉพาะจำนวนสล็อต) และทางเลือกแก้ไขแบบไม่ใช้ TTS
 
 ### แก้ไขโดยไม่ใช้ TTS (0 API)
 
@@ -366,6 +385,11 @@ py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_render.py --content outp
 | ทรานซิชัน `zoom` มีเฟรมสีเรียบ 1–2 เฟรมต่อจุดตัด | xfade `zoomin` ของ FFmpeg เป็นแบบนี้ | เปลี่ยนเป็น `whip` ด้วย `--reuse-voice --extra=--transition --extra=whip` (0 API) |
 | ตัวอักษรไทยในคอนโซลเป็นกล่อง | คอนโซลไม่ใช่ UTF-8 | รันด้วย `PYTHONUTF8=1` หรือดูไฟล์ log |
 | โมเดล whisper-large ยังไม่อยู่ในแคช | ครั้งแรกของเครื่อง | driver ดาวน์โหลดให้เองครั้งเดียว (ราว 1.6 GB) |
+| `darker than its exposure target` บนคลิปซองสีเข้ม / เฟรม 0 มืดมาก ทั้งที่ใส่ `--exposure auto` | `source_luma` ใช้ `-skip_frame nokey` ถ่วงเฟรม 0 สูงเมื่อเปิดด้วย `--transition fade` | แก้ **0 API** (`--reuse-voice --force`): (1) `quality_cloud_postcard --cover-scale 0.72–0.78 --text-anim none` หรือ (2) `--cut-mode smart --seg-min 4.5 --seg-max 6.0 --transition cut` (**ห้าม**ใช้ `--cut-mode keep`) |
+| `tts_only_qr_audit.py` ฟ้อง `UNCOVERED` บนชาม/ตะเกียบ กับ QR ใต้เทปขุ่น | seed เล็กบนเทปขุ่นคอนทราสต์ต่ำ ทำให้ template จับวัตถุอื่น | ใช้ **1 seed ใหญ่ใกล้ซอง** ครอบทั้งแผ่นเทปขุ่น + `@Purefoods` + กรอบ QR โดยเว้นขอบชามขาว/ตะเกียบ/หูหม้อ แล้ว audit ซ้ำจน `UNCOVERED: 0` (0 API) |
+| `--reuse-voice` ข้ามคลิปไม่ยอม render ใหม่ | คลิปมี `manifest.json` ผ่านอยู่แล้ว | ใส่ **`--force --reuse-voice`** คู่กันเสมอ (0 API) |
+| `invalid choice: 'none'` จาก `--transition` | ค่าที่รองรับคือ `cut`, `fade`, `whip`, `zoom` | ใช้ `--transition cut` (ปิดอนิเมชันปกใช้ `--text-anim none`) |
+| PowerShell 5.1 error `The token '&&'` / ไดรฟ์ `C:` เต็ม | PS 5.1 ไม่รองรับ `&&` / `%TEMP%` อยู่บน `C:` | ใช้ `; if ($LASTEXITCODE -eq 0) { ... }` และตั้ง `$env:TEMP = 'D:\autocute_tmp'; $env:TMP = 'D:\autocute_tmp'` |
 
 ### บันทึกการใช้งานจริงรอบแรก (2026-11-27) — ทำอะไรบ้าง
 
@@ -394,6 +418,17 @@ py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_render.py --content outp
 ซับ = ทรานสคริปต์ที่ทำความสะอาดแล้ว จับเวลาด้วย Whisper large + ตัวจับคู่คำแบบ DP (`subtitles/word_align.py`, sync เฉลี่ย 0.07–0.18 วิ) · 3 คลิป b-roll พากย์ TTS 3.8
 (take 9.1–10.9 ตัวอักษร/วิ, similarity 0.87–0.91, sync ≤ 0.30 วิ) · ปกล่าง ×0.72–0.8 · ป้าย 5–7 ใบต่อคลิป · sparkle/shine 3–4 จุด · `--exposure auto` (กฎกลางคืนใหม่) ·
 **TTS 4 requests** (6911 เจนใหม่ 1 เพราะ take แรกพากย์เร่ง) · Gemini text 0 · ซับตรงบท 100% ทั้ง 18 export · Reels อยู่ที่ `output/Real/00006/` · ตารางต่อคลิปและบทเรียนอยู่ใน [docs/WORKFLOW_TTS_ONLY.md §12.6](docs/WORKFLOW_TTS_ONLY.md)
+
+### บันทึกรอบ 2026-11-29 เย็น (`sabu`) — คลิปเดียว 15.7 วิ 4K b-roll · น้ำจิ้มข้นสุกี้ยกี้ เพียวฟู้ดส์
+
+b-roll จิ้มเนื้อในชามซอสงา (ไม่มีเสียงพูด → TTS 3.8, take เดียว 14.5 วิ, similarity 0.88, sync ≤ 0.33 วิ) · ปก `quality_noir_marquee` ล่าง ×0.78 · ป้าย 4 ใบ · fx 3 event ·
+**QR "ติดต่อเรา @Purefoods" บนซองหน้า** ถูกปิดด้วยสติ๊กเกอร์ยิ้มที่ตามด้วย 5 seed บน 3 ช่วงของต้นฉบับ (`tts_only_qr_audit.py` PASS 35 เฟรมชัด 0 เฟรมไม่ครอบ) ·
+**TTS 1 request** · Gemini text 0 · Reels อยู่ที่ `output/Real/00007/` · **คลิปที่สองของโฟลเดอร์เดียวกัน** (`VID_20261129_135700`, ซุปภาเจียบเนื้อ since 1993 หน้าหม้อสุกี้: b-roll 16.9 วิ ไม่มี QR, `charcoal_mono` / `slide_up` / `word_bounce`, TTS 1 request, take 12.4 ตัวอักษร/วิ similarity 0.90) → `output/Real/00008/` · รอบนี้พบว่า verify เคยวัดความสว่าง**รวมเอนด์การ์ด** (ภาพเบลอมืด) จึง FAIL หลอดบนคลิปที่พื้นหลังท้ายมืด และตัวคูณของโทนสีเคยวัดจากเฟรมเทาแบน ๆ → แก้ทั้งสองอย่าง (วัดเฉพาะช่วงภาพ / วัดโทนสีบนเฟรมของคลิปเอง) · บันทึกและบทเรียนอยู่ใน [docs/WORKFLOW_TTS_ONLY.md §12.7](docs/WORKFLOW_TTS_ONLY.md)
+
+### บันทึกรอบ 2026-12-01 / 2026-12-02 (`nntv`: `dip` × 9, `gai` × 12, `stek` × 6, `nga` × 5)
+
+32 คลิป 4K b-roll เพียวฟู้ดส์ 4 กลุ่ม (`nntv/dip` 9 คลิป → `Videos\For bot\dip`, `nntv/gai` 12 คลิป → `Videos\For bot\gai`, `nntv/stek` 6 คลิป → `Videos\For bot\stek`, `nntv/nga` 5 คลิป → `output/Real/00053`–`00057`) — **Gemini text 0 ครั้ง**, **TTS รวม 33 requests** (ซ่อม rushed take 1 คลิปใน `stek`), ผ่าน `tts_only_verify.py --asr` และ `tts_only_qr_audit.py` (`UNCOVERED: 0`) ทุกคลิป และยืนยัน SHA-256 ครบทุกไฟล์ส่งมอบ · บทเรียนหลักที่อัปเกรดเข้าคู่มือ: Dark Frame-0 Exposure Fix (0 API), QR ใต้เทปขุ่น + Line `@Purefoods` (1 seed ใหญ่ใกล้ซอง), Pre-Render QR Audit Gate, VAD+ASR triage กันเสียงคุยรอบฉาก/Whisper หลอน, และย้าย `%TEMP%` ไป `D:\autocute_tmp` · รายละเอียดครบใน [docs/WORKFLOW_TTS_ONLY.md §12.8](docs/WORKFLOW_TTS_ONLY.md)
+
 
 ---
 
@@ -689,7 +724,7 @@ SJ88-Ai-Agent-Auto-Cute/
 ## ✅ การทดสอบระบบ (Unit Tests & QA)
 
 ```powershell
-# รันชุดทดสอบ Unit Tests ทั้งหมด (23 tests ครอบคลุม v2–v6, FFmpeg/MCP จริง + 2 tests กฎโครงสร้างไฟล์ + 10 tests TTS-only Workflow + 3 tests End-Card/TTS take journal + 8 tests motion kit ใหม่/similarity metric + 7 tests Product FX + 15 tests 4K toolkit (zoom/exposure incl. night scenes/tracker/censor/cover scale) + 24 25 tests speech mode (dead-air plan, trimmed track, word alignment, cue hold, minimum, no overlap) + 6 tests noise removal = 99, นอกจากนี้มี tests ของ WebApp ใน `tests/test_webapp.py`)
+# รันชุดทดสอบ Unit Tests ทั้งหมด (23 tests ครอบคลุม v2–v6, FFmpeg/MCP จริง + 2 tests กฎโครงสร้างไฟล์ + 10 tests TTS-only Workflow + 3 tests End-Card/TTS take journal + 8 tests motion kit ใหม่/similarity metric + 7 tests Product FX + 15 tests 4K toolkit (zoom/exposure incl. night scenes/tracker/censor/cover scale) + 24 25 tests speech mode (dead-air plan, trimmed track, word alignment, cue hold, minimum, no overlap) + 6 tests noise removal + 1 test look factor on the clip = 100, นอกจากนี้มี tests ของ WebApp ใน `tests/test_webapp.py`)
 py -3.11 -m pytest tests -v
 
 # ตรวจเครื่อง (0 API) + ลิสต์สล็อตคีย์ใน .env (เพิ่ม --ping เพื่อทดสอบ TTS จริงทุกสล็อต: 1 ครั้ง/คีย์)

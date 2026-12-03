@@ -1,0 +1,661 @@
+{
+  "pair_id": "product_review_VID_20261201_125847",
+  "job_id": "8c4be97e83934df6a3e9767c7fa3c197",
+  "source_recovery": {
+    "original_local_path": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\nntv\\new\\VID_20261201_125847.mp4",
+    "original_path_present_at_recheck": false,
+    "source_snapshot_path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261201_125847.mp4",
+    "method": "Read-only copy of input.mp4 retained by this same live job",
+    "source_snapshot_sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72",
+    "source_snapshot_bytes": 138054850,
+    "first_attempt_binding": "pairs/product_review_VID_20261201_125847__attempt01_binding.json",
+    "job_id": "8c4be97e83934df6a3e9767c7fa3c197",
+    "new_uploads": 0,
+    "new_provider_calls": 0
+  },
+  "mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\nntv_product_review_20261201_161300\\product_review\\VID_20261201_125847\\VID_20261201_125847_creative.mp4",
+  "mp4_sha256": "caf1529343a9e9823ac5aaa8a74823984aee5485fe27c9e1c7607713220eb742",
+  "srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\nntv_product_review_20261201_161300\\product_review\\VID_20261201_125847\\VID_20261201_125847_creative.srt",
+  "srt_sha256": "09b51c6811b666cc501ef416b5af4d3eac4a05ce1e86f4b5195e38476b8d88c8",
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    ],
+    "format": {
+      "duration": "12.466667",
+      "size": "25880716"
+    }
+  },
+  "cues": [
+    {
+      "from": 0.0,
+      "to": 1.12,
+      "text": "ซุปเห็ดก็ได้"
+    },
+    {
+      "from": 1.12,
+      "to": 1.62,
+      "text": "ผัดผัก"
+    },
+    {
+      "from": 1.62,
+      "to": 2.44,
+      "text": "ก็เข้า!"
+    },
+    {
+      "from": 2.44,
+      "to": 3.193,
+      "text": "ลองซอสปรุงรส"
+    },
+    {
+      "from": 3.193,
+      "to": 4.2,
+      "text": "อเนกประสงค์ไนซ์"
+    },
+    {
+      "from": 4.2,
+      "to": 4.92,
+      "text": "ซีซันนิ่ง"
+    },
+    {
+      "from": 4.92,
+      "to": 5.9,
+      "text": "สูตรไม่ใส่"
+    },
+    {
+      "from": 5.9,
+      "to": 6.72,
+      "text": "น้ำตาล ค่อย ๆ"
+    },
+    {
+      "from": 6.72,
+      "to": 7.32,
+      "text": "เติมในน้ำ"
+    },
+    {
+      "from": 7.32,
+      "to": 7.84,
+      "text": "ซุปร้อน ๆ"
+    },
+    {
+      "from": 7.84,
+      "to": 8.34,
+      "text": "แล้วชิม"
+    },
+    {
+      "from": 8.34,
+      "to": 9.22,
+      "text": "มื้อหน้าผัด"
+    },
+    {
+      "from": 9.22,
+      "to": 9.96,
+      "text": "ผักก็ใช้"
+    },
+    {
+      "from": 9.96,
+      "to": 10.46,
+      "text": "ขวดเดิม"
+    },
+    {
+      "from": 10.46,
+      "to": 11.99,
+      "text": "กดตะกร้าเหลืองเลย!"
+    }
+  ],
+  "audio": {
+    "method": "compare nonsilent bandpassed output windows anywhere in original PCM",
+    "source_pcm_sha256": "b3b3d85628192f6fc2422def0d36fbfbcaff948027eeb7c763570cbe828e6eeb",
+    "output_pcm_sha256": "0ed9fbfedb4c1d48d811aebdeb9f91c43b4ff117d7035cdf5af542efd08c14b7",
+    "different_waveform": true,
+    "source_matching_windows": 0,
+    "output_windows": [
+      {
+        "output_at": 0.0,
+        "closest_source_at": 14.264,
+        "correlation": 0.208
+      },
+      {
+        "output_at": 1.625,
+        "closest_source_at": 2.501,
+        "correlation": 0.125
+      },
+      {
+        "output_at": 3.25,
+        "closest_source_at": 0.374,
+        "correlation": 0.177
+      },
+      {
+        "output_at": 4.875,
+        "closest_source_at": 14.259,
+        "correlation": 0.241
+      },
+      {
+        "output_at": 8.125,
+        "closest_source_at": 4.625,
+        "correlation": 0.223
+      },
+      {
+        "output_at": 8.938,
+        "closest_source_at": 0.002,
+        "correlation": 0.136
+      },
+      {
+        "output_at": 9.75,
+        "closest_source_at": 15.116,
+        "correlation": 0.18
+      },
+      {
+        "output_at": 11.375,
+        "closest_source_at": 18.028,
+        "correlation": 0.185
+      }
+    ],
+    "output_seconds": 12.458,
+    "integrated_lufs": -14.69,
+    "true_peak_dbtp": -4.26
+  },
+  "visuals": {
+    "samples": [
+      {
+        "shot": 0,
+        "framing": "wide",
+        "at": 0.552,
+        "correlation": 0.985,
+        "optimal_zoom": 1.04,
+        "source_at": 0.552,
+        "unity_zoom_correlation": 0.819,
+        "crop_gain": 0.165
+      },
+      {
+        "shot": 0,
+        "framing": "wide",
+        "at": 1.794,
+        "correlation": 0.989,
+        "optimal_zoom": 1.16,
+        "source_at": 1.7606,
+        "unity_zoom_correlation": 0.647,
+        "crop_gain": 0.342
+      },
+      {
+        "shot": 1,
+        "framing": "close",
+        "at": 2.756,
+        "correlation": 0.973,
+        "optimal_zoom": 1.48,
+        "source_at": 4.3893,
+        "unity_zoom_correlation": 0.304,
+        "crop_gain": 0.669
+      },
+      {
+        "shot": 1,
+        "framing": "close",
+        "at": 3.782,
+        "correlation": 0.968,
+        "optimal_zoom": 1.4,
+        "source_at": 5.4487,
+        "unity_zoom_correlation": 0.314,
+        "crop_gain": 0.654
+      },
+      {
+        "shot": 2,
+        "framing": "wide",
+        "at": 4.712,
+        "correlation": 0.986,
+        "optimal_zoom": 1.04,
+        "source_at": 7.9787,
+        "unity_zoom_correlation": 0.845,
+        "crop_gain": 0.14
+      },
+      {
+        "shot": 2,
+        "framing": "wide",
+        "at": 5.864,
+        "correlation": 0.977,
+        "optimal_zoom": 1.16,
+        "source_at": 9.1307,
+        "unity_zoom_correlation": 0.572,
+        "crop_gain": 0.405
+      },
+      {
+        "shot": 3,
+        "framing": "close",
+        "at": 6.7973,
+        "correlation": 0.977,
+        "optimal_zoom": 1.48,
+        "source_at": 11.7307,
+        "unity_zoom_correlation": 0.172,
+        "crop_gain": 0.806
+      },
+      {
+        "shot": 3,
+        "framing": "close",
+        "at": 7.8414,
+        "correlation": 0.973,
+        "optimal_zoom": 1.4,
+        "source_at": 12.8081,
+        "unity_zoom_correlation": 0.438,
+        "crop_gain": 0.535
+      },
+      {
+        "shot": 4,
+        "framing": "wide",
+        "at": 8.8267,
+        "correlation": 0.987,
+        "optimal_zoom": 1.04,
+        "source_at": 15.3933,
+        "unity_zoom_correlation": 0.843,
+        "crop_gain": 0.144
+      },
+      {
+        "shot": 4,
+        "framing": "wide",
+        "at": 10.0867,
+        "correlation": 0.983,
+        "optimal_zoom": 1.16,
+        "source_at": 16.6534,
+        "unity_zoom_correlation": 0.627,
+        "crop_gain": 0.356
+      },
+      {
+        "shot": 5,
+        "framing": "close",
+        "at": 11.048,
+        "correlation": 0.994,
+        "optimal_zoom": 1.48,
+        "source_at": 19.2814,
+        "unity_zoom_correlation": 0.551,
+        "crop_gain": 0.443
+      },
+      {
+        "shot": 5,
+        "framing": "close",
+        "at": 12.056,
+        "correlation": 0.959,
+        "optimal_zoom": 1.4,
+        "source_at": 20.2894,
+        "unity_zoom_correlation": 0.359,
+        "crop_gain": 0.6
+      }
+    ],
+    "cuts": [
+      {
+        "at": 2.3,
+        "source_jump_s": 1.633,
+        "left_match": {
+          "correlation": 0.972,
+          "optimal_zoom": 1.2,
+          "source_at": 2.205,
+          "unity_zoom_correlation": 0.528,
+          "crop_gain": 0.444
+        },
+        "right_match": {
+          "correlation": 0.991,
+          "optimal_zoom": 1.52,
+          "source_at": 4.0283,
+          "unity_zoom_correlation": 0.182,
+          "crop_gain": 0.809
+        },
+        "frame_change": 0.879,
+        "physical_cut": true
+      },
+      {
+        "at": 4.2,
+        "source_jump_s": 1.633,
+        "left_match": {
+          "correlation": 0.981,
+          "optimal_zoom": 1.36,
+          "source_at": 5.8051,
+          "unity_zoom_correlation": 0.35,
+          "crop_gain": 0.631
+        },
+        "right_match": {
+          "correlation": 0.988,
+          "optimal_zoom": 1.0,
+          "source_at": 7.5617,
+          "unity_zoom_correlation": 0.988,
+          "crop_gain": 0.0
+        },
+        "frame_change": 0.645,
+        "physical_cut": true
+      },
+      {
+        "at": 6.3333,
+        "source_jump_s": 1.667,
+        "left_match": {
+          "correlation": 0.961,
+          "optimal_zoom": 1.2,
+          "source_at": 9.505,
+          "unity_zoom_correlation": 0.511,
+          "crop_gain": 0.45
+        },
+        "right_match": {
+          "correlation": 0.987,
+          "optimal_zoom": 1.52,
+          "source_at": 11.3617,
+          "unity_zoom_correlation": 0.296,
+          "crop_gain": 0.691
+        },
+        "frame_change": 0.902,
+        "physical_cut": true
+      },
+      {
+        "at": 8.2667,
+        "source_jump_s": 1.633,
+        "left_match": {
+          "correlation": 0.986,
+          "optimal_zoom": 1.36,
+          "source_at": 13.1384,
+          "unity_zoom_correlation": 0.52,
+          "crop_gain": 0.466
+        },
+        "right_match": {
+          "correlation": 0.987,
+          "optimal_zoom": 1.0,
+          "source_at": 14.9283,
+          "unity_zoom_correlation": 0.987,
+          "crop_gain": 0.0
+        },
+        "frame_change": 1.053,
+        "physical_cut": true
+      },
+      {
+        "at": 10.6,
+        "source_jump_s": 1.633,
+        "left_match": {
+          "correlation": 0.974,
+          "optimal_zoom": 1.2,
+          "source_at": 17.0717,
+          "unity_zoom_correlation": 0.522,
+          "crop_gain": 0.452
+        },
+        "right_match": {
+          "correlation": 0.986,
+          "optimal_zoom": 1.52,
+          "source_at": 18.9284,
+          "unity_zoom_correlation": 0.185,
+          "crop_gain": 0.801
+        },
+        "frame_change": 0.736,
+        "physical_cut": true
+      }
+    ],
+    "effects": [
+      {
+        "type": "amber_sweep",
+        "at": 2.446,
+        "after_at": 2.568,
+        "region": [
+          0.0954,
+          0.1552,
+          0.2556,
+          0.163
+        ],
+        "amber_share_during": 0.648,
+        "amber_share_after": 0.0,
+        "physical_effect": true
+      },
+      {
+        "type": "amber_sweep",
+        "at": 6.4793,
+        "after_at": 6.6013,
+        "region": [
+          0.7444,
+          0.1552,
+          0.9046,
+          0.163
+        ],
+        "amber_share_during": 0.629,
+        "amber_share_after": 0.0,
+        "physical_effect": true
+      },
+      {
+        "type": "amber_sweep",
+        "at": 10.746,
+        "after_at": 10.868,
+        "region": [
+          0.0954,
+          0.1552,
+          0.2556,
+          0.163
+        ],
+        "amber_share_during": 0.648,
+        "amber_share_after": 0.0,
+        "physical_effect": true
+      }
+    ],
+    "physical_zoom_samples": 9,
+    "physical_ramp_shots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "checks": {
+      "verified_dynamic_zoom": true,
+      "verified_cuts": true,
+      "verified_effect": true
+    },
+    "contact_sheet": "screenshots/product_review_VID_20261201_125847__physical_frames.jpg"
+  },
+  "local_asr": {
+    "status": "COMPLETE",
+    "device": "cuda:0",
+    "character_agreement": 0.8394,
+    "transcript": "ซูปเหตุก็ได้ผัดผักก็เข้าลองซอดปรุงรถอเนกประสงค์ไหนซีสนิงสูตรไม่ใส่น้ำตาลค่อยๆเติมในนำซูปรอนรอแล้วชิ้มมือหน้าผัดผักก็ใช้ขวดเดิม",
+    "word_anchors": [
+      [
+        0.0,
+        0.17,
+        "ซู"
+      ],
+      [
+        0.17,
+        0.255,
+        "ป"
+      ],
+      [
+        0.255,
+        0.595,
+        "เหตุ"
+      ],
+      [
+        0.595,
+        1.02,
+        "ก็ได้"
+      ],
+      [
+        1.02,
+        1.275,
+        "ผัด"
+      ],
+      [
+        1.275,
+        1.53,
+        "ผัก"
+      ],
+      [
+        1.53,
+        1.7,
+        "ก็"
+      ],
+      [
+        1.7,
+        2.04,
+        "เข้า"
+      ],
+      [
+        2.24,
+        2.47,
+        "ลอง"
+      ],
+      [
+        2.47,
+        2.623,
+        "ซอ"
+      ],
+      [
+        2.623,
+        2.699,
+        "ด"
+      ],
+      [
+        2.699,
+        3.005,
+        "ปรุง"
+      ],
+      [
+        3.005,
+        3.158,
+        "รถ"
+      ],
+      [
+        3.158,
+        4.0,
+        "อเนกประสงค์"
+      ],
+      [
+        4.0,
+        4.24,
+        "ไหน"
+      ],
+      [
+        4.24,
+        4.48,
+        "ซีส"
+      ],
+      [
+        4.48,
+        4.72,
+        "นิง"
+      ],
+      [
+        4.92,
+        5.2,
+        "สูตร"
+      ],
+      [
+        5.2,
+        5.41,
+        "ไม่"
+      ],
+      [
+        5.41,
+        5.62,
+        "ใส่"
+      ],
+      [
+        5.62,
+        6.04,
+        "น้ำตาล"
+      ],
+      [
+        6.32,
+        6.668,
+        "ค่อยๆ"
+      ],
+      [
+        6.668,
+        6.947,
+        "เติม"
+      ],
+      [
+        6.947,
+        7.086,
+        "ใน"
+      ],
+      [
+        7.086,
+        7.226,
+        "นำ"
+      ],
+      [
+        7.226,
+        7.365,
+        "ซู"
+      ],
+      [
+        7.365,
+        7.504,
+        "ปร"
+      ],
+      [
+        7.504,
+        7.643,
+        "อน"
+      ],
+      [
+        7.643,
+        7.783,
+        "รอ"
+      ],
+      [
+        7.783,
+        8.061,
+        "แล้ว"
+      ],
+      [
+        8.061,
+        8.34,
+        "ชิ้ม"
+      ],
+      [
+        8.64,
+        8.856,
+        "มือ"
+      ],
+      [
+        8.856,
+        9.144,
+        "หน้า"
+      ],
+      [
+        9.144,
+        9.36,
+        "ผัด"
+      ],
+      [
+        9.36,
+        9.576,
+        "ผัก"
+      ],
+      [
+        9.576,
+        9.72,
+        "ก็"
+      ],
+      [
+        9.72,
+        9.936,
+        "ใช้"
+      ],
+      [
+        9.936,
+        10.152,
+        "ขวด"
+      ],
+      [
+        10.152,
+        10.44,
+        "เดิม"
+      ]
+    ],
+    "passed": true,
+    "manual_listening": "not performed"
+  }
+}

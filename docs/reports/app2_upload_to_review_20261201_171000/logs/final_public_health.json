@@ -1,0 +1,22 @@
+{
+  "app": "sj88-autocute-app2",
+  "build": "app2-20261201_171000-r7",
+  "ok": true,
+  "worker": true,
+  "features": {
+    "original_audio": true,
+    "subtitles": true,
+    "opening_cover": true,
+    "creative": true,
+    "review_draft": true
+  },
+  "limits": {
+    "upload_mib": 256,
+    "seconds": 120,
+    "keep_hours": 24
+  },
+  "queue": {
+    "waiting": 0,
+    "processing": 0
+  }
+}

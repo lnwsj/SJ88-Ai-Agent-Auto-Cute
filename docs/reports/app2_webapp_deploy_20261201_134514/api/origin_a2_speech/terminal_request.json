@@ -1,0 +1,7 @@
+{
+  "pair_id": "origin_a2_speech",
+  "request_id": "bbec4d53-d7f2-4fd0-8bc3-8ea9b18a53d7",
+  "method": "GET",
+  "url": "http://127.0.0.1:62358/api/jobs",
+  "data": null
+}

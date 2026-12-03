@@ -1,0 +1,219 @@
+{
+  "pair_id": "r6_review_unsupported_control",
+  "url": "https://app2.cutdee.com",
+  "started_at": "2026-12-01T17:29:40.289+07:00",
+  "finished_at": "2026-12-01T17:30:12.217+07:00",
+  "case": "unsupported",
+  "test_name": "unsupported_control",
+  "screenshots": [
+    {
+      "file": "screenshots/r6_review_unsupported_control__01_open_page.png",
+      "checkpoint": "01_open_page",
+      "description": "เปิดหน้า Studio และอ่าน runtime health",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+      "at": "2026-12-01T17:29:40.661+07:00"
+    },
+    {
+      "file": "screenshots/r6_review_unsupported_control__02_input_ready.png",
+      "checkpoint": "02_input_ready",
+      "description": "พร้อมเลือกวิดีโอ ช่องบทพากย์ว่าง",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+      "at": "2026-12-01T17:29:40.754+07:00"
+    },
+    {
+      "file": "screenshots/r6_review_unsupported_control__03_click_generate.png",
+      "checkpoint": "03_click_generate",
+      "description": "เลือกไฟล์จากเครื่องเพื่อให้เว็บเริ่มร่างบทอัตโนมัติ",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "2bfa0ea03026b3d0a4ea2a518355222f3ecab6333c7ba13bc04036d2216d3d52",
+      "at": "2026-12-01T17:29:40.886+07:00"
+    },
+    {
+      "file": "screenshots/r6_review_unsupported_control__04_result_state.png",
+      "checkpoint": "04_result_state",
+      "description": "ผลร่างจากวิดีโอในหน้าเดียวกัน",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "b0717832511e1614b0b1082d7730dd64fd79eae1d2d3a4ddb239d8ed149bb1a0",
+      "at": "2026-12-01T17:30:12.114+07:00"
+    },
+    {
+      "file": "screenshots/r6_review_unsupported_control__05_audio_ready_or_error.png",
+      "checkpoint": "05_audio_ready_or_error",
+      "description": "บทพากย์พร้อมให้แก้หรือแสดงเหตุผลเมื่ออ่านสินค้าไม่ได้",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "b0717832511e1614b0b1082d7730dd64fd79eae1d2d3a4ddb239d8ed149bb1a0",
+      "at": "2026-12-01T17:30:12.209+07:00"
+    }
+  ],
+  "transactions": [
+    {
+      "request": "api/r6_review_unsupported_control/health_request.json",
+      "response": "api/r6_review_unsupported_control/health_response.json",
+      "timing": "api/r6_review_unsupported_control/health_timing.json",
+      "tag": "health",
+      "request_id": "7f3f03be-cf02-4248-ab48-70d43999e949",
+      "request_id_match": true
+    },
+    {
+      "request": "api/r6_review_unsupported_control/upload_request.json",
+      "response": "api/r6_review_unsupported_control/upload_response.json",
+      "timing": "api/r6_review_unsupported_control/upload_timing.json",
+      "tag": "upload",
+      "request_id": "182181cb-091a-4ea9-a1be-3fcda42c509f",
+      "request_id_match": true
+    },
+    {
+      "request": "api/r6_review_unsupported_control/request.json",
+      "response": "api/r6_review_unsupported_control/response.json",
+      "timing": "api/r6_review_unsupported_control/timing.json",
+      "tag": "primary",
+      "request_id": "0e7a98de-38e7-4874-a68a-15eb2c0d06cf",
+      "request_id_match": true
+    },
+    {
+      "request": "api/r6_review_unsupported_control/job_without_render_request.json",
+      "response": "api/r6_review_unsupported_control/job_without_render_response.json",
+      "timing": "api/r6_review_unsupported_control/job_without_render_timing.json",
+      "tag": "job_without_render",
+      "request_id": "88a7b85d-e399-41a6-ab7b-a3a9df6fc759",
+      "request_id_match": true
+    }
+  ],
+  "checks": {
+    "app_identity": true,
+    "worker_ready": true,
+    "trusted_https": true,
+    "expected_release": true,
+    "creative_health_enabled": true,
+    "upload_http_201": true,
+    "input_identity": true,
+    "automatically_called_draft_with_empty_payload": true,
+    "creative_mode": true,
+    "unsupported_reported": true,
+    "unsupported_visible_no_invention": true,
+    "no_tts_or_media_render_before_submit": true,
+    "no_manual_narration_input": true,
+    "input_bytes_retained": true,
+    "no_browser_script_errors": true
+  },
+  "observed_ui": {
+    "build": "app2-20261201_171000-r6",
+    "health": {
+      "app": "sj88-autocute-app2",
+      "build": "app2-20261201_171000-r6",
+      "ok": true,
+      "worker": true,
+      "features": {
+        "original_audio": true,
+        "subtitles": true,
+        "opening_cover": true,
+        "creative": true,
+        "review_draft": true
+      },
+      "limits": {
+        "upload_mib": 256,
+        "seconds": 120,
+        "keep_hours": 24
+      },
+      "queue": {
+        "waiting": 0,
+        "processing": 0
+      }
+    },
+    "https": {
+      "issuer": "Bitdefender Personal CA.Net-Defender",
+      "protocol": "TLS 1.3",
+      "subjectName": "app2.cutdee.com",
+      "validFrom": 1796106662,
+      "validTo": 1803882661
+    },
+    "server_addr": {
+      "ipAddress": "110.164.203.216",
+      "port": 443
+    },
+    "ui_initial_narration_empty": true,
+    "ui_actions": [
+      "choose_file"
+    ],
+    "job_id": "9578c816aef344c6b5eab97481b40263",
+    "input_api": {
+      "duration": 8,
+      "width": 720,
+      "height": 1280,
+      "encoded_width": 720,
+      "encoded_height": 1280,
+      "rotation": 0,
+      "video_codec": "h264",
+      "audio_codec": null,
+      "has_audio": false,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 2764147,
+      "sha256": "4669062bcc0ceae6d8961d5f68d2970bfe89d84815437fe7be97de6547a79465"
+    },
+    "upload_name": "unknown_visual_control.mp4",
+    "local_input": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\app2_upload_to_review_20261201_171000\\unknown_visual_control.mp4",
+    "input_sha256": "4669062bcc0ceae6d8961d5f68d2970bfe89d84815437fe7be97de6547a79465",
+    "draft_http": 422,
+    "draft_receipt": {
+      "error": "REVIEW_LABEL_UNREADABLE",
+      "detail": "อ่านชื่อสินค้าจากคลิปได้ไม่ชัด ลองใช้คลิปที่เห็นด้านหน้าฉลากชัดขึ้น"
+    },
+    "ui_workflow": "creative",
+    "draft_error_code": "REVIEW_LABEL_UNREADABLE",
+    "ui_status": "อ่านชื่อสินค้าจากคลิปได้ไม่ชัด ลองใช้คลิปที่เห็นด้านหน้าฉลากชัดขึ้น",
+    "ui_narration_sha256": null,
+    "job_without_render": {
+      "id": "9578c816aef344c6b5eab97481b40263",
+      "name": "unknown_visual_control.mp4",
+      "status": "draft",
+      "created_at": 1796120980.94137,
+      "expires_at": 1796207384.2826407,
+      "input": {
+        "duration": 8,
+        "width": 720,
+        "height": 1280,
+        "encoded_width": 720,
+        "encoded_height": 1280,
+        "rotation": 0,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "has_audio": false,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "size_bytes": 2764147,
+        "sha256": "4669062bcc0ceae6d8961d5f68d2970bfe89d84815437fe7be97de6547a79465"
+      },
+      "settings": {},
+      "poster_url": "/api/jobs/9578c816aef344c6b5eab97481b40263/poster",
+      "error": null,
+      "video_url": null,
+      "download_url": null,
+      "captions_url": null,
+      "verification": null,
+      "attempts": 0,
+      "error_code": null
+    },
+    "narration_input_events": [],
+    "draft_request_count": 1,
+    "render_requests_before_user_confirm": []
+  },
+  "error": null,
+  "browser_errors": [],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 422 ()"
+  ],
+  "physical": null,
+  "render_requested": false,
+  "complete": true,
+  "consistent": true,
+  "verdict": "PASS",
+  "recheck": {
+    "first_binding": "pairs/r6_review_unsupported_control__attempt01_binding.json",
+    "method": "Replay saved receipt against exact original bytes. Match actual OCR PTS to a decoded physical frame.",
+    "network_uploads": 0,
+    "review_api_requests": 0,
+    "tts_requests": 0,
+    "at": "2026-12-01T17:40:58.053+07:00"
+  }
+}

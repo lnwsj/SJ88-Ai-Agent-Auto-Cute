@@ -1,0 +1,16 @@
+{
+  "pair_id": "origin_a3_speech",
+  "request_id": "84db3118-991c-4a74-abfa-713002066e80",
+  "collected_at": "2026-12-01T14:18:20.908+07:00",
+  "timing": {
+    "startTime": 1796109500178.581,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.171,
+    "responseStart": 20.972,
+    "responseEnd": 36.254
+  }
+}

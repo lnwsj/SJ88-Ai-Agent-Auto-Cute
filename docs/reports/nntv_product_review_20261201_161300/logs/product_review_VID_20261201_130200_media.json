@@ -1,0 +1,752 @@
+{
+  "pair_id": "product_review_VID_20261201_130200",
+  "job_id": "5bb5f0af069a450db4c204df5949e968",
+  "source_recovery": {
+    "original_local_path": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\nntv\\new\\VID_20261201_130200.mp4",
+    "original_path_present_at_recheck": false,
+    "source_snapshot_path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261201_130200.mp4",
+    "method": "Read-only copy of input.mp4 retained by this same live job",
+    "source_snapshot_sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f",
+    "source_snapshot_bytes": 168438235,
+    "first_attempt_binding": "pairs/product_review_VID_20261201_130200__attempt01_binding.json",
+    "job_id": "5bb5f0af069a450db4c204df5949e968",
+    "new_uploads": 0,
+    "new_provider_calls": 0
+  },
+  "mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\nntv_product_review_20261201_161300\\product_review\\VID_20261201_130200\\VID_20261201_130200_creative.mp4",
+  "mp4_sha256": "27494fbd6591956dd2506e1094a5b84f48c16a1f7e3e4ec7c5c56d05e2ce242d",
+  "srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\nntv_product_review_20261201_161300\\product_review\\VID_20261201_130200\\VID_20261201_130200_creative.srt",
+  "srt_sha256": "3b38f29577f424f70ecd80b8de99bb67a861a86f32a1a76b233c612079e5e000",
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    ],
+    "format": {
+      "duration": "14.866667",
+      "size": "30362750"
+    }
+  },
+  "cues": [
+    {
+      "from": 0.0,
+      "to": 0.76,
+      "text": "ซุปไก่เห็ด"
+    },
+    {
+      "from": 0.76,
+      "to": 1.72,
+      "text": "หอมสักชาม"
+    },
+    {
+      "from": 1.72,
+      "to": 2.56,
+      "text": "ไหม? ซดน้ำ"
+    },
+    {
+      "from": 2.56,
+      "to": 3.2800000000000002,
+      "text": "ซุปร้อน ๆ"
+    },
+    {
+      "from": 3.2800000000000002,
+      "to": 3.88,
+      "text": "สลับกับตัก"
+    },
+    {
+      "from": 3.88,
+      "to": 5.08,
+      "text": "เห็ดเต็มคำ"
+    },
+    {
+      "from": 5.08,
+      "to": 5.58,
+      "text": "ลองปรุงด้วย"
+    },
+    {
+      "from": 5.58,
+      "to": 7.2,
+      "text": "ผงปรุงรสไน"
+    },
+    {
+      "from": 7.2,
+      "to": 8.34,
+      "text": "ซ์ ซีซัน"
+    },
+    {
+      "from": 8.34,
+      "to": 8.84,
+      "text": "นิ่ง สูตร"
+    },
+    {
+      "from": 8.84,
+      "to": 9.34,
+      "text": "กลมกล่อม กระปุก"
+    },
+    {
+      "from": 9.34,
+      "to": 9.84,
+      "text": "สีฟ้า ตัว"
+    },
+    {
+      "from": 9.84,
+      "to": 10.34,
+      "text": "ผงเป็นสูต"
+    },
+    {
+      "from": 10.34,
+      "to": 10.94,
+      "text": "รวีแกน วัน"
+    },
+    {
+      "from": 10.94,
+      "to": 11.44,
+      "text": "ไหนอยากทำ"
+    },
+    {
+      "from": 11.44,
+      "to": 12.08,
+      "text": "ซุปเห็ดล้วน"
+    },
+    {
+      "from": 12.08,
+      "to": 12.74,
+      "text": "ก็ใช้ได้"
+    },
+    {
+      "from": 12.74,
+      "to": 14.19,
+      "text": "กดตะกร้าเหลืองเลย!"
+    }
+  ],
+  "audio": {
+    "method": "compare nonsilent bandpassed output windows anywhere in original PCM",
+    "source_pcm_sha256": "fe4b69b3b2f0f854ec925fb8fdc8b45cc8008be8193038bc406928731adf34e4",
+    "output_pcm_sha256": "9b1cdde4feacf0e5419444560d68b322dfc5ce6deeb90aa9c9e8f27d3953be9c",
+    "different_waveform": true,
+    "source_matching_windows": 0,
+    "output_windows": [
+      {
+        "output_at": 0.812,
+        "closest_source_at": 21.715,
+        "correlation": 0.147
+      },
+      {
+        "output_at": 4.062,
+        "closest_source_at": 10.068,
+        "correlation": 0.229
+      },
+      {
+        "output_at": 4.875,
+        "closest_source_at": 10.434,
+        "correlation": 0.243
+      },
+      {
+        "output_at": 5.688,
+        "closest_source_at": 21.026,
+        "correlation": 0.219
+      },
+      {
+        "output_at": 6.5,
+        "closest_source_at": 4.592,
+        "correlation": 0.244
+      },
+      {
+        "output_at": 9.75,
+        "closest_source_at": 20.268,
+        "correlation": 0.208
+      },
+      {
+        "output_at": 10.562,
+        "closest_source_at": 19.99,
+        "correlation": 0.273
+      },
+      {
+        "output_at": 12.188,
+        "closest_source_at": 11.731,
+        "correlation": 0.148
+      },
+      {
+        "output_at": 13.0,
+        "closest_source_at": 14.347,
+        "correlation": 0.257
+      }
+    ],
+    "output_seconds": 14.848,
+    "integrated_lufs": -14.52,
+    "true_peak_dbtp": -4.4
+  },
+  "visuals": {
+    "samples": [
+      {
+        "shot": 0,
+        "framing": "wide",
+        "at": 0.568,
+        "correlation": 0.99,
+        "optimal_zoom": 1.04,
+        "source_at": 0.568,
+        "unity_zoom_correlation": 0.872,
+        "crop_gain": 0.119
+      },
+      {
+        "shot": 0,
+        "framing": "wide",
+        "at": 1.846,
+        "correlation": 0.977,
+        "optimal_zoom": 1.16,
+        "source_at": 1.846,
+        "unity_zoom_correlation": 0.42,
+        "crop_gain": 0.558
+      },
+      {
+        "shot": 1,
+        "framing": "close",
+        "at": 2.8227,
+        "correlation": 0.985,
+        "optimal_zoom": 1.48,
+        "source_at": 4.3893,
+        "unity_zoom_correlation": 0.161,
+        "crop_gain": 0.824
+      },
+      {
+        "shot": 1,
+        "framing": "close",
+        "at": 3.8487,
+        "correlation": 0.966,
+        "optimal_zoom": 1.4,
+        "source_at": 5.4487,
+        "unity_zoom_correlation": 0.337,
+        "crop_gain": 0.629
+      },
+      {
+        "shot": 2,
+        "framing": "wide",
+        "at": 4.7947,
+        "correlation": 0.997,
+        "optimal_zoom": 1.04,
+        "source_at": 7.928,
+        "unity_zoom_correlation": 0.922,
+        "crop_gain": 0.074
+      },
+      {
+        "shot": 2,
+        "framing": "wide",
+        "at": 5.9827,
+        "correlation": 0.977,
+        "optimal_zoom": 1.16,
+        "source_at": 9.116,
+        "unity_zoom_correlation": 0.422,
+        "crop_gain": 0.555
+      },
+      {
+        "shot": 3,
+        "framing": "close",
+        "at": 6.9307,
+        "correlation": 0.982,
+        "optimal_zoom": 1.48,
+        "source_at": 11.664,
+        "unity_zoom_correlation": 0.332,
+        "crop_gain": 0.65
+      },
+      {
+        "shot": 3,
+        "framing": "close",
+        "at": 7.9747,
+        "correlation": 0.965,
+        "optimal_zoom": 1.4,
+        "source_at": 12.7748,
+        "unity_zoom_correlation": 0.478,
+        "crop_gain": 0.487
+      },
+      {
+        "shot": 4,
+        "framing": "wide",
+        "at": 8.968,
+        "correlation": 0.987,
+        "optimal_zoom": 1.04,
+        "source_at": 15.3014,
+        "unity_zoom_correlation": 0.841,
+        "crop_gain": 0.146
+      },
+      {
+        "shot": 4,
+        "framing": "wide",
+        "at": 10.246,
+        "correlation": 0.997,
+        "optimal_zoom": 1.16,
+        "source_at": 16.546,
+        "unity_zoom_correlation": 0.752,
+        "crop_gain": 0.245
+      },
+      {
+        "shot": 5,
+        "framing": "close",
+        "at": 11.2227,
+        "correlation": 0.988,
+        "optimal_zoom": 1.48,
+        "source_at": 19.0893,
+        "unity_zoom_correlation": 0.527,
+        "crop_gain": 0.461
+      },
+      {
+        "shot": 5,
+        "framing": "close",
+        "at": 12.2487,
+        "correlation": 0.991,
+        "optimal_zoom": 1.4,
+        "source_at": 20.1153,
+        "unity_zoom_correlation": 0.726,
+        "crop_gain": 0.266
+      },
+      {
+        "shot": 6,
+        "framing": "wide",
+        "at": 13.1947,
+        "correlation": 0.987,
+        "optimal_zoom": 1.04,
+        "source_at": 22.628,
+        "unity_zoom_correlation": 0.864,
+        "crop_gain": 0.123
+      },
+      {
+        "shot": 6,
+        "framing": "wide",
+        "at": 14.3827,
+        "correlation": 0.966,
+        "optimal_zoom": 1.16,
+        "source_at": 23.8494,
+        "unity_zoom_correlation": 0.402,
+        "crop_gain": 0.563
+      }
+    ],
+    "cuts": [
+      {
+        "at": 2.3667,
+        "source_jump_s": 1.567,
+        "left_match": {
+          "correlation": 0.955,
+          "optimal_zoom": 1.2,
+          "source_at": 2.3051,
+          "unity_zoom_correlation": 0.272,
+          "crop_gain": 0.683
+        },
+        "right_match": {
+          "correlation": 0.994,
+          "optimal_zoom": 1.52,
+          "source_at": 4.0283,
+          "unity_zoom_correlation": 0.339,
+          "crop_gain": 0.655
+        },
+        "frame_change": 0.892,
+        "physical_cut": true
+      },
+      {
+        "at": 4.2667,
+        "source_jump_s": 1.567,
+        "left_match": {
+          "correlation": 0.971,
+          "optimal_zoom": 1.36,
+          "source_at": 5.8051,
+          "unity_zoom_correlation": 0.52,
+          "crop_gain": 0.451
+        },
+        "right_match": {
+          "correlation": 0.992,
+          "optimal_zoom": 1.0,
+          "source_at": 7.495,
+          "unity_zoom_correlation": 0.992,
+          "crop_gain": 0.0
+        },
+        "frame_change": 0.843,
+        "physical_cut": true
+      },
+      {
+        "at": 6.4667,
+        "source_jump_s": 1.6,
+        "left_match": {
+          "correlation": 0.966,
+          "optimal_zoom": 1.2,
+          "source_at": 9.4716,
+          "unity_zoom_correlation": 0.331,
+          "crop_gain": 0.635
+        },
+        "right_match": {
+          "correlation": 0.987,
+          "optimal_zoom": 1.52,
+          "source_at": 11.295,
+          "unity_zoom_correlation": 0.349,
+          "crop_gain": 0.637
+        },
+        "frame_change": 0.88,
+        "physical_cut": true
+      },
+      {
+        "at": 8.4,
+        "source_jump_s": 1.567,
+        "left_match": {
+          "correlation": 0.987,
+          "optimal_zoom": 1.36,
+          "source_at": 13.0717,
+          "unity_zoom_correlation": 0.578,
+          "crop_gain": 0.409
+        },
+        "right_match": {
+          "correlation": 0.972,
+          "optimal_zoom": 1.0,
+          "source_at": 14.795,
+          "unity_zoom_correlation": 0.972,
+          "crop_gain": 0.0
+        },
+        "frame_change": 0.956,
+        "physical_cut": true
+      },
+      {
+        "at": 10.7667,
+        "source_jump_s": 1.567,
+        "left_match": {
+          "correlation": 0.989,
+          "optimal_zoom": 1.2,
+          "source_at": 16.9717,
+          "unity_zoom_correlation": 0.535,
+          "crop_gain": 0.454
+        },
+        "right_match": {
+          "correlation": 0.982,
+          "optimal_zoom": 1.52,
+          "source_at": 18.7283,
+          "unity_zoom_correlation": 0.568,
+          "crop_gain": 0.414
+        },
+        "frame_change": 1.01,
+        "physical_cut": true
+      },
+      {
+        "at": 12.6667,
+        "source_jump_s": 1.567,
+        "left_match": {
+          "correlation": 0.993,
+          "optimal_zoom": 1.36,
+          "source_at": 20.4383,
+          "unity_zoom_correlation": 0.744,
+          "crop_gain": 0.248
+        },
+        "right_match": {
+          "correlation": 0.983,
+          "optimal_zoom": 1.0,
+          "source_at": 22.195,
+          "unity_zoom_correlation": 0.983,
+          "crop_gain": 0.0
+        },
+        "frame_change": 1.105,
+        "physical_cut": true
+      }
+    ],
+    "effects": [
+      {
+        "type": "amber_sweep",
+        "at": 2.5127,
+        "after_at": 2.6347,
+        "region": [
+          0.0954,
+          0.1552,
+          0.2556,
+          0.163
+        ],
+        "amber_share_during": 0.676,
+        "amber_share_after": 0.0,
+        "physical_effect": true
+      },
+      {
+        "type": "amber_sweep",
+        "at": 6.6127,
+        "after_at": 6.7347,
+        "region": [
+          0.7444,
+          0.1552,
+          0.9046,
+          0.163
+        ],
+        "amber_share_during": 0.648,
+        "amber_share_after": 0.0,
+        "physical_effect": true
+      },
+      {
+        "type": "amber_sweep",
+        "at": 10.9127,
+        "after_at": 11.0347,
+        "region": [
+          0.0954,
+          0.1552,
+          0.2556,
+          0.163
+        ],
+        "amber_share_during": 0.648,
+        "amber_share_after": 0.0,
+        "physical_effect": true
+      }
+    ],
+    "physical_zoom_samples": 10,
+    "physical_ramp_shots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checks": {
+      "verified_dynamic_zoom": true,
+      "verified_cuts": true,
+      "verified_effect": true
+    },
+    "contact_sheet": "screenshots/product_review_VID_20261201_130200__physical_frames.jpg"
+  },
+  "local_asr": {
+    "status": "COMPLETE",
+    "device": "cuda:0",
+    "character_agreement": 0.7524,
+    "transcript": "ซูปไก่เห็ดหอมสักชามแมะสดน้ำซูปร่อนๆสลับกับตักเห็ดเต็มคำลองปรุงด้วยผงปรุงรถNiceSeasoningสูตรกลมกล่อมกับปุกสีฝาตัวผงเป็นสูตรวีแกนกดตะก้าเหลืองเลย",
+    "word_anchors": [
+      [
+        0.0,
+        0.164,
+        "ซู"
+      ],
+      [
+        0.164,
+        0.245,
+        "ป"
+      ],
+      [
+        0.245,
+        0.491,
+        "ไก่"
+      ],
+      [
+        0.491,
+        0.818,
+        "เห็ด"
+      ],
+      [
+        0.818,
+        1.064,
+        "หอม"
+      ],
+      [
+        1.064,
+        1.309,
+        "สัก"
+      ],
+      [
+        1.309,
+        1.555,
+        "ชาม"
+      ],
+      [
+        1.555,
+        1.8,
+        "แมะ"
+      ],
+      [
+        2.08,
+        2.243,
+        "สด"
+      ],
+      [
+        2.243,
+        2.488,
+        "น้ำ"
+      ],
+      [
+        2.488,
+        2.651,
+        "ซู"
+      ],
+      [
+        2.651,
+        2.732,
+        "ป"
+      ],
+      [
+        2.732,
+        3.058,
+        "ร่อน"
+      ],
+      [
+        3.058,
+        3.14,
+        "ๆ"
+      ],
+      [
+        3.14,
+        3.44,
+        "สลับ"
+      ],
+      [
+        3.44,
+        3.665,
+        "กับ"
+      ],
+      [
+        3.665,
+        3.89,
+        "ตัก"
+      ],
+      [
+        3.89,
+        4.19,
+        "เห็ด"
+      ],
+      [
+        4.19,
+        4.49,
+        "เต็ม"
+      ],
+      [
+        4.49,
+        4.64,
+        "คำ"
+      ],
+      [
+        4.9,
+        5.115,
+        "ลอง"
+      ],
+      [
+        5.115,
+        5.401,
+        "ปรุง"
+      ],
+      [
+        5.401,
+        5.687,
+        "ด้วย"
+      ],
+      [
+        5.687,
+        5.831,
+        "ผง"
+      ],
+      [
+        5.831,
+        6.117,
+        "ปรุง"
+      ],
+      [
+        6.117,
+        6.26,
+        "รถ"
+      ],
+      [
+        6.26,
+        6.58,
+        "Nice"
+      ],
+      [
+        6.58,
+        7.2,
+        "Seasoning"
+      ],
+      [
+        7.36,
+        7.647,
+        "สูตร"
+      ],
+      [
+        7.647,
+        8.222,
+        "กลมกล่อม"
+      ],
+      [
+        8.222,
+        8.437,
+        "กับ"
+      ],
+      [
+        8.437,
+        8.653,
+        "ปุก"
+      ],
+      [
+        8.653,
+        8.796,
+        "สี"
+      ],
+      [
+        8.796,
+        8.94,
+        "ฝา"
+      ],
+      [
+        9.24,
+        9.447,
+        "ตัว"
+      ],
+      [
+        9.447,
+        9.584,
+        "ผง"
+      ],
+      [
+        9.584,
+        9.86,
+        "เป็น"
+      ],
+      [
+        9.86,
+        10.067,
+        "สูต"
+      ],
+      [
+        10.067,
+        10.273,
+        "รวี"
+      ],
+      [
+        10.273,
+        10.48,
+        "แกน"
+      ],
+      [
+        12.86,
+        12.977,
+        "กด"
+      ],
+      [
+        12.977,
+        13.095,
+        "ตะ"
+      ],
+      [
+        13.095,
+        13.271,
+        "ก้า"
+      ],
+      [
+        13.271,
+        13.624,
+        "เหลือง"
+      ],
+      [
+        13.624,
+        13.8,
+        "เลย"
+      ]
+    ],
+    "passed": true,
+    "manual_listening": "not performed"
+  }
+}

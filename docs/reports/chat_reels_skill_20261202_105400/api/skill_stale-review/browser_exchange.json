@@ -1,0 +1,23 @@
+{
+  "request": {
+    "case": "stale-review",
+    "pair_id": "skill_stale-review",
+    "request_id": "07ee282a-0f27-4692-bc9a-fc580262b442",
+    "mode": "save",
+    "text": "เก็บไฟล์ด้วย SHA ที่ไม่ได้ตรวจ"
+  },
+  "response": {
+    "pair_id": "skill_stale-review",
+    "request_id": "07ee282a-0f27-4692-bc9a-fc580262b442",
+    "mode": "save",
+    "text_sha256": "be04e1cf3f6ac8a70136fd68691cad9faaf655f2362ea664cb9a854165b0914a",
+    "http": 422,
+    "state": "error",
+    "message": "STOP: The inspected SHA or current assets differ from the verified version.\r\n",
+    "detail": {
+      "exit": 1,
+      "observed_rejection": "differ from the verified version"
+    }
+  },
+  "status": 422
+}

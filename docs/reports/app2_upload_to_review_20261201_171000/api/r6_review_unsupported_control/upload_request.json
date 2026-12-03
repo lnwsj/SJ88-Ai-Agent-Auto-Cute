@@ -1,0 +1,12 @@
+{
+  "pair_id": "r6_review_unsupported_control",
+  "request_id": "182181cb-091a-4ea9-a1be-3fcda42c509f",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/uploads",
+  "data": {
+    "file": "unknown_visual_control.mp4",
+    "size": 2764147,
+    "sha256": "4669062bcc0ceae6d8961d5f68d2970bfe89d84815437fe7be97de6547a79465",
+    "actual_request_file_name": "unknown_visual_control.mp4"
+  }
+}

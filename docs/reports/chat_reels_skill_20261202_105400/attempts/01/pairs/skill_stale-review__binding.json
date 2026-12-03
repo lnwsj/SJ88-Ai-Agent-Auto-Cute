@@ -1,0 +1,44 @@
+{
+  "pair_id": "skill_stale-review",
+  "case": "เก็บไฟล์ด้วย SHA ที่ไม่ได้ตรวจ",
+  "mode": "save",
+  "checks": {
+    "files": true,
+    "pair_id": true,
+    "request_id": true,
+    "mode_text_hash": true,
+    "genuine_browser_exchange": true,
+    "expected_http": true,
+    "effect": true,
+    "timing": true
+  },
+  "error": "",
+  "screenshots": [
+    {
+      "file": "screenshots/skill_stale-review__01_open_page.png",
+      "sha256": "f719ce0bd7157a99c3e4eafd9a83d0f9de30ddd53b7f853b99245f52229ff6cb"
+    },
+    {
+      "file": "screenshots/skill_stale-review__02_input_ready.png",
+      "sha256": "0f36b7946cb1b005e1e11995d80201731cdf7a388bd6629542de72c010b5ec66"
+    },
+    {
+      "file": "screenshots/skill_stale-review__03_click_generate.png",
+      "sha256": "e6abd88c116c17a5e5f1b8b428c9dc02ed48be02b3f5460896d12ee373dfc922"
+    },
+    {
+      "file": "screenshots/skill_stale-review__04_result_state.png",
+      "sha256": "ee83cb362142481f23b4d48cc92ceb46ba07a47b71aaafd0ce1cb78d873eacc0"
+    },
+    {
+      "file": "screenshots/skill_stale-review__05_audio_ready_or_error.png",
+      "sha256": "8b253a6641b992c25c2fddcc5a45dc8ab4dcf163e516413db1d97111cac1d9cf"
+    }
+  ],
+  "request": "api/skill_stale-review/request.json",
+  "response": "api/skill_stale-review/response.json",
+  "timing": "api/skill_stale-review/timing.json",
+  "request_id_match": true,
+  "mode_text_hash_match": true,
+  "pair_verdict": "PASS"
+}

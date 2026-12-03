@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "name": "pure_foods",
+      "kind": "product",
+      "path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261126_213040.mp4",
+      "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+      "size_bytes": 39724133
+    }
+  ],
+  "mode": "approved_live"
+}

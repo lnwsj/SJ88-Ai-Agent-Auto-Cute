@@ -1,0 +1,708 @@
+
+===== VID_20261130_203532  |  ชีสดิป ชีสโตะจัง  |  clip 18.76s  |  20 phrases, 208 chars (natural-fit window 203–221)
+   tokens 2: ของทอด | ร้อน ๆ  
+   tokens 3: ขาด | อะไร | นะ  
+   tokens 3: ลอง | เติม | ชีส  
+   tokens 3: ลง | ถ้วย | เล็ก  
+   tokens 3: ชีสดิป | ถุง | นี้  
+   tokens 2: ของ | ชีสโตะจัง  
+   tokens 2: เนื้อซอส | ข้น  
+   tokens 3: บีบ | ลง | ถ้วย  
+   tokens 3: แค่ | พอ | จิ้ม  
+   tokens 2: หยิบ | มันทอด  
+   tokens 3: จุ่ม | แค่ | ปลาย  
+   tokens 3: ให้ | ชีส | เคลือบ  
+   tokens 3: ยัง | ได้ | เคี้ยว  
+   tokens 2: ขอบ | กรอบ ๆ  
+   tokens 2: พร้อม | รสชีส  
+   tokens 3: ใน | คำ | เดียว  
+   tokens 3: ค่อย | จิ้ม | เพิ่ม  
+   tokens 2: ตามใจ | เรา  
+   tokens 3: อยาก | ลอง | บ้าง  
+   tokens 3: กด | ตะกร้า | เลย  
+           0.00  ของทอดร้อน ๆ             -> Hot fried bites
+           0.97  ขาดอะไรนะ                -> What's missing?
+           1.77  ลองเติมชีส               -> Try some cheese
+           2.65  ลงถ้วยเล็ก               -> in a little bowl.
+           3.54  ชีสดิปถุงนี้             -> This cheese dip
+           4.60  ของชีสโตะจัง             -> from Cheesetojung
+           5.66  เนื้อซอสข้น              -> has a thick texture.
+           6.64  บีบลงถ้วย                -> Squeeze some out
+           7.43  แค่พอจิ้ม                -> just enough for dipping.
+           8.23  หยิบมันทอด               -> Grab a fry,
+           9.12  จุ่มแค่ปลาย              -> dip just the tip,
+          10.09  ให้ชีสเคลือบ             -> and coat it in cheese.
+          11.15  ยังได้เคี้ยว             -> You still get
+          12.21  ขอบกรอบ ๆ                -> those crisp edges
+          12.92  พร้อมรสชีส               -> with cheesy flavor
+          13.81  ในคำเดียว                -> in one bite.
+          14.60  ค่อยจิ้มเพิ่ม            -> Dip again
+          15.75  ตามใจเรา                 -> to your liking.
+          16.46  อยากลองบ้าง              -> Want a taste?
+          17.43  กดตะกร้าเลย              -> Tap the basket.
+   cues: 20 (phrases 20)  mixed=0  untranslated=0
+   compliance[tiktok_shop]: passed=True blockers=0 warnings=0
+   TTS text (229 chars): ของทอดร้อน ๆ ขาดอะไรนะ ลองเติมชีส ลงถ้วยเล็ก ชีสดิปถุงนี้ ของชีสโตะจัง เนื้อซอสข้น บีบลงถ้วย แค่พอจิ้ม หยิบมันทอด จุ่มแค่ปลาย ให้ชีสเคลือบ ยังได้เคี้ยว ขอบกรอบ ๆ พร้อมรสชีส ในคำเดียว ค่อยจิ้มเพิ่ม ตามใจเรา อยากลองบ้าง กดตะกร้าเลย
+   sfx plan: remap={'impact_sub': 'pop'} on_phrase=['จุ่มแค่ปลาย'] extra=1
+   fx[0] shine   at 'ของชีสโตะจัง'          dur 0.7s  box [0.15, 0.55, 0.78, 0.82]
+   fx[1] sparkle at 'จุ่มแค่ปลาย'           dur 0.8s  box [0.28, 0.6, 0.72, 0.76]
+   zoom-max 1.9  |  exposure auto
+   cover lines: ['ของทอดร้อน ๆ', 'มีถ้วยนี้', 'จิ้มเพลิน']  |  callouts: ['ชีสดิปสำหรับของทอด', 'จุ่มแค่ปลาย', 'จิ้มคำต่อคำ']  |  boxes: 2
+
+===== VID_20261130_203814  |  ชีสดิป ชีสโตะจัง  |  clip 18.54s  |  20 phrases, 207 chars (natural-fit window 201–218)
+   tokens 2: ระหว่าง | รอ  
+   tokens 2: มันฝรั่ง | สุก  
+   tokens 2: เตรียม | ถ้วยจิ้ม  
+   tokens 2: วันนี้ | ลอง  
+   tokens 2: ชีสดิป | ข้น ๆ  
+   tokens 2: ของ | ชีสโตะจัง  
+   tokens 3: บีบ | ใส่ | ถ้วย  
+   tokens 3: วาง | ข้าง | จาน  
+   tokens 2: มันฝรั่ง | หยัก  
+   tokens 2: ทอด | ได้ที่  
+   tokens 3: พัก | ให้ | สะเด็ด  
+   tokens 2: สักนิด | ก่อน  
+   tokens 3: แล้ว | ค่อย | หยิบ  
+   tokens 2: ชิ้น | ร้อน ๆ  
+   tokens 3: มา | จุ่ม | ชีส  
+   tokens 2: ร่อง | มันทอด  
+   tokens 3: รับ | ซอส | ข้น  
+   tokens 3: พร้อม | ทุก | คำ  
+   tokens 3: ชอบ | แนว | นี้  
+   tokens 3: กด | ตะกร้า | เลย  
+           0.00  ระหว่างรอ                -> While you wait
+           0.80  มันฝรั่งสุก              -> for the fries,
+           1.77  เตรียมถ้วยจิ้ม           -> get the dip ready.
+           3.01  วันนี้ลอง                -> Today try
+           3.81  ชีสดิปข้น ๆ              -> a thick cheese dip
+           4.69  ของชีสโตะจัง             -> from Cheesetojung.
+           5.75  บีบใส่ถ้วย               -> Squeeze it into a bowl
+           6.64  วางข้างจาน               -> beside the plate.
+           7.52  มันฝรั่งหยัก             -> When crinkle fries
+           8.58  ทอดได้ที่                -> are ready,
+           9.12  พักให้สะเด็ด             -> let them drain
+          10.44  สักนิดก่อน               -> for a moment.
+          11.33  แล้วค่อยหยิบ             -> Then pick up
+          12.39  ชิ้นร้อน ๆ               -> a warm fry
+          13.19  มาจุ่มชีส                -> and dip it.
+          13.98  ร่องมันทอด               -> The ridges
+          14.87  รับซอสข้น                -> hold the thick sauce
+          15.66  พร้อมทุกคำ               -> with each bite.
+          16.55  ชอบแนวนี้                -> If that's your thing,
+          17.35  กดตะกร้าเลย              -> tap the basket.
+   cues: 20 (phrases 20)  mixed=0  untranslated=0
+   compliance[tiktok_shop]: passed=True blockers=0 warnings=0
+   TTS text (228 chars): ระหว่างรอ มันฝรั่งสุก เตรียมถ้วยจิ้ม วันนี้ลอง ชีสดิปข้น ๆ ของชีสโตะจัง บีบใส่ถ้วย วางข้างจาน มันฝรั่งหยัก ทอดได้ที่ พักให้สะเด็ด สักนิดก่อน แล้วค่อยหยิบ ชิ้นร้อน ๆ มาจุ่มชีส ร่องมันทอด รับซอสข้น พร้อมทุกคำ ชอบแนวนี้ กดตะกร้าเลย
+   sfx plan: remap={'impact_sub': 'pop'} on_phrase=['พักให้สะเด็ด'] extra=1
+   fx[0] shine   at 'ของชีสโตะจัง'          dur 0.7s  box [0.07, 0.33, 0.9, 0.72]
+   fx[1] sparkle at 'พักให้สะเด็ด'          dur 0.8s  box [0.23, 0.4, 0.82, 0.66]
+   zoom-max 1.9  |  exposure auto
+   cover lines: ['รอมันทอด', 'เตรียมชีสดิป', 'จิ้มตอนร้อน']  |  callouts: ['ตั้งถ้วยรอ', 'พักให้สะเด็ด', 'รสชีสเต็มปลาย']  |  boxes: 1
+
+===== VID_20261130_204027  |  ชีสดิป ชีสโตะจัง  |  clip 19.91s  |  20 phrases, 217 chars (natural-fit window 216–235)
+   tokens 2: มันฝรั่ง | ลอน  
+   tokens 3: มี | ทีเด็ด | อยู่  
+   tokens 3: ลอง | จับ | ปลาย  
+   tokens 3: ด้าน | ที่ | แห้ง  
+   tokens 3: แล้ว | จุ่ม | ชีส  
+   tokens 3: ตาม | ร่อง | หยัก  
+   tokens 3: ซอส | ติด | ง่าย  
+   tokens 2: ใช้ | ชีสดิป  
+   tokens 2: ของ | ชีสโตะจัง  
+   tokens 2: พอ | มันทอด  
+   tokens 3: เริ่ม | เหลือง | สวย  
+   tokens 3: แบ่ง | ซอส | ไว้  
+   tokens 2: ใน | ถ้วยจิ้ม  
+   tokens 2: ไม่ต้อง | ราด  
+   tokens 3: หมด | ทั้ง | จาน  
+   tokens 3: จิ้ม | ทีละ | ชิ้น  
+   tokens 3: ข้าง | หนึ่ง | กรอบ  
+   tokens 3: อีก | ข้าง | นัว  
+   tokens 3: ใคร | ชอบ | แบบนี้  
+   tokens 2: ลองดู | ตะกร้า  
+           0.00  มันฝรั่งลอน              -> Crinkle fries
+           0.97  มีทีเด็ดอยู่             -> have a little trick.
+           2.04  ลองจับปลาย               -> Hold one end
+           2.92  ด้านที่แห้ง              -> where it's dry
+           3.89  แล้วจุ่มชีส              -> and dip the other.
+           4.87  ตามร่องหยัก              -> Along the ridges,
+           5.84  ซอสติดง่าย               -> the dip clings nicely.
+           6.73  ใช้ชีสดิป                -> Try the cheese dip
+           7.52  ของชีสโตะจัง             -> from Cheesetojung.
+           8.58  พอมันทอด                 -> Once your fries
+           9.29  เริ่มเหลืองสวย           -> are turning golden,
+          10.53  แบ่งซอสไว้               -> set aside some dip
+          11.42  ในถ้วยจิ้ม               -> in a little bowl.
+          12.30  ไม่ต้องราด               -> No need to pour
+          13.19  หมดทั้งจาน               -> over the whole plate.
+          14.07  จิ้มทีละชิ้น             -> Dip one at a time.
+          15.13  ข้างหนึ่งกรอบ            -> One side stays crisp,
+          16.28  อีกข้างนัว               -> the other is cheesy.
+          17.17  ใครชอบแบบนี้             -> If that sounds good,
+          18.23  ลองดูตะกร้า              -> check the basket.
+   cues: 20 (phrases 20)  mixed=0  untranslated=0
+   compliance[tiktok_shop]: passed=True blockers=0 warnings=0
+   TTS text (236 chars): มันฝรั่งลอน มีทีเด็ดอยู่ ลองจับปลาย ด้านที่แห้ง แล้วจุ่มชีส ตามร่องหยัก ซอสติดง่าย ใช้ชีสดิป ของชีสโตะจัง พอมันทอด เริ่มเหลืองสวย แบ่งซอสไว้ ในถ้วยจิ้ม ไม่ต้องราด หมดทั้งจาน จิ้มทีละชิ้น ข้างหนึ่งกรอบ อีกข้างนัว ใครชอบแบบนี้ ลองดูตะกร้า
+   sfx plan: remap={'impact_sub': 'pop'} on_phrase=['แบ่งซอสไว้'] extra=1
+   fx[0] shine   at 'ตามร่องหยัก'           dur 0.7s  box [0.04, 0.18, 0.97, 0.81]
+   fx[1] sparkle at 'แบ่งซอสไว้'            dur 0.8s  box [0.24, 0.42, 0.72, 0.66]
+   zoom-max 1.9  |  exposure auto
+   cover lines: ['มันฝรั่งลอน', 'จิ้มยังไง', 'ให้ชีสติด']  |  callouts: ['ร่องมันรับซอส', 'แบ่งซอสไว้จิ้ม', 'กัดได้ทั้งสองรส']  |  boxes: 1
+
+===== VID_20261130_204101  |  ชีสดิป ชีสโตะจัง  |  clip 17.54s  |  18 phrases, 190 chars (natural-fit window 190–206)
+   tokens 3: ใคร | อยาก | ชิม  
+   tokens 2: มันทอด | ร้อน ๆ  
+   tokens 3: เตรียม | ถ้วย | เล็ก  
+   tokens 3: ข้าง | จาน | ร้อน ๆ  
+   tokens 3: ไว้ | ใส่ | ชีสดิป  
+   tokens 2: ตัก | มันทอด  
+   tokens 3: ขึ้น | จาก | เตา  
+   tokens 2: พัก | สักครู่  
+   tokens 3: แล้ว | ค่อย | จิ้ม  
+   tokens 3: ซอส | ถ้วย | นี้  
+   tokens 2: ใช้ | ชีสโตะจัง  
+   tokens 3: จุ่ม | ครึ่ง | ชิ้น  
+   tokens 2: ก็ได้ | ทั้ง  
+   tokens 2: ความ | กรอบ  
+   tokens 2: กับ | รสชีส  
+   tokens 3: ใน | คำ | เดียว  
+   tokens 3: ใคร | ชอบ | จิ้ม  
+   tokens 2: ลองดู | ตะกร้า  
+           0.00  ใครอยากชิม               -> Who's up for
+           0.88  มันทอดร้อน ๆ             -> freshly fried potatoes?
+           1.86  เตรียมถ้วยเล็ก           -> Set a small bowl
+           3.10  ข้างจานร้อน ๆ            -> beside those hot fries
+           4.16  ไว้ใส่ชีสดิป             -> for some cheese dip.
+           5.22  ตักมันทอด                -> Lift the fries
+           6.02  ขึ้นจากเตา               -> from the pan,
+           6.90  พักสักครู่               -> let them rest,
+           7.79  แล้วค่อยจิ้ม             -> then dip them.
+           8.85  ซอสถ้วยนี้               -> For this dip,
+           9.73  ใช้ชีสโตะจัง             -> try Cheesetojung.
+          10.80  จุ่มครึ่งชิ้น            -> Coat half a fry,
+          11.95  ก็ได้ทั้ง                -> and you get both
+          12.74  ความกรอบ                 -> the crunch
+          13.45  กับรสชีส                 -> and the cheese
+          14.16  ในคำเดียว                -> in the same bite.
+          14.96  ใครชอบจิ้ม               -> Love dipping?
+          15.84  ลองดูตะกร้า              -> Check the basket.
+   cues: 18 (phrases 18)  mixed=0  untranslated=0
+   compliance[tiktok_shop]: passed=True blockers=0 warnings=0
+   TTS text (209 chars): ใครอยากชิม มันทอดร้อน ๆ เตรียมถ้วยเล็ก ข้างจานร้อน ๆ ไว้ใส่ชีสดิป ตักมันทอด ขึ้นจากเตา พักสักครู่ แล้วค่อยจิ้ม ซอสถ้วยนี้ ใช้ชีสโตะจัง จุ่มครึ่งชิ้น ก็ได้ทั้ง ความกรอบ กับรสชีส ในคำเดียว ใครชอบจิ้ม ลองดูตะกร้า
+   sfx plan: remap={'impact_sub': 'pop'} on_phrase=['ใช้ชีสโตะจัง'] extra=1
+   fx[0] shine   at 'ตักมันทอด'             dur 0.7s  box [0.03, 0.21, 0.98, 0.89]
+   fx[1] sparkle at 'ใช้ชีสโตะจัง'          dur 0.8s  box [0.2, 0.43, 0.79, 0.7]
+   zoom-max 1.9  |  exposure auto
+   cover lines: ['ตักมันร้อน', 'จิ้มชีสนัว', 'ทีละคำ']  |  callouts: ['เพิ่งขึ้นจากเตา', 'ถ้วยชีสดิป', 'จิ้มก่อนกัด']  |  boxes: 1
+
+===== VID_20261130_204423  |  ชีสดิป ชีสโตะจัง  |  clip 16.97s  |  18 phrases, 199 chars (natural-fit window 183–199)
+   tokens 3: ของว่าง | จาน | เล็ก  
+   tokens 2: จัด | แบบนี้  
+   tokens 2: มันทอด | กรอบ  
+   tokens 3: หนึ่ง | ถ้วย | พอ  
+   tokens 2: ส่วน | ชีสดิป  
+   tokens 3: แยก | อีก | ถ้วย  
+   tokens 3: ชอบ | ชีส | เยอะ  
+   tokens 3: จุ่ม | ให้ | ลึก  
+   tokens 3: ชอบ | เคี้ยว | กรอบ  
+   tokens 2: แตะ | นิดเดียว  
+   tokens 3: ชีสดิป | ถุง | นี้  
+   tokens 2: ของ | ชีสโตะจัง  
+   tokens 3: บีบ | เท่าที่ | กิน  
+   tokens 3: เก็บ | ที่ | เหลือ  
+   tokens 2: คำ | ต่อไป  
+   tokens 3: ค่อย | จิ้ม | ใหม่  
+   tokens 3: ถูกใจ | สาย | จิ้ม  
+   tokens 3: กด | ตะกร้า | เลย  
+           0.00  ของว่างจานเล็ก           -> For a small snack,
+           1.24  จัดแบบนี้                -> try this setup.
+           2.04  มันทอดกรอบ               -> Crisp fries
+           2.92  หนึ่งถ้วยพอ              -> in one bowl
+           3.89  ส่วนชีสดิป               -> and the cheese dip
+           4.78  แยกอีกถ้วย               -> in another.
+           5.66  ชอบชีสเยอะ               -> Love extra cheese?
+           6.55  จุ่มให้ลึก               -> Dip a little deeper.
+           7.43  ชอบเคี้ยวกรอบ            -> Prefer more crunch?
+           8.58  แตะนิดเดียว              -> Just a dab will do.
+           9.56  ชีสดิปถุงนี้             -> This cheese dip
+          10.62  ของชีสโตะจัง             -> is from Cheesetojung.
+          11.68  บีบเท่าที่กิน            -> Squeeze what you need
+          12.83  เก็บที่เหลือ             -> and save the rest.
+          13.89  คำต่อไป                  -> For the next bite,
+          14.51  ค่อยจิ้มใหม่             -> dip it fresh.
+          15.58  ถูกใจสายจิ้ม             -> A treat for dip lovers.
+          16.64  กดตะกร้าเลย              -> Tap the basket.
+   cues: 18 (phrases 18)  mixed=0  untranslated=0
+   compliance[tiktok_shop]: passed=True blockers=0 warnings=0
+   TTS text (216 chars): ของว่างจานเล็ก จัดแบบนี้ มันทอดกรอบ หนึ่งถ้วยพอ ส่วนชีสดิป แยกอีกถ้วย ชอบชีสเยอะ จุ่มให้ลึก ชอบเคี้ยวกรอบ แตะนิดเดียว ชีสดิปถุงนี้ ของชีสโตะจัง บีบเท่าที่กิน เก็บที่เหลือ คำต่อไป ค่อยจิ้มใหม่ ถูกใจสายจิ้ม กดตะกร้าเลย
+   sfx plan: remap={'impact_sub': 'pop'} on_phrase=['ชีสดิปถุงนี้'] extra=1
+   fx[0] shine   at 'แยกอีกถ้วย'            dur 0.7s  box [0.66, 0.43, 0.99, 0.67]
+   fx[1] sparkle at 'ชีสดิปถุงนี้'          dur 0.8s  box [0.33, 0.57, 0.75, 0.74]
+   zoom-max 1.9  |  exposure auto
+   cover lines: ['ของว่างจานเล็ก', 'แยกชีสดิป', 'ไว้จิ้ม']  |  callouts: ['แบ่งซอสข้างจาน', 'จิ้มตามชอบ', 'เก็บความกรอบ']  |  boxes: 2
+
+===== VID_20261130_204520  |  ชีสดิป ชีสโตะจัง  |  clip 17.68s  |  19 phrases, 199 chars (natural-fit window 191–208)
+   tokens 3: จิ้ม | แล้ว | หมุน  
+   tokens 2: ลองดู | นะ  
+   tokens 2: มันฝรั่ง | หยัก  
+   tokens 3: จับ | ด้าน | หนึ่ง  
+   tokens 3: อีก | ด้าน | จุ่ม  
+   tokens 2: ลง | ชีสดิป  
+   tokens 2: หมุน | เบา ๆ  
+   tokens 3: แค่ | รอบ | เดียว  
+   tokens 2: ให้ | เนื้อซอส  
+   tokens 3: เกาะ | ร่อง | หยัก  
+   tokens 2: ชีสดิป | ข้น ๆ  
+   tokens 2: ของ | ชีสโตะจัง  
+   tokens 2: เข้ากับ | ของทอด  
+   tokens 3: หยิบ | ขึ้น | มา  
+   tokens 3: กัด | ตอน | กรอบ  
+   tokens 2: รสชีส | นัว  
+   tokens 3: อยู่ | ตรง | ปลาย  
+   tokens 3: ชอบ | ของ | จิ้ม  
+   tokens 3: กด | ตะกร้า | เลย  
+           0.00  จิ้มแล้วหมุน             -> Dip and twist.
+           1.06  ลองดูนะ                  -> Give it a try.
+           1.68  มันฝรั่งหยัก             -> Hold a crinkle fry
+           2.74  จับด้านหนึ่ง             -> by one end,
+           3.81  อีกด้านจุ่ม              -> dip the other
+           4.78  ลงชีสดิป                 -> into cheese dip.
+           5.49  หมุนเบา ๆ                -> Give it a gentle turn
+           6.19  แค่รอบเดียว              -> just once
+           7.17  ให้เนื้อซอส              -> so the sauce
+           8.14  เกาะร่องหยัก             -> catches in the ridges.
+           9.20  ชีสดิปข้น ๆ              -> This thick cheese dip
+          10.09  ของชีสโตะจัง             -> from Cheesetojung
+          11.15  เข้ากับของทอด            -> pairs with fried bites.
+          12.30  หยิบขึ้นมา               -> Lift it out
+          13.19  กัดตอนกรอบ               -> and bite while crisp.
+          14.07  รสชีสนัว                 -> Cheesy flavor
+          14.78  อยู่ตรงปลาย              -> right on the tip.
+          15.75  ชอบของจิ้ม               -> Like a good dip?
+          16.64  กดตะกร้าเลย              -> Tap the basket.
+   cues: 19 (phrases 19)  mixed=0  untranslated=0
+   compliance[tiktok_shop]: passed=True blockers=0 warnings=0
+   TTS text (219 chars): จิ้มแล้วหมุน ลองดูนะ มันฝรั่งหยัก จับด้านหนึ่ง อีกด้านจุ่ม ลงชีสดิป หมุนเบา ๆ แค่รอบเดียว ให้เนื้อซอส เกาะร่องหยัก ชีสดิปข้น ๆ ของชีสโตะจัง เข้ากับของทอด หยิบขึ้นมา กัดตอนกรอบ รสชีสนัว อยู่ตรงปลาย ชอบของจิ้ม กดตะกร้าเลย
+   sfx plan: remap={'impact_sub': 'pop'} on_phrase=['ชีสดิปข้น ๆ'] extra=1
+   fx[0] shine   at 'ลงชีสดิป'              dur 0.7s  box [0.22, 0.57, 0.8, 0.83]
+   fx[1] sparkle at 'ชีสดิปข้น ๆ'           dur 0.8s  box [0.19, 0.52, 0.65, 0.78]
+   zoom-max 1.9  |  exposure auto
+   cover lines: ['จิ้มแล้วหมุน', 'ชีสเกาะร่อง', 'มันทอด']  |  callouts: ['จุ่มแล้วหมุน', 'ซอสเกาะร่อง', 'กัดตอนกรอบ']  |  boxes: 2
+
+===== VID_20261130_205126  |  ชีสดิป ชีสโตะจัง  |  clip 21.35s  |  22 phrases, 237 chars (natural-fit window 232–252)
+   tokens 2: สาย | จิ้มชีส  
+   tokens 3: ลอง | เล่น | กัน  
+   tokens 3: มันฝรั่ง | สอง | ชิ้น  
+   tokens 3: กับ | ถ้วย | เดียว  
+   tokens 3: ชิ้น | แร | กลอง  
+   tokens 3: แตะ | แค่ | ปลาย  
+   tokens 2: พอได้ | รสชีส  
+   tokens 3: แทรก | ความ | กรอบ  
+   tokens 2: ชิ้น | ถัดมา  
+   tokens 3: ลอง | จุ่ม | ลึก  
+   tokens 3: สัก | ครึ่ง | ชิ้น  
+   tokens 2: ชีสดิป | ข้น  
+   tokens 2: ของ | ชีสโตะจัง  
+   tokens 3: จะ | เคลือบ | ลอน  
+   tokens 2: รอบ | มันทอด  
+   tokens 3: ชอบ | แบบ | ไหน  
+   tokens 3: แบบ | ชีส | บาง ๆ  
+   tokens 3: หรือ | จุ่ม | ฉ่ำ ๆ  
+   tokens 2: จาน | เดียวกัน  
+   tokens 3: เลือก | จิ้ม | เอง  
+   tokens 3: อยาก | ชิม | บ้าง  
+   tokens 3: กด | ตะกร้า | เลย  
+           0.00  สายจิ้มชีส               -> Cheese dip fans,
+           0.88  ลองเล่นกัน               -> try a little game.
+           1.77  มันฝรั่งสองชิ้น          -> Take two fries
+           3.10  กับถ้วยเดียว             -> and one dip bowl.
+           4.16  ชิ้นแรกลอง               -> For the first,
+           5.04  แตะแค่ปลาย               -> just touch the tip
+           5.93  พอได้รสชีส               -> for a hint of cheese
+           6.81  แทรกความกรอบ             -> with all that crunch.
+           7.88  ชิ้นถัดมา                -> For the next one,
+           8.67  ลองจุ่มลึก               -> dip it deeper
+           9.56  สักครึ่งชิ้น             -> about halfway.
+          10.62  ชีสดิปข้น                -> The thick cheese dip
+          11.42  ของชีสโตะจัง             -> from Cheesetojung
+          12.48  จะเคลือบลอน              -> coats the ridges
+          13.45  รอบมันทอด                -> around the fry.
+          14.25  ชอบแบบไหน                -> Which do you prefer?
+          15.04  แบบชีสบาง ๆ              -> A light coating
+          15.93  หรือจุ่มฉ่ำ ๆ            -> or a generous dip?
+          16.99  จานเดียวกัน              -> One plate,
+          17.96  เลือกจิ้มเอง             -> Dip it your way.
+          19.03  อยากชิมบ้าง              -> Want to try it?
+          20.00  กดตะกร้าเลย              -> Tap the basket.
+   cues: 22 (phrases 22)  mixed=0  untranslated=0
+   compliance[tiktok_shop]: passed=True blockers=0 warnings=0
+   TTS text (260 chars): สายจิ้มชีส ลองเล่นกัน มันฝรั่งสองชิ้น กับถ้วยเดียว ชิ้นแรกลอง แตะแค่ปลาย พอได้รสชีส แทรกความกรอบ ชิ้นถัดมา ลองจุ่มลึก สักครึ่งชิ้น ชีสดิปข้น ของชีสโตะจัง จะเคลือบลอน รอบมันทอด ชอบแบบไหน แบบชีสบาง ๆ หรือจุ่มฉ่ำ ๆ จานเดียวกัน เลือกจิ้มเอง อยากชิมบ้าง กดตะกร้าเลย
+   sfx plan: remap={'impact_sub': 'pop'} on_phrase=['ชีสดิปข้น'] extra=1
+   fx[0] shine   at 'แตะแค่ปลาย'            dur 0.7s  box [0.65, 0.45, 0.99, 0.79]
+   fx[1] sparkle at 'ชีสดิปข้น'             dur 0.8s  box [0.37, 0.56, 0.76, 0.84]
+   zoom-max 1.9  |  exposure auto
+   cover lines: ['ชอบชีสแค่ไหน', 'ลองจุ่ม', 'สองระดับ']  |  callouts: ['จุ่มเพียงปลาย', 'ลองอีกครึ่งชิ้น', 'เลือกคำที่ชอบ']  |  boxes: 2
+
+===== VID_20261130_205634  |  ชีสดิป ชีสโตะจัง  |  clip 17.72s  |  18 phrases, 195 chars (natural-fit window 192–208)
+   tokens 3: ล้อมวง | กัน | ไหม  
+   tokens 3: มันทอด | หนึ่ง | จาน  
+   tokens 2: วาง | ตรงกลาง  
+   tokens 3: ลอง | วิธี | นี้  
+   tokens 2: แบ่ง | ชีสดิป  
+   tokens 3: ไว้ | ข้าง | จาน  
+   tokens 3: ใคร | หยิบ | ก่อน  
+   tokens 3: ก็ | จิ้ม | ก่อน  
+   tokens 2: อยากได้ | ซอส  
+   tokens 3: แค่ | ด้าน | เดียว  
+   tokens 3: ลอง | ปาด | ขอบ  
+   tokens 2: ถ้วย | เบา ๆ  
+   tokens 3: ถ้า | ชอบ | ชีส  
+   tokens 3: จุ่ม | เต็ม | ปลาย  
+   tokens 3: ชีสดิป | ถุง | นี้  
+   tokens 2: ของ | ชีสโตะจัง  
+   tokens 2: จับคู่ | มันทอด  
+   tokens 3: แล้ว | กด | ตะกร้า  
+           0.00  ล้อมวงกันไหม             -> Sharing a snack?
+           1.06  มันทอดหนึ่งจาน           -> Take a plate of fries
+           2.30  วางตรงกลาง               -> for everyone to share.
+           3.19  ลองวิธีนี้               -> Try this:
+           4.07  แบ่งชีสดิป               -> serve the cheese dip
+           4.96  ไว้ข้างจาน               -> in its own bowl.
+           5.84  ใครหยิบก่อน              -> Whoever goes first
+           6.81  ก็จิ้มก่อน               -> gets the first dip.
+           7.70  อยากได้ซอส               -> Want some on
+           8.58  แค่ด้านเดียว             -> just one side?
+           9.65  ลองปาดขอบ                -> Brush the fry
+          10.44  ถ้วยเบา ๆ                -> along the rim.
+          11.15  ถ้าชอบชีส                -> If you love cheese,
+          11.95  จุ่มเต็มปลาย             -> coat the entire tip.
+          13.01  ชีสดิปถุงนี้             -> This dip is
+          14.07  ของชีสโตะจัง             -> from Cheesetojung.
+          15.13  จับคู่มันทอด             -> Pair it with fries
+          16.19  แล้วกดตะกร้า             -> and find it in the basket.
+   cues: 18 (phrases 18)  mixed=0  untranslated=0
+   compliance[tiktok_shop]: passed=True blockers=0 warnings=0
+   TTS text (213 chars): ล้อมวงกันไหม มันทอดหนึ่งจาน วางตรงกลาง ลองวิธีนี้ แบ่งชีสดิป ไว้ข้างจาน ใครหยิบก่อน ก็จิ้มก่อน อยากได้ซอส แค่ด้านเดียว ลองปาดขอบ ถ้วยเบา ๆ ถ้าชอบชีส จุ่มเต็มปลาย ชีสดิปถุงนี้ ของชีสโตะจัง จับคู่มันทอด แล้วกดตะกร้า
+   sfx plan: remap={'impact_sub': 'pop'} on_phrase=['ลองปาดขอบ'] extra=1
+   fx[0] shine   at 'ไว้ข้างจาน'            dur 0.7s  box [0.42, 0.58, 0.93, 0.83]
+   fx[1] sparkle at 'ลองปาดขอบ'             dur 0.8s  box [0.4, 0.48, 0.76, 0.71]
+   zoom-max 1.9  |  exposure auto
+   cover lines: ['กรอบถึงคำท้าย', 'แบ่งชีสดิป', 'ไว้ข้างจาน']  |  callouts: ['วางแยกถ้วย', 'อยากเคลือบแค่ไหน', 'จิ้มแล้วกัด']  |  boxes: 2
+
+===== VID_20261130_205952  |  ชีสดิป ชีสโตะจัง  |  clip 20.48s  |  21 phrases, 225 chars (natural-fit window 222–241)
+   tokens 2: คำ | สุดท้าย  
+   tokens 3: อยากได้ | แบบ | ไหน  
+   tokens 3: ถ้า | เป็น | มันทอด  
+   tokens 3: ต้อง | เผื่อ | ชีส  
+   tokens 3: ก้น | ถ้วย | ไว้  
+   tokens 3: ให้ | พอ | จิ้ม  
+   tokens 2: หยิบ | มันฝรั่ง  
+   tokens 3: ชิ้น | ที่ | ชอบ  
+   tokens 3: ปาด | ซอส | ขึ้น  
+   tokens 3: ตรง | ขอบ | ถ้วย  
+   tokens 3: ชีสดิป | ถุง | นี้  
+   tokens 2: ของ | ชีสโตะจัง  
+   tokens 2: เกาะ | ปลายชิ้น  
+   tokens 2: กัด | ทีเดียว  
+   tokens 2: ได้มา | ครบ  
+   tokens 3: ทั้ง | ความ | กรอบ  
+   tokens 2: ทั้ง | รสชีส  
+   tokens 3: ถ้า | ยัง | เหลือ  
+   tokens 3: ลอง | จุ่ม | ซ้ำ  
+   tokens 3: อยาก | ลอง | ไหม  
+   tokens 3: กด | ตะกร้า | เลย  
+           0.00  คำสุดท้าย                -> For the last bite,
+           0.80  อยากได้แบบไหน            -> how do you like it?
+           1.95  ถ้าเป็นมันทอด            -> When it's a fry,
+           3.10  ต้องเผื่อชีส             -> save a little cheese
+           4.16  ก้นถ้วยไว้               -> at the bottom
+           5.04  ให้พอจิ้ม                -> for one last dip.
+           5.84  หยิบมันฝรั่ง             -> Grab the fry
+           6.90  ชิ้นที่ชอบ               -> you like best
+           7.79  ปาดซอสขึ้น               -> and scoop up the dip
+           8.67  ตรงขอบถ้วย               -> along the rim.
+           9.56  ชีสดิปถุงนี้             -> This cheese dip
+          10.62  ของชีสโตะจัง             -> from Cheesetojung
+          11.68  เกาะปลายชิ้น             -> coats the tip.
+          12.74  กัดทีเดียว               -> One bite gives you
+          13.63  ได้มาครบ                 -> and you get it all:
+          14.34  ทั้งความกรอบ             -> all that crunch
+          15.40  ทั้งรสชีส                -> and cheesy flavor.
+          16.19  ถ้ายังเหลือ              -> If there's some left,
+          17.17  ลองจุ่มซ้ำ               -> go in for another dip.
+          18.05  อยากลองไหม               -> Want to try?
+          18.94  กดตะกร้าเลย              -> Tap the basket.
+   cues: 21 (phrases 21)  mixed=0  untranslated=0
+   compliance[tiktok_shop]: passed=True blockers=0 warnings=0
+   TTS text (245 chars): คำสุดท้าย อยากได้แบบไหน ถ้าเป็นมันทอด ต้องเผื่อชีส ก้นถ้วยไว้ ให้พอจิ้ม หยิบมันฝรั่ง ชิ้นที่ชอบ ปาดซอสขึ้น ตรงขอบถ้วย ชีสดิปถุงนี้ ของชีสโตะจัง เกาะปลายชิ้น กัดทีเดียว ได้มาครบ ทั้งความกรอบ ทั้งรสชีส ถ้ายังเหลือ ลองจุ่มซ้ำ อยากลองไหม กดตะกร้าเลย
+   sfx plan: remap={'impact_sub': 'pop'} on_phrase=['ของชีสโตะจัง'] extra=1
+   fx[0] shine   at 'ให้พอจิ้ม'             dur 0.7s  box [0.33, 0.48, 0.89, 0.76]
+   fx[1] sparkle at 'ของชีสโตะจัง'          dur 0.8s  box [0.19, 0.42, 0.7, 0.67]
+   zoom-max 1.9  |  exposure auto
+   cover lines: ['มันทอดคำท้าย', 'เหลือชีสดิป', 'พอดีคำ']  |  callouts: ['เก็บไว้คำสุดท้าย', 'ชีสเกาะที่ปลาย', 'จุ่มอีกรอบ']  |  boxes: 2
+
+===== VID_20261130_210041  |  ชีสดิป ชีสโตะจัง  |  clip 21.02s  |  21 phrases, 232 chars (natural-fit window 228–248)
+   tokens 3: ชอบ | ทั้ง | กรอบ  
+   tokens 3: ทั้ง | ชีส | นัว  
+   tokens 3: มี | วิธี | จิ้ม  
+   tokens 2: จับ | มันฝรั่ง  
+   tokens 2: ตรงกลาง | ชิ้น  
+   tokens 3: แล้ว | เอียง | ปลาย  
+   tokens 3: ลง | ใน | ถ้วย  
+   tokens 3: ค่อย | กลิ้ง | ลอน  
+   tokens 2: บน | เนื้อซอส  
+   tokens 3: เพียง | ด้าน | เดียว  
+   tokens 3: ด้าน | ที่ | เคลือบ  
+   tokens 2: ได้ | รสชีส  
+   tokens 3: อีก | ด้าน | เหลือ  
+   tokens 2: ขอบ | กรอบ ๆ  
+   tokens 3: พอ | กัด | พร้อมกัน  
+   tokens 4: ได้ | สอง | รส | เลย  
+   tokens 3: สำหรับ | ถ้วย | นี้  
+   tokens 2: ใช้ | ชีสโตะจัง  
+   tokens 3: จิ้ม | แล้ว | กิน  
+   tokens 3: ตอน | ยัง | อุ่น  
+   tokens 2: ลองดู | ตะกร้า  
+           0.00  ชอบทั้งกรอบ              -> Love the crunch
+           0.97  ทั้งชีสนัว               -> and cheesy flavor?
+           1.86  มีวิธีจิ้ม               -> Try dipping like this.
+           2.74  จับมันฝรั่ง              -> Hold a fry
+           3.72  ตรงกลางชิ้น              -> by the middle,
+           4.69  แล้วเอียงปลาย            -> tilt one end
+           5.84  ลงในถ้วย                 -> into the bowl.
+           6.55  ค่อยกลิ้งลอน             -> Roll the ridges
+           7.61  บนเนื้อซอส               -> across the dip
+           8.50  เพียงด้านเดียว           -> on one side only.
+           9.73  ด้านที่เคลือบ            -> The coated side
+          10.88  ได้รสชีส                 -> gives you cheese.
+          11.59  อีกด้านเหลือ             -> The other keeps
+          12.65  ขอบกรอบ ๆ                -> those crisp edges.
+          13.27  พอกัดพร้อมกัน            -> Bite them together
+          14.51  ได้สองรสเลย              -> for both flavors.
+          15.49  สำหรับถ้วยนี้            -> For this bowl,
+          16.64  ใช้ชีสโตะจัง             -> is Cheesetojung.
+          17.70  จิ้มแล้วกิน              -> Dip and enjoy
+          18.67  ตอนยังอุ่น               -> while it's warm.
+          19.56  ลองดูตะกร้า              -> Find it in the basket.
+   cues: 21 (phrases 21)  mixed=0  untranslated=0
+   compliance[tiktok_shop]: passed=True blockers=0 warnings=0
+   TTS text (253 chars): ชอบทั้งกรอบ ทั้งชีสนัว มีวิธีจิ้ม จับมันฝรั่ง ตรงกลางชิ้น แล้วเอียงปลาย ลงในถ้วย ค่อยกลิ้งลอน บนเนื้อซอส เพียงด้านเดียว ด้านที่เคลือบ ได้รสชีส อีกด้านเหลือ ขอบกรอบ ๆ พอกัดพร้อมกัน ได้สองรสเลย สำหรับถ้วยนี้ ใช้ชีสโตะจัง จิ้มแล้วกิน ตอนยังอุ่น ลองดูตะกร้า
+   sfx plan: remap={'impact_sub': 'pop'} on_phrase=['อีกด้านเหลือ'] extra=1
+   fx[0] shine   at 'ลงในถ้วย'              dur 0.7s  box [0.22, 0.52, 0.74, 0.78]
+   fx[1] sparkle at 'อีกด้านเหลือ'          dur 0.8s  box [0.19, 0.46, 0.76, 0.74]
+   zoom-max 1.9  |  exposure auto
+   cover lines: ['กรอบด้านหนึ่ง', 'ชีสอีกด้าน', 'กัดพร้อมกัน']  |  callouts: ['เคลือบด้านเดียว', 'เหลือขอบกรอบ', 'ชีสโตะจัง']  |  boxes: 2
+
+===== VID_20261201_102842  |  ชีสดิป ชีสโตะจัง  |  clip 20.62s  |  21 phrases, 234 chars (natural-fit window 224–243)
+   tokens 3: ของว่าง | บ่าย | นี้  
+   tokens 3: ลอง | ชิม | ปลาย  
+   tokens 2: มันฝรั่งทอด | ร้อน ๆ  
+   tokens 3: ที่ | มี | ชีส  
+   tokens 3: ซอส | ของ | เรา  
+   tokens 2: คือ | ชีสโตะจัง  
+   tokens 3: จุ่ม | แค่ | ปลาย  
+   tokens 3: แล้ว | ดึง | ขึ้น  
+   tokens 2: เนื้อซอส | ข้น  
+   tokens 2: เกาะ | มันฝรั่ง  
+   tokens 2: พัก | สักนิด  
+   tokens 3: เหนือ | ปาก | ถ้วย  
+   tokens 2: ให้ | ส่วนเกิน  
+   tokens 3: หยด | คืน | ถ้วย  
+   tokens 3: อยาก | จัด | ถาด  
+   tokens 3: ลอง | เพิ่ม | นักเก็ต  
+   tokens 2: ข้าง | มันทอด  
+   tokens 2: จิ้ม | คำต่อคำ  
+   tokens 3: สลับ | กัน | กิน  
+   tokens 3: อยาก | ชิม | บ้าง  
+   tokens 3: กด | ตะกร้า | เลย  
+           0.00  ของว่างบ่ายนี้           -> For an afternoon snack,
+           1.24  ลองชิมปลาย               -> try the tip
+           2.12  มันฝรั่งทอดร้อน ๆ        -> of a hot French fry
+           3.54  ที่มีชีส                 -> coated in cheese.
+           4.46  ซอสของเรา                -> Our dip today
+           5.04  คือชีสโตะจัง             -> is Cheesetojung.
+           6.11  จุ่มแค่ปลาย              -> Dip just the tip
+           7.08  แล้วดึงขึ้น              -> and lift it out.
+           8.05  เนื้อซอสข้น              -> The thick sauce
+           9.03  เกาะมันฝรั่ง             -> clings to the fry.
+          10.09  พักสักนิด                -> Pause briefly
+          10.88  เหนือปากถ้วย             -> over the bowl
+          11.95  ให้ส่วนเกิน              -> so the extra
+          12.92  หยดคืนถ้วย               -> drips back into the bowl.
+          13.81  อยากจัดถาด               -> Making a platter?
+          14.69  ลองเพิ่มนักเก็ต          -> Add some nuggets
+          16.02  ข้างมันทอด               -> beside the fries.
+          16.90  จิ้มคำต่อคำ              -> Dip bite by bite
+          17.88  สลับกันกิน               -> and alternate bites.
+          18.76  อยากชิมบ้าง              -> Want a taste?
+          19.73  กดตะกร้าเลย              -> Tap the basket.
+   cues: 21 (phrases 21)  mixed=0  untranslated=0
+   compliance[tiktok_shop]: passed=True blockers=0 warnings=0
+   TTS text (255 chars): ของว่างบ่ายนี้ ลองชิมปลาย มันฝรั่งทอดร้อน ๆ ที่มีชีส ซอสของเรา คือชีสโตะจัง จุ่มแค่ปลาย แล้วดึงขึ้น เนื้อซอสข้น เกาะมันฝรั่ง พักสักนิด เหนือปากถ้วย ให้ส่วนเกิน หยดคืนถ้วย อยากจัดถาด ลองเพิ่มนักเก็ต ข้างมันทอด จิ้มคำต่อคำ สลับกันกิน อยากชิมบ้าง กดตะกร้าเลย
+   sfx plan: remap={'impact_sub': 'pop'} on_phrase=['เหนือปากถ้วย'] extra=1
+   fx[0] shine   at 'คือชีสโตะจัง'          dur 0.7s  box [0.46, 0.5, 0.94, 0.74]
+   fx[1] sparkle at 'เหนือปากถ้วย'          dur 0.8s  box [0.36, 0.39, 0.84, 0.61]
+   zoom-max 1.9  |  exposure auto
+   cover lines: ['จุ่มแล้วดึง', 'ชีสเคลือบปลาย', 'พอดีคำ']  |  callouts: ['เคลือบปลายมัน', 'พักเหนือถ้วย', 'จิ้มคำต่อคำ']  |  boxes: 2
+
+===== VID_20261201_102953  |  ชีสดิป ชีสโตะจัง  |  clip 19.09s  |  20 phrases, 214 chars (natural-fit window 207–225)
+   tokens 3: อยาก | พัก | เบรก  
+   tokens 2: จัด | ของว่าง  
+   tokens 3: ให้ | หยิบ | ง่าย  
+   tokens 2: เฟรนช์ฟรายส์ | ร้อน ๆ  
+   tokens 2: กับ | ชีสดิป  
+   tokens 3: วาง | ข้าง | กัน  
+   tokens 3: บน | ถาด | เดียว  
+   tokens 3: ใช้ | ถ้วย | เล็ก  
+   tokens 2: ใส่ | ชีสโตะจัง  
+   tokens 2: เลือก | มันทอด  
+   tokens 3: สัก | หนึ่ง | แท่ง  
+   tokens 2: ปาด | ปลายชิ้น  
+   tokens 3: กับ | ซอส | ข้น  
+   tokens 2: แค่นี้ | เอง  
+   tokens 2: ของว่าง | ง่าย ๆ  
+   tokens 3: ก็ | มี | รสชีส  
+   tokens 3: ใคร | ชอบ | ฉ่ำ  
+   tokens 3: เติม | อีก | นิด  
+   tokens 3: ใคร | อยาก | ชิม  
+   tokens 3: กด | ตะกร้า | เลย  
+           0.00  อยากพักเบรก              -> Ready for a break?
+           0.97  จัดของว่าง               -> Set up a snack
+           1.86  ให้หยิบง่าย              -> that's easy to reach.
+           2.83  เฟรนช์ฟรายส์ร้อน ๆ       -> Take some hot fries
+           4.34  กับชีสดิป                -> with cheese dip
+           5.13  วางข้างกัน               -> side by side
+           6.02  บนถาดเดียว               -> on the same tray.
+           6.90  ใช้ถ้วยเล็ก              -> Use a small bowl
+           7.88  ใส่ชีสโตะจัง             -> for Cheesetojung.
+           8.94  เลือกมันทอด              -> Pick a fry
+           9.91  สักหนึ่งแท่ง             -> just one
+          10.97  ปาดปลายชิ้น              -> and brush the tip
+          11.95  กับซอสข้น                -> through the thick dip.
+          12.74  แค่นี้เอง                -> Just like that
+          13.54  ของว่างง่าย ๆ            -> a simple snack
+          14.60  ก็มีรสชีส                -> gets a cheesy finish.
+          15.40  ใครชอบฉ่ำ                -> Love more dip?
+          16.19  เติมอีกนิด               -> Add a little extra.
+          17.08  ใครอยากชิม               -> Fancy a taste?
+          17.96  กดตะกร้าเลย              -> Tap the basket.
+   cues: 20 (phrases 20)  mixed=0  untranslated=0
+   compliance[tiktok_shop]: passed=True blockers=0 warnings=0
+   TTS text (235 chars): อยากพักเบรก จัดของว่าง ให้หยิบง่าย เฟรนช์ฟรายส์ร้อน ๆ กับชีสดิป วางข้างกัน บนถาดเดียว ใช้ถ้วยเล็ก ใส่ชีสโตะจัง เลือกมันทอด สักหนึ่งแท่ง ปาดปลายชิ้น กับซอสข้น แค่นี้เอง ของว่างง่าย ๆ ก็มีรสชีส ใครชอบฉ่ำ เติมอีกนิด ใครอยากชิม กดตะกร้าเลย
+   sfx plan: remap={'impact_sub': 'pop'} on_phrase=['สักหนึ่งแท่ง'] extra=1
+   fx[0] shine   at 'วางข้างกัน'            dur 0.7s  box [0.47, 0.49, 0.99, 0.76]
+   fx[1] sparkle at 'สักหนึ่งแท่ง'          dur 0.8s  box [0.36, 0.42, 0.83, 0.69]
+   zoom-max 1.9  |  exposure auto
+   cover lines: ['ถาดเดียว', 'มันทอดกับชีส', 'บ่ายสบาย ๆ']  |  callouts: ['ถ้วยจิ้มใกล้มือ', 'ปาดซอสที่ปลาย', 'ราดเพิ่มตามชอบ']  |  boxes: 2
+
+===== VID_20261201_103350  |  ชีสดิป ชีสโตะจัง  |  clip 24.04s  |  25 phrases, 266 chars (natural-fit window 261–284)
+   tokens 3: ถ้า | มี | มันทอด  
+   tokens 2: อยู่ | ตรงหน้า  
+   tokens 3: ลอง | ชิม | เทียบ  
+   tokens 3: สัก | สอง | คำ  
+   tokens 3: คำ | แร | กลอง  
+   tokens 2: จิ้ม | บาง ๆ  
+   tokens 3: แค่ | แตะ | ชีส  
+   tokens 3: แล้ว | ลอง | กัด  
+   tokens 3: จะ | ยัง | ได้  
+   tokens 2: รส | มันฝรั่ง  
+   tokens 3: พอ | คำ | ถัดมา  
+   tokens 2: เปลี่ยนเป็น | จุ่ม  
+   tokens 3: เกือบ | ครึ่ง | ชิ้น  
+   tokens 2: ชีสดิป | ข้น  
+   tokens 2: ของ | ชีสโตะจัง  
+   tokens 3: เคลือบ | ถึง | ลอน  
+   tokens 2: อยากได้ | กรอบ  
+   tokens 3: หรือ | ได้ | ชีส  
+   tokens 3: เลือก | ได้ | เลย  
+   tokens 3: ตอน | หยิบ | กิน  
+   tokens 2: ระหว่าง | นั่งเล่น  
+   tokens 2: ถ้วย | เดียวกัน  
+   tokens 2: จิ้ม | ต่างกัน  
+   tokens 3: ถ้า | อยาก | ลอง  
+   tokens 3: กด | ตะกร้า | เลย  
+           0.00  ถ้ามีมันทอด              -> If you have some fries
+           0.97  อยู่ตรงหน้า              -> in front of you,
+           1.95  ลองชิมเทียบ              -> try a comparison
+           2.92  สักสองคำ                 -> in two bites.
+           3.63  คำแรกลอง                 -> For the first,
+           4.34  จิ้มบาง ๆ                -> dip lightly,
+           5.04  แค่แตะชีส                -> just a touch of cheese,
+           5.84  แล้วลองกัด               -> then take a bite.
+           6.73  จะยังได้                 -> You'll still get
+           7.43  รสมันฝรั่ง               -> the potato flavor.
+           8.32  พอคำถัดมา                -> For the next bite,
+           9.12  เปลี่ยนเป็นจุ่ม          -> try a deeper dip
+          10.44  เกือบครึ่งชิ้น           -> almost halfway.
+          11.68  ชีสดิปข้น                -> The thick cheese dip
+          12.48  ของชีสโตะจัง             -> from Cheesetojung
+          13.54  เคลือบถึงลอน             -> gets into the ridges.
+          14.60  อยากได้กรอบ              -> Want more crunch
+          15.58  หรือได้ชีส               -> or more cheese?
+          16.46  เลือกได้เลย              -> Choose your favorite
+          17.43  ตอนหยิบกิน               -> as you snack.
+          18.32  ระหว่างนั่งเล่น          -> as you sit and relax.
+          19.65  ถ้วยเดียวกัน             -> One bowl,
+          20.71  จิ้มต่างกัน              -> two ways to dip.
+          21.68  ถ้าอยากลอง               -> Want to try?
+          22.57  กดตะกร้าเลย              -> Tap the basket.
+   cues: 25 (phrases 25)  mixed=0  untranslated=0
+   compliance[tiktok_shop]: passed=True blockers=0 warnings=0
+   TTS text (291 chars): ถ้ามีมันทอด อยู่ตรงหน้า ลองชิมเทียบ สักสองคำ คำแรกลอง จิ้มบาง ๆ แค่แตะชีส แล้วลองกัด จะยังได้ รสมันฝรั่ง พอคำถัดมา เปลี่ยนเป็นจุ่ม เกือบครึ่งชิ้น ชีสดิปข้น ของชีสโตะจัง เคลือบถึงลอน อยากได้กรอบ หรือได้ชีส เลือกได้เลย ตอนหยิบกิน ระหว่างนั่งเล่น ถ้วยเดียวกัน จิ้มต่างกัน ถ้าอยากลอง กดตะกร้าเลย
+   sfx plan: remap={'impact_sub': 'pop'} on_phrase=['เกือบครึ่งชิ้น'] extra=1
+   fx[0] shine   at 'แค่แตะชีส'             dur 0.7s  box [0.17, 0.62, 0.7, 0.91]
+   fx[1] sparkle at 'เกือบครึ่งชิ้น'        dur 0.8s  box [0.18, 0.55, 0.62, 0.77]
+   zoom-max 1.9  |  exposure auto
+   cover lines: ['ชิมเทียบกัน', 'จิ้มน้อย จิ้มเยอะ', 'ชอบแบบไหน']  |  callouts: ['เริ่มบาง ๆ ก่อน', 'เพิ่มชีสอีกนิด', 'เลือกแบบที่ชอบ']  |  boxes: 2
+
+===== VID_20261201_103530  |  ชีสดิป ชีสโตะจัง  |  clip 18.30s  |  20 phrases, 200 chars (natural-fit window 198–215)
+   tokens 3: ถ้า | ชวน | เพื่อน  
+   tokens 3: มา | ชิม | ชีส  
+   tokens 3: จะ | ให้ | ชิม  
+   tokens 3: กับ | อะไร | ดี  
+   tokens 2: ลอง | มันทอด  
+   tokens 3: สัก | หนึ่ง | ชิ้น  
+   tokens 2: กับ | ชีสดิป  
+   tokens 2: ของ | ชีสโตะจัง  
+   tokens 3: เลือก | แท่ง | ยาว  
+   tokens 3: แล้ว | จับ | ปลาย  
+   tokens 3: จิ้ม | อีก | ด้าน  
+   tokens 3: ให้ | พอ | เคลือบ  
+   tokens 2: เวลา | กัด  
+   tokens 3: ได้ | ทั้ง | ชีส  
+   tokens 3: กับ | มัน | กรอบ  
+   tokens 2: มี | ไส้กรอก  
+   tokens 3: ก็ | ลอง | จิ้ม  
+   tokens 3: แล้ว | ชวน | ชิม  
+   tokens 3: มื้อ | นี้ | ลอง  
+   tokens 3: กด | ตะกร้า | เลย  
+           0.00  ถ้าชวนเพื่อน             -> If you invite a friend
+           1.06  มาชิมชีส                 -> to try cheese dip,
+           1.77  จะให้ชิม                 -> what would you serve
+           2.48  กับอะไรดี                -> alongside it?
+           3.27  ลองมันทอด                -> Try fries
+           4.07  สักหนึ่งชิ้น             -> just one each,
+           5.13  กับชีสดิป                -> with cheese dip
+           5.93  ของชีสโตะจัง             -> from Cheesetojung.
+           6.99  เลือกแท่งยาว             -> Pick a long fry
+           8.05  แล้วจับปลาย              -> and hold one end.
+           9.03  จิ้มอีกด้าน              -> Dip the other
+          10.00  ให้พอเคลือบ              -> just to coat it.
+          10.97  เวลากัด                  -> When you bite,
+          11.59  ได้ทั้งชีส               -> you get cheese
+          12.48  กับมันกรอบ               -> and crisp potato.
+          13.36  มีไส้กรอก                -> Got sausages too?
+          14.16  ก็ลองจิ้ม                -> Try dipping one,
+          14.96  แล้วชวนชิม               -> and share a taste.
+          15.84  มื้อนี้ลอง               -> Try it today.
+          16.73  กดตะกร้าเลย              -> Tap the basket.
+   cues: 20 (phrases 20)  mixed=0  untranslated=0
+   compliance[tiktok_shop]: passed=True blockers=0 warnings=0
+   TTS text (219 chars): ถ้าชวนเพื่อน มาชิมชีส จะให้ชิม กับอะไรดี ลองมันทอด สักหนึ่งชิ้น กับชีสดิป ของชีสโตะจัง เลือกแท่งยาว แล้วจับปลาย จิ้มอีกด้าน ให้พอเคลือบ เวลากัด ได้ทั้งชีส กับมันกรอบ มีไส้กรอก ก็ลองจิ้ม แล้วชวนชิม มื้อนี้ลอง กดตะกร้าเลย
+   sfx plan: remap={'impact_sub': 'pop'} on_phrase=['จิ้มอีกด้าน'] extra=1
+   fx[0] shine   at 'สักหนึ่งชิ้น'          dur 0.7s  box [0.7, 0.6, 0.98, 0.79]
+   fx[1] sparkle at 'จิ้มอีกด้าน'           dur 0.8s  box [0.66, 0.53, 0.93, 0.74]
+   zoom-max 1.9  |  exposure auto
+   cover lines: ['ชวนชิมชีสดิป', 'จิ้มแล้วกัด', 'เลือกคำโปรด']  |  callouts: ['ชวนชิมคำแรก', 'จิ้มที่ปลายมัน', 'ลองคู่ไส้กรอก']  |  boxes: 2
+
+SUMMARY: 14 clip(s)  hard problems=0  warnings=0

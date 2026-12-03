@@ -1,0 +1,6 @@
+RECUT VID_20261201_103350 face and food alternated, original mixed audio verified
+Traceback (most recent call last):
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\presenter_cuts.py", line 30, in <module>
+    if abs(a['duration']-b['duration'])>.12 or audio_hash(previous)!=audio_hash(mux):raise RuntimeError('Recut changed audio or duration')
+                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Recut changed audio or duration

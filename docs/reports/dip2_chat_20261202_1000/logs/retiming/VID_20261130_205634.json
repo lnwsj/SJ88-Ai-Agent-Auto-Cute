@@ -1,0 +1,39 @@
+{
+  "stem": "VID_20261130_205634",
+  "initial_presentation": {
+    "tiktok": [],
+    "reels": [],
+    "clean": []
+  },
+  "cover": {
+    "position": "top",
+    "scale": 1.0
+  },
+  "retimed": [
+    {
+      "text": "วางแยกถ้วย",
+      "anchor": "ไว้ข้างจาน",
+      "cue_start": 5.03,
+      "start": 4.88,
+      "end": 6.48
+    },
+    {
+      "text": "อยากเคลือบแค่ไหน",
+      "anchor": "ลองปาดขอบ",
+      "cue_start": 9.2,
+      "start": 9.05,
+      "end": 10.65
+    },
+    {
+      "text": "จิ้มแล้วกัด",
+      "anchor": "ของชีสโตะจัง",
+      "cue_start": 14.28,
+      "start": 14.13,
+      "end": 15.73
+    }
+  ],
+  "source_sha256": "895d7d00a15617556c9eafb2eaecc043c9de444d5dab775d3750995d44aff788",
+  "initial_reels_sha256": "33011464cc8306abcf74b1ad95be5aa35407b5b10ee80c671aee714f9c96f01c",
+  "original_take_sha256": "6fcaac3d7e50e7c4d1e59620d57b8ad14b5d9d1e843c262691b51c68b1667f41",
+  "first_cut_count": 7
+}

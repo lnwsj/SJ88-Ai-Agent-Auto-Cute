@@ -1,0 +1,176 @@
+{
+  "pair_id": "r4_a1_VID_20261201_130102",
+  "timeline_basis": "worker receipt",
+  "source": "input/nntv/new/VID_20261201_130102.mp4",
+  "source_duration": 17.891229,
+  "output_duration": 17.8667,
+  "source_to_output_ratio": 0.999,
+  "source_loudness": {
+    "integrated_lufs": -33.77,
+    "true_peak_dbtp": -11.9,
+    "loudness_range_lu": 8.9
+  },
+  "output_loudness": {
+    "integrated_lufs": -35.58,
+    "true_peak_dbtp": -19.38,
+    "loudness_range_lu": 20.6
+  },
+  "audio_alignment": {
+    "method": "normalized bandpassed audio correlation at mapped output times",
+    "matched": 12,
+    "examined": 12,
+    "max_abs_offset_s": 0.0,
+    "windows": [
+      {
+        "at": 2.75,
+        "offset_s": 0.0,
+        "correlation": 0.876
+      },
+      {
+        "at": 3.4,
+        "offset_s": 0.0,
+        "correlation": 0.919
+      },
+      {
+        "at": 4.05,
+        "offset_s": 0.0,
+        "correlation": 0.581
+      },
+      {
+        "at": 4.7,
+        "offset_s": 0.0,
+        "correlation": 0.63
+      },
+      {
+        "at": 5.35,
+        "offset_s": 0.0,
+        "correlation": 0.869
+      },
+      {
+        "at": 6.0,
+        "offset_s": 0.0,
+        "correlation": 0.884
+      },
+      {
+        "at": 7.3,
+        "offset_s": 0.0,
+        "correlation": 0.931
+      },
+      {
+        "at": 7.95,
+        "offset_s": 0.0,
+        "correlation": 0.982
+      },
+      {
+        "at": 8.6,
+        "offset_s": 0.0,
+        "correlation": 0.971
+      },
+      {
+        "at": 13.8,
+        "offset_s": 0.0,
+        "correlation": 0.462
+      },
+      {
+        "at": 14.45,
+        "offset_s": 0.0,
+        "correlation": 0.516
+      },
+      {
+        "at": 16.4,
+        "offset_s": 0.0,
+        "correlation": 0.625
+      }
+    ]
+  },
+  "frames": [
+    {
+      "out": 0.3,
+      "source": 0.3,
+      "nominal_frame_correlation": 0.973,
+      "match_source": 0.3,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 0.973
+    },
+    {
+      "out": 1.2,
+      "source": 1.2,
+      "nominal_frame_correlation": 0.992,
+      "match_source": 1.2,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 0.992
+    },
+    {
+      "out": 2.75,
+      "source": 2.75,
+      "nominal_frame_correlation": 1.0,
+      "match_source": 2.75,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 1.0
+    },
+    {
+      "out": 3.55,
+      "source": 3.55,
+      "nominal_frame_correlation": 1.0,
+      "match_source": 3.55,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 1.0
+    },
+    {
+      "out": 8.397,
+      "source": 8.397,
+      "nominal_frame_correlation": 1.0,
+      "match_source": 8.397,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 1.0
+    },
+    {
+      "out": 13.043,
+      "source": 13.043,
+      "nominal_frame_correlation": 1.0,
+      "match_source": 13.043,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 1.0
+    },
+    {
+      "out": 17.527,
+      "source": 17.527,
+      "nominal_frame_correlation": 1.0,
+      "match_source": 17.527,
+      "frame_offset_ms": 0.0,
+      "upper_frame_correlation": 1.0
+    }
+  ],
+  "moments": "screenshots/r4_a1_VID_20261201_130102_moments.jpg",
+  "subtitles": {
+    "cues": [
+      {
+        "start": 3.12,
+        "end": 4.46,
+        "text": "ตอนนี้ อยู่นิ่ม"
+      },
+      {
+        "start": 4.46,
+        "end": 5.48,
+        "text": "นักดู"
+      },
+      {
+        "start": 5.48,
+        "end": 8.95,
+        "text": "ไม่เอาตอนนี้ด้อย"
+      }
+    ],
+    "count": 3,
+    "receipt_count_match": true,
+    "minimum_duration": 1.02,
+    "nonoverlap": true,
+    "within_video": true,
+    "sheet": "screenshots/r4_a1_VID_20261201_130102_sub_sync.jpg"
+  },
+  "qa_checks": {
+    "peak_below_zero": true,
+    "audio_delay_under_one_second": true,
+    "portrait_frame_agreement": true,
+    "subtitle_time_and_count": true
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "pair_id": "origin_a3_qr",
+  "request_id": "d47cd4be-e1cc-4fd6-b8fa-6ad033eb157d",
+  "status": 200,
+  "body": {
+    "jobs": [
+      {
+        "id": "4e66037977904220bd303fea75f35e8b",
+        "name": "qr_fixture.mp4",
+        "status": "failed",
+        "created_at": 1796109624.6883361,
+        "expires_at": 1796196025.8134007,
+        "input": {
+          "duration": 4.0,
+          "width": 360,
+          "height": 640,
+          "video_codec": "h264",
+          "audio_codec": null,
+          "has_audio": false,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "size_bytes": 8877,
+          "sha256": "4864115890eb025eda80ad8df3900a400042001fefe054224bf7d73642681e5c"
+        },
+        "settings": {
+          "cover": false,
+          "cover_text": "",
+          "subtitles": false
+        },
+        "poster_url": "/api/jobs/4e66037977904220bd303fea75f35e8b/poster",
+        "error": "พบ QR ในคลิป กรุณาปิด QR แล้วอัปโหลดไฟล์ใหม่",
+        "video_url": null,
+        "download_url": null,
+        "verification": null,
+        "attempts": 1,
+        "error_code": "VISIBLE_QR"
+      }
+    ]
+  }
+}

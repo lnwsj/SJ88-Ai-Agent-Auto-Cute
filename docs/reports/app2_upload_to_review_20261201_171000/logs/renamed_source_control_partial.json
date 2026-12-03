@@ -1,0 +1,34 @@
+{
+  "pure_foods": {
+    "status": 200,
+    "title": "ซอสเคลือบไก่ เพียวฟู้ดส์ สูตรเผ็ดคูณสอง",
+    "source_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+    "script_sha256": "adfa8ce62c4cf9e0cd31b1fb6d5bcb7c867512cbf4511c164b6aca03e4d54f70",
+    "error": null,
+    "receipt": "api\\r6_review_pure_foods\\response.json"
+  },
+  "nize_sauce": {
+    "status": 200,
+    "title": "ซอสปรุงรสอเนกประสงค์ ไนซ์ ซีซันนิ่ง สูตรไม่ใส่น้ำตาล",
+    "source_sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72",
+    "script_sha256": "9adc6c3694f8e07296c930d07b96178481884deb4e4e812a876b313aa2b60c33",
+    "error": null,
+    "receipt": "api\\r6_review_nize_sauce\\response.json"
+  },
+  "misleading_filename": {
+    "status": 200,
+    "title": "ซอสเคลือบไก่ เพียวฟู้ดส์ สูตรเผ็ดคูณสอง",
+    "source_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+    "script_sha256": "adfa8ce62c4cf9e0cd31b1fb6d5bcb7c867512cbf4511c164b6aca03e4d54f70",
+    "error": null,
+    "receipt": "api\\r6_review_misleading_filename\\response.json"
+  },
+  "unsupported_control": {
+    "status": 422,
+    "title": null,
+    "source_sha256": null,
+    "script_sha256": null,
+    "error": "REVIEW_LABEL_UNREADABLE",
+    "receipt": "api\\r6_review_unsupported_control\\response.json"
+  }
+}

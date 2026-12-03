@@ -1,0 +1,223 @@
+{
+  "pair_id": "r5_batch_VID_20261201_125847",
+  "request_id": "41b1ed61-ee85-4842-b81a-c90820bfad42",
+  "status": 200,
+  "body": {
+    "id": "1389f0ad5fce44959430a2c7b84e5780",
+    "name": "VID_20261201_125847.mp4",
+    "status": "ready",
+    "created_at": 1796115653.1705554,
+    "expires_at": 1796202194.7003403,
+    "input": {
+      "duration": 20.7333,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 138054850,
+      "sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72"
+    },
+    "settings": {
+      "caption_language": "auto",
+      "cover": true,
+      "cover_text": "ซอสปรุงรส",
+      "edit_mode": "auto",
+      "narration_text": "มาดูขวดฝาสีเหลืองกันใกล้ ๆ\nกล้องพากลับมาที่หม้อซุป\nกระบวยตักให้เห็นน้ำซุปในหม้อ",
+      "subtitles": true,
+      "workflow": "creative"
+    },
+    "poster_url": "/api/jobs/1389f0ad5fce44959430a2c7b84e5780/poster",
+    "error": null,
+    "video_url": "/api/jobs/1389f0ad5fce44959430a2c7b84e5780/video",
+    "download_url": "/api/jobs/1389f0ad5fce44959430a2c7b84e5780/download",
+    "captions_url": "/api/jobs/1389f0ad5fce44959430a2c7b84e5780/captions",
+    "verification": {
+      "verified": true,
+      "checks": {
+        "portrait_h264": true,
+        "duration": true,
+        "cover_burned": true,
+        "cue_order": true,
+        "brightness": true,
+        "narrated_audio": true,
+        "cuts_zoom_and_effects": true
+      },
+      "media": {
+        "duration": 7.1333,
+        "width": 1080,
+        "height": 1920,
+        "encoded_width": 1080,
+        "encoded_height": 1920,
+        "rotation": 0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "has_audio": true,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "cover": {
+        "checked": true,
+        "early_second": 1,
+        "early_cover_changed_ratio": 0.1818,
+        "cover_visible_early": true,
+        "late_second": 3.55,
+        "late_zone_changed_ratio": 0.0137,
+        "cover_cleared_after_intro": true
+      },
+      "luma": {
+        "input": 129.2,
+        "footage": 134.82,
+        "output": 131.44,
+        "target": 132
+      },
+      "subtitle_cues": 7,
+      "audio": "narration",
+      "tts_requests": 1,
+      "denoise": {},
+      "workflow": "creative",
+      "speech": true,
+      "subtitle_language": "th",
+      "encoder": "h264_nvenc",
+      "narration": {
+        "provider": "gemini_38",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "http": 200,
+        "api_key_slot": 1,
+        "raw_duration_seconds": 6.62,
+        "script_sha256": "7190398e3985a69e11d55c11a914450408ee4ad61ea8a3891fd5bd6b3c1393d0",
+        "tts_text_sha256": "70c7e7550004fa3613752eb73c4bd963968241ff3daa68909bbab5e810a97fee",
+        "audio_sha256": "cb57a43a27fedeb25602c01ab091d97303b0a98c9a68842733a9645eeac47706",
+        "raw_bytes": 325468,
+        "duration_seconds": 6.97,
+        "tts_requests": 1,
+        "cache_hit": false,
+        "voice_mix_sha256": "a1b87f6086c674e474616a0cfb860f50332a2a0ec66cd48ca455f3b027044b00",
+        "alignment": "local_whisper_words",
+        "script_similarity": 0.96,
+        "cue_text_matches_script": true,
+        "master_preset": "tiktok_punch",
+        "target_lufs": -14.5
+      },
+      "creative": {
+        "duration": 7.1333,
+        "shots": [
+          {
+            "index": 0,
+            "source_start": 0,
+            "source_end": 2,
+            "output_start": 0,
+            "output_end": 2,
+            "framing": "wide",
+            "zoom_start": 1,
+            "zoom_end": 1.19,
+            "zoom_min": 1,
+            "zoom_max": 1.19
+          },
+          {
+            "index": 1,
+            "source_start": 6.5,
+            "source_end": 8.1333,
+            "output_start": 2,
+            "output_end": 3.6333,
+            "framing": "close",
+            "zoom_start": 1.537,
+            "zoom_end": 1.346,
+            "zoom_min": 1.346,
+            "zoom_max": 1.537
+          },
+          {
+            "index": 2,
+            "source_start": 12.6667,
+            "source_end": 14.5,
+            "output_start": 3.6333,
+            "output_end": 5.4667,
+            "framing": "wide",
+            "zoom_start": 1,
+            "zoom_end": 1.19,
+            "zoom_min": 1,
+            "zoom_max": 1.19
+          },
+          {
+            "index": 3,
+            "source_start": 19,
+            "source_end": 20.6667,
+            "output_start": 5.4667,
+            "output_end": 7.1333,
+            "framing": "close",
+            "zoom_start": 1.537,
+            "zoom_end": 1.346,
+            "zoom_min": 1.346,
+            "zoom_max": 1.537
+          }
+        ],
+        "cut_count": 3,
+        "cut_times": [
+          2,
+          3.6333,
+          5.4667
+        ],
+        "source_jump_count": 3,
+        "zoom_range": [
+          1,
+          1.537
+        ],
+        "effects": [
+          {
+            "type": "amber_sweep",
+            "at": 2,
+            "end": 2.2,
+            "side": "left",
+            "region": [
+              0.0954,
+              0.1552,
+              0.2556,
+              0.163
+            ]
+          },
+          {
+            "type": "amber_sweep",
+            "at": 5.4667,
+            "end": 5.6667,
+            "side": "right",
+            "region": [
+              0.7444,
+              0.1552,
+              0.9046,
+              0.163
+            ]
+          }
+        ],
+        "color_look": "standard",
+        "exposure": "auto",
+        "sound_effects": {
+          "sfx_used": true,
+          "event_count": 2,
+          "sfx_volume": 0.13,
+          "events": [
+            [
+              2,
+              "whoosh"
+            ],
+            [
+              5.4667,
+              "whoosh"
+            ]
+          ]
+        }
+      },
+      "sha256": "bcdbbfd47638be0cfdd78fcc660f47590cb7f2173da90c52af3fbfb0f703dbdc",
+      "size_bytes": 15173141,
+      "build": "app2-20261201_155000-r5",
+      "qr_sampled_frames": 41,
+      "source_sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72",
+      "subtitle_sha256": "854fc95daa4b25a3c2b395ece5d7fd6861e9b5ba3965dd5e3df82d67a069114e"
+    },
+    "attempts": 1,
+    "error_code": null
+  }
+}

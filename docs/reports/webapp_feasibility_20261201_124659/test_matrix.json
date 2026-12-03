@@ -1,0 +1,76 @@
+{
+  "scope": "Compare the Cutdee Auto user journey and current SJ88 WebApp prototype for feasibility",
+  "current_cases": [
+    {
+      "pair_id": "a3_cutdee_live_queue",
+      "verdict": "PASS",
+      "binding": "pairs/a3_cutdee_live_queue__binding.json",
+      "checks": {
+        "ids_match": true,
+        "text_hash_match": true,
+        "mode_match": true,
+        "audio_options_visible": true,
+        "submit_disabled_before_file": true,
+        "no_render_request_sent": true
+      }
+    },
+    {
+      "pair_id": "a2_sj88_invalid_upload",
+      "verdict": "PASS",
+      "binding": "pairs/a2_sj88_invalid_upload__binding.json",
+      "checks": {
+        "ids_match": true,
+        "mode_match": true,
+        "text_hash_match": true,
+        "http_400": true,
+        "ui_error_matches": true,
+        "multipart_filename": true,
+        "no_job_progress": true,
+        "rejected_file_not_saved": true
+      }
+    }
+  ],
+  "attempt_history": [
+    {
+      "pair_id": "a1_cutdee_live_queue",
+      "verdict": "FAIL",
+      "category": "read-only browser interaction",
+      "finding": "The radio remained unchecked after clicking its label during the initial smoke check.",
+      "binding": "pairs/a1_cutdee_live_queue__binding.json"
+    },
+    {
+      "pair_id": "a1_sj88_invalid_upload",
+      "verdict": "FAIL",
+      "category": "capture timing",
+      "finding": "The server returned HTTP 400, but the evidence recorder queried the CDP response before reading the JSON body and had no matching response event.",
+      "binding": "pairs/a1_sj88_invalid_upload__binding.json"
+    },
+    {
+      "pair_id": "a2_cutdee_live_queue",
+      "verdict": "FAIL",
+      "category": "read-only browser interaction",
+      "finding": "The read-only production session still did not confirm switching the audio radio after waiting for it to be enabled. This is a test boundary and does not establish a product defect.",
+      "binding": "pairs/a2_cutdee_live_queue__binding.json"
+    },
+    {
+      "pair_id": "a2_sj88_invalid_upload",
+      "verdict": "PASS",
+      "category": "negative validation",
+      "finding": "Awaiting the actual JSON response gave a complete CDP pair and the toast matched the HTTP 400 detail.",
+      "binding": "pairs/a2_sj88_invalid_upload__binding.json"
+    },
+    {
+      "pair_id": "a3_cutdee_live_queue",
+      "verdict": "PASS",
+      "category": "public read-only queue",
+      "finding": "Navigated to the queue and bound waiting count, processing count and observed timestamp to the browser GET. Audio options were observed; no switch was asserted.",
+      "binding": "pairs/a3_cutdee_live_queue__binding.json"
+    }
+  ],
+  "outside_scope": [
+    "Production upload, account actions, new render and download",
+    "Real TTS request",
+    "Production deployment and capacity",
+    "Building or committing a new frontend"
+  ]
+}

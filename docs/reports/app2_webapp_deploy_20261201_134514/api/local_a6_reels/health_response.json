@@ -1,0 +1,25 @@
+{
+  "pair_id": "local_a6_reels",
+  "request_id": "8c63604b-6d7c-4af4-8e42-95af11c24f55",
+  "status": 200,
+  "body": {
+    "app": "sj88-autocute-app2",
+    "build": "local_a6",
+    "ok": true,
+    "worker": true,
+    "features": {
+      "original_audio": true,
+      "subtitles": false,
+      "opening_cover": true
+    },
+    "limits": {
+      "upload_mib": 256,
+      "seconds": 120,
+      "keep_hours": 24
+    },
+    "queue": {
+      "waiting": 0,
+      "processing": 0
+    }
+  }
+}

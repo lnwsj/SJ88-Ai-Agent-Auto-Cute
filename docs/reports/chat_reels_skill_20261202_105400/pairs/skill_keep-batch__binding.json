@@ -1,0 +1,44 @@
+{
+  "pair_id": "skill_keep-batch",
+  "case": "รักษาบทเดิมเมื่อสั่งเริ่มทับ batch ที่มีอยู่",
+  "mode": "start",
+  "checks": {
+    "files": true,
+    "pair_id": true,
+    "request_id": true,
+    "mode_text_hash": true,
+    "genuine_browser_exchange": true,
+    "expected_http": true,
+    "effect": true,
+    "timing": true
+  },
+  "error": "",
+  "screenshots": [
+    {
+      "file": "screenshots/skill_keep-batch__01_open_page.png",
+      "sha256": "2edeb399bd3afbdcb7764d7e46291107581480a9806ae03444e3cb249093672d"
+    },
+    {
+      "file": "screenshots/skill_keep-batch__02_input_ready.png",
+      "sha256": "26cda94945a3d2857de0b6d6e86f5419fec3eec2057d69abc87214a48637731b"
+    },
+    {
+      "file": "screenshots/skill_keep-batch__03_click_generate.png",
+      "sha256": "3b8c150930bd704bda6f12496550f7acf9abdc64cbc08cd8c9c5674069c3cfad"
+    },
+    {
+      "file": "screenshots/skill_keep-batch__04_result_state.png",
+      "sha256": "a177745c32993e11744326516ee9fb42648702a3e85671c64db323a8b51314de"
+    },
+    {
+      "file": "screenshots/skill_keep-batch__05_audio_ready_or_error.png",
+      "sha256": "7e93e995f02f4237e8618b8b0402682fe90e3e16eb85738f7b57d70c2c17a363"
+    }
+  ],
+  "request": "api/skill_keep-batch/request.json",
+  "response": "api/skill_keep-batch/response.json",
+  "timing": "api/skill_keep-batch/timing.json",
+  "request_id_match": true,
+  "mode_text_hash_match": true,
+  "pair_verdict": "PASS"
+}

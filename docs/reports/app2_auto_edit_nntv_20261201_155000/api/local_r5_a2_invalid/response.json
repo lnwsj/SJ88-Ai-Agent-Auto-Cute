@@ -1,0 +1,9 @@
+{
+  "pair_id": "local_r5_a2_invalid",
+  "request_id": "a5eb973f-ac8b-4531-98cb-bb02f4448de5",
+  "status": 415,
+  "body": {
+    "error": "INVALID_TYPE",
+    "detail": "ไฟล์นี้ใช้ไม่ได้ กรุณาเลือกวิดีโอ MP4 หรือ MOV"
+  }
+}

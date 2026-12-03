@@ -1,0 +1,13 @@
+{
+  "task": "ศึกษา workflow ตัดต่อผ่านแชทจากไฟล์จริงล่าสุด",
+  "run_type": "artifact_and_documentation_review",
+  "status": "NOT_TESTED",
+  "reason": "ไม่มี testcase ของ browser UI หรือ API ในงานจัดทำเอกสารรอบนี้",
+  "cases": [],
+  "pair_completeness": "NOT_APPLICABLE",
+  "pair_consistency": "NOT_APPLICABLE",
+  "checks_passed": 0,
+  "checks_total": 0,
+  "critical_errors": null,
+  "note": "ภาพใน screenshots เป็น contact sheets จากวิดีโอ ไม่ใช่ browser UI screenshot; ไม่มีการสร้าง pair_id หรืออ้างผล end-to-end"
+}

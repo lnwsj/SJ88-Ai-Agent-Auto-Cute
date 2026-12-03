@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-01T14:26:18.7719317+07:00",
+  "project": "SJ88-Ai-Agent-Auto-Cute",
+  "site": "app2.cutdee.com",
+  "final": {
+    "id": 20401,
+    "http": 201,
+    "ok": true,
+    "requested_status": "blocked"
+  },
+  "patches": [
+    {
+      "id": 20399,
+      "http": 200,
+      "ok": true,
+      "requested_status": "blocked",
+      "status_returned": null
+    },
+    {
+      "id": 20400,
+      "http": 200,
+      "ok": true,
+      "requested_status": "blocked",
+      "status_returned": null
+    }
+  ]
+}

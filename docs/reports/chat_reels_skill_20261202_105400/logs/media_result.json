@@ -1,0 +1,17 @@
+{
+  "verified": true,
+  "files": {
+    "manifest": "2f25a87413650d6a4306876ae68734e5ce71ca68f3b337233a6d5cc6828e31dc",
+    "content": "235ba9082d6b15bd4a1f53a7791c24270d0776937f29b8a1399a903fd8205fe4",
+    "source": "ca3a84b6f844cf79517691303e96f7efb13dc80f1e3c8ba50a5d75343ebac892",
+    "wav": "e4641080129ca3015bfd8d505a0964503b913deb5bbf8ee02eb6e66e0f7eb590",
+    "tiktok": "2d8009584954edcccae688c2bef0a74722ab288befddc831b6cffe48a21171a2",
+    "reels": "85c76e0abca517dda802ccd38d291deb5b31ba66c8932520b2224a79c72015b9",
+    "clean": "8847cf144d68a4a6ec332187938d80afac75950570802b34c8a0a5c772c8ab86",
+    "reels_srt": "a446bcfd839e2c969cf5c264417acf2cc299bbfc9c5fb0e761c84cdc002b1ebd"
+  },
+  "path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88-skill-read-27936ad6\\pipeline\\VID_20261130_203532\\VID_20261130_203532_reels.mp4",
+  "attempt": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88-skill-read-27936ad6\\pipeline\\evidence\\verify\\VID_20261130_203532\\9ea4e28b6cd847c5981d5d327c1d5665",
+  "qr_seeded": false,
+  "sync_max_s": 0.137
+}

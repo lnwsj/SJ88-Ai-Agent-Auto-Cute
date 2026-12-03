@@ -1,0 +1,50 @@
+{
+  "pair_id": "r3_a1_VID_20261126_213040",
+  "local_model": "Whisper large-v3-turbo via local GPU",
+  "srt_transcript": "ก้องไม่เห ก้องไม่เห็น",
+  "audio_asr": "ก็ไม่เห็นก็ไม่เห็น",
+  "audio_asr_word_anchors": [
+    [
+      0.0,
+      1.649,
+      "ก็"
+    ],
+    [
+      1.649,
+      4.122,
+      "ไม่"
+    ],
+    [
+      4.122,
+      7.42,
+      "เห็น"
+    ],
+    [
+      7.42,
+      7.567,
+      "ก็"
+    ],
+    [
+      7.567,
+      7.787,
+      "ไม่"
+    ],
+    [
+      7.787,
+      8.08,
+      "เห็น"
+    ]
+  ],
+  "character_agreement": 0.421,
+  "check_by_ear": [
+    {
+      "srt": "้องไม่เหก้อง",
+      "local_asr": "็"
+    },
+    {
+      "srt": "",
+      "local_asr": "ก็ไม่เห็น"
+    }
+  ],
+  "human_acceptance": "pending"
+}

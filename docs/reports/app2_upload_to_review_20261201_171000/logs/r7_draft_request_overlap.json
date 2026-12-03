@@ -1,0 +1,20 @@
+{
+  "overlap_ms": 16674.07,
+  "windows": [
+    {
+      "pair": "r7_mala_mala",
+      "request_id": "ed550cba-ecb8-479b-8f28-a5acb0e43ac4",
+      "started_epoch_ms": 1796121708238.2998,
+      "ended_epoch_ms": 1796121776496.3457,
+      "status": 200
+    },
+    {
+      "pair": "r7_render_pure_foods",
+      "request_id": "23890b70-f024-41b7-9878-bb8d1b2e5703",
+      "started_epoch_ms": 1796121709731.984,
+      "ended_epoch_ms": 1796121726406.052,
+      "status": 200
+    }
+  ],
+  "proof": "Browser POST review-draft timing windows overlap; both returned HTTP 200"
+}

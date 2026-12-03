@@ -1,0 +1,27 @@
+{
+  "pair_id": "archive-fdadab301bf9",
+  "request_id": "edf41b3357f7436e9a91006cec9689e5",
+  "mode": "archive",
+  "text_sha256": "02f751404cd9e1351dfce766dd1b6442f5bd74b0cf1dcfaeadd21f2fa604ad9d",
+  "checks": {
+    "archive_digest": true,
+    "archive_size": true,
+    "exact_members": true,
+    "manifest_identity": true,
+    "all_extracted_sha": true,
+    "new_environment": true,
+    "offline_install_completed": true,
+    "portable_model_and_tools": true,
+    "no_user_credentials": true,
+    "handbook_links_resolve": true,
+    "example_and_manual": true,
+    "separate_checkout": true
+  },
+  "details": {
+    "zip_sha256": "33b69a620bef9c2277fffbfc80c86990712bab5b5d2f2f43caf37ce298614ec9",
+    "archive_bytes": 4812516577,
+    "entries": 267,
+    "installed_wheels": 82,
+    "manifest_check": "VERIFIED 266 distributed files (SHA-256)."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "pair_id": "skill_archive",
+  "request_id": "7348ef23-e043-45e8-a246-d51d83c91bbb",
+  "mode": "save",
+  "text_sha256": "fa3ef0a2613c2ffaa1d792198401be69388101cc516de449a52b0e27a4cc6ce9",
+  "method": "POST",
+  "path": "/api/check",
+  "body": {
+    "case": "archive",
+    "pair_id": "skill_archive",
+    "request_id": "7348ef23-e043-45e8-a246-d51d83c91bbb",
+    "mode": "save",
+    "text": "เก็บไฟล์เดิมซ้ำและเปิด Reels ที่ตรวจแล้ว"
+  }
+}

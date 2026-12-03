@@ -1,0 +1,706 @@
+{
+  "ref_cues": [
+    {
+      "text": "สายจิ้มชีส",
+      "start": 0.0,
+      "end": 0.68,
+      "words": [
+        {
+          "text": "สาย",
+          "start": 0.0,
+          "end": 0.204,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "จิ้มชีส",
+          "start": 0.204,
+          "end": 0.68,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "ลองเล่นกัน",
+      "start": 0.68,
+      "end": 1.36,
+      "words": [
+        {
+          "text": "ลอง",
+          "start": 0.68,
+          "end": 0.884,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "เล่น",
+          "start": 0.884,
+          "end": 1.156,
+          "phrase": false,
+          "heard": true
+        },
+        {
+          "text": "กัน",
+          "start": 1.156,
+          "end": 1.36,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "มันฝรั่งสองชิ้น",
+      "start": 1.36,
+      "end": 2.525,
+      "words": [
+        {
+          "text": "มันฝรั่ง",
+          "start": 1.36,
+          "end": 2.09,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "สอง",
+          "start": 2.09,
+          "end": 2.2,
+          "phrase": false,
+          "heard": false
+        },
+        {
+          "text": "ชิ้น",
+          "start": 2.2,
+          "end": 2.525,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "กับถ้วยเดียว",
+      "start": 2.525,
+      "end": 3.82,
+      "words": [
+        {
+          "text": "กับ",
+          "start": 2.525,
+          "end": 2.769,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "ถ้วย",
+          "start": 2.769,
+          "end": 3.094,
+          "phrase": false,
+          "heard": true
+        },
+        {
+          "text": "เดียว",
+          "start": 3.094,
+          "end": 3.82,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "ชิ้นแรกลอง",
+      "start": 3.82,
+      "end": 4.742,
+      "words": [
+        {
+          "text": "ชิ้น",
+          "start": 3.82,
+          "end": 4.155,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "แร",
+          "start": 4.155,
+          "end": 4.49,
+          "phrase": false,
+          "heard": true
+        },
+        {
+          "text": "กลอง",
+          "start": 4.49,
+          "end": 4.742,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "แตะแค่ปลาย",
+      "start": 4.742,
+      "end": 5.58,
+      "words": [
+        {
+          "text": "แตะ",
+          "start": 4.742,
+          "end": 4.993,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "แค่",
+          "start": 4.993,
+          "end": 5.329,
+          "phrase": false,
+          "heard": true
+        },
+        {
+          "text": "ปลาย",
+          "start": 5.329,
+          "end": 5.58,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "พอได้รสชีส",
+      "start": 5.58,
+      "end": 6.6,
+      "words": [
+        {
+          "text": "พอได้",
+          "start": 5.58,
+          "end": 6.292,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "รสชีส",
+          "start": 6.292,
+          "end": 6.6,
+          "phrase": false,
+          "heard": false
+        }
+      ]
+    },
+    {
+      "text": "แทรกความกรอบ",
+      "start": 6.6,
+      "end": 7.92,
+      "words": [
+        {
+          "text": "แทรก",
+          "start": 6.6,
+          "end": 6.878,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "ความ",
+          "start": 6.878,
+          "end": 7.249,
+          "phrase": false,
+          "heard": true
+        },
+        {
+          "text": "กรอบ",
+          "start": 7.249,
+          "end": 7.92,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "ชิ้นถัดมา",
+      "start": 7.92,
+      "end": 8.68,
+      "words": [
+        {
+          "text": "ชิ้น",
+          "start": 7.92,
+          "end": 8.258,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "ถัดมา",
+          "start": 8.258,
+          "end": 8.68,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "ลองจุ่มลึก",
+      "start": 8.68,
+      "end": 9.471,
+      "words": [
+        {
+          "text": "ลอง",
+          "start": 8.68,
+          "end": 8.917,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "จุ่ม",
+          "start": 8.917,
+          "end": 9.234,
+          "phrase": false,
+          "heard": true
+        },
+        {
+          "text": "ลึก",
+          "start": 9.234,
+          "end": 9.471,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "สักครึ่งชิ้น",
+      "start": 9.471,
+      "end": 10.57,
+      "words": [
+        {
+          "text": "สัก",
+          "start": 9.471,
+          "end": 9.708,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "ครึ่ง",
+          "start": 9.708,
+          "end": 10.104,
+          "phrase": false,
+          "heard": true
+        },
+        {
+          "text": "ชิ้น",
+          "start": 10.104,
+          "end": 10.57,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "ชีสดิปข้น",
+      "start": 10.57,
+      "end": 11.377,
+      "words": [
+        {
+          "text": "ชีสดิป",
+          "start": 10.57,
+          "end": 10.78,
+          "phrase": true,
+          "heard": false
+        },
+        {
+          "text": "ข้น",
+          "start": 10.78,
+          "end": 11.377,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "ของชีสโตะจัง",
+      "start": 11.377,
+      "end": 12.32,
+      "words": [
+        {
+          "text": "ของ",
+          "start": 11.377,
+          "end": 12.084,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "ชีสโตะจัง",
+          "start": 12.084,
+          "end": 12.32,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "จะเคลือบลอน",
+      "start": 12.32,
+      "end": 13.383,
+      "words": [
+        {
+          "text": "จะ",
+          "start": 12.32,
+          "end": 12.497,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "เคลือบ",
+          "start": 12.497,
+          "end": 13.029,
+          "phrase": false,
+          "heard": true
+        },
+        {
+          "text": "ลอน",
+          "start": 13.029,
+          "end": 13.383,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "รอบมันทอด",
+      "start": 13.383,
+      "end": 14.6,
+      "words": [
+        {
+          "text": "รอบ",
+          "start": 13.383,
+          "end": 13.649,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "มันทอด",
+          "start": 13.649,
+          "end": 14.6,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "ชอบแบบไหน",
+      "start": 14.6,
+      "end": 15.36,
+      "words": [
+        {
+          "text": "ชอบ",
+          "start": 14.6,
+          "end": 14.853,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "แบบ",
+          "start": 14.853,
+          "end": 15.107,
+          "phrase": false,
+          "heard": true
+        },
+        {
+          "text": "ไหน",
+          "start": 15.107,
+          "end": 15.36,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "แบบชีสบาง ๆ",
+      "start": 15.36,
+      "end": 16.36,
+      "words": [
+        {
+          "text": "แบบ",
+          "start": 15.36,
+          "end": 15.7145,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "ชีส",
+          "start": 15.7145,
+          "end": 15.898,
+          "phrase": false,
+          "heard": false
+        },
+        {
+          "text": "บาง ๆ",
+          "start": 15.898,
+          "end": 16.36,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "หรือจุ่มฉ่ำ ๆ",
+      "start": 16.36,
+      "end": 17.5,
+      "words": [
+        {
+          "text": "หรือ",
+          "start": 16.36,
+          "end": 16.667,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "จุ่ม",
+          "start": 16.667,
+          "end": 16.973,
+          "phrase": false,
+          "heard": true
+        },
+        {
+          "text": "ฉ่ำ ๆ",
+          "start": 16.973,
+          "end": 17.5,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "จานเดียวกัน",
+      "start": 17.5,
+      "end": 18.4,
+      "words": [
+        {
+          "text": "จาน",
+          "start": 17.5,
+          "end": 17.745,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "เดียวกัน",
+          "start": 17.745,
+          "end": 18.4,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "เลือกจิ้มเอง",
+      "start": 18.4,
+      "end": 19.38,
+      "words": [
+        {
+          "text": "เลือก",
+          "start": 18.4,
+          "end": 18.808,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "จิ้ม",
+          "start": 18.808,
+          "end": 19.135,
+          "phrase": false,
+          "heard": true
+        },
+        {
+          "text": "เอง",
+          "start": 19.135,
+          "end": 19.38,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "อยากชิมบ้าง",
+      "start": 19.38,
+      "end": 20.4,
+      "words": [
+        {
+          "text": "อยาก",
+          "start": 19.38,
+          "end": 19.72,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "ชิม",
+          "start": 19.72,
+          "end": 20.06,
+          "phrase": false,
+          "heard": true
+        },
+        {
+          "text": "บ้าง",
+          "start": 20.06,
+          "end": 20.4,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    },
+    {
+      "text": "กดตะกร้าเลย",
+      "start": 20.4,
+      "end": 21.57,
+      "words": [
+        {
+          "text": "กด",
+          "start": 20.4,
+          "end": 20.735,
+          "phrase": true,
+          "heard": true
+        },
+        {
+          "text": "ตะกร้า",
+          "start": 20.735,
+          "end": 21.069,
+          "phrase": false,
+          "heard": true
+        },
+        {
+          "text": "เลย",
+          "start": 21.069,
+          "end": 21.57,
+          "phrase": false,
+          "heard": true
+        }
+      ]
+    }
+  ],
+  "rendered_cues": [
+    {
+      "start": 0.0,
+      "end": 0.68,
+      "text": "สายจิ้มชีส",
+      "secondary_text": "Cheese dip fans,"
+    },
+    {
+      "start": 0.68,
+      "end": 1.36,
+      "text": "ลองเล่นกัน",
+      "secondary_text": "try a little game."
+    },
+    {
+      "start": 1.36,
+      "end": 2.595,
+      "text": "มันฝรั่งสองชิ้น",
+      "secondary_text": "Take two fries"
+    },
+    {
+      "start": 2.595,
+      "end": 3.86,
+      "text": "กับถ้วยเดียว",
+      "secondary_text": "and one dip bowl."
+    },
+    {
+      "start": 3.86,
+      "end": 4.817,
+      "text": "ชิ้นแรกลอง",
+      "secondary_text": "For the first,"
+    },
+    {
+      "start": 4.817,
+      "end": 5.6,
+      "text": "แตะแค่ปลาย",
+      "secondary_text": "just touch the tip"
+    },
+    {
+      "start": 5.6,
+      "end": 6.61,
+      "text": "พอได้รสชีส",
+      "secondary_text": "for a hint of cheese"
+    },
+    {
+      "start": 6.61,
+      "end": 7.92,
+      "text": "แทรกความกรอบ",
+      "secondary_text": "with all that crunch."
+    },
+    {
+      "start": 7.92,
+      "end": 8.68,
+      "text": "ชิ้นถัดมา",
+      "secondary_text": "For the next one,"
+    },
+    {
+      "start": 8.68,
+      "end": 9.471,
+      "text": "ลองจุ่มลึก",
+      "secondary_text": "dip it deeper"
+    },
+    {
+      "start": 9.471,
+      "end": 11.06,
+      "text": "สักครึ่งชิ้น",
+      "secondary_text": "about halfway."
+    },
+    {
+      "start": 11.06,
+      "end": 11.56,
+      "text": "ชีสดิปข้น",
+      "secondary_text": "The thick cheese dip"
+    },
+    {
+      "start": 11.56,
+      "end": 12.32,
+      "text": "ของชีสโตะจัง",
+      "secondary_text": "from Cheesetojung"
+    },
+    {
+      "start": 12.32,
+      "end": 13.394,
+      "text": "จะเคลือบลอน",
+      "secondary_text": "coats the ridges"
+    },
+    {
+      "start": 13.394,
+      "end": 14.6,
+      "text": "รอบมันทอด",
+      "secondary_text": "around the fry."
+    },
+    {
+      "start": 14.6,
+      "end": 15.36,
+      "text": "ชอบแบบไหน",
+      "secondary_text": "Which do you prefer?"
+    },
+    {
+      "start": 15.36,
+      "end": 16.36,
+      "text": "แบบชีสบาง ๆ",
+      "secondary_text": "A light coating"
+    },
+    {
+      "start": 16.36,
+      "end": 17.5,
+      "text": "หรือจุ่มฉ่ำ ๆ",
+      "secondary_text": "or a generous dip?"
+    },
+    {
+      "start": 17.5,
+      "end": 18.4,
+      "text": "จานเดียวกัน",
+      "secondary_text": "One plate,"
+    },
+    {
+      "start": 18.4,
+      "end": 19.38,
+      "text": "เลือกจิ้มเอง",
+      "secondary_text": "Dip it your way."
+    },
+    {
+      "start": 19.38,
+      "end": 20.4,
+      "text": "อยากชิมบ้าง",
+      "secondary_text": "Want to try it?"
+    },
+    {
+      "start": 20.4,
+      "end": 21.57,
+      "text": "กดตะกร้าเลย",
+      "secondary_text": "Tap the basket."
+    }
+  ],
+  "mp4_sha256": "967e39e1db8868151902275197762e2457942ccb0a03fd6df83093d72ff7b6ca"
+}

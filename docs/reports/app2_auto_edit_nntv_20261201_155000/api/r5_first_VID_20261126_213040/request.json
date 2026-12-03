@@ -1,0 +1,15 @@
+{
+  "pair_id": "r5_first_VID_20261126_213040",
+  "request_id": "ed73ce46-9545-4e12-9808-918224f6717d",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/jobs/da5717ef019f462aa2b239ddc807e169/submit",
+  "data": {
+    "cover": true,
+    "subtitles": true,
+    "cover_text": "ไก่เคลือบซอส",
+    "edit_mode": "auto",
+    "caption_language": "auto",
+    "workflow": "creative",
+    "narration_text": "มาดูจานนี้ใกล้ ๆ กัน\nเส้นกับไก่เคลือบซอสอยู่ในจานเดียวกัน\nตะเกียบคีบไก่ขึ้นมาให้เห็นซอสชัด ๆ"
+  }
+}

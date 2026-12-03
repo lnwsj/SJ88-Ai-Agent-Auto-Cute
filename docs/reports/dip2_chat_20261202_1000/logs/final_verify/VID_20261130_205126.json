@@ -1,0 +1,14 @@
+{
+  "before": {
+    "tiktok": "5b33d2f88b8b9367e1a13816d48a10d09601a9917f01d19dd3b4eab4269c4457",
+    "reels": "457c789501589ab36115296cb531f89913f315b57c73e01e7dc3b168b5a9a7ce",
+    "clean": "029429f785585f867ca485c2eb832d6637dadff4c3efb4a006af99033b8ebf1e"
+  },
+  "after": {
+    "tiktok": "5b33d2f88b8b9367e1a13816d48a10d09601a9917f01d19dd3b4eab4269c4457",
+    "reels": "457c789501589ab36115296cb531f89913f315b57c73e01e7dc3b168b5a9a7ce",
+    "clean": "029429f785585f867ca485c2eb832d6637dadff4c3efb4a006af99033b8ebf1e"
+  },
+  "return_code": 0,
+  "media_unchanged_during_verification": true
+}

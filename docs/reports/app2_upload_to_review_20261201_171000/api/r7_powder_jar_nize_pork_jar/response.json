@@ -1,0 +1,187 @@
+{
+  "pair_id": "r7_powder_jar_nize_pork_jar",
+  "request_id": "e3a9d25c-8455-4fba-8aa2-fe5af961238d",
+  "status": 200,
+  "body": {
+    "schema_version": 2,
+    "title": "ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรหมูครบรส",
+    "cover": "ซุปเห็ดร้อน ๆ สูตรหมูครบรส",
+    "evidence": {
+      "model": "pp-ocrv5-mobile-th-onnx",
+      "source_seconds": 17.7358,
+      "sampled_seconds": [
+        0.3,
+        0.95,
+        1.65,
+        1.78,
+        2.2,
+        2.217,
+        3.325,
+        4.434,
+        5.542,
+        5.912,
+        6.651,
+        7.759,
+        8.868,
+        9.976,
+        11.085,
+        11.824,
+        12.193,
+        13.302,
+        14.41,
+        15.519,
+        16.627
+      ],
+      "requested_seek_seconds": [
+        0.3,
+        0.95,
+        1.65,
+        1.78,
+        2.2,
+        2.217,
+        3.325,
+        4.434,
+        5.542,
+        5.912,
+        6.651,
+        7.759,
+        8.868,
+        9.976,
+        11.085,
+        11.824,
+        12.193,
+        13.302,
+        14.41,
+        15.519,
+        16.627
+      ],
+      "observed_frame_seconds": [
+        0.332,
+        0.963,
+        1.661,
+        3.354,
+        4.45,
+        5.945,
+        6.675,
+        8.901,
+        11.092,
+        11.856,
+        12.222,
+        13.318,
+        15.543,
+        16.639
+      ],
+      "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+      "product": {
+        "class": "seasoning_powder",
+        "label": "ผงปรุงรส",
+        "observations": [
+          {
+            "observed": "ผงปรุงรสคลีน",
+            "confidence": 0.939,
+            "at_seconds": 11.856,
+            "box": [
+              0.4219,
+              0.5495,
+              0.6812,
+              0.5833
+            ],
+            "recognizer_language": "th"
+          }
+        ]
+      },
+      "brand": {
+        "label": "ไนซ์ ซีซันนิ่ง",
+        "observations": [
+          {
+            "observed": "TiZE",
+            "confidence": 0.912,
+            "at_seconds": 11.856,
+            "box": [
+              0.4405,
+              0.4408,
+              0.7043,
+              0.5055
+            ],
+            "recognizer_language": "th"
+          },
+          {
+            "observed": "SEASONINGS",
+            "confidence": 1.0,
+            "at_seconds": 11.856,
+            "box": [
+              0.4351,
+              0.4954,
+              0.6962,
+              0.529
+            ],
+            "recognizer_language": "th"
+          }
+        ]
+      },
+      "qualifiers": {
+        "pork": {
+          "observed": "ทกเน้อหมแท",
+          "confidence": 0.816,
+          "at_seconds": 1.661,
+          "box": [
+            0.3206,
+            0.4756,
+            0.4442,
+            0.498
+          ],
+          "recognizer_language": "th",
+          "used_in_copy": true
+        },
+        "full_flavour": {
+          "observed": "ครบรส",
+          "confidence": 0.53,
+          "at_seconds": 1.661,
+          "box": [
+            0.3219,
+            0.4351,
+            0.411,
+            0.4618
+          ],
+          "recognizer_language": "th",
+          "corroborating": [
+            {
+              "observed": "ครบรส",
+              "confidence": 0.841,
+              "at_seconds": 1.793,
+              "box": [
+                0.3272,
+                0.447,
+                0.4032,
+                0.473
+              ],
+              "recognizer_language": "th"
+            }
+          ],
+          "used_in_copy": true
+        },
+        "stir_fry": {
+          "observed": "นมก.ผัด.ปรุงนำขูป",
+          "confidence": 0.795,
+          "at_seconds": 11.092,
+          "box": [
+            0.3999,
+            0.5817,
+            0.7466,
+            0.6215
+          ],
+          "recognizer_language": "th",
+          "used_in_copy": false
+        }
+      },
+      "menu_basis": "culinary recommendations based on product class"
+    },
+    "id": "ab2be3d97e2849b79cbcb2b31e4096f2",
+    "text": "ซุปเห็ดร้อน ๆ กับข้าวสวยสักถ้วย มื้อนี้ลงตัวเลย! ใช้ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรหมูครบรส เติมทีละนิดแล้วชิมให้พอดี โรยต้นหอมก่อนตัก น่าจะเข้ากับน้ำซุปร้อน ๆ",
+    "source_sha256": "85681139d26172f517a726963611e067ae5a27e61683edbb9d9b3e04dd76f1cd",
+    "script_sha256": "8cd48c1be8c64f86372ec6464a4285a674b1aa03e8a55456a6c22faa989046f2",
+    "generator": "local_food_review",
+    "version": 2,
+    "tts_requests": 0
+  }
+}

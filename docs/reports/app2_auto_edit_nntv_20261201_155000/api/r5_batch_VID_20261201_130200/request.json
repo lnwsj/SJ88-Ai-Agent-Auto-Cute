@@ -1,0 +1,15 @@
+{
+  "pair_id": "r5_batch_VID_20261201_130200",
+  "request_id": "b5def91e-7fe2-42ae-9942-d6b50298bbee",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/jobs/3fa4ac2580c44fac945a785f55b98369/submit",
+  "data": {
+    "cover": true,
+    "subtitles": true,
+    "cover_text": "ซุปหม้อร้อน",
+    "edit_mode": "auto",
+    "caption_language": "auto",
+    "workflow": "creative",
+    "narration_text": "ยกกระปุกฉลากสีน้ำเงินให้ดู\nในหม้อมีชิ้นไก่และเห็ด\nกระบวยตักให้เห็นน้ำซุปใกล้ ๆ"
+  }
+}

@@ -1,0 +1,369 @@
+{
+  "pair_id": "r6_review_nize_mellow_jar",
+  "url": "https://app2.cutdee.com",
+  "started_at": "2026-12-01T17:34:24.770+07:00",
+  "finished_at": "2026-12-01T17:36:33.119+07:00",
+  "case": "product",
+  "test_name": "nize_mellow_jar",
+  "screenshots": [
+    {
+      "file": "screenshots/r6_review_nize_mellow_jar__01_open_page.png",
+      "checkpoint": "01_open_page",
+      "description": "เปิดหน้า Studio และอ่าน runtime health",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+      "at": "2026-12-01T17:34:25.249+07:00"
+    },
+    {
+      "file": "screenshots/r6_review_nize_mellow_jar__02_input_ready.png",
+      "checkpoint": "02_input_ready",
+      "description": "พร้อมเลือกวิดีโอ ช่องบทพากย์ว่าง",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+      "at": "2026-12-01T17:34:25.430+07:00"
+    },
+    {
+      "file": "screenshots/r6_review_nize_mellow_jar__03_click_generate.png",
+      "checkpoint": "03_click_generate",
+      "description": "เลือกไฟล์จากเครื่องเพื่อให้เว็บเริ่มร่างบทอัตโนมัติ",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "2bfa0ea03026b3d0a4ea2a518355222f3ecab6333c7ba13bc04036d2216d3d52",
+      "at": "2026-12-01T17:34:25.629+07:00"
+    },
+    {
+      "file": "screenshots/r6_review_nize_mellow_jar__04_result_state.png",
+      "checkpoint": "04_result_state",
+      "description": "ผลร่างจากวิดีโอในหน้าเดียวกัน",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "0ef57edcfda35a1973b3f8f43e575bdeb16e1dde22b4a595d69da47b3bca492d",
+      "at": "2026-12-01T17:36:32.911+07:00"
+    },
+    {
+      "file": "screenshots/r6_review_nize_mellow_jar__05_audio_ready_or_error.png",
+      "checkpoint": "05_audio_ready_or_error",
+      "description": "บทพากย์พร้อมให้แก้หรือแสดงเหตุผลเมื่ออ่านสินค้าไม่ได้",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "0ef57edcfda35a1973b3f8f43e575bdeb16e1dde22b4a595d69da47b3bca492d",
+      "at": "2026-12-01T17:36:33.112+07:00"
+    }
+  ],
+  "transactions": [
+    {
+      "request": "api/r6_review_nize_mellow_jar/health_request.json",
+      "response": "api/r6_review_nize_mellow_jar/health_response.json",
+      "timing": "api/r6_review_nize_mellow_jar/health_timing.json",
+      "tag": "health",
+      "request_id": "ed197a4d-fa3a-4571-a677-f058780bf42f",
+      "request_id_match": true
+    },
+    {
+      "request": "api/r6_review_nize_mellow_jar/upload_request.json",
+      "response": "api/r6_review_nize_mellow_jar/upload_response.json",
+      "timing": "api/r6_review_nize_mellow_jar/upload_timing.json",
+      "tag": "upload",
+      "request_id": "21e6e191-d434-46a7-ad0a-f3139e5af502",
+      "request_id_match": true
+    },
+    {
+      "request": "api/r6_review_nize_mellow_jar/request.json",
+      "response": "api/r6_review_nize_mellow_jar/response.json",
+      "timing": "api/r6_review_nize_mellow_jar/timing.json",
+      "tag": "primary",
+      "request_id": "84a90645-a144-4d22-9773-939b39e8b390",
+      "request_id_match": true
+    },
+    {
+      "request": "api/r6_review_nize_mellow_jar/job_without_render_request.json",
+      "response": "api/r6_review_nize_mellow_jar/job_without_render_response.json",
+      "timing": "api/r6_review_nize_mellow_jar/job_without_render_timing.json",
+      "tag": "job_without_render",
+      "request_id": "a21812d6-39be-4122-ba61-2c3894d184a6",
+      "request_id_match": true
+    }
+  ],
+  "checks": {
+    "app_identity": true,
+    "worker_ready": true,
+    "trusted_https": true,
+    "expected_release": true,
+    "creative_health_enabled": true,
+    "upload_http_201": true,
+    "input_identity": true,
+    "automatically_called_draft_with_empty_payload": true,
+    "creative_mode": true,
+    "draft_success": true,
+    "review_text_bound": true,
+    "grounding_receipt_bound": true,
+    "product_specific_thai_review": true,
+    "no_other_product_or_formula_claims": true,
+    "filename_not_disclosed_in_copy": true,
+    "draft_editable": true,
+    "draft_no_tts_receipt": true,
+    "no_tts_or_media_render_before_submit": true,
+    "no_manual_narration_input": true,
+    "input_bytes_retained": true,
+    "expected_product_class_and_label_facts": true,
+    "timestamped_label_evidence": false,
+    "physical_label_frame_sheet": false,
+    "no_browser_script_errors": true
+  },
+  "observed_ui": {
+    "build": "app2-20261201_171000-r6",
+    "health": {
+      "app": "sj88-autocute-app2",
+      "build": "app2-20261201_171000-r6",
+      "ok": true,
+      "worker": true,
+      "features": {
+        "original_audio": true,
+        "subtitles": true,
+        "opening_cover": true,
+        "creative": true,
+        "review_draft": true
+      },
+      "limits": {
+        "upload_mib": 256,
+        "seconds": 120,
+        "keep_hours": 24
+      },
+      "queue": {
+        "waiting": 0,
+        "processing": 0
+      }
+    },
+    "https": {
+      "issuer": "Bitdefender Personal CA.Net-Defender",
+      "protocol": "TLS 1.3",
+      "subjectName": "app2.cutdee.com",
+      "validFrom": 1796106662,
+      "validTo": 1803882661
+    },
+    "server_addr": {
+      "ipAddress": "110.164.203.216",
+      "port": 443
+    },
+    "ui_initial_narration_empty": true,
+    "ui_actions": [
+      "choose_file",
+      "disable_cover"
+    ],
+    "job_id": "7e8ee7f46d924b6e8bac54f45b405c37",
+    "input_api": {
+      "duration": 24.3589,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 168438235,
+      "sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f"
+    },
+    "upload_name": "VID_20261201_130200.mp4",
+    "local_input": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261201_130200.mp4",
+    "input_sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f",
+    "draft_http": 200,
+    "draft_receipt": {
+      "schema_version": 1,
+      "title": "ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรวีแกน",
+      "cover": "ซุปเห็ดร้อน ๆ สูตรวีแกน",
+      "evidence": {
+        "model": "pp-ocrv5-mobile-th-onnx",
+        "source_seconds": 24.3589,
+        "sampled_seconds": [
+          0.3,
+          0.95,
+          1.65,
+          2.2,
+          3.045,
+          4.303,
+          4.567,
+          4.583,
+          4.883,
+          5.183,
+          5.831,
+          6.09,
+          6.111,
+          6.411,
+          6.711,
+          7.612,
+          8.12,
+          9.135,
+          10.657,
+          12.179,
+          13.702,
+          15.224,
+          16.239,
+          16.747,
+          18.269,
+          19.792,
+          21.314,
+          22.836
+        ],
+        "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+        "product": {
+          "class": "seasoning_powder",
+          "label": "ผงปรุงรส",
+          "observations": [
+            {
+              "observed": "ผงปรุงรสคลีน",
+              "confidence": 0.947,
+              "at_seconds": 5.214,
+              "box": [
+                0.291,
+                0.454,
+                0.5166,
+                0.4936
+              ],
+              "recognizer_language": "th"
+            },
+            {
+              "observed": "ผงปรุงรสกลิน",
+              "confidence": 0.942,
+              "at_seconds": 4.583,
+              "box": [
+                0.2803,
+                0.5147,
+                0.5169,
+                0.5469
+              ],
+              "recognizer_language": "th"
+            },
+            {
+              "observed": "ผงปรุงรสคลืน",
+              "confidence": 0.942,
+              "at_seconds": 4.915,
+              "box": [
+                0.2687,
+                0.4442,
+                0.4848,
+                0.4781
+              ],
+              "recognizer_language": "th"
+            }
+          ]
+        },
+        "brand": {
+          "label": "ไนซ์ ซีซันนิ่ง",
+          "observations": [
+            {
+              "observed": "DizE",
+              "confidence": 0.839,
+              "at_seconds": 5.214,
+              "box": [
+                0.2997,
+                0.3624,
+                0.533,
+                0.4249
+              ],
+              "recognizer_language": "th"
+            },
+            {
+              "observed": "Seasonings",
+              "confidence": 0.998,
+              "at_seconds": 5.214,
+              "box": [
+                0.3568,
+                0.4787,
+                0.5729,
+                0.5112
+              ],
+              "recognizer_language": "th"
+            }
+          ]
+        },
+        "qualifiers": {
+          "vegan": {
+            "observed": "Vegan",
+            "confidence": 0.969,
+            "at_seconds": 6.443,
+            "box": [
+              0.3313,
+              0.3454,
+              0.4393,
+              0.3843
+            ],
+            "recognizer_language": "en",
+            "used_in_copy": true
+          },
+          "tasty": {
+            "observed": "Tasty",
+            "confidence": 0.985,
+            "at_seconds": 6.742,
+            "box": [
+              0.2366,
+              0.3503,
+              0.3861,
+              0.4001
+            ],
+            "recognizer_language": "en",
+            "used_in_copy": false
+          }
+        },
+        "menu_basis": "culinary recommendations based on product class"
+      },
+      "id": "7e8ee7f46d924b6e8bac54f45b405c37",
+      "text": "ชอบน้ำซุปร้อน ๆ ที่ตักเห็ดได้เต็มคำไหม? ใช้ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรวีแกน ค่อย ๆ เติมผงลงในน้ำซุปแล้วชิม มื้อไหนอยากงดเนื้อ เอาไปปรุงซุปเห็ดล้วนได้ ใครอยากลองกดตะกร้าเหลืองเลย!",
+      "source_sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f",
+      "script_sha256": "2ee3400658d6db87e8641b2da89458636dd2823a717cfef8679227ca42bcba8b",
+      "generator": "local_food_review",
+      "version": 1,
+      "tts_requests": 0
+    },
+    "ui_workflow": "creative",
+    "ui_status": "ร่างบทรีวิวพร้อมแล้ว",
+    "ui_narration_sha256": "2ee3400658d6db87e8641b2da89458636dd2823a717cfef8679227ca42bcba8b",
+    "ui_narration_text": "ชอบน้ำซุปร้อน ๆ ที่ตักเห็ดได้เต็มคำไหม? ใช้ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรวีแกน ค่อย ๆ เติมผงลงในน้ำซุปแล้วชิม มื้อไหนอยากงดเนื้อ เอาไปปรุงซุปเห็ดล้วนได้ ใครอยากลองกดตะกร้าเหลืองเลย!",
+    "job_without_render": {
+      "id": "7e8ee7f46d924b6e8bac54f45b405c37",
+      "name": "VID_20261201_130200.mp4",
+      "status": "draft",
+      "created_at": 1796121265.6423383,
+      "expires_at": 1796207744.2695036,
+      "input": {
+        "duration": 24.3589,
+        "width": 2160,
+        "height": 3840,
+        "encoded_width": 3840,
+        "encoded_height": 2160,
+        "rotation": 270,
+        "video_codec": "hevc",
+        "audio_codec": "aac",
+        "has_audio": true,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "size_bytes": 168438235,
+        "sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f"
+      },
+      "settings": {},
+      "poster_url": "/api/jobs/7e8ee7f46d924b6e8bac54f45b405c37/poster",
+      "error": null,
+      "video_url": null,
+      "download_url": null,
+      "captions_url": null,
+      "verification": null,
+      "attempts": 0,
+      "error_code": null
+    },
+    "narration_input_events": [],
+    "draft_request_count": 1,
+    "render_requests_before_user_confirm": [],
+    "optional_independently_observed_label_details": {
+      "กลมกล่อม": {
+        "observed_by_ocr": false,
+        "mentioned_in_copy": false,
+        "attributed_as_label_fact": false
+      }
+    }
+  },
+  "error": null,
+  "browser_errors": [],
+  "console_errors": [],
+  "physical": null,
+  "render_requested": false,
+  "complete": true,
+  "consistent": true,
+  "verdict": "FAIL"
+}

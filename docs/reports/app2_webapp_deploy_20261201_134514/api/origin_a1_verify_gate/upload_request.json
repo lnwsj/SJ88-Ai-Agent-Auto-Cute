@@ -1,0 +1,11 @@
+{
+  "pair_id": "origin_a1_verify_gate",
+  "request_id": "7f6943a0-c99c-4553-97fa-cc0cbbf2d58b",
+  "method": "POST",
+  "url": "http://127.0.0.1:61436/api/uploads",
+  "data": {
+    "filename": "black_clip.mp4",
+    "size": 60665,
+    "local_sha256": "15c5dcd94c00cd4fb94c9dd062c7aa90f7830c85b2c2b3b4101f2169a9d3c962"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "pair_id": "chat_VID_20261201_102953",
+  "request_id": "fa7d86c5254b412d92c279c41c1cf20a",
+  "mode": "tts",
+  "text_sha256": "7be2aa13f575351d7338e672b6e04ce170da26d756410d3424a24c71072b424b",
+  "http": 200,
+  "request_id_source": "httpx response.request, same transport exchange",
+  "provider_id": null,
+  "provider_status": "completed",
+  "provider_request_id": null,
+  "mime": "audio/wav",
+  "audio_sha256": "e58855b55e646c033afd9308d69f977457df1f0cc00b279259e728ce0a069804",
+  "audio_bytes": 1037788
+}

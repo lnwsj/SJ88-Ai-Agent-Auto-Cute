@@ -1,0 +1,16 @@
+{
+  "pair_id": "r6_review_mala",
+  "request_id": "668ae223-4a6f-4a70-80b0-fdc29d3154f8",
+  "collected_at": "2026-12-01T17:39:01.716+07:00",
+  "timing": {
+    "startTime": 1796121484653.5608,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.336,
+    "responseStart": 57056.637,
+    "responseEnd": 57057.066
+  }
+}

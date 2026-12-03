@@ -158,3 +158,5 @@ Noise removal (`audio_dsp/denoise.py`, `--speech-denoise`): the cut speech track
 sample-aligned with the picture; FFmpeg's `afftdn` — whose own 25 ms output latency is compensated — is the fallback when the
 package is missing or fails, and `noise_floor()` (10th-percentile level of the pause frames) is what the verify report prints.
 Face detection runs in a helper process (see `cover/detection.py`).
+
+**Auto exposure (`media/exposure.py`)** measures the key frames of the source at 160 px, the colour look's own effect on those frames (`measured_look_factor`: the same frames pushed through the look filters; a flat mid-grey frame is only the fallback), and returns the gamma that lands the final picture on `final_target` without blowing detail (`NEAR_WHITE` and above may clip). Decisions are cached per source and look.

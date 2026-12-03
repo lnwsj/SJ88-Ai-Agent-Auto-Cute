@@ -1,0 +1,86 @@
+{
+  "pair_id": "invocation-b718dda5f4ee",
+  "request_id": "471033da15064de4989c7c0c76925e32",
+  "mode": "invocation",
+  "text_sha256": "d61b0e28be0488e0d238a64ec4f9988c0236536b49cf9ad6e1a3271373b49e91",
+  "name": "ตรวจการเรียกสกิลและเล่น Reel ที่ส่งมอบ",
+  "checks": {
+    "codex_completed": true,
+    "requested_skill_and_model": true,
+    "actual_codex_tool_run": true,
+    "direct_image_input": true,
+    "chat_script_matches_render": true,
+    "demo_identity": true,
+    "provider_receipt": true,
+    "provider_pair": true,
+    "provider_text": true,
+    "voice_identity": true,
+    "media_checks": true,
+    "audio_and_dimensions": true,
+    "cut_and_effects": true,
+    "final_mix_sync": true,
+    "for_bot_copy": true,
+    "delivered_hashes": true,
+    "bound_request": true,
+    "bound_response": true,
+    "request_id_match": true,
+    "mode_text_hash_match": true,
+    "actual_output": true,
+    "five_screens": true,
+    "api_success": true
+  },
+  "screenshots": [
+    {
+      "path": "screenshots/invocation-b718dda5f4ee__01_open_page.png",
+      "sha256": "311ebd4010244853ed0ff5e8bdf873f0b74290f02aef918704691e5a345b275e"
+    },
+    {
+      "path": "screenshots/invocation-b718dda5f4ee__02_input_ready.png",
+      "sha256": "84c5b39b7e31f84bb07f2082bdcb4d141f0d873959f1c879b0830092e7c770ae"
+    },
+    {
+      "path": "screenshots/invocation-b718dda5f4ee__03_click_generate.png",
+      "sha256": "969cdc4a50068d6ba158b72284057318c9701d472e3f9fd2fe4609dcf408c3d1"
+    },
+    {
+      "path": "screenshots/invocation-b718dda5f4ee__04_result_state.png",
+      "sha256": "3ac4fcbf334c47d010d57cb2f3640cd9056ede15801b2bdc836af54ae77aadfa"
+    },
+    {
+      "path": "screenshots/invocation-b718dda5f4ee__05_audio_ready_or_error.png",
+      "sha256": "dcc0a6929c8d506406c6a41567ac77c54bcd60bbe74b5df6e91a7b3515bbeb55"
+    }
+  ],
+  "api": {
+    "request": "api/invocation-b718dda5f4ee/request.json",
+    "response": "api/invocation-b718dda5f4ee/response.json",
+    "timing": "api/invocation-b718dda5f4ee/timing.json"
+  },
+  "request_id_match": true,
+  "mode_text_hash_match": true,
+  "details": {
+    "reel_sha256": "c26ec635a8e4faeb5ee20b5403edae73cd33c1cbd81b8c00baee95378884fd1c",
+    "canonical": "C:\\Users\\sj88888888\\Videos\\For bot\\sj88-demo\\cheese-dip_reels.mp4",
+    "source_sha256": "f4eb50e20bf35405a56d69c6529717234d0992a86a6d670f6d00e8571904b5c9",
+    "provider_http": 200,
+    "tts_request_id": "d927109340f045ad930345db41700fd0",
+    "raw_audio_sha256": "4af9a38479298c907cace0c14ad8fddc05bc3ceeecca9f4fbf011f786837c9ee",
+    "asr_sync_max_seconds": 0.193,
+    "audio_lufs": -14.5,
+    "duration_seconds": 20.4,
+    "width": 1080,
+    "height": 1920,
+    "cue_count": 22,
+    "cuts": 8,
+    "codec": "h264/aac"
+  },
+  "browser": {
+    "played": {
+      "audio_bytes": 20795,
+      "frames": 22,
+      "seconds": 0.560116
+    }
+  },
+  "error": "",
+  "pair_verdict": "PASS"
+}

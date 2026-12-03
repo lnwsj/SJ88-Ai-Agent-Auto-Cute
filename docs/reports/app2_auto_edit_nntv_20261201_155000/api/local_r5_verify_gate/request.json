@@ -1,0 +1,13 @@
+{
+  "pair_id": "local_r5_verify_gate",
+  "request_id": "fcb2bbb3-2cff-4379-bcb4-24dd647c42b5",
+  "method": "POST",
+  "url": "http://127.0.0.1:52684/api/jobs/5031f747fd3f4ef1af211bbd57d96337/submit",
+  "data": {
+    "cover": false,
+    "subtitles": false,
+    "cover_text": "",
+    "edit_mode": "auto",
+    "caption_language": "auto"
+  }
+}

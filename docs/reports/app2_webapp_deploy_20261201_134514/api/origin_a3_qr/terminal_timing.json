@@ -1,0 +1,16 @@
+{
+  "pair_id": "origin_a3_qr",
+  "request_id": "d47cd4be-e1cc-4fd6-b8fa-6ad033eb157d",
+  "collected_at": "2026-12-01T14:20:27.404+07:00",
+  "timing": {
+    "startTime": 1796109626440.124,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.244,
+    "responseStart": 21.37,
+    "responseEnd": 88.213
+  }
+}

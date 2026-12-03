@@ -1,0 +1,20 @@
+[
+  {
+    "build": "app2-20261201_171000-r6",
+    "status": "FAIL",
+    "class": "code_test",
+    "description": "R6 ตัวตรวจรอบแรกเทียบเวลาเล็งเฟรมกับเวลา PTS ของเฟรมจริงแบบต้องเท่ากันพอดี จึงตกทั้งที่เปิดเฟรมได้ แก้ตัวตรวจให้ถอดเฟรมจากต้นฉบับที่เวลาเล็งและเทียบ PTS ที่ถอดได้จริง เก็บหลักฐานรอบแรกไว้ [บันทึกรอบแรก](logs/r6_review_runner.log) · [ผลตรวจซ้ำจากคู่เดิม](logs/r6_review_offline_audit.json)"
+  },
+  {
+    "build": "app2-20261201_171000-r6",
+    "status": "FAIL",
+    "class": "runtime",
+    "description": "R6 งานซ้อนชนช่อง OCR เดียวและตอบ REVIEW_BUSY HTTP 429 ยังไม่ส่งงานเสียง R7 ให้ประมวลผลพร้อมกันสองงานและรอคิวได้ 20 วินาที [API รอบที่ชนคิว](api/r6_render_recheck_pure_foods/response.json) · [ทดสอบสองเซสชันในเครื่อง](logs/local_r7_parallel_api.json)"
+  },
+  {
+    "build": "app2-20261201_171000-r6",
+    "status": "FAIL",
+    "class": "code_ocr",
+    "description": "R6 อ่านฉลากหลักได้แต่หลักฐานสูตรหมูและรสหม่าล่าไม่ถึงเกณฑ์ในสามคลิป R7 ตรวจป้ายสูตรจากเฟรมใกล้กัน ปรับคอนทราสต์และตรวจตำแหน่งคำบนฉลากเดียวกัน [หลักฐานกระปุกหมู](screenshots/r6_pork_jar_independent_label.png) · [หลักฐานซองหมู](screenshots/r6_pork_packet_independent_label.png) · [หลักฐานฉลากหม่าล่า](logs/holdout_ground_truth.json) · [ผลทดสอบสูตรหมูบนเซิร์ฟเวอร์](logs/native_r7_both_pork_candidates.json)"
+  }
+]

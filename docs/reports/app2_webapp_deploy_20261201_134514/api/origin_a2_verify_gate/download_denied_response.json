@@ -1,0 +1,9 @@
+{
+  "pair_id": "origin_a2_verify_gate",
+  "request_id": "53795491-bb7d-4be0-8c40-3229aca09fd4",
+  "status": 409,
+  "body": {
+    "error": "NOT_VERIFIED",
+    "detail": "ดาวน์โหลดได้หลังตรวจคุณภาพผ่าน"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "pair_id": "local_r5_a2_invalid",
+  "verdict": "PASS",
+  "url": "http://127.0.0.1:53221",
+  "complete": true,
+  "consistent": true,
+  "screenshots": [
+    {
+      "file": "screenshots/local_r5_a2_invalid__01_open_page.png",
+      "checkpoint": "01_open_page",
+      "description": "เปิดหน้า Studio และอ่าน runtime health",
+      "url": "http://127.0.0.1:53221/",
+      "sha256": "505be6cf749691f6d1856d93eb28e0f67fd5437e6ebbb285c89e6a206808bb38",
+      "at": "2026-12-01T15:56:46.976+07:00"
+    },
+    {
+      "file": "screenshots/local_r5_a2_invalid__02_input_ready.png",
+      "checkpoint": "02_input_ready",
+      "description": "มือถือรอเลือกไฟล์และแสดงชนิดคลิปที่รับ",
+      "url": "http://127.0.0.1:53221/",
+      "sha256": "505be6cf749691f6d1856d93eb28e0f67fd5437e6ebbb285c89e6a206808bb38",
+      "at": "2026-12-01T15:56:47.037+07:00"
+    },
+    {
+      "file": "screenshots/local_r5_a2_invalid__03_click_generate.png",
+      "checkpoint": "03_click_generate",
+      "description": "กดเลือกวิดีโอเพื่อทดสอบการปฏิเสธ",
+      "url": "http://127.0.0.1:53221/",
+      "sha256": "ff93e1659bffea33742e5e7161f6fc6ef7714a29a2bb61e347808fcbb4cf979c",
+      "at": "2026-12-01T15:56:47.137+07:00"
+    },
+    {
+      "file": "screenshots/local_r5_a2_invalid__04_result_state.png",
+      "checkpoint": "04_result_state",
+      "description": "เห็นข้อความปฏิเสธไฟล์จาก HTTP 415",
+      "url": "http://127.0.0.1:53221/",
+      "sha256": "52feacce6afc026944c621d1b55301762affbdabe7d10f69dec54baed3404b14",
+      "at": "2026-12-01T15:56:47.200+07:00"
+    },
+    {
+      "file": "screenshots/local_r5_a2_invalid__05_audio_ready_or_error.png",
+      "checkpoint": "05_audio_ready_or_error",
+      "description": "ไม่มีงานและไม่มีปุ่มเริ่มที่กดได้",
+      "url": "http://127.0.0.1:53221/",
+      "sha256": "52feacce6afc026944c621d1b55301762affbdabe7d10f69dec54baed3404b14",
+      "at": "2026-12-01T15:56:47.232+07:00"
+    }
+  ],
+  "transactions": [
+    {
+      "request": "api/local_r5_a2_invalid/health_request.json",
+      "response": "api/local_r5_a2_invalid/health_response.json",
+      "timing": "api/local_r5_a2_invalid/health_timing.json",
+      "tag": "health",
+      "request_id": "6e8b17e9-58f8-42b8-9abf-4a682128fd4f",
+      "request_id_match": true
+    },
+    {
+      "request": "api/local_r5_a2_invalid/request.json",
+      "response": "api/local_r5_a2_invalid/response.json",
+      "timing": "api/local_r5_a2_invalid/timing.json",
+      "tag": "primary",
+      "request_id": "a5eb973f-ac8b-4531-98cb-bb02f4448de5",
+      "request_id_match": true
+    }
+  ],
+  "checks": {
+    "app_identity": true,
+    "worker_ready": true,
+    "http_415": true,
+    "mode_match": true,
+    "text_sha256_match": true,
+    "no_job": true,
+    "mobile_no_overflow": true,
+    "no_script_errors": true
+  },
+  "started_at": "2026-12-01T15:56:46.818+07:00",
+  "finished_at": "2026-12-01T15:56:47.249+07:00",
+  "observed_ui": {
+    "build": "local_r5_a2",
+    "viewport": {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 844
+    },
+    "api_error": "ไฟล์นี้ใช้ไม่ได้ กรุณาเลือกวิดีโอ MP4 หรือ MOV",
+    "ui_error": "ไฟล์นี้ใช้ไม่ได้ กรุณาเลือกวิดีโอ MP4 หรือ MOV"
+  },
+  "error": null,
+  "browser_errors": [],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 415 (Unsupported Media Type)"
+  ]
+}

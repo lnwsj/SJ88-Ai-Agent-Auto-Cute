@@ -1,0 +1,7 @@
+{
+  "pair_id": "local_a3_invalid",
+  "request_id": "120b7f7e-f66c-4581-84d7-c388545e12f7",
+  "method": "GET",
+  "url": "http://127.0.0.1:57457/api/health",
+  "data": null
+}

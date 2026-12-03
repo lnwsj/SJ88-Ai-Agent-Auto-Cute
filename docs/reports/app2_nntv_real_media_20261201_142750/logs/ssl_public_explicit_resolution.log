@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 01 Dec 2026 07:31:38 GMT
+Content-Type: application/json
+Content-Length: 254
+Connection: keep-alive
+x-request-id: 5cbcb074323f4bcea9e79e7b1036aaa2
+x-content-type-options: nosniff
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+cache-control: private, no-store
+Strict-Transport-Security: max-age=86400
+
+{"app":"sj88-autocute-app2","build":"app2-20261201-134514-r2","ok":true,"worker":true,"features":{"original_audio":true,"subtitles":true,"opening_cover":true},"limits":{"upload_mib":256,"seconds":120,"keep_hours":24},"queue":{"waiting":0,"processing":0}}

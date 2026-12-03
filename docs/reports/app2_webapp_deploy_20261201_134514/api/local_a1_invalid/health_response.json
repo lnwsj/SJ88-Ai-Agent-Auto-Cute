@@ -1,0 +1,25 @@
+{
+  "pair_id": "local_a1_invalid",
+  "request_id": "4bb665ff-6a1a-4266-9f78-bf1f0751c67d",
+  "status": 200,
+  "body": {
+    "app": "sj88-autocute-app2",
+    "build": "local_a1",
+    "ok": true,
+    "worker": true,
+    "features": {
+      "original_audio": true,
+      "subtitles": false,
+      "opening_cover": true
+    },
+    "limits": {
+      "upload_mib": 256,
+      "seconds": 120,
+      "keep_hours": 24
+    },
+    "queue": {
+      "waiting": 0,
+      "processing": 0
+    }
+  }
+}

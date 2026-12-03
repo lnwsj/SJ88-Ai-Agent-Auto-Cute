@@ -1,0 +1,13 @@
+{
+  "pair_id": "r3_a1_VID_20261201_130102",
+  "request_id": "cb471ef8-b37d-4e1a-8c2b-5ea03a493be2",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/jobs/580045c19180432ca9bf2c018b1881fa/submit",
+  "data": {
+    "cover": true,
+    "subtitles": true,
+    "cover_text": "ซุปเห็ดร้อน ๆ",
+    "edit_mode": "auto",
+    "caption_language": "th"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "pair_id": "r3_a1_VID_20261201_130102",
+  "request_id": "a207ba1b-286d-4e97-98a8-1bbe708c47ee",
+  "method": "GET",
+  "url": "https://app2.cutdee.com/api/jobs/580045c19180432ca9bf2c018b1881fa/captions",
+  "data": {
+    "linked_job": "580045c19180432ca9bf2c018b1881fa"
+  }
+}

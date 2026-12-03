@@ -1,0 +1,21 @@
+{
+  "file": "qr_fixture.mp4",
+  "sha256": "4864115890eb025eda80ad8df3900a400042001fefe054224bf7d73642681e5c",
+  "technical": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 360,
+        "height": 640
+      }
+    ],
+    "format": {
+      "duration": "4.000000",
+      "size": "8877"
+    }
+  },
+  "fixture": "synthetic QR encodes an internal QA label"
+}

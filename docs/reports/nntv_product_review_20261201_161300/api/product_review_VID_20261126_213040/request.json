@@ -1,0 +1,15 @@
+{
+  "pair_id": "product_review_VID_20261126_213040",
+  "request_id": "d6362f42-c36d-4b70-8faa-f807eda3a82d",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/jobs/cdf01731ec8a4e0e86ba61e527e9a7ce/submit",
+  "data": {
+    "cover": false,
+    "subtitles": true,
+    "cover_text": "",
+    "edit_mode": "auto",
+    "caption_language": "auto",
+    "workflow": "creative",
+    "narration_text": "ใครกินบะหมี่เผ็ด ต้องลองคู่ปีกไก่ฉ่ำซอส! ใช้ซอสเคลือบไก่เพียวฟู้ดส์ สูตรเผ็ดคูณสอง บีบแล้วคลุกไก่ทอดให้เคลือบทั่ว กินคู่บะหมี่ร้อน ๆ สายเผ็ดกดตะกร้าเหลืองเลย!"
+  }
+}

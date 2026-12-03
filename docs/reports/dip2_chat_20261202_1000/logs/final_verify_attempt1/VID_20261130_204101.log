@@ -1,0 +1,15 @@
+
+===== VID_20261130_204101  |  ชีสดิป ชีสโตะจัง  |  18 phrases
+  - tiktok 9:16 18.4s | cues 18/18 exact 18 min 0.63s | QA passed=True warn=[] | LUFS -14.8 | cover quality_red_ticket 7.2% x1.0 ov 0.13 | callouts 3 | voice x1.04 tempo 1.0 | fx 2/2 | light out 137 src 105
+  - reels 9:16 18.4s | cues 18/18 exact 18 min 0.63s | QA passed=True warn=[] | LUFS -14.8 | cover quality_red_ticket 6.8% x1.0 ov 0.12 | callouts 3 | fx 2/2
+  - clean 1:1 18.4s | cues 18/18 exact 18 min 0.63s | QA passed=True warn=[] | LUFS -14.8 | cover quality_red_ticket 4.8% x1.0 ov 0.06 | callouts 3 | fx 2/2
+  - TTS: gemini_38 gemini-3.8-flash-tts voice Zephyr slot#6 16.82s  similarity 0.88
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_204101_moments.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_204101_fx.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_204101_sub_sync.jpg
+  - raw take: 16.8s  11.3 chars/s  similarity 0.91
+    transcript: ใครอยากชิมมันท่อนร้อนร้อนเตรียมท่วยเล็กข้างจ่านร้อนร้อนไว้ใส่ชีสดิบตักมันท่อดขึ้นจากเตาพักสะครู่แล้วค่อยจิ้มสอดท่วยนี้ใช้ชีสโตจังจุ่มครึ่งชิ้นก็ได้ทั้งความกรอบกับรสชีสในคำเดียวใครชอบจิ้มลองดูตะกล้า
+  - final-mix sync: compared 10 cues  mean off 0.005s  max 0.022s  >0.5s: 0  worst [(0.02200000000000024, 'เตรียมถ้วยเล็ก'), (0.02200000000000024, 'ข้างจานร้อน ๆ'), (0.0050000000000001155, 'มันทอดร้อน ๆ')]
+  FAIL: tiktok: --exposure auto is in the content but the render carries no exposure report (re-render)
+
+RESULT: FAIL

@@ -1,0 +1,21 @@
+{
+  "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_204520",
+  "request_id": "a55312d093dc443585549863a728aa2d",
+  "mode": "tts",
+  "text_sha256": "a9a974a11028cdca024fa4b0afe88b89995aaf0cb24cafa6d2dd061379b9ced5",
+  "source_sha256": "d77296b532ac15f7cb6fbe5400ba285a04ada4ad4d04f3454fa121f9eae29241",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "method": "POST",
+  "text": "ฟรายส์ลอนกรอบ จุ่มชีสพอดี ชีสดิป ของชีสโตะจัง เป็นซอสจิ้ม ของทอด ซอส เนียนเกาะปลาย ฟรายส์ จุ่มเพิ่ม ได้ตามชอบ ถ้าจะจิ้ม แค่ปลาย ให้ซอสเคลือบ บางๆ หรือจุ่ม อีกสักนิด ให้ชีสเกาะ ตามร่องฟรายส์ ก็ได้ วางถ้วย ไว้ข้างจาน ชวนกันจิ้ม",
+  "model": "gemini-3.8-flash-tts",
+  "response_format": {
+    "type": "audio",
+    "mime_type": "audio/wav",
+    "sample_rate": 24000
+  },
+  "voice": [
+    {
+      "voice": "Zephyr"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "stem": "VID_20261130_210041",
+  "initial_presentation": {
+    "tiktok": [],
+    "reels": [],
+    "clean": []
+  },
+  "cover": {
+    "position": "top",
+    "scale": 1.0
+  },
+  "retimed": [
+    {
+      "text": "เคลือบด้านเดียว",
+      "anchor": "ลงในถ้วย",
+      "cue_start": 5.547,
+      "start": 5.4,
+      "end": 7.0
+    },
+    {
+      "text": "เหลือขอบกรอบ",
+      "anchor": "อีกด้านเหลือ",
+      "cue_start": 10.66,
+      "start": 10.51,
+      "end": 12.11
+    },
+    {
+      "text": "ชีสโตะจัง",
+      "anchor": "ใช้ชีสโตะจัง",
+      "cue_start": 15.96,
+      "start": 15.81,
+      "end": 17.41
+    }
+  ],
+  "source_sha256": "6d904fdca555d532e23e42162f5288a77079acc0f240ba4684222f5d4f0ff4be",
+  "initial_reels_sha256": "20cea4db28b4babc6be26283b90096abcf8392f5a4ce3f38c4a5e223401cf2d5",
+  "original_take_sha256": "489b2367ee968db172fa88ae688bb202dccbb90eed0ec976134511c96fe1a2cf",
+  "first_cut_count": 7
+}

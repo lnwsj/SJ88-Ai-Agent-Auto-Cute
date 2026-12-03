@@ -1,0 +1,15 @@
+{
+  "pair_id": "skill_short-script",
+  "request_id": "f51b3c18-9f28-4740-8e9a-c23d7520e3ab",
+  "mode": "script",
+  "text_sha256": "682a292b68f7d663232375255161bf1c62f3213c592424878e2644facc4d4258",
+  "method": "POST",
+  "path": "/api/check",
+  "body": {
+    "case": "short-script",
+    "pair_id": "skill_short-script",
+    "request_id": "f51b3c18-9f28-4740-8e9a-c23d7520e3ab",
+    "mode": "script",
+    "text": "ตรวจว่าฮุกสั้นยังใช้เป็นบทเต็มไม่ได้"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "pair_id": "base_a1_VID_20261201_125847",
+  "request_id": "ce5a668a-a2b2-4e1f-82b1-f1fdc63cba75",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/jobs/b034bfbdb8994014a8b38d722b4b0525/preview",
+  "data": {
+    "cover": true,
+    "subtitles": true,
+    "cover_text": "ซอสปรุงรส"
+  }
+}

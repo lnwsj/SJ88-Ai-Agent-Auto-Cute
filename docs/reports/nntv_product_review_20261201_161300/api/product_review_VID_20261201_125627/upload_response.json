@@ -1,0 +1,35 @@
+{
+  "pair_id": "product_review_VID_20261201_125627",
+  "request_id": "655cf08d-f750-42c4-a870-19f99bd23f7f",
+  "status": 201,
+  "body": {
+    "id": "c5e3cad1500f48b7b4ca582d8c9cd81f",
+    "name": "VID_20261201_125627.mp4",
+    "status": "draft",
+    "created_at": 1796118948.7933753,
+    "expires_at": 1796205409.6530676,
+    "input": {
+      "duration": 17.7358,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 129013489,
+      "sha256": "85681139d26172f517a726963611e067ae5a27e61683edbb9d9b3e04dd76f1cd"
+    },
+    "settings": {},
+    "poster_url": "/api/jobs/c5e3cad1500f48b7b4ca582d8c9cd81f/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

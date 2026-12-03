@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "timestamp_units": "seconds",
+  "timestamp_basis": "FFmpeg showinfo pts_time with -copyts on the first decoded frame selected at or after seek_at_seconds",
+  "image_processing": "FFmpeg autorotation, native frame crop and square-pixel JPEG encoding",
+  "entries": [
+    {
+      "stem": "VID_20261126_213040",
+      "source_path": "input/nntv/VID_20261126_213040.mp4",
+      "source_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+      "preflight_source_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+      "source_sha256_matches_preflight": true,
+      "label": {
+        "path": "screenshots/source_VID_20261126_213040__label.jpg",
+        "seek_at_seconds": 2.05,
+        "original_script_at_seconds": 2.05,
+        "source_frame_pts_seconds": 2.059089,
+        "source_frame_width_px": 1080,
+        "source_frame_height_px": 1920,
+        "crop_pixels": {
+          "x": 216,
+          "y": 192,
+          "width": 670,
+          "height": 1076
+        },
+        "sha256": "12b6d2dfbd2c295ff54cfad35347dc8347549654de27185b730d27020d7f2be8",
+        "observation_th": "ฉลาก Pure Foods ซอสเคลือบไก่ สูตรเผ็ด x 2"
+      },
+      "dish": {
+        "path": "screenshots/source_VID_20261126_213040__dish.jpg",
+        "seek_at_seconds": 14.34,
+        "original_script_at_seconds": 14.34,
+        "source_frame_pts_seconds": 14.3472,
+        "source_frame_width_px": 1080,
+        "source_frame_height_px": 1920,
+        "crop_pixels": {
+          "x": 28,
+          "y": 644,
+          "width": 1008,
+          "height": 1122
+        },
+        "sha256": "4485988ea6b0c489dd94806055c13dcab79a6948a88a1bf66ef1d0e060722b56",
+        "observation_th": "ปีกไก่เคลือบซอสวางคู่กับบะหมี่ในจาน"
+      }
+    },
+    {
+      "stem": "VID_20261201_125627",
+      "source_path": "input/nntv/new/VID_20261201_125627.mp4",
+      "source_sha256": "85681139d26172f517a726963611e067ae5a27e61683edbb9d9b3e04dd76f1cd",
+      "preflight_source_sha256": "85681139d26172f517a726963611e067ae5a27e61683edbb9d9b3e04dd76f1cd",
+      "source_sha256_matches_preflight": true,
+      "label": {
+        "path": "screenshots/source_VID_20261201_125627__label.jpg",
+        "seek_at_seconds": 8.9,
+        "original_script_at_seconds": 1.11,
+        "source_frame_pts_seconds": 8.900578,
+        "source_frame_width_px": 2160,
+        "source_frame_height_px": 3840,
+        "crop_pixels": {
+          "x": 54,
+          "y": 1210,
+          "width": 1782,
+          "height": 1920
+        },
+        "sha256": "078f08e98cc3d5fe3e85f4b2a018d73d0df608edd7be636ccdcecf72d13baa1e",
+        "observation_th": "ฉลากกระปุกฝาทอง สูตรหมู ครบรส และข้อความ ผลิตจากเนื้อหมูแท้ ไม่ผสมแป้ง",
+        "reason_for_timestamp_change_th": "เวลาเดิม 1.11 วินาทีเห็นชื่อสูตร แต่แสงสะท้อนทับข้อความเรื่องเนื้อหมู เฟรมที่ 8.90 วินาทีอ่านได้ชัดกว่า"
+      },
+      "dish": {
+        "path": "screenshots/source_VID_20261201_125627__dish.jpg",
+        "seek_at_seconds": 4.8,
+        "original_script_at_seconds": 4.8,
+        "source_frame_pts_seconds": 4.815611,
+        "source_frame_width_px": 2160,
+        "source_frame_height_px": 3840,
+        "crop_pixels": {
+          "x": 22,
+          "y": 518,
+          "width": 2116,
+          "height": 2438
+        },
+        "sha256": "0a3ec32c599a1444b5e96c1625a39b4e5474042812f857fb59fccf94af6dd9be",
+        "observation_th": "น้ำซุปเห็ดในหม้อ เห็นเห็ดชิ้นและผัก"
+      }
+    },
+    {
+      "stem": "VID_20261201_125847",
+      "source_path": "input/nntv/new/VID_20261201_125847.mp4",
+      "source_sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72",
+      "preflight_source_sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72",
+      "source_sha256_matches_preflight": true,
+      "label": {
+        "path": "screenshots/source_VID_20261201_125847__label.jpg",
+        "seek_at_seconds": 2.16,
+        "original_script_at_seconds": 2.16,
+        "source_frame_pts_seconds": 2.191933,
+        "source_frame_width_px": 2160,
+        "source_frame_height_px": 3840,
+        "crop_pixels": {
+          "x": 454,
+          "y": 480,
+          "width": 1210,
+          "height": 2938
+        },
+        "sha256": "f49acbaaa467df4eaceab113afd60268d5db2f47d33b274b247c578d3bb29ad2",
+        "observation_th": "ฉลาก NIZE ซอสปรุงรสอเนกประสงค์ สูตรไม่ใส่น้ำตาล"
+      },
+      "dish": {
+        "path": "screenshots/source_VID_20261201_125847__dish.jpg",
+        "seek_at_seconds": 4.75,
+        "original_script_at_seconds": 4.75,
+        "source_frame_pts_seconds": 4.7824,
+        "source_frame_width_px": 2160,
+        "source_frame_height_px": 3840,
+        "crop_pixels": {
+          "x": 22,
+          "y": 556,
+          "width": 2116,
+          "height": 2324
+        },
+        "sha256": "a1d57e73c88e58e0752014c7d049a0612156d3b8b13a6811e790d4b4a11ee4f3",
+        "observation_th": "กระบวยกับหม้อซุปที่เห็นเห็ดและผักในน้ำซุป"
+      }
+    },
+    {
+      "stem": "VID_20261201_130102",
+      "source_path": "input/nntv/new/VID_20261201_130102.mp4",
+      "source_sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526",
+      "preflight_source_sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526",
+      "source_sha256_matches_preflight": true,
+      "label": {
+        "path": "screenshots/source_VID_20261201_130102__label.jpg",
+        "seek_at_seconds": 16.1,
+        "original_script_at_seconds": 4.1,
+        "source_frame_pts_seconds": 16.107389,
+        "source_frame_width_px": 2160,
+        "source_frame_height_px": 3840,
+        "crop_pixels": {
+          "x": 54,
+          "y": 672,
+          "width": 2084,
+          "height": 2650
+        },
+        "sha256": "1f14157cfeb6bce0bc8e184922f1de5b0e24e9540bc8e6f63b7ca41e36ee788c",
+        "observation_th": "ฉลากซองชมพู NIZE ผงปรุงรสคลีน สูตรหมู กลมกล่อม",
+        "reason_for_timestamp_change_th": "ใช้ช่วงที่ยกซองตรงเข้ากล้องและอ่านข้อความชื่อสูตรได้ชัดกว่า"
+      },
+      "dish": {
+        "path": "screenshots/source_VID_20261201_130102__dish.jpg",
+        "seek_at_seconds": 13.2,
+        "original_script_at_seconds": 1.12,
+        "source_frame_pts_seconds": 13.218022,
+        "source_frame_width_px": 2160,
+        "source_frame_height_px": 3840,
+        "crop_pixels": {
+          "x": 22,
+          "y": 730,
+          "width": 2116,
+          "height": 2572
+        },
+        "sha256": "1dc875b14107b82c3ba7449c245206a2b309bd354b9f99e1334a1a2a2a128983",
+        "observation_th": "ซุปเห็ดร้อนพร้อมต้นหอมสีเขียวในหม้อ",
+        "reason_for_timestamp_change_th": "ใช้เฟรมที่เห็นต้นหอมตามบทและเห็นเห็ดในหม้อ"
+      }
+    },
+    {
+      "stem": "VID_20261201_130200",
+      "source_path": "input/nntv/new/VID_20261201_130200.mp4",
+      "source_sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f",
+      "preflight_source_sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f",
+      "source_sha256_matches_preflight": true,
+      "label": {
+        "path": "screenshots/source_VID_20261201_130200__label.jpg",
+        "seek_at_seconds": 7.2,
+        "original_script_at_seconds": 6.6,
+        "source_frame_pts_seconds": 7.206811,
+        "source_frame_width_px": 2160,
+        "source_frame_height_px": 3840,
+        "crop_pixels": {
+          "x": 32,
+          "y": 710,
+          "width": 1566,
+          "height": 2438
+        },
+        "sha256": "45dfaa09ec9470fadfb5e3aa131ad78e690bb7b7732f83965e1e3a8d72ce9b91",
+        "observation_th": "ฉลากกระปุกฟ้า NIZE ผงปรุงรสคลีน สูตรกลมกล่อม มีข้อความ Vegan",
+        "reason_for_timestamp_change_th": "ใช้เฟรมที่อ่านข้อความ Vegan บนฉลากได้ชัด กำกับเฉพาะผลิตภัณฑ์ปรุงรส"
+      },
+      "dish": {
+        "path": "screenshots/source_VID_20261201_130200__dish.jpg",
+        "seek_at_seconds": 9.64,
+        "original_script_at_seconds": 9.64,
+        "source_frame_pts_seconds": 9.664567,
+        "source_frame_width_px": 2160,
+        "source_frame_height_px": 3840,
+        "crop_pixels": {
+          "x": 0,
+          "y": 230,
+          "width": 2160,
+          "height": 3302
+        },
+        "sha256": "a146d6161496ae6940a7a278fb493b6a22774c8d030f2f83ee6be7c7cd6af6d6",
+        "observation_th": "ชิ้นไก่และเห็ดในน้ำซุป มองเห็นไก่และดอกเห็ดชัดเจน"
+      }
+    }
+  ]
+}

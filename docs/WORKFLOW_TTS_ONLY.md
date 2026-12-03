@@ -19,21 +19,57 @@
 
 | § | หัวข้อ | ใช้ API ไหม |
 | :--- | :--- | :--- |
+| 0 | **Master Checklist & Decision Tree (เช็กลิสต์คุมงานตั้งแต่ต้นจนจบ)** | — |
 | 1 | ทำไมต้องเป็นแบบนี้ + ตัวเลขที่ต้องรู้ (โควต้า) | — |
 | 2 | ภาพรวม: งานแต่ละชิ้นใครทำ (ก่อน vs หลัง) | — |
 | 3 | เครื่องมือ (script ทั้งหมดใน skill) | — |
-| 4 | ขั้นที่ 0 — เตรียมคีย์และตรวจคีย์ | เฉพาะ `--ping` (1 ครั้ง/คีย์) |
-| 5 | ขั้นที่ 1 — รับคลิป และ สำรวจด้วยตา | ไม่ |
-| 6 | ขั้นที่ 2 — ออกแบบชุดอนิเมชันต่อคลิป | ไม่ |
-| 7 | ขั้นที่ 3 — เขียนไฟล์ content (บทพากย์ + ทุกอย่าง) | ไม่ |
-| 8 | ขั้นที่ 4 — ตรวจออฟไลน์ก่อนใช้โควต้า | ไม่ |
-| 9 | ขั้นที่ 5 — Dry run (ซ้อม render) | ไม่ |
-| 10 | ขั้นที่ 6 — Render จริง | **ใช่ — 1 TTS ต่อคลิป** |
-| 11 | ขั้นที่ 7 — ตรวจผล | ไม่ |
-| 12 | ขั้นที่ 8 — ส่งมอบ + บันทึกจริงของรอบ 2026-11-27 / 2026-11-28 / 2026-11-29 | — |
-| 13 | แก้ไขโดยไม่ใช้ TTS (reuse voice / เปลี่ยนอนิเมชัน) | ไม่ |
-| 14 | Troubleshooting | — |
-| 15 | ภาคผนวก: schema, กลไกของ driver, กฎ WordSub | — |
+| 4 | ขั้นที่ 0 — เตรียมคีย์, ตรวจพื้นที่ดิสก์ (`D:\autocute_tmp`), และกฎ PowerShell 5.1 | เฉพาะ `--ping` (1 ครั้ง/คีย์) |
+| 5 | ขั้นที่ 1 — รับคลิป, สกัด 24 เฟรม, แยกคลิปพูด/ไม่พูด (VAD+ASR), และจับพิกัด QR | ไม่ |
+| 6 | ขั้นที่ 2 — ออกแบบชุดอนิเมชัน, เสียง, ปก 3 บรรทัด, และโปรไฟล์แสงซองสีเข้ม | ไม่ |
+| 7 | ขั้นที่ 3 — เขียนไฟล์ `content.json` (บทพากย์ + ปก + ป้าย + FX + Censor + Social Pack) | ไม่ |
+| 8 | ขั้นที่ 4 — ตรวจออฟไลน์ (`tts_only_check.py`) + **Pre-Render QR Audit (`tts_only_qr_audit.py`)** | ไม่ |
+| 9 | ขั้นที่ 5 — Dry run (ซ้อม render 0 API) | ไม่ |
+| 10 | ขั้นที่ 6 — Render จริง (`tts_only_render.py`) | **ใช่ — 1 TTS ต่อคลิป** |
+| 11 | ขั้นที่ 7 — ตรวจผล (`tts_only_verify.py --asr` + `tts_only_qr_audit.py` + ตรวจภาพ QA ด้วยตา) | ไม่ |
+| 12 | ขั้นที่ 8 — ส่งมอบ (SHA-256) + บันทึกจริงของทุกรอบ (`2026-11-27` ถึง `2026-12-02`) | — |
+| 13 | แก้ไขโดยไม่ใช้ TTS (`--reuse-voice --force` / เปลี่ยนอนิเมชัน / แก้แสง / แก้ QR) | ไม่ |
+| 14 | Troubleshooting ครบทุกอาการ (รวมเคส Dark-Pouch, Frame-0 Luma, Frosted-Tape QR) | — |
+| 15 | ภาคผนวก: schema, กลไกของ driver, กฎ WordSub, คลิปพูดเอง + DeepFilterNet3 | — |
+
+---
+
+## 0. Master Checklist & Decision Tree (เช็กลิสต์คุมงานครบทุกขั้น)
+
+ใช้ตารางนี้เป็นเช็กลิสต์หลักทุกครั้งที่เริ่มแบตช์ใหม่ — **ห้ามข้ามขั้น และห้ามยิง TTS ก่อนผ่านขั้น 4**:
+
+```mermaid
+flowchart TD
+    S0["ขั้น 0: ตรวจคีย์ .env + เช็กพื้นที่ดิสก์ C:/D:<br/>ตั้ง TEMP/TMP = D:\autocute_tmp"] --> S1["ขั้น 1: สกัด 24 เฟรม/คลิป (--count 24 --cols 5)<br/>+ รัน Silero VAD & Whisper ASR (tts_only_speech.py)"]
+    S1 --> D1{"มีเสียงคนพูดขายสินค้าจริง?"}
+    D1 -- "ใช่ (พูดจริง)" --> M1["โหมด audio: speech (0 TTS)<br/>ล้าง transcript + DeepFilterNet3"]
+    D1 -- "ไม่ (เงียบ / เสียงแทรกนอกบท / หลอน)" --> M2["โหมด Google TTS 3.8 (1 TTS/คลิป)<br/>คัดเสียงผู้หญิงไม่ซ้ำกันในแบตช์"]
+    M1 --> D2{"พบ QR Code / Line ID / เบอร์โทร?"}
+    M2 --> D2
+    D2 -- "พบ" --> Q1["อ่านพิกัดจากกริด 0.02 (tts_only_seed.py)<br/>วาดกรอบตรวจด้วยตาทุก seed"]
+    D2 -- "ไม่พบ" --> S3["ขั้น 2–3: ออกแบบปก/อนิเมชัน + เขียน content.json"]
+    Q1 --> S3
+    S3 --> S4A["ขั้น 4A: tts_only_check.py<br/>ต้องได้ hard problems=0 warnings=0"]
+    S4A --> S4B["ขั้น 4B (ถ้ามี QR): tts_only_qr_audit.py ก่อนเรนเดอร์!<br/>ต้องได้ UNCOVERED: 0 (RESULT: PASS)"]
+    S4B --> S6["ขั้น 6: tts_only_render.py<br/>(1 TTS/คลิป · บล็อก Gemini text 100%)"]
+    S6 --> S7A["ขั้น 7A: tts_only_verify.py --asr<br/>ต้องได้ RESULT: PASS (sync, แสง, QA)"]
+    S7A --> S7B["ขั้น 7B: tts_only_qr_audit.py + เปิดดูภาพด้วยตา<br/>(_qa_sheet / _moments / _censor / _sub_sync)"]
+    S7B -- "ติดแสง/QR/ปก" --> FIX["แก้ 0 API ด้วย --force --reuse-voice<br/>แล้วกลับไปขั้น 7A"]
+    S7B -- "ผ่านครบ 100%" --> S8["ขั้น 8: ตรวจ manifest.json ทุก export<br/>คัดลอก *_reels.mp4 + เช็ก SHA-256 + ลบ temp"]
+```
+
+**เช็กลิสต์ก่อนส่งมอบทุกแบตช์ (ต้องติ๊กครบทุกข้อ):**
+- [ ] **0 Gemini Text/Vision**: `gemini_text_attempts == 0` ใน log และ `_tts_only_stats.json` (ห้ามพิมพ์ค่า API key ลงแชต/log)
+- [ ] **24 เฟรม + VAD/ASR**: ดู `sheet_1/2/3.jpg` ครบทุกคลิป แยกชัดระหว่างเสียงพูดจริง vs เสียงแทรกนอกบท vs Whisper หลอนจากความเงียบ
+- [ ] **QR / Line ID / เบอร์โทร**: ถ้าเห็นแม้เพียงบางช่วง (รวมถึงแบบมีเทปขุ่นปิดแต่ยังอ่านได้) ต้องมี `censor` ที่ตรวจด้วย `tts_only_seed.py` และผ่าน `tts_only_qr_audit.py` (`UNCOVERED: 0`, `RESULT: PASS`) + เปิดตรวจ `*_censor.jpg` ด้วยตา
+- [ ] **4K & แสง**: คลิป 4K ใส่ `--zoom-max 1.9 --exposure auto` ทุกคลิป และ `tts_only_verify.py` ต้องไม่ติด `darker than its exposure target`
+- [ ] **ปกพรีเซนเตอร์**: คลิปที่มีคนถือซองใช้ `--cover-position bottom --cover-scale 0.72–0.78` และตรวจช่อง `t=0.3s/1.2s` ใน `*_moments.jpg` ว่าไม่บังหน้าและไม่บังชื่อสินค้า (หลีกเลี่ยง `market` / `comic` ที่ตัดเหลือ 2 บรรทัด)
+- [ ] **Verify & Manifest**: `tts_only_verify.py --asr` = `RESULT: PASS`, ทุก `manifest.json` มี `outputs[i].qa.passed == true` และ `errors == []`
+- [ ] **ส่งมอบ & Hash**: คัดลอก `*_reels.mp4` ไปที่ `output/Real/<NNNNN>/` (หรือโฟลเดอร์ปลายทางที่ผู้ใช้ระบุ เช่น `C:\Users\...\Videos\For bot\<สินค้า>\`) พร้อมตรวจ **SHA-256 ตรงกัน 100%** + ลบ `D:\autocute_tmp` และแจ้งรายการคำเฉพาะให้ผู้ใช้ช่วยฟังยืนยันเสียงเอง
 
 ---
 
@@ -131,6 +167,23 @@ py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_keys.py --ping
 
 > คีย์ที่วางในแชต = ข้อมูลลับ ห้ามใส่ในโค้ด, commit, รายงาน, ไฟล์ content, และไฟล์ใน `output/`
 
+### 4.2 เช็กพื้นที่ดิสก์, ย้ายไฟล์ชั่วคราวไป `D:\autocute_tmp` และกฎ PowerShell 5.1
+
+การเรนเดอร์คลิป 4K หลายคลิปต่อเนื่องสร้างไฟล์ชั่วคราวของ FFmpeg/Whisper/Pillow จำนวนมาก — ทำตามนี้ทุกครั้งก่อนเริ่มแบตช์:
+
+```powershell
+# 1) เช็กพื้นที่ว่างของไดรฟ์ C: และ D:
+Get-PSDrive C, D | Select-Object Name, @{n='FreeGB';e={[math]::Round($_.Free/1GB,2)}}
+
+# 2) ตั้ง TEMP/TMP ไปที่ D:\autocute_tmp เสมอก่อนรัน render (ไม่กินพื้นที่ C:)
+New-Item -ItemType Directory -Force -Path D:\autocute_tmp | Out-Null
+$env:TEMP = 'D:\autocute_tmp'; $env:TMP = 'D:\autocute_tmp'
+
+# 3) กฎ PowerShell 5.1: ห้ามเชื่อมคำสั่งด้วย && ให้ใช้ ; if ($LASTEXITCODE -eq 0) { ... } เสมอ
+```
+
+หลังส่งมอบเสร็จให้ลบโฟลเดอร์ชั่วคราวทิ้งด้วย `Remove-Item -Recurse -Force D:\autocute_tmp -ErrorAction SilentlyContinue`
+
 ---
 
 ## 5. ขั้นที่ 1 — รับคลิป และ สำรวจด้วยตา
@@ -144,12 +197,16 @@ py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_keys.py --ping
 ffprobe -v error -show_entries format=duration:stream=codec_type,width,height:stream_side_data=rotation -of default=nw=1 input/<STEM>.mp4
 ```
 
-**5.2 สกัดเฟรมให้ตัวเองดู**
+**5.2 สกัดเฟรมแบบละเอียด (24 เฟรม/คลิป) + สำรวจเสียงพูดพร้อมกัน (0 API)**
+
+แนะนำใช้ **`--count 24 --cols 5`** แทนค่าเริ่มต้น 12 เฟรม เพื่อไม่พลาดจังหวะมือขยับไวหรือ QR Code / Line ID ที่โผล่แค่เสี้ยววินาที และรัน `tts_only_speech.py --asr` คู่กันเพื่อแยกคลิปพูดจริงออกจากคลิปเงียบ/เสียงแทรกทันที:
 
 ```powershell
-# 12 เฟรมเท่า ๆ กัน (2 contact sheets) + 4 เฟรมเปิด (เฟรมเดียวกับที่ pipeline ใช้วางปก)
-py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_frames.py --input input/<STEM>.mp4
-#   → output/_frames/<STEM>/sheet_1.jpg, sheet_2.jpg, opening/f00.jpg … f03.jpg
+# 24 เฟรมเท่า ๆ กัน (sheet_1.jpg, sheet_2.jpg, sheet_3.jpg) + 4 เฟรมเปิด → output/_frames/<STEM>/
+py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_frames.py --input input/<STEM>.mp4 --count 24 --cols 5
+
+# ตรวจจับเสียงพูด (Silero VAD) + ถอดเสียง (Whisper large บน GPU ในเครื่อง, 0 API)
+py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_speech.py --input input/<STEM>.mp4 --asr --json output/_frames/speech/<STEM>.json
 
 # ภาพเต็มจอ ณ เวลาหนึ่ง (ย่อเหลือกว้าง 720px; `--width 1080` สำหรับคลิป 4K)
 py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_frames.py --input input/<STEM>.mp4 --at 2.79 --name full_2s
@@ -161,18 +218,33 @@ py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_frames.py --input input/
 py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_frames.py --input input/<STEM>.mp4 --at 2.79 --crop 420 540 1080 800 --name title
 ```
 
-**5.3 Agent เปิดดูด้วย Read tool (image)**: `sheet_1.jpg`, `sheet_2.jpg` → เข้าใจลำดับภาพ ฉาก มุมกล้อง และช่วงเวลาที่ฉลากชัด
+**เกณฑ์แยกคลิปพูดจริง vs คลิปพากย์ TTS (จากผล `tts_only_speech.py --asr`):**
+- **พูดจริง (`"audio": "speech"`, 0 TTS)**: พรีเซนเตอร์พูดรีวิวสินค้าต่อเนื่องเป็นเรื่องราว → เก็บเสียงเดิม ตัดเดดแอร์ ลดนอยส์ด้วย DeepFilterNet3
+- **เสียงคุยแทรกนอกบท → ใช้ TTS**: เช่น Silero VAD เจอเสียงพูด 1–4 วินาที แต่ Whisper ถอดออกมาเป็นคำคุยข้างกล้อง (`"ถึงว่า ไฟไม่ติด ดึง..."`, `"มันกลับมาก"`) ไม่ใช่บทขายสินค้า → พากย์ทับด้วย Google TTS 3.8
+- **เงียบ / Whisper หลอน → ใช้ TTS**: VAD = `0.0s` แต่ Whisper สร้างคำซ้ำ ๆ เช่น `"ที่สุดที่สุด..."` หรือ `"ที่สุดท้าย..."` จากเสียงลม/บรรยากาศ → พากย์ทับด้วย Google TTS 3.8
+
+**5.3 Agent เปิดดูด้วย Read tool (image)**: เปิดดู **`sheet_1.jpg`, `sheet_2.jpg`, `sheet_3.jpg` ครบทุกแผ่นทุกคลิป** → เข้าใจลำดับภาพ ฉาก มุมกล้อง ช่วงที่ฉลากชัด และตรวจหา QR Code / Line ID / เบอร์โทร / โลโก้คู่แข่งทุกมุมซอง
 แล้ว crop ซ้ำจน**อ่านข้อความบนฉลากได้ครบ**: ชื่อสินค้า แบรนด์ สูตร จุดเด่นที่พิมพ์ไว้ วิธีใช้ คำเตือน — เฟรมที่เบลอให้หาเวลาอื่นที่คมกว่า
 (ใน contact sheet แต่ละภาพมีป้าย `t=…s` กำกับ ให้ใช้เวลานั้นสั่ง crop)
 
-**5.3b คลิปที่มี QR Code / เบอร์โทร / โลโก้ที่ต้องเซนเซอร์**: หาเฟรมที่ป้ายนั้น**ชัดและไม่ถูกนิ้วบัง** (ปกติช่วง close-up) → เปิดเฟรมซูมพร้อมกริด → อ่านกรอบของ**ป้ายทั้งป้าย** (กรอบแดงรอบ QR รวมข้อความ "Scan QR Code") เป็น `[x1, y1, x2, y2]` 0–1 → **วาดกรอบที่อ่านได้ลงบนเฟรมซูมแล้วดูอีกครั้งก่อนใช้** (การอ่านจากภาพย่อคลาดได้ 0.05–0.08 ของจอแล้ว tracker จะไปตามนิ้วแทน) → ใส่ในบล็อก `censor` ของคลิป (§7.2)
+**5.3b คลิปที่มี QR Code / Line ID (`@Purefoods`) / เบอร์โทร / โลโก้ที่ต้องเซนเซอร์**:
+- ตรวจทั้ง **ป้ายแดง-ขาว `"Scan QR Code เพื่อดูไอเดียเมนู"`** (มักอยู่มุมขวาล่างของซอง) และ **ข้อความ `"ติดต่อเรา Line : @Purefoods"` + QR ขาว-ดำ** (มักอยู่มุมซ้ายล่างของซอง — **แม้มีเทปขุ่นปิดทับบนซองจริง แต่ถ้ายังพอมองเห็นชื่อ `@Purefoods` หรือลาย QR ลาง ๆ ก็ต้องปิดด้วยสติ๊กเกอร์**)
+- หาเฟรมที่ป้ายนั้น**ชัดและไม่ถูกนิ้ว/ตะเกียบ/ชิ้นเนื้อบัง** → สั่ง `tts_only_seed.py --centre X Y --half H` เพื่อเปิดเฟรมซูมกริดละเอียด `0.02` → อ่านกรอบ `[x1, y1, x2, y2]` 0–1 → **วาดกรอบกลับลงเฟรมซูมด้วย `--box` แล้วเปิดดูด้วยตาทุก seed ก่อนใช้**
+- **เทคนิคเลือกกรอบ seed ให้ tracker ไม่หลง (บทเรียนจริงรอบ 2026-12-02):**
+  - หลีกเลี่ยงขอบชามสีขาวสว่าง, ตะเกียบเฉียง, หรือหูหม้อสีเข้มภายในกรอบสีเขียว (เพราะ template matching จะไปจับขอบชาม/ขอบซองแทน)
+  - ถ้ามีเทปขุ่นปิด QR จนคอนทราสต์ต่ำ ให้ขยายกรอบสีเขียวครอบ**ทั้งแผ่นเทป + ข้อความ `Line : @Purefoods` + ลาย QR** ในเฟรม close-up ที่ใหญ่และชัด (1 seed ที่รายละเอียดสูงจะไม่เกิด false positive บนโต๊ะกระจกหรือน้ำจิ้ม)
+  - ถ้าป้ายหายออกนอกเฟรมหรือถูกนิ้วบังเป็นช่วง ๆ ให้แบ่งหลาย seed ด้วย `since` / `until` ที่ไม่ซ้อนทับกัน (ป้องกันสติ๊กเกอร์ขึ้นซ้อน 2 อันพร้อมกัน)
 
 ```powershell
-# วาดกรอบ seed กลับลงเฟรมซูม (กริดละเอียด 0.02): เขียว = กรอบ, ฟ้าอ่อน = ขอบเขตสติ๊กเกอร์, แดง = จุดกึ่งกลาง — ต้องครอบป้ายทั้งป้าย
+# ขั้น A: เปิดเฟรมซูมกริด 0.02 รอบจุดที่เห็น QR (ไม่ต้องระบุ --box)
 py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_seed.py --input input/<STEM>.mp4 --at 9.5 `
-  --box 0.783 0.461 0.895 0.535 --out output/_frames/seed/<STEM>_qr.jpg
+  --centre 0.78 0.52 --half 0.22 --out output/_frames/seed/<STEM>_grid.jpg
+
+# ขั้น B: วาดกรอบ seed กลับลงเฟรมซูม (เขียว = กรอบ, ฟ้าอ่อน = ขอบเขตสติ๊กเกอร์, แดง = จุดกึ่งกลาง) — ต้องครอบป้ายทั้งป้าย
+py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_seed.py --input input/<STEM>.mp4 --at 9.5 `
+  --box 0.783 0.461 0.895 0.535 --out output/_frames/seed/<STEM>_check.jpg
 ```
- · ตัวตรวจ QR อัตโนมัติ (OpenCV, zxing) **ใช้ไม่ได้**กับ QR ละเอียด/เบลอแบบนี้ (ตรวจ 0 ครั้งทั้งที่เห็นชัด) จึงต้องให้ seed ด้วยตา
+ · ตัวตรวจ QR อัตโนมัติ (OpenCV, zxing) **ใช้ไม่ได้**กับ QR ละเอียด/เบลอ/เอียง/ติดเทปขุ่น จึงต้องให้ seed ด้วยตาและตรวจซ้ำด้วย `tts_only_qr_audit.py` เสมอ (§8.2)
 
 **5.3c คลิปที่พูดเอง (พรีเซนเตอร์พูด — ให้เก็บเสียงเดิม + ซับ + ตัดเดดแอร์)**: ใส่ `"audio": "speech"` ในคลิป → ไม่ใช้ TTS เลย เครื่องทำเอง (กลไก §15.5):
 - **ตัดเดดแอร์**: Silero VAD หาช่วงที่พูดจริง (เสียงรถ/เสียงชักสายดังแต่ไม่ใช่คำพูดไม่นับ) → ช่วงเงียบเกิน 0.6 วิ ถูกย่อเหลือ 0.35 วิ · หัว/ท้ายคลิปที่ไม่พูดถูกตัด (เก็บ 0.2 / 0.45 วิ)
@@ -233,6 +305,15 @@ Agent ฟังไม่ได้เหมือนเดิม: transcript ข�
 - 084519 = `quality_lime_meter` + `slide_rl` + `word_bounce` + transition `whip` + look `viral_vivid`
 
 > hook ของ preset นี้ตั้งเป็น `challenge` ("สายแซ่บ…") ซึ่งเหมาะกับของเผ็ด — แต่ใน workflow นี้ hook มาจากวลีแรก ๆ ที่ Agent เขียนเอง จึงไม่มีผล
+
+### 6.2 กฎออกแบบสำคัญที่ผ่านงานผลิตจริง (2026-12-01 / 2026-12-02)
+
+1. **สลับเสียงผู้หญิงไม่ซ้ำกันในแบตช์**: ช่องนี้เน้นเสียงผู้หญิงสดใส-ชัดถ้อยชัดคำ เลือกหมุนเวียนจาก `Zephyr`, `Kore`, `Despina`, `Aoede`, `Leda`, `Sulafat`, `Callirrhoe`, `Laomedeia`, `Autonoe`, `Erinome`, `Achernar`, `Gacrux`, `Pulcherrima`, `Vindemiatrix` (พร้อมสลับสไตล์ปก, `--text-anim`, `--sub-style` ให้ต่างกันทุกคลิป)
+2. **ห้ามใช้ปก 2 บรรทัดรุ่นเก่ากับหัวข้อ 3 บรรทัด**: หลีกเลี่ยง `--cover-style market` และ `comic` เพราะเรนเดอร์ตัวอักษรเล็กใน 2 แถบและตัดบรรทัดที่ 3 ทิ้ง — ใช้ชุดปก 3 บรรทัดตัวหนาที่ผ่านการยืนยันแล้ว เช่น `quality_red_ticket`, `quality_noir_marquee`, `quality_caramel_wrap`, `quality_plum_stage`, `quality_cloud_postcard`, `gold_editorial`, `amber_cream`, `quality_sunrise_sweep`, `quality_coral_pop`
+3. **โปรไฟล์แสงสำหรับซองสีเข้มกลางแจ้ง (Dark-Pouch Outdoor Profile)**: คลิปซองสีดำ/น้ำตาลเข้มถ่ายกลางแจ้งย้อนท้องฟ้าสว่าง ให้ใช้ `--look teal_orange --motion kenburns --zoom-max 1.9 --exposure auto` (ไม่ใส่ `--punch-zoom`) + `product_boxes` กว้าง `[0.04, 0.04, 0.86, 0.70]` เพื่อไม่ให้ `clean_beauty` โดน `exposure auto` สั่ง `tone_down eq=gamma=0.82–0.83` จนภาพมืดกว่าเป้า
+4. **วิธีแก้ 0 API เมื่อเฟรมแรก `t=0.0s` มืดจน verify ติด `darker than its exposure target`**:
+   - **ทางแก้ A (ปกสว่างขึ้นทันทีตั้งแต่เฟรม 0)**: ใช้ `--cover-style quality_cloud_postcard --cover-scale 0.72–0.78 --text-anim none` + `--force --reuse-voice` (0 API) — ช่วยดันความสว่างเฟรมเปิดและผ่านเป้าได้ทันทีโดยไม่ติด `cover_face_overlap` (ยืนยันแล้วบน `MVI_6947` `124→128` และ `VID_20261129_140750` `113→124`)
+   - **ทางแก้ B (เปลี่ยนโหมดตัดเป็น `smart`)**: หากคีย์เฟรม `beat` ไปลงบนช็อตซูมซองสีเข้ม ใช้ `--cut-mode smart --seg-min 4.5 --seg-max 6.0 --transition cut` + `--force --reuse-voice` (0 API · **ห้ามใช้ `--cut-mode keep`** เพราะ `keep` จะไม่เขียนรายงาน `exposure` ทำให้ verify ล้ม)
 
 ---
 
@@ -318,6 +399,21 @@ py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_check.py --content outpu
 | `warn: script N chars outside natural-fit window` | เพิ่ม/ลดวลีให้อยู่ในช่วง |
 | `content file problems: …` | แก้โครงสร้าง JSON ตามข้อความ |
 
+### 8.2 Pre-Render QR Audit Gate (บังคับสำหรับคลิปที่มี `censor` — 0 API)
+
+`tts_only_qr_audit.py` ทำงานบน**ไฟล์ต้นฉบับ**โดยตรง จึงรันได้**ทันทีหลังเขียน `censor` ลง `content.json` โดยยังไม่ต้อง render** (ประหยัดเวลา + 0 API):
+
+```powershell
+py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_qr_audit.py `
+  --content output/<batch>/content.json --out output/<batch>
+```
+
+**เกณฑ์ผ่าน:** ต้องจบด้วย `RESULT: PASS` และทุกคลิปที่มี `censor` ต้องได้ `UNCOVERED: 0`
+
+- ถ้าขึ้น `UNCOVERED > 0` ให้ดู timestamp ที่หลุด → ตัดเฟรมต้นฉบับตรงเวลานั้นด้วย `tts_only_seed.py` → เพิ่ม seed หรือขยาย `since`/`until` แล้วรัน `tts_only_qr_audit.py` ซ้ำจนเป็น `0` ก่อน render จริง
+- **กฎสำคัญสำหรับ QR ใต้เทปขุ่น (frosted tape):** ถ้าเห็น `UNCOVERED` บนชาม/ตะเกียบ/ซอส/ขอบหม้อ ให้ลดจำนวน seed ลงเหลือ 1 seed ใหญ่ที่ครอบทั้งแผ่นเทปขุ่น + `@Purefoods` + กรอบ QR (หลีกเลี่ยงขอบจานขาวและด้ามตะเกียบ) เพื่อไม่ให้ template คอนทราสต์ต่ำไปจับวัตถุอื่นในฉาก
+- หลัง render จริงเสร็จแล้ว ให้รัน `tts_only_qr_audit.py` ซ้ำอีกครั้งพร้อมเปิดตรวจ `output/_frames/verify/<STEM>_censor.jpg` ด้วยตาเสมอ
+
 ---
 
 ## 9. ขั้นที่ 5 — Dry run
@@ -385,17 +481,30 @@ py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_verify.py --content outp
 
 ---
 
-## 12. ขั้นที่ 8 — ส่งมอบ และ บันทึกจริงของรอบ 2026-11-27 / 2026-11-28 / 2026-11-29 (ทำอะไรบ้าง)
+## 12. ขั้นที่ 8 — ส่งมอบ และ บันทึกจริงของรอบ 2026-11-27 ถึง 2026-12-02 (ทำอะไรบ้าง)
 
 ### 12.1 ส่งมอบ
 
-1. คัดลอก `output/<batch>/<STEM>/<STEM>_reels.mp4` ของทุกคลิปไปที่ `output/Real/` — วางตามผังที่ผู้ใช้ใช้อยู่:
-   **โฟลเดอร์ตัวเลขต่อ batch** (`00001` = batch ก่อนหน้า, `00002` = batch นี้, …)
-2. ตรวจ sha256 ของสำเนากับต้นฉบับให้ตรงกัน
-3. ลบโฟลเดอร์ชั่วคราว (`output/_dry_*`, `output/_frames/`) · take ที่ถูกแทนเก็บไว้ใต้ `output/<batch>/_take*/` (ผู้ใช้ลบเองได้)
-4. รายงานผู้ใช้เป็นภาษาไทย: ตารางต่อคลิป (สินค้า / ปก / อนิเมชัน / ซับ / QA), สิ่งที่ตรวจแล้ว,
+1. **ทุกครั้งหลังทำเสร็จ (กฎถาวร 2026-12-02):** คัดลอก `output/<batch>/<STEM>/<STEM>_reels.mp4` ของทุกคลิปไปที่ **`C:\Users\sj88888888\Videos\For bot\<ชื่อโฟลเดอร์สินค้า>\`** โดยอัตโนมัติ (เว้นแต่ผู้ใช้จะระบุปลายทางอื่น เช่น `output/Real/<NNNNN>/`)
+2. ตรวจ `manifest.json` (`outputs[i].qa.passed == true`, `errors == []`) และตรวจ **SHA-256** ของสำเนากับต้นฉบับให้ตรงกัน 100% ทุกไฟล์:
+   ```powershell
+   # ตัวอย่าง: คัดลอก Reels พร้อมยืนยัน SHA-256 ครบทุกคลิป
+   $srcDir = "output/<batch>"
+   $dstDir = "C:\Users\sj88888888\Videos\For bot\<name>"
+   New-Item -ItemType Directory -Force -Path $dstDir | Out-Null
+   Get-ChildItem "$srcDir\*\*_reels.mp4" | ForEach-Object {
+     $dst = Join-Path $dstDir $_.Name
+     Copy-Item $_.FullName $dst -Force
+     $h1 = (Get-FileHash $_.FullName -Algorithm SHA256).Hash
+     $h2 = (Get-FileHash $dst -Algorithm SHA256).Hash
+     if ($h1 -ne $h2) { throw "SHA-256 mismatch: $($_.Name)" }
+     Write-Host "OK $($_.Name)  $($h2.Substring(0,12))..."
+   }
+   ```
+3. ลบโฟลเดอร์ชั่วคราว (`output/_dry_*`, `output/_frames/`, และ `D:\autocute_tmp`) · take ที่ถูกแทนเก็บไว้ใต้ `output/<batch>/_take*/` (ผู้ใช้ลบเองได้)
+4. รายงานผู้ใช้เป็นภาษาไทย: ตารางต่อคลิป (สินค้า / ปก / อนิเมชัน / ซับ / QA), สิ่งที่ตรวจแล้ว (`verify --asr`, `qr_audit`, `qa_sheet`, `moments`, `sub_sync`, `censor`),
    ข้อที่ผู้ใช้ต้องยืนยันเอง (รสชาติ / วิธีใช้ที่สมมติ / ชื่อสินค้าที่อ่านจากฉลากเบลอ / ให้ฟังเสียง),
-   โควต้าที่ใช้, คีย์ (รายงานเฉพาะจำนวนสล็อต) และทางเลือกแก้ไขแบบไม่ใช้ TTS (§13)
+   โควต้าที่ใช้, คีย์ (รายงานเฉพาะจำนวนสล็อต — ห้ามพิมพ์ค่าคีย์) และทางเลือกแก้ไขแบบไม่ใช้ TTS (§13)
 
 ### 12.2 ลำดับเหตุการณ์ของรอบ 2026-11-27 (เวลาท้องถิ่น)
 
@@ -584,6 +693,78 @@ log-spectral distance 8–10 dB บน 6907/6908) · ทดลอง **DeepFilte
 **กฎที่เพิ่มจากรอบนี้:** §5.3c (แยกคลิปพูด/ไม่พูดก่อนเขียน content) · คีย์ `audio` ใน schema (§7.2 / §15.1) · ป้ายของคลิป TTS จับเวลาใหม่จาก SRT จริงเสมอก่อนส่งมอบ
 · ทุก cue ≥ 0.50 วิ · ทรานซิชัน `zoom` บนคลิปที่มีไฟสว่างให้เฟรมแฟลช 1 เฟรมต่อจุดตัด (by design — ถ้าไม่ชอบใช้ `--reuse-voice --force --extra=--transition --extra=fade`)
 
+### 12.7 บันทึกจริงของรอบ 2026-11-29 (เย็น) — batch `sabu` (คลิปเดียว 4K 15.7 วิ · น้ำจิ้มข้นสุกี้ยกี้ เพียวฟู้ดส์ · เซนเซอร์ QR)
+
+**งานที่ได้รับ:** "ต่อไปทำอันนี้ input\sjza88\sabu" (ชื่อโฟลเดอร์ไม่ใช่ชื่อสินค้า — อ่านฉลากจากครอปเต็มความละเอียด: ซองหน้าคือ
+"น้ำจิ้มข้น สุกี้ยกี้" แถบล่าง "ซอสจิ้มงาหอม สูตรปรุงแต่งรสชาติกลมกล่อม / Sesame flavoured Dipping Sauce", ซองหลังคือ "น้ำซุปข้น สุกี้ยกี้")
+
+**วัตถุดิบ:** `input/sjza88/sabu/VID_20261129_140730.mp4` — HEVC 3840x2160 (rotation −90), 25 fps, 15.74 วิ: b-roll ในครัว ตักเนื้อด้วยตะเกียบจิ้มในชามซอสงา
+ไม่มีเสียงพูด (Silero VAD 0.0 วิ; Whisper สร้างคำหลอน "ที่สุด" ซ้ำ ๆ จากเสียง ambient) → TTS · ฉากหลังเป็นของเพียวฟู้ดส์ด้วยกัน (ซองแดง中式) กับขวดที่ไม่มีโลโก้
+· **QR code** "ติดต่อเรา @Purefoods" ที่มุมล่างซ้ายของซองหน้า โผล่ 3 ช่วงของต้นฉบับ (1.9–4.8, 10.9–13.8, 14.0–15.74 วิ) ส่วนใหญ่หลบขอบเฟรมซ้าย
+
+**content:** `output/sabu/content.json` — 14 วลี 181 ตัวอักษร (หน้าต่าง 170–185), `quality_noir_marquee` / `flip_in` / `hormozi_pill`, whip, `appetizing_warm`,
+ปกล่าง ×0.78 (ชื่อสินค้าทั้งสองซองอยู่หนึ่งในห้าบนของเฟรม), ป้าย 4 ใบจับเวลาจาก SRT จริง, fx 3 event ตามวัตถุ (`seed_at` บนต้นฉบับ), `--zoom-max 1.9 --exposure auto`
+
+**ค่าใช้จ่าย:** TTS 1 ครั้ง (take เดียว: 14.52 วิ 12.5 ตัวอักษร/วิ similarity 0.884) · Gemini text 0 · render ซ้ำ 2 ครั้ง 0 API
+
+**ผล (Reel 1080x1920 16.5 วิ ที่ `output/Real/00007/` — verify PASS, `tts_only_qr_audit.py` PASS 35 เฟรมที่เห็น QR ชัด 0 เฟรมที่ไม่ถูกปิด, fx 3/3, ซับ 14/14, sync ≤ 0.33 วิ):**
+
+| STEM | สินค้า | ปก / อนิเมชัน / ซับ | ทรานซิชัน / โทน | ปก | ซับ | ยาว | เสียง | fx | แสง out/src |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| VID_20261129_140730 | น้ำจิ้มข้นสุกี้ยกี้ เพียวฟู้ดส์ | `quality_noir_marquee ×0.78` / `flip_in` / `hormozi_pill` | whip / `appetizing_warm` | ปก ล่าง ×0.78 | 14/14 | 16.5 s | 14.52 s ×1.04 · sim 0.880 · วิดีโอ 1.10× | 3/3 | 132.3/129.5 brighten |
+
+**ต้องให้ผู้ใช้ฟังยืนยันเอง:** คำออกเสียง "น้ำจิ้มข้นสุกี้ยกี้", "เพียวฟู้ดส์", "กลมกล่อม" (ASR อ่านเป็น นำจิ้มคน / เพียวฟูด / กร่มกร่อม) · บทพูดเร็ว (12.5 ตัวอักษร/วิ)
+เพราะคลิปสั้น · ข้อความที่ไม่ได้อ่านจากฉลาก: "หอมงา", "ปรุงรสแต่งแล้ว" (ฉลากบอก "สูตรปรุงแต่งรสชาติกลมกล่อม"), "เนื้อสุกพอดี" · วิดีโอถูกเร่ง 1.10× ให้พอดีเสียง
+
+**บทเรียน (ทุกข้อกลายเป็นกฎ/เครื่องมือ):**
+
+| เหตุการณ์ | สิ่งที่พบ | สิ่งที่ทำ |
+| :--- | :--- | :--- |
+| หาตำแหน่ง QR | OpenCV `QRCodeDetector` ไม่เจอเลยบนคลิปจริง (ช่องเชิงมุม + โดนขอบตัด) ให้กล่องหลอก | อ่านจากเฟรมซูมพร้อมกริด (`zoom_grid.py` ใน %TEMP%) และแผ่น strip ริมซ้ายตามเวลา (`strip_sheet.py`) |
+| seed รอบแรก | อ่านกล่องจากเฟรม **ผลลัพธ์** โดยไม่รู้ตัว — seed ของ `censor` ใช้**เวลาและพิกัดของต้นฉบับ** (tracker + audit ทำงานบน source แล้ว map ผ่านตารางช็อต) | เริ่ม audit ก่อนแล้วพบ; อ่านใหม่บน source (2160x3840) ด้วย `tts_only_seed.py --input <ต้นฉบับ>` |
+| audit รอบ 1 | 4 seed ครอบ 2 ช่วงกว้าง แต่ audit พบช่วงที่ 3 (ต้นฉบับ 11.3–11.8 วิ QR โผล่ริมซ้าย ~ครึ่ง) + false positive บนเนื้อซอส (score 0.56–0.60) | เพิ่ม seed ที่ 11.5 → false positive หายไปเอง (template ของ seed ที่ใกล้กว่าเฉพาะเจาะจงกว่า) → PASS โดยไม่ต้อง render |
+| ช่วงท้ายของช่วงที่ 3 | QR หลบขอบช้า ๆ ถึง 13.8 วิ (เหลือเศษเล็ก ๆ ที่มุม) | ขยาย `until` 12.6 → 13.8: track ยาว 18 → 30 sample, สติ๊กเกอร์ตามไปจนหมด (สติ๊กเกอร์รวม 7.1 วิ) |
+| คลิปสั้น 15.7 วิ | บทต้องอยู่ 170–185 ตัวอักษร → ตัดจาก 194 เหลือ 181 (วลี 4 token "จิ้มได้เลยทันที" และ "หอมมันทุกคำ" ไม่เข้ากฎ) | `tts_only_check.py` วน 3 รอบจน hard=0; take 12.5 ตัวอักษร/วิ ผ่านเกณฑ์ (similarity 0.88) วิดีโอเร่ง 1.10× |
+
+**รอบสองของโฟลเดอร์เดียวกัน (คลิปถูกแทนที่ด้วยไฟล์ใหม่ → batch `sabu2`, Reel ที่ `output/Real/00008/`):** `VID_20261129_135700.mp4` — 4K 16.9 วิ b-roll
+ถือซอง **ซุปภาเจียบเนื้อ since 1993** (ป้ายแดง "ซอสสุกี้ยกี้", แถบล่าง "ซอสเสบชาบูข้นข้นสูตรเดิม สูตรดั้งเดิม") โชว์หน้าหม้อสุกี้ยกี้บนโต๊ะ ไม่มีเสียงพูด ไม่พบ QR/เบอร์โทร
+(ฉากหลังเป็นซองเพียวฟู้ดส์ด้วยกัน ขวดน้ำปลา และถุงผ้าแดงไม่มีโลโก้ที่อ่านได้) · content: 15 วลี 188 ตัวอักษร, `charcoal_mono` / `slide_up` / `word_bounce`,
+fade, `clean_beauty`, ปก**บน** ×0.78 (หม้ออยู่กลางภาพตอนเปิด), ป้าย 4 ใบ, fx 3 event ตามวัตถุ · **TTS 1 ครั้ง** (take เดียว 15.14 วิ 12.4 ตัวอักษร/วิ
+similarity 0.902, วิดีโอเร่ง 1.12×) · verify PASS (ซับ 15/15, sync ≤ 0.02 วิ)
+
+| STEM | สินค้า | ปก / อนิเมชัน / ซับ | ทรานซิชัน / โทน | ปก | ซับ | ยาว | เสียง | fx | แสง out/src |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| VID_20261129_135700 | ซุปภาเจียบเนื้อ since 1993 เพียวฟู้ดส์ | `charcoal_mono ×0.78` / `slide_up` / `word_bounce` | fade / `clean_beauty` | ปก บน ×0.78 | 15/15 | 17.2 s | 15.14 s ×1.04 · sim 0.918 · วิดีโอ 1.12× | 4/3 | 132.3/124.9 tone_down |
+
+**ต้องให้ผู้ใช้ฟังยืนยันเอง:** "ซุปภาเจียบเนื้อ" (ASR: ซุปผ่าเจียบเนื้อ), "เพียวฟู้ดส์" · ข้อความที่ไม่ได้อ่านจากฉลาก: "หอมหวานกลมกล่อม", "อร่อยเหมือนร้าน",
+"เนื้อสดบาง ๆ" (เป็นเนื้อที่วางบนโต๊ะ) · ปี 1993 อยู่ในปกและป้ายเท่านั้น ไม่ได้พูด
+
+| เหตุการณ์ | สิ่งที่พบ | สิ่งที่ทำ |
+| :--- | :--- | :--- |
+| check | "ตั้งแต่ปี 1993" ทำให้ตัวตัดวลีแยกตัวเลขออกเป็นวลีของตัวเอง แล้ว cue เพี้ยนตั้งแต่ตรงนั้น (MIXED 7 cue) | ไม่ใส่ตัวเลขในวลีที่พูด — ปีอยู่ในปก/ป้ายพอ → "ตำรับเดิมมายาวนาน" |
+| verify FAIL หลอก ๆ | `darker than its exposure target: 112 vs 132` ทั้งที่ภาพจริงสว่างพอ (128 เฉลี่ย 14 วิแรก): การวัด luma ของผลลัพธ์สุ่ม 16 เฟรมทั้งไฟล์ **รวมเอนด์การ์ด** (ภาพเบลอมืด ~78) ไปด้วย — คลิปก่อนหน้าไม่พบเพราะพื้นหลังเอนด์การ์ดสว่าง | `source_luma(..., until=)` + verify วัดเฉพาะช่วงภาพยาว = ความยาว − `end_card.duration_seconds` |
+| ระหว่างตามหาสาเหตุ | ด้วยความสงสัยว่าโทนสี `clean_beauty` คิดผิด: ตัวคูณของโทนสีเคยวัดจากเฟรมเทากลางแบน ๆ (1.125) ไม่ใช่จากคลิปจริง | `auto_exposure_filter` วัดตัวคูณจากเฟรมของคลิปเองผ่านชุดฟิลเตอร์โทนสี (`measured_look_factor`, รายงาน `look_factor_from: clip`) และไม่ใช้แคชเก่า — บนคลิปนี้ได้ 1.144 ใกล้เคียงกัน แต่ถูกหลักการกว่า + test |
+
+**กฎที่เน้นจากรอบนี้:** seed ของ censor/FX อ่านจากเฟรมต้นฉบับเสมอ · `tts_only_qr_audit.py` รันได้ทันทีหลังเขียน seed (ไม่ต้อง render) จึงวน seed → audit ให้ PASS ก่อน แล้วค่อย render ครั้งเดียว
+
+### 12.8 บันทึกรอบ 2026-12-01 / 2026-12-02 (`nntv`: `dip` × 9, `gai` × 12, `stek` × 6, `nga` × 5)
+
+ชุดงานผลิตจริง 32 คลิป (4K b-roll สินค้าเพียวฟู้ดส์ 4 กลุ่ม) ที่ยกระดับมาตรฐานของ workflow ทั้งหมดในเอกสารนี้:
+
+| Batch | โฟลเดอร์ต้นฉบับ | จำนวนคลิป | สินค้าหลัก | TTS ที่ใช้ | ผล QA / QR Audit | ปลายทางส่งมอบ (SHA-256 ตรง 100%) |
+| :--- | :--- | :---: | :--- | :---: | :--- | :--- |
+| `nntv_dip` | `input/nntv/dip` | 9 | ชีสโตะดิป (ออริจินัล / พิซซ่า / ข้าวโพด / ออริจินัลชีส) | 9 (0 Gemini text) | `verify --asr` PASS · QR audit PASS | `C:\Users\sj88888888\Videos\For bot\dip` |
+| `nntv_gai` | `input/nntv/gai` | 12 | ซอสเคลือบไก่ (กระเทียม / เผ็ด / เผ็ดคูณสอง / ฮอตแอนด์สไปซี่ / กิมจิ / บาร์บีคิว) | 12 (0 Gemini text) | `verify --asr` PASS · QR audit PASS | `C:\Users\sj88888888\Videos\For bot\gai` |
+| `nntv_stek` | `input/nntv/stek` | 6 | ซอสหมักเนื้อนุ่ม / ซอสสเต๊กพริกไทยดำ / ซอสพริกไทยดำ (MVI_6943–6949) | 7 (ซ่อม 1 คลิป rushed take, 0 Gemini text) | `verify --asr` PASS 6/6 · QR audit PASS 6/6 (`UNCOVERED: 0`) | `C:\Users\sj88888888\Videos\For bot\stek` |
+| `nntv_nga` | `input/nntv/nga` | 5 | น้ำจิ้มสุกี้ชาบูงาคั่ว เพียวฟู้ดส์ (VID_20261129_134937–142018 + MVI_6942) | 5 (0 Gemini text) | `verify --asr` PASS 5/5 · QR audit PASS 4/4 (`UNCOVERED: 0`) | `output/Real/00053`–`00057` |
+
+**บทเรียนสำคัญที่กลายเป็นกฎถาวรของเอกสารนี้ (2026-12-02):**
+
+1. **Dark Frame-0 Exposure Fix (0 API):** คลิป `MVI_6946` (ซองสีดำ close-up เฟรม 0 มืดมาก) เคยฟ้อง `darker than its exposure target` เพราะ `source_luma` ใช้ `-skip_frame nokey` ทำให้เฟรม 0 ถูกถ่วงน้ำหนักมากเมื่อมี `--transition fade` — แก้ได้ 2 วิธีแบบ 0 API: (ก) เปลี่ยนปกเป็น `quality_cloud_postcard` + `--cover-scale 0.72` + `--text-anim none` (ไม่หักคะแนนจาก fade เปิด), หรือ (ข) ใช้ `--cut-mode smart --seg-min 4.5 --seg-max 6.0 --transition cut` (**ห้าม**ใช้ `--cut-mode keep` เพราะมี keyframe น้อยกว่า)
+2. **QR ใต้เทปขุ่น (Frosted Matte Tape) + Line `@Purefoods`:** ใน `nntv/nga` ป้าย QR และ Line `@Purefoods` บนซองถูกแปะเทปขุ่นทับไว้ ทำให้บางเฟรมมีคอนทราสต์ต่ำและ template ขนาดเล็กไปจับขอบชาม/ตะเกียบ — แก้ด้วยการใช้ **1 seed ใหญ่ใกล้ซอง** ครอบทั้งแผ่นเทปขุ่น + `@Purefoods` + กรอบ QR โดยเว้นขอบชามขาว/ตะเกียบ/หูหม้อ แล้วรัน `tts_only_qr_audit.py` ล่วงหน้าจน `UNCOVERED: 0` ก่อน render
+3. **VAD + Whisper Triage พร้อมกันตั้งแต่ต้น:** แยกให้ออกระหว่างเสียงพรีเซนเตอร์จริง vs เสียงคนคุยรอบฉาก (เช่น ใน `nntv/nga` มีเสียงคุยหลังกล้อง + อาการหลอนของ Whisper `"ที่สุดที่สุด..."` บนเสียงหม้อเดือด) → คลิปเหล่านั้นเป็น **b-roll ใช้ TTS** ไม่ใช่ `"audio": "speech"`
+4. **พื้นที่ดิสก์ C: และ PowerShell 5.1:** คลิป 4K หลายคลิปใช้ไฟล์ชั่วคราวใน `%TEMP%` หลาย GB → ตั้ง `$env:TEMP = 'D:\autocute_tmp'; $env:TMP = 'D:\autocute_tmp'` เสมอก่อนรัน และใช้ `; if ($LASTEXITCODE -eq 0) { ... }` แทน `&&` ใน PowerShell 5.1
+
 ---
 
 ## 13. แก้ไขโดยไม่ใช้ TTS
@@ -644,6 +825,12 @@ py -3.11 .agents/skills/sj88-auto-cute/scripts/tts_only_render.py --content outp
 | ตัวอักษรไทยในคอนโซลเป็นกล่อง/ยึกยัก | คอนโซลไม่ใช่ UTF-8 | รันด้วย `PYTHONUTF8=1` หรือดูไฟล์ log (script ตั้งค่า stdout เป็น UTF-8 ให้อยู่แล้ว) |
 | ไม่มีไฟล์ `sheet_*.jpg` | ยังไม่ได้รัน `tts_only_frames.py` หรือระบุ `--input` ผิด | รันตาม §5.2 ใหม่ |
 | โมเดล whisper-large ยังไม่อยู่ในแคช | ครั้งแรกของเครื่อง | driver จะดาวน์โหลดให้เองครั้งเดียว (ราว 1.6 GB) — ต้องต่อเน็ตเฉพาะครั้งนั้น |
+| `darker than its exposure target` บนคลิปซองสีเข้ม / เฟรม 0 มืดมาก ทั้งที่ใส่ `--exposure auto` แล้ว | `source_luma` อ่านด้วย `-skip_frame nokey` จึงให้น้ำหนักเฟรม 0 สูงเมื่อเปิดด้วย `--transition fade` | แก้แบบ **0 API** (`--reuse-voice --force`): (1) ใช้ปก `quality_cloud_postcard` + `--cover-scale 0.72–0.78` + `--text-anim none`, หรือ (2) เปลี่ยนเป็น `--cut-mode smart --seg-min 4.5 --seg-max 6.0 --transition cut` (**ห้าม**ใช้ `--cut-mode keep`) |
+| `tts_only_qr_audit.py` ฟ้อง `UNCOVERED` บนชาม/ตะเกียบ/ซอส (false positive) กับ QR ใต้เทปขุ่น | seed ขนาดเล็กบนเทปขุ่นมีคอนทราสต์ต่ำ ทำให้ template ไปจับวัตถุสีขาว/เทาอื่นในฉาก | รวมเป็น **1 seed ใหญ่ใกล้ซอง** ครอบทั้งแผ่นเทปขุ่น + `@Purefoods` + กรอบ QR โดยหลีกเลี่ยงขอบชามขาว/ตะเกียบ/หูหม้อ แล้วรัน `tts_only_qr_audit.py` ซ้ำจน `UNCOVERED: 0` (0 API) |
+| สั่ง `--reuse-voice` แล้วคลิปถูกข้ามไม่ยอม render ใหม่ | คลิปมี `manifest.json` ที่ `qa.passed == true` อยู่แล้ว | ต้องใส่ **`--force --reuse-voice`** คู่กันเสมอเมื่อแก้ภาพ/ปก/censor ของคลิปที่เคยผ่านแล้ว (ยังใช้ 0 API) |
+| `invalid choice: 'none'` จากธง `--transition` | ค่า `--transition` ที่รองรับคือ `cut`, `fade`, `whip`, `zoom` เท่านั้น (ไม่มี `none`) | ใช้ `--transition cut` แทน (ถ้าต้องการปิดอนิเมชันปกให้ใช้ `--text-anim none`) |
+| PowerShell ฟ้อง `The token '&&' is not a valid statement separator` | Windows PowerShell 5.1 ไม่รองรับ `&&` | ใช้ `; if ($LASTEXITCODE -eq 0) { ... }` แทน |
+| ไดรฟ์ `C:` เต็มระหว่าง render คลิป 4K | FFmpeg / Whisper / exposure cache เขียนไฟล์ชั่วคราวลง `%TEMP%` บน `C:` | ตั้ง `$env:TEMP = 'D:\autocute_tmp'; $env:TMP = 'D:\autocute_tmp'` ก่อนรัน และลบทิ้งหลังส่งมอบ |
 
 ---
 

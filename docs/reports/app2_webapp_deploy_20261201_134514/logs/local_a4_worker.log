@@ -1,0 +1,4 @@
+2026-12-01 14:08:46,757 WARNING bde1d17a872a465786a205e18b1e01e2 verify rejected brightness luma={'input': 156.1, 'output': 146.96, 'target': 156.1} cover={'checked': True, 'early_second': 1.0, 'early_cover_changed_ratio': 0.3624, 'cover_visible_early': True, 'late_second': 3.55, 'late_zone_changed_ratio': 0.0, 'cover_cleared_after_intro': True}
+2026-12-01 14:08:46,758 INFO bde1d17a872a465786a205e18b1e01e2 failed VERIFY_FAILED
+2026-12-01 14:08:51,288 WARNING 78e95e35a1aa488aad9997754d9c5df9 verify rejected brightness luma={'input': 0.0, 'output': 0.0, 'target': 0} cover={}
+2026-12-01 14:08:51,289 INFO 78e95e35a1aa488aad9997754d9c5df9 failed VERIFY_FAILED

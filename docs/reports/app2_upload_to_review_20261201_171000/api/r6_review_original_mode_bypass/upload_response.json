@@ -1,0 +1,35 @@
+{
+  "pair_id": "r6_review_original_mode_bypass",
+  "request_id": "10fa51e1-83cc-4ac3-95b9-507cacf7fab7",
+  "status": 201,
+  "body": {
+    "id": "e30912efca48400ebff0746f52e8cb57",
+    "name": "unknown_visual_control.mp4",
+    "status": "draft",
+    "created_at": 1796121393.710428,
+    "expires_at": 1796207794.9252396,
+    "input": {
+      "duration": 8,
+      "width": 720,
+      "height": 1280,
+      "encoded_width": 720,
+      "encoded_height": 1280,
+      "rotation": 0,
+      "video_codec": "h264",
+      "audio_codec": null,
+      "has_audio": false,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 2764147,
+      "sha256": "4669062bcc0ceae6d8961d5f68d2970bfe89d84815437fe7be97de6547a79465"
+    },
+    "settings": {},
+    "poster_url": "/api/jobs/e30912efca48400ebff0746f52e8cb57/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

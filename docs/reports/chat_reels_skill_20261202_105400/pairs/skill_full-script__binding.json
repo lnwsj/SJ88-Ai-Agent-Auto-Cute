@@ -1,0 +1,44 @@
+{
+  "pair_id": "skill_full-script",
+  "case": "อ่านบทจากผลงานของผู้ทดสอบ Luna",
+  "mode": "script",
+  "checks": {
+    "files": true,
+    "pair_id": true,
+    "request_id": true,
+    "mode_text_hash": true,
+    "genuine_browser_exchange": true,
+    "expected_http": true,
+    "effect": true,
+    "timing": true
+  },
+  "error": "",
+  "screenshots": [
+    {
+      "file": "screenshots/skill_full-script__01_open_page.png",
+      "sha256": "3810a633573a979b008c7676771de0fde93ff52e4e9a959cbcd5f467a611c1eb"
+    },
+    {
+      "file": "screenshots/skill_full-script__02_input_ready.png",
+      "sha256": "23c93a73766c74e510e2c59596a203d912668ae0a530180ba84aaa57904d7819"
+    },
+    {
+      "file": "screenshots/skill_full-script__03_click_generate.png",
+      "sha256": "2d74238d1e13ce877a51842b52469340e7d7bfa44f14afcba8ac2c0ffb984fc0"
+    },
+    {
+      "file": "screenshots/skill_full-script__04_result_state.png",
+      "sha256": "c00abbfb02339a359a5911d83f4d6bf2edd26ad6846bdd4f5a2685798337afe9"
+    },
+    {
+      "file": "screenshots/skill_full-script__05_audio_ready_or_error.png",
+      "sha256": "9396b45c377e6437f7835b8b95be2caca7e7dd95fa4a9d50a5cbc737bbda8e72"
+    }
+  ],
+  "request": "api/skill_full-script/request.json",
+  "response": "api/skill_full-script/response.json",
+  "timing": "api/skill_full-script/timing.json",
+  "request_id_match": true,
+  "mode_text_hash_match": true,
+  "pair_verdict": "PASS"
+}

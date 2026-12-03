@@ -1,0 +1,149 @@
+{
+  "pair_id": "a3_cutdee_live_queue",
+  "scope": "live public read-only",
+  "verdict": "PASS",
+  "complete": true,
+  "consistent": true,
+  "checks": {
+    "ids_match": true,
+    "text_hash_match": true,
+    "mode_match": true,
+    "audio_options_visible": true,
+    "submit_disabled_before_file": true,
+    "no_render_request_sent": true
+  },
+  "failure": null,
+  "screenshots": [
+    {
+      "file": "screenshots/a3_cutdee_live_queue__01_open_page.png",
+      "sha256": "9fde5d9bfdfbca03beb25ab6bef32f9fe3fbc5ac8216011009ad9c14262c7698",
+      "observed": "หน้า Cutdee Auto จริงโดยเปิดในเซสชันใหม่",
+      "captured_at": "2026-12-01T12:54:13.532+07:00",
+      "checkpoint": "01_open_page",
+      "url": "https://app.cutdee.com/",
+      "ui": {
+        "width": 1440,
+        "height": 1000,
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "file": "screenshots/a3_cutdee_live_queue__02_input_ready.png",
+      "sha256": "1f2b3e327a7248f57695ad5a5c4e4262e47b5d70f4d79b3bc6130ce823003981",
+      "observed": "อ่านตัวเลือกคงเสียงเดิมและพากย์ AI ในหน้า public",
+      "captured_at": "2026-12-01T12:54:13.680+07:00",
+      "checkpoint": "02_input_ready",
+      "url": "https://app.cutdee.com/",
+      "ui": {
+        "settings_enabled": true,
+        "original_selected": false,
+        "aria_description": "สร้างบทและเสียงพากย์ใหม่ พร้อมซับและปก"
+      }
+    },
+    {
+      "file": "screenshots/a3_cutdee_live_queue__03_click_generate.png",
+      "sha256": "173e751ad476caae71b80399dd0745c57fb7c08b845c2ece950094f0fec7f3a4",
+      "observed": "คลิกทางลัดไปขั้นตรวจแล้วเริ่มงาน ปุ่มสร้างงานยังไม่ได้ถูกกด",
+      "captured_at": "2026-12-01T12:54:13.849+07:00",
+      "checkpoint": "03_click_generate",
+      "url": "https://app.cutdee.com/",
+      "ui": {}
+    },
+    {
+      "file": "screenshots/a3_cutdee_live_queue__04_result_state.png",
+      "sha256": "173e751ad476caae71b80399dd0745c57fb7c08b845c2ece950094f0fec7f3a4",
+      "observed": "สถานะคิวสดที่ browser แสดงจาก API",
+      "captured_at": "2026-12-01T12:54:13.987+07:00",
+      "checkpoint": "04_result_state",
+      "url": "https://app.cutdee.com/",
+      "ui": {}
+    },
+    {
+      "file": "screenshots/a3_cutdee_live_queue__05_audio_ready_or_error.png",
+      "sha256": "173e751ad476caae71b80399dd0745c57fb7c08b845c2ece950094f0fec7f3a4",
+      "observed": "คิวพร้อมแสดง ปุ่มเริ่มรอไฟล์ กรณีอ่านอย่างเดียวไม่มีการเรนเดอร์",
+      "captured_at": "2026-12-01T12:54:14.082+07:00",
+      "checkpoint": "05_audio_ready_or_error",
+      "url": "https://app.cutdee.com/",
+      "ui": {
+        "state": "fresh",
+        "waiting": "0",
+        "processing": "0",
+        "observed_at": "2026-12-01T12:54:09.723983+07:00",
+        "label": "คิวสด App Cutdee"
+      }
+    },
+    {
+      "file": "screenshots/a3_cutdee_live_queue__06_mobile_entry.png",
+      "sha256": "5ff4dfdfae5f5a59c5197f6eb6dd3dea8a8808ed0dedaac458e154cbf64c5911",
+      "observed": "หน้าเลือกไฟล์บน viewport 390×844",
+      "captured_at": "2026-12-01T12:54:14.196+07:00",
+      "checkpoint": "06_mobile_entry",
+      "url": "https://app.cutdee.com/",
+      "ui": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "file": "screenshots/a3_cutdee_live_queue__07_mobile_queue.png",
+      "sha256": "c1a8cc0a151dd6c5a0fed780687447ef1ba94ec83b3f03e37f9b27fc0843086a",
+      "observed": "ขั้นตรวจและสถานะคิวบนมือถือ",
+      "captured_at": "2026-12-01T12:54:14.298+07:00",
+      "checkpoint": "07_mobile_queue",
+      "url": "https://app.cutdee.com/",
+      "ui": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390
+      }
+    }
+  ],
+  "transactions": [
+    {
+      "pair_id": "a3_cutdee_live_queue",
+      "request_id": "191468.140",
+      "id_source": "Chromium CDP",
+      "tag": "primary",
+      "request_id_match": true,
+      "url_status_match": true,
+      "request": "api/a3_cutdee_live_queue/request.json",
+      "response": "api/a3_cutdee_live_queue/response.json",
+      "timing": "api/a3_cutdee_live_queue/timing.json"
+    }
+  ],
+  "ui": {
+    "queue_ui": {
+      "state": "fresh",
+      "waiting": "0",
+      "processing": "0",
+      "observed_at": "2026-12-01T12:54:09.723983+07:00",
+      "label": "คิวสด App Cutdee"
+    },
+    "queue_api": {
+      "waiting": 0,
+      "processing": 0,
+      "observed_at": "2026-12-01T12:54:09.723983+07:00"
+    },
+    "ui_text_hash": "ba8b12ad3cdf878375fae67fcce712a5716207312642c21aa156b18801abb00a",
+    "api_text_hash": "ba8b12ad3cdf878375fae67fcce712a5716207312642c21aa156b18801abb00a",
+    "settings_enabled": true,
+    "audio_mode_ui": "ai",
+    "mode_test": "read-only live queue",
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390
+    }
+  },
+  "started_at": "2026-12-01T12:54:12.920+07:00",
+  "finished_at": "2026-12-01T12:54:14.311+07:00",
+  "blocked_requests": [
+    {
+      "method": "POST",
+      "host": "app.cutdee.com",
+      "path": "/api/workflow/account/logout"
+    }
+  ]
+}

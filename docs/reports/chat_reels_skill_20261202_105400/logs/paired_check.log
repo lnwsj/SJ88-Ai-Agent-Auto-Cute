@@ -1,0 +1,15 @@
+SAVED C:\Users\sj88888888\AppData\Local\Temp\sj88-skill-read-27936ad6\test-archive\00001\VID_20261130_203532_reels.mp4
+GROUPED C:\Users\sj88888888\AppData\Local\Temp\sj88-skill-read-27936ad6\pipeline\Reels\VID_20261130_203532_reels.mp4
+SHA256 85c76e0abca517dda802ccd38d291deb5b31ba66c8932520b2224a79c72015b9
+archive PASS 
+wrong-source PASS 
+no-take PASS 
+reuse-http PASS 
+stale-review PASS 
+repeated PASS 
+full-script PASS 
+short-script PASS 
+split-cues PASS 
+unreviewed-text PASS 
+keep-batch PASS 
+handbook PASS 

@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\verify_final.py", line 33, in <module>
+    status=check.main()
+           ^^^^^^^^^^^^
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\.agents\skills\sj88-auto-cute\scripts\tts_only_verify.py", line 366, in main
+    asr_failures, asr_warnings = asr_report(stem, out_dir, manifest, asr, speech=speech)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\.agents\skills\sj88-auto-cute\scripts\tts_only_verify.py", line 254, in asr_report
+    text = compact(str(recognise(asr, wav, **extra).get("text", "")))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\.agents\skills\sj88-auto-cute\scripts\tts_only_asr.py", line 111, in transcribe
+    return _on_inference_thread(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\.agents\skills\sj88-auto-cute\scripts\tts_only_asr.py", line 59, in _on_inference_thread
+    raise TimeoutError(f"the local speech model did not return within {timeout:.0f}s — stuck GPU call")
+TimeoutError: the local speech model did not return within 240s — stuck GPU call

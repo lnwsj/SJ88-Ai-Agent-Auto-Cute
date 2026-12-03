@@ -1,0 +1,15 @@
+
+===== VID_20261130_203814  |  ชีสดิป ชีสโตะจัง  |  20 phrases
+  - tiktok 9:16 21.2s | cues 20/20 exact 20 min 0.50s | QA passed=True warn=[] | LUFS -14.8 | cover quality_red_ticket 7.2% x1.0 ov 0.00 | callouts 3 | voice x1.12 tempo 0.9361 | fx 2/2 | light out 144 src 110 brighten eq=gamma=1.54
+  - reels 9:16 21.2s | cues 20/20 exact 20 min 0.50s | QA passed=True warn=[] | LUFS -14.8 | cover quality_red_ticket 6.8% x1.0 ov 0.00 | callouts 3 | fx 2/2
+  - clean 1:1 21.2s | cues 20/20 exact 20 min 0.50s | QA passed=True warn=[] | LUFS -14.8 | cover quality_red_ticket 4.8% x1.0 ov 0.00 | callouts 3 | fx 2/2
+  - TTS: gemini_38 gemini-3.8-flash-tts voice Zephyr slot#6 21.22s  similarity 0.924
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_203814_moments.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_203814_fx.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_203814_sub_sync.jpg
+  - raw take: 21.2s  9.8 chars/s  similarity 0.927
+    transcript: ระหว่างรอมันฝรั่งสุขเตรียมถ้วยจิ้มวันนี้ลองชีสดิบค้นๆของชีสโตจังบีบใส่ถ้วยวางข้างจานมันฝรั่งอยากทอดได้ที่พักให้เสด็จสักนิดก่อนแล้วค่อยหยิบชินร้อนร้อนมาจุ่มชีสรองมันทอดรับซอดคนพร้อมทุกคำชอบแนวนี้กดตก้าเลย
+  - final-mix sync: compared 17 cues  mean off 0.092s  max 0.320s  >0.5s: 0  worst [(0.3200000000000003, 'พักให้สะเด็ด'), (0.3200000000000003, 'ทอดได้ที่'), (0.15200000000000102, 'สักนิดก่อน')]
+  warn: tiktok: voice sped up to x1.12 (script longer than the clip)
+
+RESULT: PASS

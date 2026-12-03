@@ -1,0 +1,118 @@
+{
+  "pair_id": "a2_sj88_invalid_upload",
+  "scope": "isolated local WebApp",
+  "verdict": "PASS",
+  "complete": true,
+  "consistent": true,
+  "checks": {
+    "ids_match": true,
+    "mode_match": true,
+    "text_hash_match": true,
+    "http_400": true,
+    "ui_error_matches": true,
+    "multipart_filename": true,
+    "no_job_progress": true,
+    "rejected_file_not_saved": true
+  },
+  "failure": null,
+  "screenshots": [
+    {
+      "file": "screenshots/a2_sj88_invalid_upload__01_open_page.png",
+      "sha256": "5bd7f7cbfce5aaa662fd82eeb4bdb2e4ffe928d088f3204d90811544c50e2698",
+      "observed": "ต้นแบบ SJ88 เปิดจากสำเนา working copy",
+      "captured_at": "2026-12-01T12:53:36.834+07:00",
+      "checkpoint": "01_open_page",
+      "url": "http://127.0.0.1:65054/",
+      "ui": {
+        "width": 1440,
+        "height": 1000,
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "file": "screenshots/a2_sj88_invalid_upload__02_input_ready.png",
+      "sha256": "24ec9c9a2278b0d803445a79d8da76210dc2de96d006f8f78e839327a01b34d8",
+      "observed": "เลือกโหมดซ้อม ใส่ข้อความทดสอบ และปิดสแกน QR",
+      "captured_at": "2026-12-01T12:53:37.038+07:00",
+      "checkpoint": "02_input_ready",
+      "url": "http://127.0.0.1:65054/",
+      "ui": {
+        "mode": "dry",
+        "product_hint": "ทดสอบไฟล์ผิดชนิด"
+      }
+    },
+    {
+      "file": "screenshots/a2_sj88_invalid_upload__03_click_generate.png",
+      "sha256": "884ed9d0af45952b3e6deeb01509e51bef08bbbf133e91b062d04684e1813d2d",
+      "observed": "คลิกปุ่มเลือกไฟล์ก่อนป้อนข้อมูลสังเคราะห์",
+      "captured_at": "2026-12-01T12:53:37.282+07:00",
+      "checkpoint": "03_click_generate",
+      "url": "http://127.0.0.1:65054/",
+      "ui": {}
+    },
+    {
+      "file": "screenshots/a2_sj88_invalid_upload__04_result_state.png",
+      "sha256": "462a6ffe91c2428be1a209d96133565ed8459e21a0fc70c0b69d4a0299026272",
+      "observed": "แอปแสดง toast ปฏิเสธไฟล์ตาม HTTP 400",
+      "captured_at": "2026-12-01T12:53:37.463+07:00",
+      "checkpoint": "04_result_state",
+      "url": "http://127.0.0.1:65054/",
+      "ui": {
+        "toast": "กรุณาเลือกหรือลากไฟล์วิดีโอมาวางอย่างน้อย 1 คลิป"
+      }
+    },
+    {
+      "file": "screenshots/a2_sj88_invalid_upload__05_audio_ready_or_error.png",
+      "sha256": "462a6ffe91c2428be1a209d96133565ed8459e21a0fc70c0b69d4a0299026272",
+      "observed": "ยังไม่มี job และยังไม่สร้างไฟล์เสียง",
+      "captured_at": "2026-12-01T12:53:37.610+07:00",
+      "checkpoint": "05_audio_ready_or_error",
+      "url": "http://127.0.0.1:65054/",
+      "ui": {
+        "toast": "กรุณาเลือกหรือลากไฟล์วิดีโอมาวางอย่างน้อย 1 คลิป"
+      }
+    },
+    {
+      "file": "screenshots/a2_sj88_invalid_upload__06_mobile_entry.png",
+      "sha256": "c221939b005c08ce8169922a474c8f2d4b8dbab7e0a6e1e8d5a399e3e7b0198a",
+      "observed": "หน้าต้นแบบ SJ88 บน viewport 390×844",
+      "captured_at": "2026-12-01T12:53:38.035+07:00",
+      "checkpoint": "06_mobile_entry",
+      "url": "http://127.0.0.1:65054/",
+      "ui": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 415
+      }
+    }
+  ],
+  "transactions": [
+    {
+      "pair_id": "a2_sj88_invalid_upload",
+      "request_id": "196672.10",
+      "id_source": "Chromium CDP",
+      "tag": "primary",
+      "request_id_match": true,
+      "url_status_match": true,
+      "request": "api/a2_sj88_invalid_upload/request.json",
+      "response": "api/a2_sj88_invalid_upload/response.json",
+      "timing": "api/a2_sj88_invalid_upload/timing.json"
+    }
+  ],
+  "ui": {
+    "ui_mode": "dry",
+    "request_mode": "dry",
+    "ui_text_hash": "33b28641964c6bfbad6c393223f435aa8c368b9b9562465963b9427205db35fa",
+    "api_text_hash": "33b28641964c6bfbad6c393223f435aa8c368b9b9562465963b9427205db35fa",
+    "toast": "กรุณาเลือกหรือลากไฟล์วิดีโอมาวางอย่างน้อย 1 คลิป",
+    "api_detail": "กรุณาเลือกหรือลากไฟล์วิดีโอมาวางอย่างน้อย 1 คลิป",
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 415
+    }
+  },
+  "started_at": "2026-12-01T12:53:36.497+07:00",
+  "finished_at": "2026-12-01T12:53:38.046+07:00",
+  "blocked_requests": []
+}

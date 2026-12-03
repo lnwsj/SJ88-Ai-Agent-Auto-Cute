@@ -1,0 +1,553 @@
+{
+  "run_id": "app2_webapp_deploy_20261201_134514",
+  "generated_at": "2026-12-01T14:26:49+07:00",
+  "browser": "Chrome 157.0.8103.52 via Playwright",
+  "required_checkpoints": [
+    "01_open_page",
+    "02_input_ready",
+    "03_click_generate",
+    "04_result_state",
+    "05_audio_ready_or_error"
+  ],
+  "metrics": {
+    "origin_ssh": {
+      "status": "PASS",
+      "pair_count": 5,
+      "pairs_passed": 5,
+      "pairs_complete": 5,
+      "pairs_consistent": 5,
+      "completeness_pct": 100.0,
+      "consistency_pct": 100.0,
+      "checks_passed": 54,
+      "checks_total": 54
+    },
+    "local": {
+      "status": "PASS",
+      "pair_count": 3,
+      "pairs_passed": 3,
+      "pairs_complete": 3,
+      "pairs_consistent": 3,
+      "completeness_pct": 100.0,
+      "consistency_pct": 100.0,
+      "checks_passed": 31,
+      "checks_total": 31
+    },
+    "public": {
+      "status": "FAIL",
+      "pair_count": 1,
+      "pairs_passed": 0,
+      "pairs_complete": 0,
+      "pairs_consistent": 0,
+      "completeness_pct": 0.0,
+      "consistency_pct": 0.0,
+      "checks_passed": 0,
+      "checks_total": 3
+    }
+  },
+  "selected_cases": [
+    {
+      "case": "reels",
+      "pair_id": "origin_a3_reels",
+      "suite": "origin_ssh",
+      "title": "อัปโหลด ดูปกจริง เล่นและดาวน์โหลด Reels",
+      "expected": "MP4 มี H.264/AAC และ SHA-256 ตรงกับใบตรวจและ API ไฟล์",
+      "run_status": "EXECUTED",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/origin_a3_reels__binding.json",
+      "primary": {
+        "request": "api/origin_a3_reels/request.json",
+        "response": "api/origin_a3_reels/response.json",
+        "timing": "api/origin_a3_reels/timing.json",
+        "tag": "primary",
+        "request_id": "065f968f-d87c-4b8a-abb4-1cbad4b10f52",
+        "request_id_match": true
+      },
+      "checks_passed": 15,
+      "checks_total": 15
+    },
+    {
+      "case": "invalid",
+      "pair_id": "origin_a3_invalid",
+      "suite": "origin_ssh",
+      "title": "ไฟล์ผิดชนิดบนมือถือ 390×844",
+      "expected": "ข้อความตรงกับ HTTP 415 ไม่มีงานใหม่และหน้าไม่ล้นแนวนอน",
+      "run_status": "EXECUTED",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/origin_a3_invalid__binding.json",
+      "primary": {
+        "request": "api/origin_a3_invalid/request.json",
+        "response": "api/origin_a3_invalid/response.json",
+        "timing": "api/origin_a3_invalid/timing.json",
+        "tag": "primary",
+        "request_id": "87d450a4-89a7-439f-ba72-1cea4412be81",
+        "request_id_match": true
+      },
+      "checks_passed": 8,
+      "checks_total": 8
+    },
+    {
+      "case": "verify_gate",
+      "pair_id": "origin_a3_verify_gate",
+      "suite": "origin_ssh",
+      "title": "คลิปดำถูกปฏิเสธ",
+      "expected": "VERIFY_FAILED, ดาวน์โหลดคืน HTTP 409 และ UI ไม่มีปุ่มดาวน์โหลด",
+      "run_status": "EXECUTED",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/origin_a3_verify_gate__binding.json",
+      "primary": {
+        "request": "api/origin_a3_verify_gate/request.json",
+        "response": "api/origin_a3_verify_gate/response.json",
+        "timing": "api/origin_a3_verify_gate/timing.json",
+        "tag": "primary",
+        "request_id": "45294ece-6a49-4319-9014-1cbc72744cce",
+        "request_id_match": true
+      },
+      "checks_passed": 8,
+      "checks_total": 8
+    },
+    {
+      "case": "speech",
+      "pair_id": "origin_a3_speech",
+      "suite": "origin_ssh",
+      "title": "คลิปพูดพร้อมซับและเสียงต้นฉบับ",
+      "expected": "ตัดช่วงเงียบ สร้างซับ ใช้ DeepFilterNet3 และดาวน์โหลดหลังตรวจผ่าน",
+      "run_status": "EXECUTED",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/origin_a3_speech__binding.json",
+      "primary": {
+        "request": "api/origin_a3_speech/request.json",
+        "response": "api/origin_a3_speech/response.json",
+        "timing": "api/origin_a3_speech/timing.json",
+        "tag": "primary",
+        "request_id": "b02cbf81-43c0-47ec-8cc3-2a921d66db5a",
+        "request_id_match": true
+      },
+      "checks_passed": 15,
+      "checks_total": 15
+    },
+    {
+      "case": "qr",
+      "pair_id": "origin_a3_qr",
+      "suite": "origin_ssh",
+      "title": "คลิปตัวอย่างที่อ่าน QR ได้ถูกปฏิเสธ",
+      "expected": "VISIBLE_QR, ดาวน์โหลดคืน HTTP 409 และ UI ไม่มีปุ่มดาวน์โหลด",
+      "run_status": "EXECUTED",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/origin_a3_qr__binding.json",
+      "primary": {
+        "request": "api/origin_a3_qr/request.json",
+        "response": "api/origin_a3_qr/response.json",
+        "timing": "api/origin_a3_qr/timing.json",
+        "tag": "primary",
+        "request_id": "d64aa706-f37a-499d-923c-c7952a791d6a",
+        "request_id_match": true
+      },
+      "checks_passed": 8,
+      "checks_total": 8
+    },
+    {
+      "case": "reels",
+      "pair_id": "local_a6_reels",
+      "suite": "local",
+      "title": "อัปโหลด ดูปกจริง เล่นและดาวน์โหลด Reels",
+      "expected": "MP4 มี H.264/AAC และ SHA-256 ตรงกับใบตรวจและ API ไฟล์",
+      "run_status": "EXECUTED",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/local_a6_reels__binding.json",
+      "primary": {
+        "request": "api/local_a6_reels/request.json",
+        "response": "api/local_a6_reels/response.json",
+        "timing": "api/local_a6_reels/timing.json",
+        "tag": "primary",
+        "request_id": "16113abf-f087-4db9-81c0-0d6c994583ad",
+        "request_id_match": true
+      },
+      "checks_passed": 15,
+      "checks_total": 15
+    },
+    {
+      "case": "invalid",
+      "pair_id": "local_a6_invalid",
+      "suite": "local",
+      "title": "ไฟล์ผิดชนิดบนมือถือ 390×844",
+      "expected": "ข้อความตรงกับ HTTP 415 ไม่มีงานใหม่และหน้าไม่ล้นแนวนอน",
+      "run_status": "EXECUTED",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/local_a6_invalid__binding.json",
+      "primary": {
+        "request": "api/local_a6_invalid/request.json",
+        "response": "api/local_a6_invalid/response.json",
+        "timing": "api/local_a6_invalid/timing.json",
+        "tag": "primary",
+        "request_id": "7d8bcc52-4622-48c9-b9ca-a5b9e9516d71",
+        "request_id_match": true
+      },
+      "checks_passed": 8,
+      "checks_total": 8
+    },
+    {
+      "case": "verify_gate",
+      "pair_id": "local_a6_verify_gate",
+      "suite": "local",
+      "title": "คลิปดำถูกปฏิเสธ",
+      "expected": "VERIFY_FAILED, ดาวน์โหลดคืน HTTP 409 และ UI ไม่มีปุ่มดาวน์โหลด",
+      "run_status": "EXECUTED",
+      "verdict": "PASS",
+      "complete": true,
+      "consistent": true,
+      "binding": "pairs/local_a6_verify_gate__binding.json",
+      "primary": {
+        "request": "api/local_a6_verify_gate/request.json",
+        "response": "api/local_a6_verify_gate/response.json",
+        "timing": "api/local_a6_verify_gate/timing.json",
+        "tag": "primary",
+        "request_id": "9fae50b0-c34e-47c6-a8ca-524a5d256160",
+        "request_id_match": true
+      },
+      "checks_passed": 8,
+      "checks_total": 8
+    },
+    {
+      "case": "public_https",
+      "pair_id": "public_https",
+      "suite": "public",
+      "title": "เปิด app2.cutdee.com จากอินเทอร์เน็ต",
+      "expected": "DNS, ใบรับรองที่เชื่อถือได้ และ UI กับ API บน HTTPS",
+      "run_status": "BLOCKED",
+      "verdict": "FAIL",
+      "complete": false,
+      "consistent": false,
+      "binding": "pairs/public_https__binding.json",
+      "primary": {
+        "request": "api/public_https/request.json",
+        "response": "api/public_https/response.json",
+        "timing": "api/public_https/timing.json",
+        "tag": "primary",
+        "request_id": "c6eb8c05-f14a-46b6-81cc-e63e31f8b0f2",
+        "request_id_match": false
+      },
+      "checks_passed": 0,
+      "checks_total": 3
+    }
+  ],
+  "history": [
+    {
+      "attempt": "local_a1",
+      "classification": "runtime",
+      "cause": "Chrome ลบ upload response จาก inspector cache",
+      "fix_or_next": "เก็บ receipt จาก XHR ด้วย request ID",
+      "pairs": [
+        {
+          "pair_id": "local_a1_invalid",
+          "verdict": "PASS",
+          "binding": "pairs/local_a1_invalid__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "local_a1_reels",
+          "verdict": "FAIL",
+          "binding": "pairs/local_a1_reels__binding.json",
+          "complete": false,
+          "consistent": false
+        },
+        {
+          "pair_id": "local_a1_verify_gate",
+          "verdict": "FAIL",
+          "binding": "pairs/local_a1_verify_gate__binding.json",
+          "complete": false,
+          "consistent": false
+        }
+      ]
+    },
+    {
+      "attempt": "local_a2",
+      "classification": "code",
+      "cause": "ฟังก์ชัน JavaScript ที่เก็บ receipt ยังไม่ถูกเรียก",
+      "fix_or_next": "แก้การเรียกเมื่อเริ่มโหลดหน้า",
+      "pairs": [
+        {
+          "pair_id": "local_a2_invalid",
+          "verdict": "FAIL",
+          "binding": "pairs/local_a2_invalid__binding.json",
+          "complete": false,
+          "consistent": false
+        },
+        {
+          "pair_id": "local_a2_reels",
+          "verdict": "FAIL",
+          "binding": "pairs/local_a2_reels__binding.json",
+          "complete": false,
+          "consistent": false
+        },
+        {
+          "pair_id": "local_a2_verify_gate",
+          "verdict": "FAIL",
+          "binding": "pairs/local_a2_verify_gate__binding.json",
+          "complete": false,
+          "consistent": false
+        }
+      ]
+    },
+    {
+      "attempt": "local_a3",
+      "classification": "code",
+      "cause": "ช่วงวิดีโอใช้ฟิลด์ผิด จึงเกิด KeyError: 'len'",
+      "fix_or_next": "ส่ง src/start/len ตามสัญญาของ render_cut",
+      "pairs": [
+        {
+          "pair_id": "local_a3_invalid",
+          "verdict": "PASS",
+          "binding": "pairs/local_a3_invalid__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "local_a3_reels",
+          "verdict": "FAIL",
+          "binding": "pairs/local_a3_reels__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "local_a3_verify_gate",
+          "verdict": "FAIL",
+          "binding": "pairs/local_a3_verify_gate__binding.json",
+          "complete": true,
+          "consistent": false
+        }
+      ]
+    },
+    {
+      "attempt": "local_a4",
+      "classification": "code",
+      "cause": "การวัดแสงนับพื้นที่ปกทึบรวมกับเฟรม",
+      "fix_or_next": "วัดแสงจากวิดีโอก่อนวางปกและตรวจภาพดำจากไฟล์สุดท้าย",
+      "pairs": [
+        {
+          "pair_id": "local_a4_invalid",
+          "verdict": "PASS",
+          "binding": "pairs/local_a4_invalid__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "local_a4_reels",
+          "verdict": "FAIL",
+          "binding": "pairs/local_a4_reels__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "local_a4_verify_gate",
+          "verdict": "FAIL",
+          "binding": "pairs/local_a4_verify_gate__binding.json",
+          "complete": true,
+          "consistent": false
+        }
+      ]
+    },
+    {
+      "attempt": "local_a5",
+      "classification": "config",
+      "cause": "request ID ของตัวทดสอบมี underscore API จึงสร้าง ID ใหม่",
+      "fix_or_next": "ใช้ UUID ใน API ตรวจดาวน์โหลดทั้งสองทาง",
+      "pairs": [
+        {
+          "pair_id": "local_a5_invalid",
+          "verdict": "PASS",
+          "binding": "pairs/local_a5_invalid__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "local_a5_reels",
+          "verdict": "FAIL",
+          "binding": "pairs/local_a5_reels__binding.json",
+          "complete": true,
+          "consistent": false
+        },
+        {
+          "pair_id": "local_a5_verify_gate",
+          "verdict": "FAIL",
+          "binding": "pairs/local_a5_verify_gate__binding.json",
+          "complete": true,
+          "consistent": false
+        }
+      ]
+    },
+    {
+      "attempt": "local_a6",
+      "classification": "verified",
+      "cause": "รันจาก checkout แยกด้วยตัวจับหลักฐานที่แก้แล้ว",
+      "fix_or_next": "ครบสามเคส",
+      "pairs": [
+        {
+          "pair_id": "local_a6_invalid",
+          "verdict": "PASS",
+          "binding": "pairs/local_a6_invalid__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "local_a6_reels",
+          "verdict": "PASS",
+          "binding": "pairs/local_a6_reels__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "local_a6_verify_gate",
+          "verdict": "PASS",
+          "binding": "pairs/local_a6_verify_gate__binding.json",
+          "complete": true,
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "attempt": "origin_a1",
+      "classification": "config",
+      "cause": "PyAV 19.0.2 ยกเลิก metadata_errors ที่ faster-whisper 1.2.1 ส่ง",
+      "fix_or_next": "กำหนด av==17.1.0 และออก release r2",
+      "pairs": [
+        {
+          "pair_id": "origin_a1_invalid",
+          "verdict": "PASS",
+          "binding": "pairs/origin_a1_invalid__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "origin_a1_reels",
+          "verdict": "FAIL",
+          "binding": "pairs/origin_a1_reels__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "origin_a1_speech",
+          "verdict": "FAIL",
+          "binding": "pairs/origin_a1_speech__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "origin_a1_verify_gate",
+          "verdict": "FAIL",
+          "binding": "pairs/origin_a1_verify_gate__binding.json",
+          "complete": true,
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "attempt": "origin_a2",
+      "classification": "runtime",
+      "cause": "DeepFilterNet3 เรียก torchaudio.compliance แต่ runtime ขาด TorchAudio",
+      "fix_or_next": "ติดตั้ง TorchAudio CPU 2.5.1 ให้ตรงกับ Torch และรัน inference ด้วยบัญชี service",
+      "pairs": [
+        {
+          "pair_id": "origin_a2_invalid",
+          "verdict": "PASS",
+          "binding": "pairs/origin_a2_invalid__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "origin_a2_reels",
+          "verdict": "PASS",
+          "binding": "pairs/origin_a2_reels__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "origin_a2_speech",
+          "verdict": "FAIL",
+          "binding": "pairs/origin_a2_speech__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "origin_a2_verify_gate",
+          "verdict": "PASS",
+          "binding": "pairs/origin_a2_verify_gate__binding.json",
+          "complete": true,
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "attempt": "origin_a3",
+      "classification": "verified",
+      "cause": "ทดสอบ release r2 บนเซิร์ฟเวอร์ผ่าน SSH tunnel พร้อมกรณี QR",
+      "fix_or_next": "ผ่านทั้งห้าเคส",
+      "pairs": [
+        {
+          "pair_id": "origin_a3_invalid",
+          "verdict": "PASS",
+          "binding": "pairs/origin_a3_invalid__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "origin_a3_qr",
+          "verdict": "PASS",
+          "binding": "pairs/origin_a3_qr__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "origin_a3_reels",
+          "verdict": "PASS",
+          "binding": "pairs/origin_a3_reels__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "origin_a3_speech",
+          "verdict": "PASS",
+          "binding": "pairs/origin_a3_speech__binding.json",
+          "complete": true,
+          "consistent": true
+        },
+        {
+          "pair_id": "origin_a3_verify_gate",
+          "verdict": "PASS",
+          "binding": "pairs/origin_a3_verify_gate__binding.json",
+          "complete": true,
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "attempt": "public_https",
+      "classification": "external",
+      "cause": "authoritative DNS สองเครื่องคืน NXDOMAIN",
+      "fix_or_next": "เพิ่ม A record แล้วออกใบรับรองและทดสอบผ่าน URL สาธารณะ",
+      "pairs": [
+        {
+          "pair_id": "public_https",
+          "verdict": "FAIL",
+          "binding": "pairs/public_https__binding.json",
+          "complete": false,
+          "consistent": false
+        }
+      ]
+    }
+  ]
+}

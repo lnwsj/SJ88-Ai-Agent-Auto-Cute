@@ -1,0 +1,16 @@
+{
+  "pair_id": "origin_a2_verify_gate",
+  "request_id": "d5c81c17-fe99-4c08-b650-4c7e45ad59cc",
+  "collected_at": "2026-12-01T14:16:07.476+07:00",
+  "timing": {
+    "startTime": 1796109367383.617,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.177,
+    "responseStart": 19.678,
+    "responseEnd": 88.89
+  }
+}

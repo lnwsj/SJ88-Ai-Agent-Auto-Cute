@@ -1,0 +1,22 @@
+INFO:     Started server process [190120]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:56778 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56815 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56815 - "GET /assets/studio.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56816 - "GET /assets/studio.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56816 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56816 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56816 - "POST /api/uploads HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56823 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56823 - "GET /assets/studio.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56824 - "GET /assets/studio.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56824 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56824 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56824 - "POST /api/uploads HTTP/1.1" 415 Unsupported Media Type
+INFO:     127.0.0.1:56828 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56828 - "GET /assets/studio.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56829 - "GET /assets/studio.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56829 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56829 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56829 - "POST /api/uploads HTTP/1.1" 201 Created

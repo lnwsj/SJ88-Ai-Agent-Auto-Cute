@@ -1,0 +1,13 @@
+{
+  "pair_id": "local_r3_reels",
+  "request_id": "402c87c2-5457-4384-bf59-3f840d4f4c6b",
+  "method": "POST",
+  "url": "http://127.0.0.1:60867/api/jobs/c4db74e388bc4fb2b50055ee942a9840/submit",
+  "data": {
+    "cover": true,
+    "subtitles": false,
+    "cover_text": "คลิปสาธิต",
+    "edit_mode": "auto",
+    "caption_language": "auto"
+  }
+}

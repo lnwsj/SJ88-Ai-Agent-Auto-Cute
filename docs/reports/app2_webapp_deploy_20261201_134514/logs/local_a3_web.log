@@ -1,0 +1,35 @@
+INFO:     Started server process [184580]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:57457 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57488 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57488 - "GET /assets/studio.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57489 - "GET /assets/studio.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57489 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57489 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57489 - "POST /api/uploads HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57489 - "POST /api/jobs/56d7ef577e494c00a337d0f4ba199dcd/preview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57489 - "GET /api/jobs/56d7ef577e494c00a337d0f4ba199dcd/cover/2603faa8c5cf0ed0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57489 - "POST /api/jobs/56d7ef577e494c00a337d0f4ba199dcd/submit HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:57489 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57489 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57489 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57489 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57489 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57489 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57489 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57499 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57499 - "GET /assets/studio.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57500 - "GET /assets/studio.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57500 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57500 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57500 - "POST /api/uploads HTTP/1.1" 415 Unsupported Media Type
+INFO:     127.0.0.1:57505 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57505 - "GET /assets/studio.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57506 - "GET /assets/studio.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57506 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57506 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57506 - "POST /api/uploads HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57506 - "POST /api/jobs/c46939f2c9844445bf3657d70445f318/submit HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:57506 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57528 - "GET /api/jobs/c46939f2c9844445bf3657d70445f318/download HTTP/1.1" 409 Conflict

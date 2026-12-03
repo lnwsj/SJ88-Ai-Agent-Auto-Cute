@@ -1,0 +1,1069 @@
+{
+  "pair_id": "product_review_VID_20261201_130102",
+  "verdict": "PASS",
+  "url": "https://app2.cutdee.com",
+  "complete": true,
+  "consistent": true,
+  "screenshots": [
+    {
+      "file": "screenshots/product_review_VID_20261201_130102__01_open_page.png",
+      "checkpoint": "01_open_page",
+      "description": "เปิดหน้า Studio และอ่าน runtime health",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "14c6e23270b088501ee5049afedb3c63a5469b704a168521c82302fd2f625498",
+      "at": "2026-12-01T16:57:54.712+07:00"
+    },
+    {
+      "file": "screenshots/product_review_VID_20261201_130102__02_input_ready.png",
+      "checkpoint": "02_input_ready",
+      "description": "ไฟล์จริงและบทพากย์พร้อมในโหมดตัดต่อ",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "75e04ff318d8d97bd3c68468348d6a8b799ba11fd351471557194772c71ac9a8",
+      "at": "2026-12-01T16:59:02.581+07:00"
+    },
+    {
+      "file": "screenshots/product_review_VID_20261201_130102__03_click_generate.png",
+      "checkpoint": "03_click_generate",
+      "description": "กดเริ่มจากหน้าและตรวจ HTTP ของงานเดียวกัน",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "f485590c3212afd18412c0167286d1024508bec1eb575ab1cc8803ce6c891b0b",
+      "at": "2026-12-01T16:59:02.709+07:00"
+    },
+    {
+      "file": "screenshots/product_review_VID_20261201_130102__04_result_state.png",
+      "checkpoint": "04_result_state",
+      "description": "สถานะสุดท้ายจากหน้าและ API ตรงกัน",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "bf0e96aa52a76d2f017b3de3c88368eebccf817b9cd615584b1a417ec2f5ee45",
+      "at": "2026-12-01T17:00:53.346+07:00"
+    },
+    {
+      "file": "screenshots/product_review_VID_20261201_130102__05_audio_ready_or_error.png",
+      "checkpoint": "05_audio_ready_or_error",
+      "description": "เล่นวิดีโอผลจริงที่มีเสียงพากย์ในไฟล์",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "c3757e7b0cb08e136e04dfa775e1bb43fb2c4c1ef21070fd5a03e306a038a1a0",
+      "at": "2026-12-01T17:00:54.644+07:00"
+    },
+    {
+      "file": "screenshots/product_review_VID_20261201_130102__diagnostic.png",
+      "checkpoint": "diagnostic",
+      "description": "ภาพหน้าระบบเมื่อการตรวจพบปัญหา",
+      "url": "https://app2.cutdee.com/",
+      "sha256": "9f123237e6a65b65a6689c64a4ebe27e0dd3e5eb4f3666e35c7626cdd07ff6b8",
+      "at": "2026-12-01T17:00:56.021+07:00"
+    }
+  ],
+  "transactions": [
+    {
+      "request": "api/product_review_VID_20261201_130102/health_request.json",
+      "response": "api/product_review_VID_20261201_130102/health_response.json",
+      "timing": "api/product_review_VID_20261201_130102/health_timing.json",
+      "tag": "health",
+      "request_id": "ea575d94-0785-4b3c-9df3-c168869e4dce",
+      "request_id_match": true
+    },
+    {
+      "request": "api/product_review_VID_20261201_130102/upload_request.json",
+      "response": "api/product_review_VID_20261201_130102/upload_response.json",
+      "timing": "api/product_review_VID_20261201_130102/upload_timing.json",
+      "tag": "upload",
+      "request_id": "182c6e96-a865-4fdd-9684-41a6042102ba",
+      "request_id_match": true
+    },
+    {
+      "request": "api/product_review_VID_20261201_130102/request.json",
+      "response": "api/product_review_VID_20261201_130102/response.json",
+      "timing": "api/product_review_VID_20261201_130102/timing.json",
+      "tag": "primary",
+      "request_id": "9e93c59c-6617-45cb-9b6b-38edf8c68d9f",
+      "request_id_match": true
+    },
+    {
+      "request": "api/product_review_VID_20261201_130102/terminal_request.json",
+      "response": "api/product_review_VID_20261201_130102/terminal_response.json",
+      "timing": "api/product_review_VID_20261201_130102/terminal_timing.json",
+      "tag": "terminal",
+      "request_id": "29e09486-1dc9-438e-973a-9ef45dce69bb",
+      "request_id_match": true
+    },
+    {
+      "request": "api/product_review_VID_20261201_130102/download_request.json",
+      "response": "api/product_review_VID_20261201_130102/download_response.json",
+      "timing": "api/product_review_VID_20261201_130102/download_timing.json",
+      "tag": "download",
+      "request_id": "974887d7-8472-4481-9c61-86e57eaf1364",
+      "request_id_match": true
+    },
+    {
+      "request": "api/product_review_VID_20261201_130102/captions_request.json",
+      "response": "api/product_review_VID_20261201_130102/captions_response.json",
+      "timing": "api/product_review_VID_20261201_130102/captions_timing.json",
+      "tag": "captions",
+      "request_id": "0d676b77-9081-4f24-b469-acf34fd0b728",
+      "request_id_match": true
+    }
+  ],
+  "checks": {
+    "app_identity": true,
+    "worker_ready": true,
+    "trusted_https": true,
+    "expected_release": true,
+    "creative_available": true,
+    "original_source_sha256": true,
+    "upload_accepted": true,
+    "input_identity": true,
+    "mode_match": true,
+    "text_sha256_match": true,
+    "queued": true,
+    "reopen_job": true,
+    "job_verified": true,
+    "receipt_narration": true,
+    "receipt_model": true,
+    "receipt_text_match": true,
+    "receipt_fresh_audio": true,
+    "receipt_settings_match": true,
+    "shot_ledger": true,
+    "effect_ledger": true,
+    "player_plays_portrait": true,
+    "physical_mp4_format": true,
+    "physical_mp4_hash_bind": true,
+    "captions_present": true,
+    "physical_srt_hash_bind": true,
+    "no_browser_script_errors": true,
+    "same_original_bytes_reverified_from_job_snapshot": true,
+    "authored_cover_matches_ui_and_api": true,
+    "authored_srt_match": true,
+    "authored_srt_timing": true,
+    "physical_new_audible_waveform": true,
+    "verified_dynamic_zoom": true,
+    "verified_cuts": true,
+    "verified_effect": true,
+    "recognizable_thai_narration": true
+  },
+  "started_at": "2026-12-01T16:55:27.951+07:00",
+  "finished_at": "2026-12-01T17:00:56.034+07:00",
+  "observed_ui": {
+    "build": "app2-20261201_155000-r5",
+    "health": {
+      "app": "sj88-autocute-app2",
+      "build": "app2-20261201_155000-r5",
+      "ok": true,
+      "worker": true,
+      "features": {
+        "original_audio": true,
+        "subtitles": true,
+        "opening_cover": true,
+        "creative": true
+      },
+      "limits": {
+        "upload_mib": 256,
+        "seconds": 120,
+        "keep_hours": 24
+      },
+      "queue": {
+        "waiting": 1,
+        "processing": 1
+      }
+    },
+    "https": {
+      "issuer": "Bitdefender Personal CA.Net-Defender",
+      "protocol": "TLS 1.3",
+      "subjectName": "app2.cutdee.com",
+      "validFrom": 1796106662,
+      "validTo": 1803882661
+    },
+    "server_addr": {
+      "ipAddress": "110.164.203.216",
+      "port": 443
+    },
+    "job_id": "7b958163f211451eb87708d129cc1e74",
+    "local_input": "input/nntv/new/VID_20261201_130102.mp4",
+    "input_api": {
+      "duration": 17.8912,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 142120024,
+      "sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526"
+    },
+    "ui_narration_sha256": "748aaa0865a98ac84647b714423c9f8a036783c8cb96a213fe15f31ce1ea6056",
+    "ui_workflow": "creative",
+    "ui_cover_enabled": false,
+    "ui_cover_text": "",
+    "request_narration_sha256": "748aaa0865a98ac84647b714423c9f8a036783c8cb96a213fe15f31ce1ea6056",
+    "terminal_status": "ready",
+    "error_code": null,
+    "ui_error": null,
+    "verification": {
+      "verified": true,
+      "checks": {
+        "portrait_h264": true,
+        "duration": true,
+        "cover_burned": true,
+        "cue_order": true,
+        "brightness": true,
+        "narrated_audio": true,
+        "cuts_zoom_and_effects": true
+      },
+      "media": {
+        "duration": 11.5,
+        "width": 1080,
+        "height": 1920,
+        "encoded_width": 1080,
+        "encoded_height": 1920,
+        "rotation": 0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "has_audio": true,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "cover": {},
+      "luma": {
+        "input": 132,
+        "footage": 142.29,
+        "output": 131.93,
+        "target": 132
+      },
+      "subtitle_cues": 13,
+      "audio": "narration",
+      "tts_requests": 1,
+      "denoise": {},
+      "workflow": "creative",
+      "speech": true,
+      "subtitle_language": "th",
+      "encoder": "h264_nvenc",
+      "narration": {
+        "provider": "gemini_38",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "http": 200,
+        "api_key_slot": 1,
+        "raw_duration_seconds": 10.99,
+        "script_sha256": "748aaa0865a98ac84647b714423c9f8a036783c8cb96a213fe15f31ce1ea6056",
+        "tts_text_sha256": "748aaa0865a98ac84647b714423c9f8a036783c8cb96a213fe15f31ce1ea6056",
+        "audio_sha256": "c8880d62e4f533e1c42ee57c7ae01df4b5b423382e9b20c21546d2dd59acb704",
+        "raw_bytes": 535228,
+        "duration_seconds": 11.34,
+        "tts_requests": 1,
+        "cache_hit": false,
+        "voice_mix_sha256": "ba9d7dbc4af44d21e02a67e8d6db2098e7aa0e7f14ad997c506a7409d87ceebc",
+        "alignment": "local_whisper_words",
+        "script_similarity": 0.785,
+        "cue_text_matches_script": true,
+        "master_preset": "tiktok_punch",
+        "target_lufs": -14.5
+      },
+      "creative": {
+        "duration": 11.5,
+        "shots": [
+          {
+            "index": 0,
+            "source_start": 0,
+            "source_end": 2.1333,
+            "output_start": 0,
+            "output_end": 2.1333,
+            "framing": "wide",
+            "zoom_start": 1,
+            "zoom_end": 1.19,
+            "zoom_min": 1,
+            "zoom_max": 1.19
+          },
+          {
+            "index": 1,
+            "source_start": 3.4,
+            "source_end": 5.1333,
+            "output_start": 2.1333,
+            "output_end": 3.8667,
+            "framing": "close",
+            "zoom_start": 1.537,
+            "zoom_end": 1.346,
+            "zoom_min": 1.346,
+            "zoom_max": 1.537
+          },
+          {
+            "index": 2,
+            "source_start": 6.4,
+            "source_end": 8.4,
+            "output_start": 3.8667,
+            "output_end": 5.8667,
+            "framing": "wide",
+            "zoom_start": 1,
+            "zoom_end": 1.19,
+            "zoom_min": 1,
+            "zoom_max": 1.19
+          },
+          {
+            "index": 3,
+            "source_start": 9.6667,
+            "source_end": 11.4333,
+            "output_start": 5.8667,
+            "output_end": 7.6333,
+            "framing": "close",
+            "zoom_start": 1.537,
+            "zoom_end": 1.346,
+            "zoom_min": 1.346,
+            "zoom_max": 1.537
+          },
+          {
+            "index": 4,
+            "source_start": 12.7,
+            "source_end": 14.8333,
+            "output_start": 7.6333,
+            "output_end": 9.7667,
+            "framing": "wide",
+            "zoom_start": 1,
+            "zoom_end": 1.19,
+            "zoom_min": 1,
+            "zoom_max": 1.19
+          },
+          {
+            "index": 5,
+            "source_start": 16.1,
+            "source_end": 17.8333,
+            "output_start": 9.7667,
+            "output_end": 11.5,
+            "framing": "close",
+            "zoom_start": 1.537,
+            "zoom_end": 1.346,
+            "zoom_min": 1.346,
+            "zoom_max": 1.537
+          }
+        ],
+        "cut_count": 5,
+        "cut_times": [
+          2.1333,
+          3.8667,
+          5.8667,
+          7.6333,
+          9.7667
+        ],
+        "source_jump_count": 5,
+        "zoom_range": [
+          1,
+          1.537
+        ],
+        "effects": [
+          {
+            "type": "amber_sweep",
+            "at": 2.1333,
+            "end": 2.3333,
+            "side": "left",
+            "region": [
+              0.0954,
+              0.1552,
+              0.2556,
+              0.163
+            ]
+          },
+          {
+            "type": "amber_sweep",
+            "at": 5.8667,
+            "end": 6.0667,
+            "side": "right",
+            "region": [
+              0.7444,
+              0.1552,
+              0.9046,
+              0.163
+            ]
+          },
+          {
+            "type": "amber_sweep",
+            "at": 9.7667,
+            "end": 9.9667,
+            "side": "left",
+            "region": [
+              0.0954,
+              0.1552,
+              0.2556,
+              0.163
+            ]
+          }
+        ],
+        "color_look": "standard",
+        "exposure": "auto",
+        "sound_effects": {
+          "sfx_used": true,
+          "event_count": 3,
+          "sfx_volume": 0.13,
+          "events": [
+            [
+              2.1333,
+              "whoosh"
+            ],
+            [
+              5.8667,
+              "whoosh"
+            ],
+            [
+              9.7667,
+              "whoosh"
+            ]
+          ]
+        }
+      },
+      "sha256": "11bb87c79df667a705766b552767c2498f1cbbea40c95bcd94053d3ac0ee1df0",
+      "size_bytes": 23451286,
+      "build": "app2-20261201_155000-r5",
+      "qr_sampled_frames": 36,
+      "source_sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526",
+      "subtitle_sha256": "3d75024db8e55e3dc2fbc08e6917e0833f35ba22b9b38f9cfeba7017dde94ff4"
+    },
+    "player": {
+      "seconds": 0.810371,
+      "width": 1080,
+      "height": 1920,
+      "ready": 4
+    }
+  },
+  "physical": {
+    "mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\nntv_product_review_20261201_161300\\product_review\\VID_20261201_130102\\VID_20261201_130102_creative.mp4",
+    "mp4_sha256": "11bb87c79df667a705766b552767c2498f1cbbea40c95bcd94053d3ac0ee1df0",
+    "srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\nntv_product_review_20261201_161300\\product_review\\VID_20261201_130102\\VID_20261201_130102_creative.srt",
+    "srt_sha256": "3d75024db8e55e3dc2fbc08e6917e0833f35ba22b9b38f9cfeba7017dde94ff4",
+    "media": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "11.500000",
+        "size": "23451286"
+      }
+    },
+    "cues": [
+      {
+        "from": 0.32,
+        "to": 1.16,
+        "text": "ซุปเห็ดร้อน ๆ"
+      },
+      {
+        "from": 1.16,
+        "to": 2.1,
+        "text": "กับข้าวสวยสัก"
+      },
+      {
+        "from": 2.1,
+        "to": 3.06,
+        "text": "ถ้วย มื้อนี้"
+      },
+      {
+        "from": 3.06,
+        "to": 4.18,
+        "text": "ลงตัวเลย"
+      },
+      {
+        "from": 4.18,
+        "to": 4.68,
+        "text": "ใช้ผงปรุงรส"
+      },
+      {
+        "from": 4.68,
+        "to": 5.18,
+        "text": "ไนซ์ ซี"
+      },
+      {
+        "from": 5.18,
+        "to": 5.76,
+        "text": "ซันนิ่ง"
+      },
+      {
+        "from": 5.76,
+        "to": 6.66,
+        "text": "สูตรหมูกลมกล่อม"
+      },
+      {
+        "from": 6.66,
+        "to": 7.68,
+        "text": "แบบซอง เติม"
+      },
+      {
+        "from": 7.68,
+        "to": 8.34,
+        "text": "ทีละนิด"
+      },
+      {
+        "from": 8.34,
+        "to": 9.08,
+        "text": "โรยต้นหอม"
+      },
+      {
+        "from": 9.08,
+        "to": 9.58,
+        "text": "ก่อนตัก"
+      },
+      {
+        "from": 9.58,
+        "to": 10.89,
+        "text": "กดตะกร้าเหลืองเลย!"
+      }
+    ],
+    "audio": {
+      "method": "compare nonsilent bandpassed output windows anywhere in original PCM",
+      "source_pcm_sha256": "931b2edb1a542a258ff1e018e8d5037babe8d12a30106cff6faa010db44eee6a",
+      "output_pcm_sha256": "eb0e6fa8306c14e158c7926edf4e0ff1663b1666861dc17fc8a32d990c6efe00",
+      "different_waveform": true,
+      "source_matching_windows": 0,
+      "output_windows": [
+        {
+          "output_at": 0.812,
+          "closest_source_at": 3.846,
+          "correlation": 0.201
+        },
+        {
+          "output_at": 1.625,
+          "closest_source_at": 7.484,
+          "correlation": 0.177
+        },
+        {
+          "output_at": 2.438,
+          "closest_source_at": 3.335,
+          "correlation": 0.231
+        },
+        {
+          "output_at": 3.25,
+          "closest_source_at": 3.556,
+          "correlation": 0.18
+        },
+        {
+          "output_at": 4.875,
+          "closest_source_at": 6.304,
+          "correlation": 0.231
+        },
+        {
+          "output_at": 6.5,
+          "closest_source_at": 2.831,
+          "correlation": 0.129
+        },
+        {
+          "output_at": 9.75,
+          "closest_source_at": 8.571,
+          "correlation": 0.129
+        }
+      ],
+      "output_seconds": 11.498,
+      "integrated_lufs": -14.88,
+      "true_peak_dbtp": -4.36
+    },
+    "visuals": {
+      "samples": [
+        {
+          "shot": 0,
+          "framing": "wide",
+          "at": 0.512,
+          "correlation": 0.97,
+          "optimal_zoom": 1.04,
+          "source_at": 0.512,
+          "unity_zoom_correlation": 0.69,
+          "crop_gain": 0.28
+        },
+        {
+          "shot": 0,
+          "framing": "wide",
+          "at": 1.664,
+          "correlation": 0.973,
+          "optimal_zoom": 1.16,
+          "source_at": 1.6306,
+          "unity_zoom_correlation": 0.42,
+          "crop_gain": 0.553
+        },
+        {
+          "shot": 1,
+          "framing": "close",
+          "at": 2.5493,
+          "correlation": 0.959,
+          "optimal_zoom": 1.48,
+          "source_at": 3.8494,
+          "unity_zoom_correlation": 0.074,
+          "crop_gain": 0.885
+        },
+        {
+          "shot": 1,
+          "framing": "close",
+          "at": 3.4854,
+          "correlation": 0.981,
+          "optimal_zoom": 1.4,
+          "source_at": 4.7854,
+          "unity_zoom_correlation": 0.264,
+          "crop_gain": 0.718
+        },
+        {
+          "shot": 2,
+          "framing": "wide",
+          "at": 4.3467,
+          "correlation": 0.984,
+          "optimal_zoom": 1.04,
+          "source_at": 6.88,
+          "unity_zoom_correlation": 0.826,
+          "crop_gain": 0.158
+        },
+        {
+          "shot": 2,
+          "framing": "wide",
+          "at": 5.4267,
+          "correlation": 0.996,
+          "optimal_zoom": 1.16,
+          "source_at": 7.96,
+          "unity_zoom_correlation": 0.799,
+          "crop_gain": 0.197
+        },
+        {
+          "shot": 3,
+          "framing": "close",
+          "at": 6.2907,
+          "correlation": 0.924,
+          "optimal_zoom": 1.48,
+          "source_at": 10.1241,
+          "unity_zoom_correlation": -0.0,
+          "crop_gain": 0.924
+        },
+        {
+          "shot": 3,
+          "framing": "close",
+          "at": 7.2446,
+          "correlation": 0.969,
+          "optimal_zoom": 1.4,
+          "source_at": 11.078,
+          "unity_zoom_correlation": 0.414,
+          "crop_gain": 0.555
+        },
+        {
+          "shot": 4,
+          "framing": "wide",
+          "at": 8.1453,
+          "correlation": 0.985,
+          "optimal_zoom": 1.04,
+          "source_at": 13.2454,
+          "unity_zoom_correlation": 0.811,
+          "crop_gain": 0.174
+        },
+        {
+          "shot": 4,
+          "framing": "wide",
+          "at": 9.2974,
+          "correlation": 0.938,
+          "optimal_zoom": 1.16,
+          "source_at": 14.3974,
+          "unity_zoom_correlation": 0.377,
+          "crop_gain": 0.561
+        },
+        {
+          "shot": 5,
+          "framing": "close",
+          "at": 10.1827,
+          "correlation": 0.94,
+          "optimal_zoom": 1.48,
+          "source_at": 16.516,
+          "unity_zoom_correlation": -0.048,
+          "crop_gain": 0.988
+        },
+        {
+          "shot": 5,
+          "framing": "close",
+          "at": 11.1187,
+          "correlation": 0.96,
+          "optimal_zoom": 1.4,
+          "source_at": 17.4854,
+          "unity_zoom_correlation": 0.269,
+          "crop_gain": 0.691
+        }
+      ],
+      "cuts": [
+        {
+          "at": 2.1333,
+          "source_jump_s": 1.267,
+          "left_match": {
+            "correlation": 0.958,
+            "optimal_zoom": 1.16,
+            "source_at": 1.9715,
+            "unity_zoom_correlation": 0.45,
+            "crop_gain": 0.508
+          },
+          "right_match": {
+            "correlation": 0.968,
+            "optimal_zoom": 1.52,
+            "source_at": 3.495,
+            "unity_zoom_correlation": 0.053,
+            "crop_gain": 0.916
+          },
+          "frame_change": 0.857,
+          "physical_cut": true
+        },
+        {
+          "at": 3.8667,
+          "source_jump_s": 1.267,
+          "left_match": {
+            "correlation": 0.984,
+            "optimal_zoom": 1.36,
+            "source_at": 5.1051,
+            "unity_zoom_correlation": 0.204,
+            "crop_gain": 0.78
+          },
+          "right_match": {
+            "correlation": 0.972,
+            "optimal_zoom": 1.0,
+            "source_at": 6.495,
+            "unity_zoom_correlation": 0.972,
+            "crop_gain": 0.0
+          },
+          "frame_change": 0.773,
+          "physical_cut": true
+        },
+        {
+          "at": 5.8667,
+          "source_jump_s": 1.267,
+          "left_match": {
+            "correlation": 0.988,
+            "optimal_zoom": 1.2,
+            "source_at": 8.305,
+            "unity_zoom_correlation": 0.708,
+            "crop_gain": 0.28
+          },
+          "right_match": {
+            "correlation": 0.957,
+            "optimal_zoom": 1.52,
+            "source_at": 9.7951,
+            "unity_zoom_correlation": -0.053,
+            "crop_gain": 1.011
+          },
+          "frame_change": 1.006,
+          "physical_cut": true
+        },
+        {
+          "at": 7.6333,
+          "source_jump_s": 1.267,
+          "left_match": {
+            "correlation": 0.994,
+            "optimal_zoom": 1.36,
+            "source_at": 11.3717,
+            "unity_zoom_correlation": 0.618,
+            "crop_gain": 0.377
+          },
+          "right_match": {
+            "correlation": 0.979,
+            "optimal_zoom": 1.0,
+            "source_at": 12.795,
+            "unity_zoom_correlation": 0.979,
+            "crop_gain": 0.0
+          },
+          "frame_change": 0.769,
+          "physical_cut": true
+        },
+        {
+          "at": 9.7667,
+          "source_jump_s": 1.267,
+          "left_match": {
+            "correlation": 0.899,
+            "optimal_zoom": 1.2,
+            "source_at": 14.8051,
+            "unity_zoom_correlation": 0.424,
+            "crop_gain": 0.474
+          },
+          "right_match": {
+            "correlation": 0.957,
+            "optimal_zoom": 1.52,
+            "source_at": 16.195,
+            "unity_zoom_correlation": -0.054,
+            "crop_gain": 1.011
+          },
+          "frame_change": 0.876,
+          "physical_cut": true
+        }
+      ],
+      "effects": [
+        {
+          "type": "amber_sweep",
+          "at": 2.2793,
+          "after_at": 2.4013,
+          "region": [
+            0.0954,
+            0.1552,
+            0.2556,
+            0.163
+          ],
+          "amber_share_during": 0.781,
+          "amber_share_after": 0.0,
+          "physical_effect": true
+        },
+        {
+          "type": "amber_sweep",
+          "at": 6.0127,
+          "after_at": 6.1347,
+          "region": [
+            0.7444,
+            0.1552,
+            0.9046,
+            0.163
+          ],
+          "amber_share_during": 0.981,
+          "amber_share_after": 0.0,
+          "physical_effect": true
+        },
+        {
+          "type": "amber_sweep",
+          "at": 9.9127,
+          "after_at": 10.0347,
+          "region": [
+            0.0954,
+            0.1552,
+            0.2556,
+            0.163
+          ],
+          "amber_share_during": 0.648,
+          "amber_share_after": 0.0,
+          "physical_effect": true
+        }
+      ],
+      "physical_zoom_samples": 9,
+      "physical_ramp_shots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "checks": {
+        "verified_dynamic_zoom": true,
+        "verified_cuts": true,
+        "verified_effect": true
+      },
+      "contact_sheet": "screenshots/product_review_VID_20261201_130102__physical_frames.jpg"
+    },
+    "local_asr": {
+      "status": "COMPLETE",
+      "device": "cuda:0",
+      "character_agreement": 0.7849,
+      "transcript": "สุบเผ็ดร้อนร้อนกับเข้าสวยสักถ้วยมือนี้ลงตัวเลยใช้ผงปรุงรถNiceSeasoningสุดหมูครมกล่ำแบบสองเติมทีละนิดโรยต้นหอมก่อนตักกดตะก้าเหลืองเลย",
+      "word_anchors": [
+        [
+          0.0,
+          0.139,
+          "สุ"
+        ],
+        [
+          0.139,
+          0.208,
+          "บ"
+        ],
+        [
+          0.208,
+          0.763,
+          "เผ็ดร้อน"
+        ],
+        [
+          0.763,
+          1.041,
+          "ร้อน"
+        ],
+        [
+          1.041,
+          1.249,
+          "กับ"
+        ],
+        [
+          1.249,
+          1.526,
+          "เข้า"
+        ],
+        [
+          1.526,
+          1.734,
+          "สวย"
+        ],
+        [
+          1.734,
+          1.943,
+          "สัก"
+        ],
+        [
+          1.943,
+          2.22,
+          "ถ้วย"
+        ],
+        [
+          2.52,
+          2.794,
+          "มือ"
+        ],
+        [
+          2.794,
+          3.069,
+          "นี้"
+        ],
+        [
+          3.069,
+          3.526,
+          "ลงตัว"
+        ],
+        [
+          3.526,
+          3.8,
+          "เลย"
+        ],
+        [
+          4.2,
+          4.418,
+          "ใช้"
+        ],
+        [
+          4.418,
+          4.564,
+          "ผง"
+        ],
+        [
+          4.564,
+          4.855,
+          "ปรุง"
+        ],
+        [
+          4.855,
+          5.0,
+          "รถ"
+        ],
+        [
+          5.0,
+          5.18,
+          "Nice"
+        ],
+        [
+          5.18,
+          5.74,
+          "Seasoning"
+        ],
+        [
+          5.74,
+          5.945,
+          "สุด"
+        ],
+        [
+          5.945,
+          6.151,
+          "หมู"
+        ],
+        [
+          6.151,
+          6.356,
+          "ครม"
+        ],
+        [
+          6.356,
+          6.629,
+          "กล่ำ"
+        ],
+        [
+          6.629,
+          6.835,
+          "แบบ"
+        ],
+        [
+          6.835,
+          7.04,
+          "สอง"
+        ],
+        [
+          7.38,
+          7.664,
+          "เติม"
+        ],
+        [
+          7.664,
+          7.947,
+          "ทีละ"
+        ],
+        [
+          7.947,
+          8.16,
+          "นิด"
+        ],
+        [
+          8.16,
+          8.389,
+          "โรย"
+        ],
+        [
+          8.389,
+          8.617,
+          "ต้น"
+        ],
+        [
+          8.617,
+          8.846,
+          "หอม"
+        ],
+        [
+          8.846,
+          9.151,
+          "ก่อน"
+        ],
+        [
+          9.151,
+          9.38,
+          "ตัก"
+        ],
+        [
+          9.52,
+          9.647,
+          "กด"
+        ],
+        [
+          9.647,
+          9.775,
+          "ตะ"
+        ],
+        [
+          9.775,
+          9.966,
+          "ก้า"
+        ],
+        [
+          9.966,
+          10.349,
+          "เหลือง"
+        ],
+        [
+          10.349,
+          10.54,
+          "เลย"
+        ]
+      ],
+      "passed": true,
+      "manual_listening": "not performed"
+    }
+  },
+  "error": null,
+  "browser_errors": [],
+  "console_errors": [],
+  "source_recovery": {
+    "original_local_path": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\nntv\\new\\VID_20261201_130102.mp4",
+    "original_path_present_at_recheck": false,
+    "source_snapshot_path": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261201_130102.mp4",
+    "method": "Read-only copy of input.mp4 retained by this same live job",
+    "source_snapshot_sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526",
+    "source_snapshot_bytes": 142120024,
+    "first_attempt_binding": "pairs/product_review_VID_20261201_130102__attempt01_binding.json",
+    "job_id": "7b958163f211451eb87708d129cc1e74",
+    "new_uploads": 0,
+    "new_provider_calls": 0
+  },
+  "offline_recheck_at": "2026-12-01T17:06:06.379+07:00"
+}

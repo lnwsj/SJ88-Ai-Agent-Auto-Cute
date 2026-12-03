@@ -1,0 +1,113 @@
+{
+  "pair_id": "local_r3_verify_gate",
+  "verdict": "PASS",
+  "url": "http://127.0.0.1:60867",
+  "complete": true,
+  "consistent": true,
+  "screenshots": [
+    {
+      "file": "screenshots/local_r3_verify_gate__01_open_page.png",
+      "checkpoint": "01_open_page",
+      "description": "เปิดหน้า Studio และอ่าน runtime health",
+      "url": "http://127.0.0.1:60867/",
+      "sha256": "7c95ce5c2990a4e1f8e45456f1b8bfce737923c3f19326a72faa4b3bb17a4d11",
+      "at": "2026-12-01T14:42:02.750+07:00"
+    },
+    {
+      "file": "screenshots/local_r3_verify_gate__02_input_ready.png",
+      "checkpoint": "02_input_ready",
+      "description": "เลือกคลิปดำสังเคราะห์เพื่อยืนยันเงื่อนไขตรวจคุณภาพ",
+      "url": "http://127.0.0.1:60867/",
+      "sha256": "7433aaf2a35c3f9f37071b48645e9e1b4dba261f03c68d6b5e77d340d97cf1ea",
+      "at": "2026-12-01T14:42:02.977+07:00"
+    },
+    {
+      "file": "screenshots/local_r3_verify_gate__03_click_generate.png",
+      "checkpoint": "03_click_generate",
+      "description": "เริ่มตัดต่อคลิปทดสอบ",
+      "url": "http://127.0.0.1:60867/",
+      "sha256": "61970dca808d17ae9afce613d589c474d46f3bdba96920aeccec9b90e80e4c46",
+      "at": "2026-12-01T14:42:03.113+07:00"
+    },
+    {
+      "file": "screenshots/local_r3_verify_gate__04_result_state.png",
+      "checkpoint": "04_result_state",
+      "description": "ตัวตรวจปฏิเสธคลิปดำและงานขึ้นไม่สำเร็จ",
+      "url": "http://127.0.0.1:60867/",
+      "sha256": "ded4ac4c2ef145d0f30a8ceab9d2a2ab53122b4712a23b808b650bfd378e84d6",
+      "at": "2026-12-01T14:42:07.091+07:00"
+    },
+    {
+      "file": "screenshots/local_r3_verify_gate__05_audio_ready_or_error.png",
+      "checkpoint": "05_audio_ready_or_error",
+      "description": "ไม่มีไฟล์ให้ดาวน์โหลดหลังตรวจไม่ผ่าน",
+      "url": "http://127.0.0.1:60867/",
+      "sha256": "ded4ac4c2ef145d0f30a8ceab9d2a2ab53122b4712a23b808b650bfd378e84d6",
+      "at": "2026-12-01T14:42:07.162+07:00"
+    }
+  ],
+  "transactions": [
+    {
+      "request": "api/local_r3_verify_gate/health_request.json",
+      "response": "api/local_r3_verify_gate/health_response.json",
+      "timing": "api/local_r3_verify_gate/health_timing.json",
+      "tag": "health",
+      "request_id": "295ce551-5841-412d-8fa3-0364e207884f",
+      "request_id_match": true
+    },
+    {
+      "request": "api/local_r3_verify_gate/upload_request.json",
+      "response": "api/local_r3_verify_gate/upload_response.json",
+      "timing": "api/local_r3_verify_gate/upload_timing.json",
+      "tag": "upload",
+      "request_id": "8e086b2d-81b8-467f-8ed1-4d4275675fac",
+      "request_id_match": true
+    },
+    {
+      "request": "api/local_r3_verify_gate/request.json",
+      "response": "api/local_r3_verify_gate/response.json",
+      "timing": "api/local_r3_verify_gate/timing.json",
+      "tag": "primary",
+      "request_id": "21a624f1-55aa-420f-94b3-ccf05155c463",
+      "request_id_match": true
+    },
+    {
+      "request": "api/local_r3_verify_gate/terminal_request.json",
+      "response": "api/local_r3_verify_gate/terminal_response.json",
+      "timing": "api/local_r3_verify_gate/terminal_timing.json",
+      "tag": "terminal",
+      "request_id": "858ec502-943f-44f2-b1c1-cec6d6b90c47",
+      "request_id_match": true
+    },
+    {
+      "request": "api/local_r3_verify_gate/download_denied_request.json",
+      "response": "api/local_r3_verify_gate/download_denied_response.json",
+      "timing": "api/local_r3_verify_gate/download_denied_timing.json",
+      "tag": "download_denied",
+      "request_id": "1b2ec21f-c1de-4ea5-8a23-95c8211f4180",
+      "request_id_match": true
+    }
+  ],
+  "checks": {
+    "app_identity": true,
+    "worker_ready": true,
+    "input_identity": true,
+    "mode_match": true,
+    "text_sha256_match": true,
+    "verify_failed": true,
+    "no_download": true,
+    "no_script_errors": true
+  },
+  "started_at": "2026-12-01T14:42:02.459+07:00",
+  "finished_at": "2026-12-01T14:42:07.181+07:00",
+  "observed_ui": {
+    "build": "local_r3",
+    "job_id": "71c2aaca78b141c8bbd1ca05fc2f711b",
+    "status": "failed",
+    "ui_error": "งานไม่สำเร็จ\nวิดีโอยังไม่ผ่านการตรวจคุณภาพ กรุณาตรวจต้นฉบับหรือค่าปกแล้วลองใหม่",
+    "backend_error": "วิดีโอยังไม่ผ่านการตรวจคุณภาพ กรุณาตรวจต้นฉบับหรือค่าปกแล้วลองใหม่"
+  },
+  "error": null,
+  "browser_errors": [],
+  "console_errors": []
+}

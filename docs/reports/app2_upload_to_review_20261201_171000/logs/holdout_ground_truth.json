@@ -1,0 +1,25 @@
+{
+  "source": "input/nntv/VID_20261129_140916.mp4",
+  "source_sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+  "source_bytes": 159893800,
+  "video_duration_seconds": 26.855856,
+  "assessment": "Human reading of frames from the actual source, for independent comparison with the generated review draft",
+  "product": {
+    "brand": "Pure Foods / เพียวฟู้ดส์",
+    "name_on_label": "น้ำจิ้มงาคั่ว รสหม่าล่า",
+    "style_on_label": "สไตล์จีน",
+    "use_on_label": "สำหรับจิ้มเมนูปิ้งย่างและชาบู"
+  },
+  "depicted_use": [
+    "บีบน้ำจิ้มจากถุงบีบสีแดงลงถ้วยสีขาว",
+    "น้ำจิ้มสีเหลืองส้มข้น มีจุดเล็ก ๆ และเคลือบชิ้นอาหารที่คีบขึ้นจากถ้วย",
+    "ชนิดเนื้อหรือเมนูของชิ้นอาหารที่จุ่มยืนยันจากภาพไม่ได้"
+  ],
+  "evidence_frames": [
+    {"requested_seconds": 0.56, "path": "screenshots/holdout_01_pour.png"},
+    {"requested_seconds": 9.51, "path": "screenshots/holdout_02_front_label.png"},
+    {"requested_seconds": 19.59, "repo_path": "output/_frames/VID_20261129_140916_grid/g_19_59.jpg"}
+  ],
+  "qr_visible": true,
+  "qr_evidence": "9.51s front label, lower right of the primary red pouch"
+}

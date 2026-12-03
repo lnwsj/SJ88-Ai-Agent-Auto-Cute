@@ -1,0 +1,50 @@
+{
+  "target": {
+    "root": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute",
+    "rev": "f91bff86e8ff749e9badec3e3fe23419dec6fe0f",
+    "branch": "refactor/max-400-lines-per-file",
+    "webapp_in_head": false,
+    "snapshot_env_file": false,
+    "working_files": {
+      ".agents/skills/sj88-auto-cute/scripts/tts_only_verify.py": "bc515ffdf3e5cbb4f24f5b4e6cdd39e79f0a01311bd83a5875b26b8d5a8160f8",
+      "README.md": "b4f3671cdeaadb9a4f96356afe52ca5a27a2a19cfc4bf89684545e1b0d352c45",
+      "WebApp/README.md": "d8dc84563ff65df444486b70c02292660e8ad3bf9297889dfcb46faba39172a4",
+      "WebApp/__init__.py": "576c8c9c089e029bf46a1d5d408c366a260ab4d09c9cd3f1c722b889b40863ae",
+      "WebApp/app.py": "e367bbeb03fb9c7c69137e88b27823b6d5aa74f0293a68821401c0fde65d316a",
+      "WebApp/autopilot.py": "75e49e91034fd3457f382325b50fe43dc3d1773daf22a50e5a9b3f4825ce6e79",
+      "WebApp/run_webapp.bat": "841b389cf0888af9b53d1492c666b143c7af28c16f19e41bc24a079b5e87ce3d",
+      "WebApp/run_webapp.ps1": "dab7966191f370854c7b42354c3349ed7b973be4aeb56d7c1d8d12687624f372",
+      "WebApp/static/app.js": "47cdfb6f8382f05100cb7a152bee924bcb5d19d2fc0c43778e32ae771f9817af",
+      "WebApp/static/index.html": "2ad4692c13972137936ced5458c3b374ee7dacaedf08754fd889f7723cbc2e29",
+      "WebApp/static/styles.css": "0d378ed2870429625d5ecd19cea04cbd755ec4e8c64ecdbc0e0773e986689bdf",
+      "docs/ARCHITECTURE.md": "63668c942f5a94010c276c294de64bd53a1a3eb051acfebf85064eb608fd3973",
+      "docs/TROUBLESHOOTING.md": "7625c4f859915ce63d76baaf76e7937f00334151e176bbe9299cd1fd1e395008",
+      "docs/WORKFLOW_TTS_ONLY.md": "d553fff3c637c22b9f3b86f9eb2daf44b89d252d7076d454e85c6eebc84a490b",
+      "src/sj88_autocute/cover/__init__.py": "31bd999b9990f10ec7cbdb2104ef161de88fef57404261116a2f412bd3ce4d0b",
+      "src/sj88_autocute/cover/censor.py": "a064db0312d2bca6805eb99569dd7d8205c43904853281d6aa5f29e9ca4ab355",
+      "src/sj88_autocute/media/exposure.py": "6e3dd35e77410fe1476355f355fa43113a98e2c9821646b4663c66b670cfa690",
+      "src/sj88_autocute/pipeline/burn.py": "d7f09e4d0a764e0db12ec9450067eb946cef496488a005706840a64cdeda8a3f",
+      "tests/test_4k_toolkit.py": "a461f5bdfa320d8bd94ee9061eea93423b3b12e17d72fc750b868f9d565d1bb5",
+      "tests/test_webapp.py": "9bd529f299c979f2f96f4a340f9aa83fe933e00316a9dde7652af1a19a14ed8d"
+    }
+  },
+  "reference": {
+    "root": "E:\\Voice-GPU\\app.cutdee.com",
+    "git_root": "E:/Voice-GPU",
+    "rev": "c5c8a003770da2e81484bc93c74feb86ba6a66bf",
+    "branch": "feat/cutdee-green-mobile",
+    "read_only_source_files": {
+      "README.md": "f0f3b8c72d21fefb0593acf72ee9a5de226d22472a506403228794d8e2c18242",
+      "docs/DEPLOY.md": "0b7282013780edd358b3c8490502e860077d77fb3e214ecd08c1858d4398e00a",
+      "deploy/app.cutdee.com.conf": "dcc4542154022754397e1f797bd4d75aa642e603c57952ce1bb8c7e60667503d",
+      "src/app-ui.js": "1174be3e7f3e687c59555c113a1ae474d2fa3b5dd14fa4b04a73207a75a69aad",
+      "web/index.html": "8ad51d5ea6c8ca9d425df87e925a62056b93ca836acdd48999de4e61749799e5",
+      "src/studio/app-live-queue.js": "9917db17a810ff658f2b61b38a355fdc90c78bc0702a882c4d1a20e24860c5a8",
+      "src/studio/autocute-upload.js": "26ac3ace59069864efc19c7701e0b817f57bd9984a90256c42aba5e7a9312fa9",
+      "src/studio/auto-pipeline.js": "bed14f48b090151764cb980e945ea0aa8ac1a169adfdb04660573120f266c64d",
+      "src/studio/auto-recovery.js": "f082195d7457d98696483353ed66b37007963a7068f4f9e260680decaecf9d79",
+      "src/studio/auto-workflow.js": "b3b5aac6fcb0861f5ba389d09aa5846cf728d40d4cb9a2ed6245be176f07c9a4",
+      "src/studio/auto-transfer.js": "c15f3d36923b1ed3ae93f3ba629338210079393516c67fe39e233b26fb502f74"
+    }
+  }
+}

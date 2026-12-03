@@ -1,0 +1,7 @@
+{
+  "pair_id": "public_https",
+  "status": null,
+  "request_id": null,
+  "body": null,
+  "transport_error": "APIRequestContext.get: getaddrinfo ENOTFOUND app2.cutdee.com"
+}

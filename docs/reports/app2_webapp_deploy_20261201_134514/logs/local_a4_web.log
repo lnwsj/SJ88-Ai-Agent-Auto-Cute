@@ -1,0 +1,38 @@
+INFO:     Started server process [191724]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:58035 (Press CTRL+C to quit)
+INFO:     127.0.0.1:58051 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58051 - "GET /assets/studio.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58052 - "GET /assets/studio.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58052 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58052 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58052 - "POST /api/uploads HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58052 - "POST /api/jobs/bde1d17a872a465786a205e18b1e01e2/preview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58052 - "GET /api/jobs/bde1d17a872a465786a205e18b1e01e2/cover/2603faa8c5cf0ed0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58052 - "POST /api/jobs/bde1d17a872a465786a205e18b1e01e2/submit HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:58052 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58052 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58052 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58052 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58052 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58052 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58052 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58052 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58052 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58126 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58126 - "GET /assets/studio.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58127 - "GET /assets/studio.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58127 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58127 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58127 - "POST /api/uploads HTTP/1.1" 415 Unsupported Media Type
+INFO:     127.0.0.1:58132 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58132 - "GET /assets/studio.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58133 - "GET /assets/studio.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58133 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58133 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58133 - "POST /api/uploads HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58133 - "POST /api/jobs/78e95e35a1aa488aad9997754d9c5df9/submit HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:58133 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58133 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58168 - "GET /api/jobs/78e95e35a1aa488aad9997754d9c5df9/download HTTP/1.1" 409 Conflict

@@ -1,0 +1,9 @@
+PREPARED 1 sources in C:\Users\sj88888888\Reels QA\20261202_204047-r3\sj88-chat-reels\output\demo. Review the frames and fill content.json.
+duration=20.630s  frame_times=[0.86, 2.58, 4.3, 6.02, 7.74, 9.46, 11.17, 12.89, 14.61, 16.33, 18.05, 19.77]
+sheet:   C:\Users\sj88888888\Reels QA\20261202_204047-r3\sj88-chat-reels\output\demo\frames\cheese-dip\sheet_1.jpg
+sheet:   C:\Users\sj88888888\Reels QA\20261202_204047-r3\sj88-chat-reels\output\demo\frames\cheese-dip\sheet_2.jpg
+opening frames (cover placement / product boxes): ['f00.jpg', 'f01.jpg', 'f02.jpg', 'f03.jpg'] in C:\Users\sj88888888\Reels QA\20261202_204047-r3\sj88-chat-reels\output\demo\frames\cheese-dip\opening
+SCRIPT READY 22 bilingual cues; 230 characters; target 224–243; 0 TTS. C:\Users\sj88888888\Reels QA\20261202_204047-r3\sj88-chat-reels\output\demo\evidence\scripts\cheese-dip.json
+SUMMARY: 1 clip(s)  hard problems=0  warnings=0
+CHECKED 1 source(s). Full check: C:\Users\sj88888888\Reels QA\20261202_204047-r3\sj88-chat-reels\output\demo\evidence\check-all.log
+Demo ready in C:\Users\sj88888888\Reels QA\20261202_204047-r3\sj88-chat-reels\output\demo. Frames, script and 8-shot storyboard verified for this source. TTS requests: 0.

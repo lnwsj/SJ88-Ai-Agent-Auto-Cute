@@ -1,0 +1,984 @@
+[
+  {
+    "batch_number": "00024",
+    "stem": "VID_20261126_213040",
+    "delivery": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00024\\VID_20261126_213040_reels.mp4",
+    "manifest": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261201_nntv3\\VID_20261126_213040\\manifest.json",
+    "source": {
+      "index": 0,
+      "name": "VID_20261126_213040.mp4",
+      "path": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\nntv\\VID_20261126_213040.mp4",
+      "seconds": 19.67,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30.11,
+      "has_audio": true
+    },
+    "source_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+    "sha256": "a86d1f1b048817a3d1aeb63531f4f9af66de51c7ced00219de21711bd7a4ffb4",
+    "sha256_verified": true,
+    "audio_mode": "ai",
+    "model": "gemini-3.8-flash-tts",
+    "provider": "gemini_38",
+    "voice": "Zephyr",
+    "audio_master": "tiktok_punch",
+    "sfx_events": 17,
+    "cut_mode": "beat",
+    "shot_count": 7,
+    "shots": [
+      {
+        "src": 0,
+        "start": 0.0,
+        "len": 3.1,
+        "zoom": 1.0,
+        "cx": 0.5,
+        "cy": 0.5,
+        "shot": "wide_hook",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 3.1,
+        "len": 2.226,
+        "zoom": 1.14,
+        "cx": 0.49,
+        "cy": 0.61,
+        "shot": "vision_subject_focus",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 5.326,
+        "len": 3.1,
+        "zoom": 1.12,
+        "cx": 0.5,
+        "cy": 0.58,
+        "shot": "punch_mid",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 8.426,
+        "len": 3.1,
+        "zoom": 1.14,
+        "cx": 0.49,
+        "cy": 0.61,
+        "shot": "vision_subject_focus",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 11.526,
+        "len": 3.1,
+        "zoom": 1.12,
+        "cx": 0.5,
+        "cy": 0.58,
+        "shot": "punch_mid",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 14.626,
+        "len": 2.409,
+        "zoom": 1.14,
+        "cx": 0.49,
+        "cy": 0.61,
+        "shot": "vision_subject_focus",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 17.035,
+        "len": 2.635,
+        "zoom": 1.0,
+        "cx": 0.5,
+        "cy": 0.5,
+        "shot": "wide_outro",
+        "beat_synced": true
+      }
+    ],
+    "motion": "dynamic",
+    "transition": "fade",
+    "args": [
+      "--voice",
+      "Zephyr",
+      "--cover-style",
+      "quality_red_ticket",
+      "--cover-position",
+      "top",
+      "--cover-scale",
+      "0.72",
+      "--cover-duration",
+      "2.4",
+      "--text-anim",
+      "zoom_pop",
+      "--sub-anim",
+      "pop",
+      "--sub-style",
+      "yellow_pop",
+      "--transition",
+      "fade",
+      "--look",
+      "appetizing_warm",
+      "--bgm-mood",
+      "cooking",
+      "--motion",
+      "dynamic",
+      "--punch-zoom",
+      "--progress-bar",
+      "--reaction-icons",
+      "--basket-cta",
+      "กดตะกร้าเหลือง!",
+      "--end-card-sec",
+      "2.2",
+      "--zoom-max",
+      "1.9",
+      "--exposure",
+      "auto"
+    ],
+    "product_fx": [
+      {
+        "kind": "flame",
+        "start": 6.34,
+        "end": 7.74,
+        "box": [
+          0.06,
+          0.44,
+          0.88,
+          0.76
+        ],
+        "at": "สูตรเผ็ดคูณสอง"
+      },
+      {
+        "kind": "sparkle",
+        "start": 7.94,
+        "end": 9.34,
+        "box": [
+          0.24,
+          0.28,
+          0.84,
+          0.68
+        ],
+        "at": "คีบโชว์เลย!"
+      },
+      {
+        "kind": "shine",
+        "start": 13.44,
+        "end": 14.84,
+        "box": [
+          0.34,
+          0.12,
+          0.88,
+          0.56
+        ],
+        "at": "ซองบีบฝาเกลียว"
+      }
+    ],
+    "cover": null,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        }
+      ],
+      "format": {
+        "duration": "20.038583"
+      }
+    }
+  },
+  {
+    "batch_number": "00025",
+    "stem": "VID_20261201_125627",
+    "delivery": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00025\\VID_20261201_125627_reels.mp4",
+    "manifest": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261201_nntv_new\\VID_20261201_125627\\manifest.json",
+    "source": {
+      "index": 0,
+      "name": "VID_20261201_125627.mp4",
+      "path": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\nntv\\new\\VID_20261201_125627.mp4",
+      "seconds": 17.74,
+      "width": 2160,
+      "height": 3840,
+      "fps": 30.11,
+      "has_audio": true
+    },
+    "source_sha256": "85681139d26172f517a726963611e067ae5a27e61683edbb9d9b3e04dd76f1cd",
+    "sha256": "d2bfb9df3a356aa31e8a18a393ba8bff1138b8bc10cf1a7e063748ea64cd27bd",
+    "sha256_verified": true,
+    "audio_mode": "ai",
+    "model": "gemini-3.8-flash-tts",
+    "provider": "gemini_38",
+    "voice": "Aoede",
+    "audio_master": "tiktok_punch",
+    "sfx_events": 17,
+    "cut_mode": "beat",
+    "shot_count": 7,
+    "shots": [
+      {
+        "src": 0,
+        "start": 0.0,
+        "len": 2.19,
+        "zoom": 1.0,
+        "cx": 0.5,
+        "cy": 0.5,
+        "shot": "wide_hook",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 2.19,
+        "len": 2.86,
+        "zoom": 1.14,
+        "cx": 0.5,
+        "cy": 0.54,
+        "shot": "vision_subject_focus",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 5.05,
+        "len": 1.91,
+        "zoom": 1.12,
+        "cx": 0.5,
+        "cy": 0.58,
+        "shot": "punch_mid",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 6.96,
+        "len": 3.1,
+        "zoom": 1.14,
+        "cx": 0.5,
+        "cy": 0.54,
+        "shot": "vision_subject_focus",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 10.06,
+        "len": 3.1,
+        "zoom": 1.12,
+        "cx": 0.5,
+        "cy": 0.58,
+        "shot": "punch_mid",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 13.16,
+        "len": 3.1,
+        "zoom": 1.14,
+        "cx": 0.5,
+        "cy": 0.54,
+        "shot": "vision_subject_focus",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 16.26,
+        "len": 1.48,
+        "zoom": 1.0,
+        "cx": 0.5,
+        "cy": 0.5,
+        "shot": "wide_outro",
+        "beat_synced": true
+      }
+    ],
+    "motion": "dynamic",
+    "transition": "fade",
+    "args": [
+      "--voice",
+      "Aoede",
+      "--cover-style",
+      "pastel_rose",
+      "--cover-position",
+      "top",
+      "--cover-scale",
+      "0.78",
+      "--text-anim",
+      "zoom_pop",
+      "--sub-anim",
+      "pop",
+      "--sub-style",
+      "hormozi_pill",
+      "--transition",
+      "fade",
+      "--look",
+      "appetizing_warm",
+      "--bgm-mood",
+      "cooking",
+      "--motion",
+      "dynamic",
+      "--punch-zoom",
+      "--progress-bar",
+      "--reaction-icons",
+      "--basket-cta",
+      "กดตะกร้าเหลือง!",
+      "--end-card-sec",
+      "2.2",
+      "--zoom-max",
+      "1.9",
+      "--exposure",
+      "auto"
+    ],
+    "product_fx": [
+      {
+        "kind": "flame",
+        "start": 5.443,
+        "end": 6.843,
+        "box": [
+          0.24,
+          0.24,
+          0.88,
+          0.68
+        ],
+        "at": "ซุปหอมน่ากิน"
+      },
+      {
+        "kind": "shine",
+        "start": 8.94,
+        "end": 10.34,
+        "box": [
+          0.16,
+          0.28,
+          0.84,
+          0.76
+        ],
+        "at": "ตราไนซ์ซีซันนิ่ง"
+      },
+      {
+        "kind": "sparkle",
+        "start": 15.2,
+        "end": 16.6,
+        "box": [
+          0.16,
+          0.24,
+          0.88,
+          0.68
+        ],
+        "at": "ปรุงอาหารอร่อย"
+      }
+    ],
+    "cover": null,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        }
+      ],
+      "format": {
+        "duration": "19.933333"
+      }
+    }
+  },
+  {
+    "batch_number": "00026",
+    "stem": "VID_20261201_125847",
+    "delivery": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00026\\VID_20261201_125847_reels.mp4",
+    "manifest": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261201_nntv_new\\VID_20261201_125847\\manifest.json",
+    "source": {
+      "index": 0,
+      "name": "VID_20261201_125847.mp4",
+      "path": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\nntv\\new\\VID_20261201_125847.mp4",
+      "seconds": 20.73,
+      "width": 2160,
+      "height": 3840,
+      "fps": 30.11,
+      "has_audio": true
+    },
+    "source_sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72",
+    "sha256": "f7b5520b1be7e015d6d60055b84cabe23246f025769a180debc02b1254d2d2d6",
+    "sha256_verified": true,
+    "audio_mode": "ai",
+    "model": "gemini-3.8-flash-tts",
+    "provider": "gemini_38",
+    "voice": "Leda",
+    "audio_master": "tiktok_punch",
+    "sfx_events": 17,
+    "cut_mode": "beat",
+    "shot_count": 7,
+    "shots": [
+      {
+        "src": 0,
+        "start": 0.0,
+        "len": 2.155,
+        "zoom": 1.0,
+        "cx": 0.5,
+        "cy": 0.5,
+        "shot": "wide_hook",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 2.155,
+        "len": 2.223,
+        "zoom": 1.14,
+        "cx": 0.5,
+        "cy": 0.53,
+        "shot": "vision_subject_focus",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 4.378,
+        "len": 3.1,
+        "zoom": 1.12,
+        "cx": 0.5,
+        "cy": 0.58,
+        "shot": "punch_mid",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 7.478,
+        "len": 3.1,
+        "zoom": 1.14,
+        "cx": 0.5,
+        "cy": 0.53,
+        "shot": "vision_subject_focus",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 10.578,
+        "len": 3.1,
+        "zoom": 1.12,
+        "cx": 0.5,
+        "cy": 0.58,
+        "shot": "punch_mid",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 13.678,
+        "len": 3.1,
+        "zoom": 1.14,
+        "cx": 0.5,
+        "cy": 0.53,
+        "shot": "vision_subject_focus",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 16.778,
+        "len": 3.952,
+        "zoom": 1.0,
+        "cx": 0.5,
+        "cy": 0.5,
+        "shot": "wide_outro",
+        "beat_synced": true
+      }
+    ],
+    "motion": "dynamic",
+    "transition": "fade",
+    "args": [
+      "--voice",
+      "Leda",
+      "--cover-style",
+      "amber_cream",
+      "--cover-position",
+      "top",
+      "--cover-scale",
+      "0.78",
+      "--text-anim",
+      "bounce_drop",
+      "--sub-anim",
+      "slide_up",
+      "--sub-style",
+      "yellow_pop",
+      "--transition",
+      "fade",
+      "--look",
+      "appetizing_warm",
+      "--bgm-mood",
+      "cooking",
+      "--motion",
+      "dynamic",
+      "--punch-zoom",
+      "--progress-bar",
+      "--reaction-icons",
+      "--basket-cta",
+      "กดตะกร้าเหลือง!",
+      "--end-card-sec",
+      "2.2",
+      "--zoom-max",
+      "1.9",
+      "--exposure",
+      "auto"
+    ],
+    "product_fx": [
+      {
+        "kind": "flame",
+        "start": 4.92,
+        "end": 6.32,
+        "box": [
+          0.16,
+          0.34,
+          0.84,
+          0.72
+        ],
+        "at": "น้ำซุปหอมมาก"
+      },
+      {
+        "kind": "shine",
+        "start": 7.62,
+        "end": 9.02,
+        "box": [
+          0.22,
+          0.26,
+          0.78,
+          0.8
+        ],
+        "at": "สูตรไม่ใส่น้ำตาล"
+      },
+      {
+        "kind": "sparkle",
+        "start": 13.3,
+        "end": 14.7,
+        "box": [
+          0.22,
+          0.26,
+          0.78,
+          0.8
+        ],
+        "at": "ขวดบีบใช้ง่าย"
+      }
+    ],
+    "cover": null,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        }
+      ],
+      "format": {
+        "duration": "20.773000"
+      }
+    }
+  },
+  {
+    "batch_number": "00027",
+    "stem": "VID_20261201_130102",
+    "delivery": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00027\\VID_20261201_130102_reels.mp4",
+    "manifest": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261201_nntv_new\\VID_20261201_130102\\manifest.json",
+    "source": {
+      "index": 0,
+      "name": "VID_20261201_130102.mp4",
+      "path": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\nntv\\new\\VID_20261201_130102.mp4",
+      "seconds": 17.89,
+      "width": 2160,
+      "height": 3840,
+      "fps": 30.11,
+      "has_audio": true
+    },
+    "source_sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526",
+    "sha256": "0fdbb0e00c365e4d545bd9a53e98739bbdaae1a23ef078606d1ad13da4ca6740",
+    "sha256_verified": true,
+    "audio_mode": "ai",
+    "model": "gemini-3.8-flash-tts",
+    "provider": "gemini_38",
+    "voice": "Kore",
+    "audio_master": "tiktok_punch",
+    "sfx_events": 16,
+    "cut_mode": "beat",
+    "shot_count": 6,
+    "shots": [
+      {
+        "src": 0,
+        "start": 0.0,
+        "len": 3.1,
+        "zoom": 1.0,
+        "cx": 0.5,
+        "cy": 0.5,
+        "shot": "wide_hook",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 3.1,
+        "len": 3.1,
+        "zoom": 1.14,
+        "cx": 0.5,
+        "cy": 0.51,
+        "shot": "vision_subject_focus",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 6.2,
+        "len": 2.1,
+        "zoom": 1.12,
+        "cx": 0.5,
+        "cy": 0.58,
+        "shot": "punch_mid",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 8.3,
+        "len": 3.1,
+        "zoom": 1.14,
+        "cx": 0.5,
+        "cy": 0.51,
+        "shot": "vision_subject_focus",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 11.4,
+        "len": 2.35,
+        "zoom": 1.12,
+        "cx": 0.5,
+        "cy": 0.58,
+        "shot": "punch_mid",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 13.75,
+        "len": 4.14,
+        "zoom": 1.0,
+        "cx": 0.5,
+        "cy": 0.5,
+        "shot": "wide_outro",
+        "beat_synced": true
+      }
+    ],
+    "motion": "dynamic",
+    "transition": "fade",
+    "args": [
+      "--voice",
+      "Kore",
+      "--cover-style",
+      "quality_rose_arc",
+      "--cover-position",
+      "top",
+      "--cover-scale",
+      "0.78",
+      "--text-anim",
+      "pop",
+      "--sub-anim",
+      "pop",
+      "--sub-style",
+      "orange_sale",
+      "--transition",
+      "fade",
+      "--look",
+      "appetizing_warm",
+      "--bgm-mood",
+      "cooking",
+      "--motion",
+      "dynamic",
+      "--punch-zoom",
+      "--progress-bar",
+      "--reaction-icons",
+      "--basket-cta",
+      "กดตะกร้าเหลือง!",
+      "--end-card-sec",
+      "2.2",
+      "--zoom-max",
+      "1.9",
+      "--exposure",
+      "auto"
+    ],
+    "product_fx": [
+      {
+        "kind": "flame",
+        "start": 1.02,
+        "end": 2.42,
+        "box": [
+          0.12,
+          0.3,
+          0.88,
+          0.74
+        ],
+        "at": "เดือดปุดน่ากิน!"
+      },
+      {
+        "kind": "sparkle",
+        "start": 7.24,
+        "end": 8.64,
+        "box": [
+          0.16,
+          0.32,
+          0.84,
+          0.74
+        ],
+        "at": "หอมฟุ้งเลย!"
+      },
+      {
+        "kind": "shine",
+        "start": 12.64,
+        "end": 14.04,
+        "box": [
+          0.1,
+          0.28,
+          0.9,
+          0.76
+        ],
+        "at": "วัตถุดิบธรรมชาติ"
+      }
+    ],
+    "cover": null,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        }
+      ],
+      "format": {
+        "duration": "19.833333"
+      }
+    }
+  },
+  {
+    "batch_number": "00028",
+    "stem": "VID_20261201_130200",
+    "delivery": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\Real\\00028\\VID_20261201_130200_reels.mp4",
+    "manifest": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\batch_20261201_nntv_new\\VID_20261201_130200\\manifest.json",
+    "source": {
+      "index": 0,
+      "name": "VID_20261201_130200.mp4",
+      "path": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\nntv\\new\\VID_20261201_130200.mp4",
+      "seconds": 24.36,
+      "width": 2160,
+      "height": 3840,
+      "fps": 30.11,
+      "has_audio": true
+    },
+    "source_sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f",
+    "sha256": "8b81f9606a5c9ed6b22d4296d2fe38ec894be4ad6894e418aeec976ad9b53902",
+    "sha256_verified": true,
+    "audio_mode": "ai",
+    "model": "gemini-3.8-flash-tts",
+    "provider": "gemini_38",
+    "voice": "Despina",
+    "audio_master": "tiktok_punch",
+    "sfx_events": 19,
+    "cut_mode": "beat",
+    "shot_count": 9,
+    "shots": [
+      {
+        "src": 0,
+        "start": 0.0,
+        "len": 3.1,
+        "zoom": 1.0,
+        "cx": 0.5,
+        "cy": 0.5,
+        "shot": "wide_hook",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 3.1,
+        "len": 2.8,
+        "zoom": 1.14,
+        "cx": 0.51,
+        "cy": 0.53,
+        "shot": "vision_subject_focus",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 5.9,
+        "len": 3.1,
+        "zoom": 1.12,
+        "cx": 0.5,
+        "cy": 0.58,
+        "shot": "punch_mid",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 9.0,
+        "len": 2.47,
+        "zoom": 1.14,
+        "cx": 0.51,
+        "cy": 0.53,
+        "shot": "vision_subject_focus",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 11.47,
+        "len": 3.1,
+        "zoom": 1.12,
+        "cx": 0.5,
+        "cy": 0.58,
+        "shot": "punch_mid",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 14.57,
+        "len": 3.1,
+        "zoom": 1.14,
+        "cx": 0.51,
+        "cy": 0.53,
+        "shot": "vision_subject_focus",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 17.67,
+        "len": 1.85,
+        "zoom": 1.12,
+        "cx": 0.5,
+        "cy": 0.58,
+        "shot": "punch_mid",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 19.52,
+        "len": 3.1,
+        "zoom": 1.14,
+        "cx": 0.51,
+        "cy": 0.53,
+        "shot": "vision_subject_focus",
+        "beat_synced": true
+      },
+      {
+        "src": 0,
+        "start": 22.62,
+        "len": 1.526,
+        "zoom": 1.0,
+        "cx": 0.5,
+        "cy": 0.5,
+        "shot": "wide_outro",
+        "beat_synced": true
+      }
+    ],
+    "motion": "dynamic",
+    "transition": "fade",
+    "args": [
+      "--voice",
+      "Despina",
+      "--cover-style",
+      "mint_badge",
+      "--cover-position",
+      "top",
+      "--cover-scale",
+      "0.78",
+      "--text-anim",
+      "slide_up",
+      "--sub-anim",
+      "slide_up",
+      "--sub-style",
+      "hormozi_pill",
+      "--transition",
+      "fade",
+      "--look",
+      "appetizing_warm",
+      "--bgm-mood",
+      "cooking",
+      "--motion",
+      "dynamic",
+      "--punch-zoom",
+      "--progress-bar",
+      "--reaction-icons",
+      "--basket-cta",
+      "กดตะกร้าเหลือง!",
+      "--end-card-sec",
+      "2.2",
+      "--zoom-max",
+      "1.9",
+      "--exposure",
+      "auto"
+    ],
+    "product_fx": [
+      {
+        "kind": "shine",
+        "start": 7.08,
+        "end": 8.48,
+        "box": [
+          0.1,
+          0.28,
+          0.88,
+          0.76
+        ],
+        "at": "ตราไนซ์ซีซันนิ่ง"
+      },
+      {
+        "kind": "sparkle",
+        "start": 11.58,
+        "end": 12.98,
+        "box": [
+          0.14,
+          0.26,
+          0.88,
+          0.78
+        ],
+        "at": "เนื้อไก่นุ่มมาก"
+      },
+      {
+        "kind": "sparkle",
+        "start": 16.1,
+        "end": 17.5,
+        "box": [
+          0.12,
+          0.24,
+          0.86,
+          0.7
+        ],
+        "at": "ตักน้ำซุปโชว์!"
+      }
+    ],
+    "cover": null,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        }
+      ],
+      "format": {
+        "duration": "26.100000"
+      }
+    }
+  }
+]

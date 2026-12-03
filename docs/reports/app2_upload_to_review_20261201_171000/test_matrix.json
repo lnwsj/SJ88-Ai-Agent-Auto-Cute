@@ -1,0 +1,5158 @@
+{
+  "summary": {
+    "verdict": "PASS",
+    "build": "app2-20261201_171000-r7",
+    "builds_covered": [
+      "app2-20261201_171000-r6",
+      "app2-20261201_171000-r7"
+    ],
+    "planned": 9,
+    "pass": 9,
+    "checks_passed": 256,
+    "checks_total": 256,
+    "complete_pct": 100.0,
+    "consistent_pct": 100.0,
+    "checkpoints": [
+      "01_open_page",
+      "02_input_ready",
+      "03_click_generate",
+      "04_result_state",
+      "05_audio_ready_or_error"
+    ],
+    "critical_errors": 0,
+    "cross_checks": {
+      "same_bytes_new_filename_preserves_product_copy": true,
+      "same_bytes_new_filename_preserves_grounding_evidence": true,
+      "distinct_products_have_distinct_drafts": true,
+      "final_build_real_automatic_draft_to_voice": true
+    },
+    "verified_at": "2026-12-01T17:46:37+07:00",
+    "published_at": "2026-12-01T17:47:37+07:00",
+    "draft_success": 7,
+    "rendered_count": 1,
+    "tracker": {
+      "id": 20414,
+      "at": "2026-12-01T17:47:09.0517852+07:00",
+      "patches": [
+        {
+          "id": 20412,
+          "requested": "done",
+          "http": 200
+        },
+        {
+          "id": 20413,
+          "requested": "done",
+          "http": 200
+        }
+      ],
+      "http": 201
+    },
+    "attempts": [
+      {
+        "build": "app2-20261201_171000-r6",
+        "status": "FAIL",
+        "class": "code_test",
+        "description": "R6 ตัวตรวจรอบแรกเทียบเวลาเล็งเฟรมกับเวลา PTS ของเฟรมจริงแบบต้องเท่ากันพอดี จึงตกทั้งที่เปิดเฟรมได้ แก้ตัวตรวจให้ถอดเฟรมจากต้นฉบับที่เวลาเล็งและเทียบ PTS ที่ถอดได้จริง เก็บหลักฐานรอบแรกไว้ [บันทึกรอบแรก](logs/r6_review_runner.log) · [ผลตรวจซ้ำจากคู่เดิม](logs/r6_review_offline_audit.json)"
+      },
+      {
+        "build": "app2-20261201_171000-r6",
+        "status": "FAIL",
+        "class": "runtime",
+        "description": "R6 งานซ้อนชนช่อง OCR เดียวและตอบ REVIEW_BUSY HTTP 429 ยังไม่ส่งงานเสียง R7 ให้ประมวลผลพร้อมกันสองงานและรอคิวได้ 20 วินาที [API รอบที่ชนคิว](api/r6_render_recheck_pure_foods/response.json) · [ทดสอบสองเซสชันในเครื่อง](logs/local_r7_parallel_api.json)"
+      },
+      {
+        "build": "app2-20261201_171000-r6",
+        "status": "FAIL",
+        "class": "code_ocr",
+        "description": "R6 อ่านฉลากหลักได้แต่หลักฐานสูตรหมูและรสหม่าล่าไม่ถึงเกณฑ์ในสามคลิป R7 ตรวจป้ายสูตรจากเฟรมใกล้กัน ปรับคอนทราสต์และตรวจตำแหน่งคำบนฉลากเดียวกัน [หลักฐานกระปุกหมู](screenshots/r6_pork_jar_independent_label.png) · [หลักฐานซองหมู](screenshots/r6_pork_packet_independent_label.png) · [หลักฐานฉลากหม่าล่า](logs/holdout_ground_truth.json) · [ผลทดสอบสูตรหมูบนเซิร์ฟเวอร์](logs/native_r7_both_pork_candidates.json)"
+      }
+    ]
+  },
+  "pairs": [
+    {
+      "pair_id": "r7_render_pure_foods",
+      "url": "https://app2.cutdee.com",
+      "started_at": "2026-12-01T17:41:24.249+07:00",
+      "finished_at": "2026-12-01T17:43:45.324+07:00",
+      "case": "product",
+      "test_name": "pure_foods",
+      "screenshots": [
+        {
+          "file": "screenshots/r7_render_pure_foods__01_open_page.png",
+          "checkpoint": "01_open_page",
+          "description": "เปิดหน้า Studio และอ่าน runtime health",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+          "at": "2026-12-01T17:41:24.767+07:00"
+        },
+        {
+          "file": "screenshots/r7_render_pure_foods__02_input_ready.png",
+          "checkpoint": "02_input_ready",
+          "description": "พร้อมเลือกวิดีโอ ช่องบทพากย์ว่าง",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+          "at": "2026-12-01T17:41:24.832+07:00"
+        },
+        {
+          "file": "screenshots/r7_render_pure_foods__03_click_generate.png",
+          "checkpoint": "03_click_generate",
+          "description": "เลือกไฟล์จากเครื่องเพื่อให้เว็บเริ่มร่างบทอัตโนมัติ",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2bfa0ea03026b3d0a4ea2a518355222f3ecab6333c7ba13bc04036d2216d3d52",
+          "at": "2026-12-01T17:41:24.938+07:00"
+        },
+        {
+          "file": "screenshots/r7_render_pure_foods__04_result_state.png",
+          "checkpoint": "04_result_state",
+          "description": "ผลร่างจากวิดีโอในหน้าเดียวกัน",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "30cc9a54eceb77b6e5e96494aeadbeea9499061ef4d5273305df2c6dd75308de",
+          "at": "2026-12-01T17:42:06.612+07:00"
+        },
+        {
+          "file": "screenshots/r7_render_pure_foods__05_audio_ready_or_error.png",
+          "checkpoint": "05_audio_ready_or_error",
+          "description": "บทพากย์พร้อมให้แก้หรือแสดงเหตุผลเมื่ออ่านสินค้าไม่ได้",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "30cc9a54eceb77b6e5e96494aeadbeea9499061ef4d5273305df2c6dd75308de",
+          "at": "2026-12-01T17:42:06.737+07:00"
+        },
+        {
+          "file": "screenshots/r7_render_pure_foods__06_render_submit.png",
+          "checkpoint": "06_render_submit",
+          "description": "กดเริ่มตัดต่อหนึ่งครั้งจากบทที่เว็บสร้าง",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "e9a4e0d861b6f85b747f1976a3a0907734077fdb37afff22672f54d5676f21fd",
+          "at": "2026-12-01T17:42:07.812+07:00"
+        },
+        {
+          "file": "screenshots/r7_render_pure_foods__07_render_terminal.png",
+          "checkpoint": "07_render_terminal",
+          "description": "สถานะสุดท้ายจากหน้าและ API ตรงกัน",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "76ca72db8a78a9b3189252583c07ebe11a38d63e4e37ad1b5b13f2b08374cbb2",
+          "at": "2026-12-01T17:43:03.334+07:00"
+        },
+        {
+          "file": "screenshots/r7_render_pure_foods__08_render_playback.png",
+          "checkpoint": "08_render_playback",
+          "description": "เล่นวิดีโอผลจริงที่มีเสียงพากย์ในไฟล์",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "9ba586c9b7f073ec3fab28af5fff174cb931d957e5b3dfd61b9e0662df5430b7",
+          "at": "2026-12-01T17:43:04.613+07:00"
+        }
+      ],
+      "transactions": [
+        {
+          "request": "api/r7_render_pure_foods/health_request.json",
+          "response": "api/r7_render_pure_foods/health_response.json",
+          "timing": "api/r7_render_pure_foods/health_timing.json",
+          "tag": "health",
+          "request_id": "b0d48aa6-08ce-4d47-9316-6447f0764334",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r7_render_pure_foods/upload_request.json",
+          "response": "api/r7_render_pure_foods/upload_response.json",
+          "timing": "api/r7_render_pure_foods/upload_timing.json",
+          "tag": "upload",
+          "request_id": "f9272488-f5e9-4b24-9a96-5c3eb2926e56",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r7_render_pure_foods/request.json",
+          "response": "api/r7_render_pure_foods/response.json",
+          "timing": "api/r7_render_pure_foods/timing.json",
+          "tag": "primary",
+          "request_id": "23890b70-f024-41b7-9878-bb8d1b2e5703",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r7_render_pure_foods/job_without_render_request.json",
+          "response": "api/r7_render_pure_foods/job_without_render_response.json",
+          "timing": "api/r7_render_pure_foods/job_without_render_timing.json",
+          "tag": "job_without_render",
+          "request_id": "fcf149b1-8000-4e69-b01d-bc5de5c26270",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r7_render_pure_foods/render_submit_request.json",
+          "response": "api/r7_render_pure_foods/render_submit_response.json",
+          "timing": "api/r7_render_pure_foods/render_submit_timing.json",
+          "tag": "render_submit",
+          "request_id": "fe8b19cf-a69b-448a-b23f-50e14696a219",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r7_render_pure_foods/terminal_request.json",
+          "response": "api/r7_render_pure_foods/terminal_response.json",
+          "timing": "api/r7_render_pure_foods/terminal_timing.json",
+          "tag": "terminal",
+          "request_id": "7b722920-9651-4c52-9ced-50fe1e88751c",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r7_render_pure_foods/download_request.json",
+          "response": "api/r7_render_pure_foods/download_response.json",
+          "timing": "api/r7_render_pure_foods/download_timing.json",
+          "tag": "download",
+          "request_id": "4f15a4ed-b267-4429-a90c-0157005a5a2e",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r7_render_pure_foods/captions_request.json",
+          "response": "api/r7_render_pure_foods/captions_response.json",
+          "timing": "api/r7_render_pure_foods/captions_timing.json",
+          "tag": "captions",
+          "request_id": "8522fb28-9614-49b2-ab21-52be9971403e",
+          "request_id_match": true
+        }
+      ],
+      "checks": {
+        "app_identity": true,
+        "worker_ready": true,
+        "trusted_https": true,
+        "expected_release": true,
+        "creative_health_enabled": true,
+        "upload_http_201": true,
+        "input_identity": true,
+        "automatically_called_draft_with_empty_payload": true,
+        "creative_mode": true,
+        "draft_success": true,
+        "review_text_bound": true,
+        "grounding_receipt_bound": true,
+        "product_specific_thai_review": true,
+        "no_other_product_or_formula_claims": true,
+        "filename_not_disclosed_in_copy": true,
+        "draft_editable": true,
+        "draft_no_tts_receipt": true,
+        "no_tts_or_media_render_before_submit": true,
+        "no_manual_narration_input": true,
+        "input_bytes_retained": true,
+        "brand_name_has_label_evidence": true,
+        "expected_product_class_and_label_facts": true,
+        "timestamped_label_evidence": true,
+        "physical_label_frame_sheet": true,
+        "only_one_authorized_render_submit": true,
+        "render_uses_exact_generated_copy": true,
+        "job_verified": true,
+        "receipt_narration": true,
+        "receipt_model": true,
+        "receipt_text_match": true,
+        "receipt_fresh_audio": true,
+        "receipt_settings_match": true,
+        "shot_ledger": true,
+        "effect_ledger": true,
+        "player_plays_portrait": true,
+        "physical_mp4_format": true,
+        "physical_mp4_hash_bind": true,
+        "captions_present": true,
+        "physical_srt_hash_bind": true,
+        "source_retained": true,
+        "authored_srt_match": true,
+        "authored_srt_timing": true,
+        "physical_new_audible_waveform": true,
+        "verified_dynamic_zoom": true,
+        "verified_cuts": true,
+        "verified_effect": true,
+        "recognizable_thai_narration": true,
+        "generated_draft_provenance_in_render_receipt": true,
+        "no_browser_script_errors": true,
+        "label_sheet_hash_bound": true,
+        "render_downloads_still_hash_bound": true
+      },
+      "observed_ui": {
+        "build": "app2-20261201_171000-r7",
+        "health": {
+          "app": "sj88-autocute-app2",
+          "build": "app2-20261201_171000-r7",
+          "ok": true,
+          "worker": true,
+          "features": {
+            "original_audio": true,
+            "subtitles": true,
+            "opening_cover": true,
+            "creative": true,
+            "review_draft": true
+          },
+          "limits": {
+            "upload_mib": 256,
+            "seconds": 120,
+            "keep_hours": 24
+          },
+          "queue": {
+            "waiting": 0,
+            "processing": 0
+          }
+        },
+        "https": {
+          "issuer": "Bitdefender Personal CA.Net-Defender",
+          "protocol": "TLS 1.3",
+          "subjectName": "app2.cutdee.com",
+          "validFrom": 1796106662,
+          "validTo": 1803882661
+        },
+        "server_addr": {
+          "ipAddress": "110.164.203.216",
+          "port": 443
+        },
+        "ui_initial_narration_empty": true,
+        "ui_actions": [
+          "choose_file",
+          "disable_cover",
+          "confirm_render"
+        ],
+        "job_id": "020b048454dc4673b81b1084f9f25fee",
+        "input_api": {
+          "duration": 19.6739,
+          "width": 1080,
+          "height": 1920,
+          "encoded_width": 1920,
+          "encoded_height": 1080,
+          "rotation": 270,
+          "video_codec": "hevc",
+          "audio_codec": "aac",
+          "has_audio": true,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "size_bytes": 39724133,
+          "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2"
+        },
+        "upload_name": "VID_20261126_213040.mp4",
+        "local_input": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261126_213040.mp4",
+        "input_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+        "draft_http": 200,
+        "draft_receipt": {
+          "schema_version": 2,
+          "title": "ซอสเคลือบไก่ เพียวฟู้ดส์ สูตรเผ็ดคูณสอง",
+          "cover": "ปีกไก่ฉ่ำซอส สายเผ็ด",
+          "evidence": {
+            "model": "pp-ocrv5-mobile-th-onnx",
+            "source_seconds": 19.6739,
+            "sampled_seconds": [
+              0.3,
+              0.95,
+              1.65,
+              2.2,
+              2.459,
+              3.689,
+              4.918,
+              6.148,
+              6.558,
+              7.378,
+              8.607,
+              9.837,
+              11.067,
+              12.296,
+              13.116,
+              13.526,
+              14.755,
+              15.985,
+              17.215,
+              18.444
+            ],
+            "requested_seek_seconds": [
+              0.3,
+              0.95,
+              1.65,
+              2.2,
+              2.459,
+              3.689,
+              4.918,
+              6.148,
+              6.558,
+              7.378,
+              8.607,
+              9.837,
+              11.067,
+              12.296,
+              13.116,
+              13.526,
+              14.755,
+              15.985,
+              17.215,
+              18.444
+            ],
+            "observed_frame_seconds": [
+              0.332,
+              0.963,
+              1.661,
+              2.225,
+              2.491,
+              3.72,
+              4.948,
+              6.177,
+              6.576,
+              7.406,
+              9.864,
+              11.092,
+              12.321,
+              13.118,
+              13.55,
+              14.779,
+              16.008,
+              17.237,
+              18.465
+            ],
+            "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+            "product": {
+              "class": "chicken_coating",
+              "label": "ซอสเคลือบไก่",
+              "observations": [
+                {
+                  "observed": "ซอสเคลีอขไก",
+                  "confidence": 0.925,
+                  "at_seconds": 1.661,
+                  "box": [
+                    0.3797,
+                    0.2762,
+                    0.6731,
+                    0.3236
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "ซอสเคลือบใก",
+                  "confidence": 0.898,
+                  "at_seconds": 3.72,
+                  "box": [
+                    0.3734,
+                    0.2654,
+                    0.6751,
+                    0.3105
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "ซอสเคลือบไก่",
+                  "confidence": 0.879,
+                  "at_seconds": 2.491,
+                  "box": [
+                    0.3565,
+                    0.3258,
+                    0.6801,
+                    0.3775
+                  ],
+                  "recognizer_language": "th"
+                }
+              ]
+            },
+            "brand": {
+              "label": "เพียวฟู้ดส์",
+              "observations": [
+                {
+                  "observed": "PURE",
+                  "confidence": 0.999,
+                  "at_seconds": 1.661,
+                  "box": [
+                    0.5091,
+                    0.2414,
+                    0.5843,
+                    0.2621
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "FooDS",
+                  "confidence": 0.846,
+                  "at_seconds": 1.661,
+                  "box": [
+                    0.4892,
+                    0.2558,
+                    0.5856,
+                    0.2764
+                  ],
+                  "recognizer_language": "th"
+                }
+              ]
+            },
+            "qualifiers": {
+              "hot_double": {
+                "observed": "สูตรเผ็ดX2",
+                "confidence": 0.918,
+                "at_seconds": 3.72,
+                "box": [
+                  0.4445,
+                  0.3044,
+                  0.6635,
+                  0.3324
+                ],
+                "recognizer_language": "th",
+                "used_in_copy": true
+              },
+              "hot": {
+                "observed": "สูตรเผ็ดX",
+                "confidence": 0.931,
+                "at_seconds": 2.491,
+                "box": [
+                  0.4215,
+                  0.3638,
+                  0.6145,
+                  0.397
+                ],
+                "recognizer_language": "th",
+                "used_in_copy": false
+              }
+            },
+            "menu_basis": "culinary recommendations based on product class"
+          },
+          "id": "020b048454dc4673b81b1084f9f25fee",
+          "text": "อยากกินปีกไก่ฉ่ำซอสสักจานไหม? ใช้ซอสเคลือบไก่ เพียวฟู้ดส์ สูตรเผ็ดคูณสอง ลองคลุกไก่ทอดตอนร้อน ๆ ให้ซอสเคลือบทั่ว กินคู่บะหมี่ร้อน ๆ หรือข้าวสวยก็น่าลอง ใครอยากลองกดตะกร้าเหลืองเลย!",
+          "source_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+          "script_sha256": "adfa8ce62c4cf9e0cd31b1fb6d5bcb7c867512cbf4511c164b6aca03e4d54f70",
+          "generator": "local_food_review",
+          "version": 2,
+          "tts_requests": 0
+        },
+        "ui_workflow": "creative",
+        "ui_status": "ร่างบทรีวิวพร้อมแล้ว",
+        "ui_narration_sha256": "adfa8ce62c4cf9e0cd31b1fb6d5bcb7c867512cbf4511c164b6aca03e4d54f70",
+        "ui_narration_text": "อยากกินปีกไก่ฉ่ำซอสสักจานไหม? ใช้ซอสเคลือบไก่ เพียวฟู้ดส์ สูตรเผ็ดคูณสอง ลองคลุกไก่ทอดตอนร้อน ๆ ให้ซอสเคลือบทั่ว กินคู่บะหมี่ร้อน ๆ หรือข้าวสวยก็น่าลอง ใครอยากลองกดตะกร้าเหลืองเลย!",
+        "job_without_render": {
+          "id": "020b048454dc4673b81b1084f9f25fee",
+          "name": "VID_20261126_213040.mp4",
+          "status": "draft",
+          "created_at": 1796121684.9959047,
+          "expires_at": 1796208109.8056831,
+          "input": {
+            "duration": 19.6739,
+            "width": 1080,
+            "height": 1920,
+            "encoded_width": 1920,
+            "encoded_height": 1080,
+            "rotation": 270,
+            "video_codec": "hevc",
+            "audio_codec": "aac",
+            "has_audio": true,
+            "container": "mov,mp4,m4a,3gp,3g2,mj2",
+            "size_bytes": 39724133,
+            "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2"
+          },
+          "settings": {},
+          "poster_url": "/api/jobs/020b048454dc4673b81b1084f9f25fee/poster",
+          "error": null,
+          "video_url": null,
+          "download_url": null,
+          "captions_url": null,
+          "verification": null,
+          "attempts": 0,
+          "error_code": null
+        },
+        "narration_input_events": [],
+        "draft_request_count": 1,
+        "render_requests_before_user_confirm": [],
+        "actual_label_frame_evidence": {
+          "file": "screenshots/r7_render_pure_foods__actual_label_frames.png",
+          "sha256": "0f2358a4a981f7bb30e894f7deea21f539c03fc3fbd8b13d6395c3805007f96d",
+          "observations": [
+            {
+              "kind": "product",
+              "observed": "ซอสเคลีอขไก",
+              "confidence": 0.925,
+              "at_seconds": 1.661,
+              "box": [
+                0.3797,
+                0.2762,
+                0.6731,
+                0.3236
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 1.65,
+              "locally_decoded_pts_seconds": 1.660556,
+              "pts_matches": true
+            },
+            {
+              "kind": "product",
+              "observed": "ซอสเคลือบใก",
+              "confidence": 0.898,
+              "at_seconds": 3.72,
+              "box": [
+                0.3734,
+                0.2654,
+                0.6751,
+                0.3105
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 3.689,
+              "locally_decoded_pts_seconds": 3.719644,
+              "pts_matches": true
+            },
+            {
+              "kind": "product",
+              "observed": "ซอสเคลือบไก่",
+              "confidence": 0.879,
+              "at_seconds": 2.491,
+              "box": [
+                0.3565,
+                0.3258,
+                0.6801,
+                0.3775
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 2.459,
+              "locally_decoded_pts_seconds": 2.490833,
+              "pts_matches": true
+            },
+            {
+              "kind": "brand",
+              "observed": "PURE",
+              "confidence": 0.999,
+              "at_seconds": 1.661,
+              "box": [
+                0.5091,
+                0.2414,
+                0.5843,
+                0.2621
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 1.65,
+              "locally_decoded_pts_seconds": 1.660556,
+              "pts_matches": true
+            },
+            {
+              "kind": "brand",
+              "observed": "FooDS",
+              "confidence": 0.846,
+              "at_seconds": 1.661,
+              "box": [
+                0.4892,
+                0.2558,
+                0.5856,
+                0.2764
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 1.65,
+              "locally_decoded_pts_seconds": 1.660556,
+              "pts_matches": true
+            },
+            {
+              "kind": "hot_double",
+              "observed": "สูตรเผ็ดX2",
+              "confidence": 0.918,
+              "at_seconds": 3.72,
+              "box": [
+                0.4445,
+                0.3044,
+                0.6635,
+                0.3324
+              ],
+              "recognizer_language": "th",
+              "used_in_copy": true,
+              "requested_seek_seconds": 3.689,
+              "locally_decoded_pts_seconds": 3.719644,
+              "pts_matches": true
+            }
+          ],
+          "frame_interval_seconds": 0.03321111111111111
+        },
+        "terminal_status": "ready",
+        "error_code": null,
+        "ui_error": null,
+        "verification": {
+          "verified": true,
+          "checks": {
+            "portrait_h264": true,
+            "duration": true,
+            "cover_burned": true,
+            "cue_order": true,
+            "brightness": true,
+            "narrated_audio": true,
+            "cuts_zoom_and_effects": true
+          },
+          "media": {
+            "duration": 14.8333,
+            "width": 1080,
+            "height": 1920,
+            "encoded_width": 1080,
+            "encoded_height": 1920,
+            "rotation": 0,
+            "video_codec": "h264",
+            "audio_codec": "aac",
+            "has_audio": true,
+            "container": "mov,mp4,m4a,3gp,3g2,mj2"
+          },
+          "cover": {},
+          "luma": {
+            "input": 131.7,
+            "footage": 126.9,
+            "output": 136.18,
+            "target": 132
+          },
+          "subtitle_cues": 14,
+          "audio": "narration",
+          "tts_requests": 1,
+          "denoise": {},
+          "workflow": "creative",
+          "speech": true,
+          "subtitle_language": "th",
+          "encoder": "h264_nvenc",
+          "narration": {
+            "provider": "gemini_38",
+            "model": "gemini-3.8-flash-tts",
+            "voice": "Kore",
+            "http": 200,
+            "api_key_slot": 2,
+            "raw_duration_seconds": 14.34,
+            "script_sha256": "adfa8ce62c4cf9e0cd31b1fb6d5bcb7c867512cbf4511c164b6aca03e4d54f70",
+            "tts_text_sha256": "adfa8ce62c4cf9e0cd31b1fb6d5bcb7c867512cbf4511c164b6aca03e4d54f70",
+            "audio_sha256": "503a099e617a3e122903a8a29a8cdb900b2b6a59e0ec4e65299cccf44697a143",
+            "raw_bytes": 696028,
+            "duration_seconds": 14.69,
+            "tts_requests": 1,
+            "cache_hit": false,
+            "voice_mix_sha256": "8cf1035c6b53571aee56e5b9d21787408e59f3a072563f88b4bc8acd22e79f80",
+            "alignment": "local_whisper_words",
+            "script_similarity": 0.861,
+            "cue_text_matches_script": true,
+            "master_preset": "tiktok_punch",
+            "target_lufs": -14.5
+          },
+          "creative": {
+            "duration": 14.8333,
+            "shots": [
+              {
+                "index": 0,
+                "source_start": 0,
+                "source_end": 2.3333,
+                "output_start": 0,
+                "output_end": 2.3333,
+                "framing": "wide",
+                "zoom_start": 1,
+                "zoom_end": 1.19,
+                "zoom_min": 1,
+                "zoom_max": 1.19
+              },
+              {
+                "index": 1,
+                "source_start": 3.1333,
+                "source_end": 5.0667,
+                "output_start": 2.3333,
+                "output_end": 4.2667,
+                "framing": "close",
+                "zoom_start": 1.537,
+                "zoom_end": 1.346,
+                "zoom_min": 1.346,
+                "zoom_max": 1.537
+              },
+              {
+                "index": 2,
+                "source_start": 5.8667,
+                "source_end": 8.0333,
+                "output_start": 4.2667,
+                "output_end": 6.4333,
+                "framing": "wide",
+                "zoom_start": 1,
+                "zoom_end": 1.19,
+                "zoom_min": 1,
+                "zoom_max": 1.19
+              },
+              {
+                "index": 3,
+                "source_start": 8.8333,
+                "source_end": 10.8,
+                "output_start": 6.4333,
+                "output_end": 8.4,
+                "framing": "close",
+                "zoom_start": 1.537,
+                "zoom_end": 1.346,
+                "zoom_min": 1.346,
+                "zoom_max": 1.537
+              },
+              {
+                "index": 4,
+                "source_start": 11.6,
+                "source_end": 13.9333,
+                "output_start": 8.4,
+                "output_end": 10.7333,
+                "framing": "wide",
+                "zoom_start": 1,
+                "zoom_end": 1.19,
+                "zoom_min": 1,
+                "zoom_max": 1.19
+              },
+              {
+                "index": 5,
+                "source_start": 14.7333,
+                "source_end": 16.6667,
+                "output_start": 10.7333,
+                "output_end": 12.6667,
+                "framing": "close",
+                "zoom_start": 1.537,
+                "zoom_end": 1.346,
+                "zoom_min": 1.346,
+                "zoom_max": 1.537
+              },
+              {
+                "index": 6,
+                "source_start": 17.4667,
+                "source_end": 19.6333,
+                "output_start": 12.6667,
+                "output_end": 14.8333,
+                "framing": "wide",
+                "zoom_start": 1,
+                "zoom_end": 1.19,
+                "zoom_min": 1,
+                "zoom_max": 1.19
+              }
+            ],
+            "cut_count": 6,
+            "cut_times": [
+              2.3333,
+              4.2667,
+              6.4333,
+              8.4,
+              10.7333,
+              12.6667
+            ],
+            "source_jump_count": 6,
+            "zoom_range": [
+              1,
+              1.537
+            ],
+            "effects": [
+              {
+                "type": "amber_sweep",
+                "at": 2.3333,
+                "end": 2.5333,
+                "side": "left",
+                "region": [
+                  0.0954,
+                  0.1552,
+                  0.2556,
+                  0.163
+                ]
+              },
+              {
+                "type": "amber_sweep",
+                "at": 6.4333,
+                "end": 6.6333,
+                "side": "right",
+                "region": [
+                  0.7444,
+                  0.1552,
+                  0.9046,
+                  0.163
+                ]
+              },
+              {
+                "type": "amber_sweep",
+                "at": 10.7333,
+                "end": 10.9333,
+                "side": "left",
+                "region": [
+                  0.0954,
+                  0.1552,
+                  0.2556,
+                  0.163
+                ]
+              }
+            ],
+            "color_look": "standard",
+            "exposure": "auto",
+            "sound_effects": {
+              "sfx_used": true,
+              "event_count": 3,
+              "sfx_volume": 0.13,
+              "events": [
+                [
+                  2.3333,
+                  "whoosh"
+                ],
+                [
+                  6.4333,
+                  "whoosh"
+                ],
+                [
+                  10.7333,
+                  "whoosh"
+                ]
+              ]
+            }
+          },
+          "review_draft": {
+            "generator": "local_food_review",
+            "script_sha256": "adfa8ce62c4cf9e0cd31b1fb6d5bcb7c867512cbf4511c164b6aca03e4d54f70",
+            "source_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+            "version": 2
+          },
+          "sha256": "c14b8e43b8873ba8886358cdc97c02e7b22e36abbb0fc21d0f3cb8b3ec22a4e5",
+          "size_bytes": 30317776,
+          "build": "app2-20261201_171000-r7",
+          "qr_sampled_frames": 39,
+          "source_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+          "subtitle_sha256": "c3fbfa43bb2dd4dc7f4ffc3afb6cb65af4f9f74d02e8662e09738cd47e9305dd"
+        },
+        "player": {
+          "seconds": 0.816913,
+          "width": 1080,
+          "height": 1920,
+          "ready": 4
+        }
+      },
+      "error": null,
+      "browser_errors": [],
+      "console_errors": [],
+      "physical": {
+        "mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_upload_to_review_20261201_171000\\r7_render\\VID_20261126_213040\\VID_20261126_213040_creative.mp4",
+        "mp4_sha256": "c14b8e43b8873ba8886358cdc97c02e7b22e36abbb0fc21d0f3cb8b3ec22a4e5",
+        "srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_upload_to_review_20261201_171000\\r7_render\\VID_20261126_213040\\VID_20261126_213040_creative.srt",
+        "srt_sha256": "c3fbfa43bb2dd4dc7f4ffc3afb6cb65af4f9f74d02e8662e09738cd47e9305dd",
+        "media": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "codec_type": "video",
+              "width": 1080,
+              "height": 1920
+            },
+            {
+              "codec_name": "aac",
+              "codec_type": "audio",
+              "sample_rate": "48000",
+              "channels": 2
+            }
+          ],
+          "format": {
+            "duration": "14.833333",
+            "size": "30317776"
+          }
+        },
+        "cues": [
+          {
+            "from": 0.14,
+            "to": 1.02,
+            "text": "อยากกินปีกไก่"
+          },
+          {
+            "from": 1.02,
+            "to": 1.76,
+            "text": "ฉ่ำซอสสัก"
+          },
+          {
+            "from": 1.76,
+            "to": 2.42,
+            "text": "จานไหม?"
+          },
+          {
+            "from": 2.42,
+            "to": 3.76,
+            "text": "ใช้ซอสเคลือบไก่"
+          },
+          {
+            "from": 3.76,
+            "to": 5.0,
+            "text": "เพียวฟู้ดส์ สูตรเผ็ด"
+          },
+          {
+            "from": 5.0,
+            "to": 6.27,
+            "text": "คูณสอง ลองคลุก"
+          },
+          {
+            "from": 6.27,
+            "to": 7.26,
+            "text": "ไก่ทอดตอนร้อน ๆ"
+          },
+          {
+            "from": 7.26,
+            "to": 8.6,
+            "text": "ให้ซอสเคลือบ"
+          },
+          {
+            "from": 8.6,
+            "to": 9.82,
+            "text": "ทั่ว กินคู่"
+          },
+          {
+            "from": 9.82,
+            "to": 10.32,
+            "text": "บะหมี่ร้อน ๆ"
+          },
+          {
+            "from": 10.32,
+            "to": 10.96,
+            "text": "หรือข้าวสวย"
+          },
+          {
+            "from": 10.96,
+            "to": 11.86,
+            "text": "ก็น่าลอง"
+          },
+          {
+            "from": 11.86,
+            "to": 12.78,
+            "text": "ใครอยากลอง"
+          },
+          {
+            "from": 12.78,
+            "to": 14.25,
+            "text": "กดตะกร้าเหลืองเลย!"
+          }
+        ],
+        "audio": {
+          "method": "compare nonsilent bandpassed output windows anywhere in original PCM",
+          "source_pcm_sha256": "c802e9040cb8e4d672a16219af29029ab7c7010ffe166d557e5dd05e9f9897c7",
+          "output_pcm_sha256": "04cb705b4c4b2803943bf56446957530cab2aefc08042d8b213a113484260cfb",
+          "different_waveform": true,
+          "source_matching_windows": 0,
+          "output_windows": [
+            {
+              "output_at": 0.0,
+              "closest_source_at": 0.302,
+              "correlation": 0.284
+            },
+            {
+              "output_at": 3.25,
+              "closest_source_at": 4.548,
+              "correlation": 0.24
+            },
+            {
+              "output_at": 6.5,
+              "closest_source_at": 16.939,
+              "correlation": 0.152
+            },
+            {
+              "output_at": 8.125,
+              "closest_source_at": 6.556,
+              "correlation": 0.363
+            },
+            {
+              "output_at": 9.75,
+              "closest_source_at": 15.313,
+              "correlation": 0.269
+            },
+            {
+              "output_at": 10.562,
+              "closest_source_at": 15.254,
+              "correlation": 0.182
+            },
+            {
+              "output_at": 11.375,
+              "closest_source_at": 5.638,
+              "correlation": 0.166
+            },
+            {
+              "output_at": 12.188,
+              "closest_source_at": 16.926,
+              "correlation": 0.19
+            },
+            {
+              "output_at": 13.0,
+              "closest_source_at": 13.164,
+              "correlation": 0.235
+            }
+          ],
+          "output_seconds": 14.826,
+          "integrated_lufs": -14.68,
+          "true_peak_dbtp": -4.43
+        },
+        "visuals": {
+          "samples": [
+            {
+              "shot": 0,
+              "framing": "wide",
+              "at": 0.56,
+              "correlation": 0.984,
+              "optimal_zoom": 1.04,
+              "source_at": 0.56,
+              "unity_zoom_correlation": 0.851,
+              "crop_gain": 0.134
+            },
+            {
+              "shot": 0,
+              "framing": "wide",
+              "at": 1.82,
+              "correlation": 0.972,
+              "optimal_zoom": 1.16,
+              "source_at": 1.82,
+              "unity_zoom_correlation": 0.494,
+              "crop_gain": 0.478
+            },
+            {
+              "shot": 1,
+              "framing": "close",
+              "at": 2.7973,
+              "correlation": 0.974,
+              "optimal_zoom": 1.48,
+              "source_at": 3.5973,
+              "unity_zoom_correlation": 0.313,
+              "crop_gain": 0.662
+            },
+            {
+              "shot": 1,
+              "framing": "close",
+              "at": 3.8414,
+              "correlation": 0.948,
+              "optimal_zoom": 1.4,
+              "source_at": 4.6748,
+              "unity_zoom_correlation": 0.162,
+              "crop_gain": 0.786
+            },
+            {
+              "shot": 2,
+              "framing": "wide",
+              "at": 4.7867,
+              "correlation": 0.988,
+              "optimal_zoom": 1.04,
+              "source_at": 6.3867,
+              "unity_zoom_correlation": 0.815,
+              "crop_gain": 0.173
+            },
+            {
+              "shot": 2,
+              "framing": "wide",
+              "at": 5.9566,
+              "correlation": 0.982,
+              "optimal_zoom": 1.16,
+              "source_at": 7.5566,
+              "unity_zoom_correlation": 0.553,
+              "crop_gain": 0.429
+            },
+            {
+              "shot": 3,
+              "framing": "close",
+              "at": 6.9053,
+              "correlation": 0.992,
+              "optimal_zoom": 1.48,
+              "source_at": 9.3053,
+              "unity_zoom_correlation": 0.446,
+              "crop_gain": 0.545
+            },
+            {
+              "shot": 3,
+              "framing": "close",
+              "at": 7.9673,
+              "correlation": 0.969,
+              "optimal_zoom": 1.36,
+              "source_at": 10.3673,
+              "unity_zoom_correlation": 0.313,
+              "crop_gain": 0.656
+            },
+            {
+              "shot": 4,
+              "framing": "wide",
+              "at": 8.96,
+              "correlation": 0.986,
+              "optimal_zoom": 1.04,
+              "source_at": 12.16,
+              "unity_zoom_correlation": 0.867,
+              "crop_gain": 0.118
+            },
+            {
+              "shot": 4,
+              "framing": "wide",
+              "at": 10.22,
+              "correlation": 0.987,
+              "optimal_zoom": 1.16,
+              "source_at": 13.42,
+              "unity_zoom_correlation": 0.568,
+              "crop_gain": 0.419
+            },
+            {
+              "shot": 5,
+              "framing": "close",
+              "at": 11.1973,
+              "correlation": 0.974,
+              "optimal_zoom": 1.48,
+              "source_at": 15.1973,
+              "unity_zoom_correlation": 0.305,
+              "crop_gain": 0.668
+            },
+            {
+              "shot": 5,
+              "framing": "close",
+              "at": 12.2414,
+              "correlation": 0.953,
+              "optimal_zoom": 1.36,
+              "source_at": 16.2414,
+              "unity_zoom_correlation": 0.358,
+              "crop_gain": 0.594
+            },
+            {
+              "shot": 6,
+              "framing": "wide",
+              "at": 13.1867,
+              "correlation": 0.985,
+              "optimal_zoom": 1.04,
+              "source_at": 17.9867,
+              "unity_zoom_correlation": 0.812,
+              "crop_gain": 0.173
+            },
+            {
+              "shot": 6,
+              "framing": "wide",
+              "at": 14.3566,
+              "correlation": 0.985,
+              "optimal_zoom": 1.16,
+              "source_at": 19.1566,
+              "unity_zoom_correlation": 0.61,
+              "crop_gain": 0.375
+            }
+          ],
+          "cuts": [
+            {
+              "at": 2.3333,
+              "source_jump_s": 0.8,
+              "left_match": {
+                "correlation": 0.932,
+                "optimal_zoom": 1.2,
+                "source_at": 2.2383,
+                "unity_zoom_correlation": 0.41,
+                "crop_gain": 0.522
+              },
+              "right_match": {
+                "correlation": 0.99,
+                "optimal_zoom": 1.52,
+                "source_at": 3.2283,
+                "unity_zoom_correlation": 0.244,
+                "crop_gain": 0.746
+              },
+              "frame_change": 1.021,
+              "physical_cut": true
+            },
+            {
+              "at": 4.2667,
+              "source_jump_s": 0.8,
+              "left_match": {
+                "correlation": 0.97,
+                "optimal_zoom": 1.36,
+                "source_at": 5.0051,
+                "unity_zoom_correlation": 0.164,
+                "crop_gain": 0.806
+              },
+              "right_match": {
+                "correlation": 0.977,
+                "optimal_zoom": 1.0,
+                "source_at": 5.9617,
+                "unity_zoom_correlation": 0.977,
+                "crop_gain": 0.0
+              },
+              "frame_change": 0.81,
+              "physical_cut": true
+            },
+            {
+              "at": 6.4333,
+              "source_jump_s": 0.8,
+              "left_match": {
+                "correlation": 0.955,
+                "optimal_zoom": 1.2,
+                "source_at": 7.9383,
+                "unity_zoom_correlation": 0.559,
+                "crop_gain": 0.396
+              },
+              "right_match": {
+                "correlation": 0.991,
+                "optimal_zoom": 1.52,
+                "source_at": 8.9283,
+                "unity_zoom_correlation": 0.431,
+                "crop_gain": 0.56
+              },
+              "frame_change": 0.767,
+              "physical_cut": true
+            },
+            {
+              "at": 8.4,
+              "source_jump_s": 0.8,
+              "left_match": {
+                "correlation": 0.982,
+                "optimal_zoom": 1.36,
+                "source_at": 10.705,
+                "unity_zoom_correlation": 0.337,
+                "crop_gain": 0.645
+              },
+              "right_match": {
+                "correlation": 0.986,
+                "optimal_zoom": 1.0,
+                "source_at": 11.695,
+                "unity_zoom_correlation": 0.986,
+                "crop_gain": 0.0
+              },
+              "frame_change": 0.973,
+              "physical_cut": true
+            },
+            {
+              "at": 10.7333,
+              "source_jump_s": 0.8,
+              "left_match": {
+                "correlation": 0.958,
+                "optimal_zoom": 1.16,
+                "source_at": 13.8717,
+                "unity_zoom_correlation": 0.507,
+                "crop_gain": 0.45
+              },
+              "right_match": {
+                "correlation": 0.983,
+                "optimal_zoom": 1.52,
+                "source_at": 14.8283,
+                "unity_zoom_correlation": 0.307,
+                "crop_gain": 0.676
+              },
+              "frame_change": 0.555,
+              "physical_cut": true
+            },
+            {
+              "at": 12.6667,
+              "source_jump_s": 0.8,
+              "left_match": {
+                "correlation": 0.973,
+                "optimal_zoom": 1.36,
+                "source_at": 16.6051,
+                "unity_zoom_correlation": 0.28,
+                "crop_gain": 0.693
+              },
+              "right_match": {
+                "correlation": 0.984,
+                "optimal_zoom": 1.0,
+                "source_at": 17.5617,
+                "unity_zoom_correlation": 0.984,
+                "crop_gain": 0.0
+              },
+              "frame_change": 0.718,
+              "physical_cut": true
+            }
+          ],
+          "effects": [
+            {
+              "type": "amber_sweep",
+              "at": 2.4793,
+              "after_at": 2.6013,
+              "region": [
+                0.0954,
+                0.1552,
+                0.2556,
+                0.163
+              ],
+              "amber_share_during": 0.648,
+              "amber_share_after": 0.0,
+              "physical_effect": true
+            },
+            {
+              "type": "amber_sweep",
+              "at": 6.5793,
+              "after_at": 6.7013,
+              "region": [
+                0.7444,
+                0.1552,
+                0.9046,
+                0.163
+              ],
+              "amber_share_during": 0.648,
+              "amber_share_after": 0.0,
+              "physical_effect": true
+            },
+            {
+              "type": "amber_sweep",
+              "at": 10.8793,
+              "after_at": 11.0013,
+              "region": [
+                0.0954,
+                0.1552,
+                0.2556,
+                0.163
+              ],
+              "amber_share_during": 0.676,
+              "amber_share_after": 0.0,
+              "physical_effect": true
+            }
+          ],
+          "physical_zoom_samples": 10,
+          "physical_ramp_shots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "checks": {
+            "verified_dynamic_zoom": true,
+            "verified_cuts": true,
+            "verified_effect": true
+          },
+          "contact_sheet": "screenshots/r7_render_pure_foods__physical_frames.jpg"
+        },
+        "local_asr": {
+          "status": "COMPLETE",
+          "device": "cuda:0",
+          "character_agreement": 0.8424,
+          "transcript": "อยากกินปิดไก่ชำซ้อสสักจานไหมใช้ซ้อสเคลือบไก่เพียวฟูดสุดเผ็ดคุ้นสองลองครุกไก่ท่อตอนร้อนร้อนให้ซ้อสเคลือบทั่วกินคู่บมีร้อนร้อนหรือเข้าสวยใครอยากลองกดตะกล้าเหลืองเลย",
+          "word_anchors": [
+            [
+              0.0,
+              0.297,
+              "อยาก"
+            ],
+            [
+              0.297,
+              0.52,
+              "กิน"
+            ],
+            [
+              0.52,
+              0.743,
+              "ปิด"
+            ],
+            [
+              0.743,
+              0.966,
+              "ไก่"
+            ],
+            [
+              0.966,
+              1.114,
+              "ชำ"
+            ],
+            [
+              1.114,
+              1.337,
+              "ซ้อ"
+            ],
+            [
+              1.337,
+              1.411,
+              "ส"
+            ],
+            [
+              1.411,
+              1.634,
+              "สัก"
+            ],
+            [
+              1.634,
+              1.857,
+              "จาน"
+            ],
+            [
+              1.857,
+              2.08,
+              "ไหม"
+            ],
+            [
+              2.4,
+              2.621,
+              "ใช้"
+            ],
+            [
+              2.621,
+              2.842,
+              "ซ้อ"
+            ],
+            [
+              2.842,
+              2.916,
+              "ส"
+            ],
+            [
+              2.916,
+              3.358,
+              "เคลือบ"
+            ],
+            [
+              3.358,
+              3.579,
+              "ไก่"
+            ],
+            [
+              3.579,
+              3.947,
+              "เพียว"
+            ],
+            [
+              3.947,
+              4.168,
+              "ฟูด"
+            ],
+            [
+              4.168,
+              4.389,
+              "สุด"
+            ],
+            [
+              4.389,
+              4.684,
+              "เผ็ด"
+            ],
+            [
+              4.684,
+              4.979,
+              "คุ้น"
+            ],
+            [
+              4.979,
+              5.2,
+              "สอง"
+            ],
+            [
+              5.56,
+              5.77,
+              "ลอง"
+            ],
+            [
+              5.77,
+              6.05,
+              "ครุก"
+            ],
+            [
+              6.05,
+              6.26,
+              "ไก่"
+            ],
+            [
+              6.26,
+              6.47,
+              "ท่อ"
+            ],
+            [
+              6.47,
+              6.68,
+              "ตอน"
+            ],
+            [
+              6.68,
+              6.96,
+              "ร้อน"
+            ],
+            [
+              6.96,
+              7.24,
+              "ร้อน"
+            ],
+            [
+              7.46,
+              7.693,
+              "ให้"
+            ],
+            [
+              7.693,
+              7.926,
+              "ซ้อ"
+            ],
+            [
+              7.926,
+              8.004,
+              "ส"
+            ],
+            [
+              8.004,
+              8.469,
+              "เคลือบ"
+            ],
+            [
+              8.469,
+              8.78,
+              "ทั่ว"
+            ],
+            [
+              9.1,
+              9.301,
+              "กิน"
+            ],
+            [
+              9.301,
+              9.503,
+              "คู่"
+            ],
+            [
+              9.503,
+              9.57,
+              "บ"
+            ],
+            [
+              9.57,
+              9.704,
+              "มี"
+            ],
+            [
+              9.704,
+              9.973,
+              "ร้อน"
+            ],
+            [
+              9.973,
+              10.241,
+              "ร้อน"
+            ],
+            [
+              10.241,
+              10.51,
+              "หรือ"
+            ],
+            [
+              10.51,
+              10.779,
+              "เข้า"
+            ],
+            [
+              10.779,
+              10.98,
+              "สวย"
+            ],
+            [
+              12.08,
+              12.282,
+              "ใคร"
+            ],
+            [
+              12.282,
+              12.552,
+              "อยาก"
+            ],
+            [
+              12.552,
+              12.754,
+              "ลอง"
+            ],
+            [
+              12.754,
+              12.889,
+              "กด"
+            ],
+            [
+              12.889,
+              13.024,
+              "ตะ"
+            ],
+            [
+              13.024,
+              13.293,
+              "กล้า"
+            ],
+            [
+              13.293,
+              13.698,
+              "เหลือง"
+            ],
+            [
+              13.698,
+              13.9,
+              "เลย"
+            ]
+          ],
+          "passed": true,
+          "manual_listening": "not performed"
+        }
+      },
+      "render_requested": true,
+      "complete": true,
+      "consistent": true,
+      "verdict": "PASS"
+    },
+    {
+      "pair_id": "r6_review_nize_sauce",
+      "url": "https://app2.cutdee.com",
+      "started_at": "2026-12-01T17:27:05.581+07:00",
+      "finished_at": "2026-12-01T17:29:02.337+07:00",
+      "case": "product",
+      "test_name": "nize_sauce",
+      "screenshots": [
+        {
+          "file": "screenshots/r6_review_nize_sauce__01_open_page.png",
+          "checkpoint": "01_open_page",
+          "description": "เปิดหน้า Studio และอ่าน runtime health",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+          "at": "2026-12-01T17:27:05.915+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_nize_sauce__02_input_ready.png",
+          "checkpoint": "02_input_ready",
+          "description": "พร้อมเลือกวิดีโอ ช่องบทพากย์ว่าง",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+          "at": "2026-12-01T17:27:05.987+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_nize_sauce__03_click_generate.png",
+          "checkpoint": "03_click_generate",
+          "description": "เลือกไฟล์จากเครื่องเพื่อให้เว็บเริ่มร่างบทอัตโนมัติ",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2bfa0ea03026b3d0a4ea2a518355222f3ecab6333c7ba13bc04036d2216d3d52",
+          "at": "2026-12-01T17:27:06.153+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_nize_sauce__04_result_state.png",
+          "checkpoint": "04_result_state",
+          "description": "ผลร่างจากวิดีโอในหน้าเดียวกัน",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "d3966d4d0da2adca37a6a65ff286fd26ed3e3a231e942937790a6eaf3bda257f",
+          "at": "2026-12-01T17:29:02.122+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_nize_sauce__05_audio_ready_or_error.png",
+          "checkpoint": "05_audio_ready_or_error",
+          "description": "บทพากย์พร้อมให้แก้หรือแสดงเหตุผลเมื่ออ่านสินค้าไม่ได้",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "d3966d4d0da2adca37a6a65ff286fd26ed3e3a231e942937790a6eaf3bda257f",
+          "at": "2026-12-01T17:29:02.327+07:00"
+        }
+      ],
+      "transactions": [
+        {
+          "request": "api/r6_review_nize_sauce/health_request.json",
+          "response": "api/r6_review_nize_sauce/health_response.json",
+          "timing": "api/r6_review_nize_sauce/health_timing.json",
+          "tag": "health",
+          "request_id": "10f541de-c9f4-419c-82b1-58fce15ba269",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r6_review_nize_sauce/upload_request.json",
+          "response": "api/r6_review_nize_sauce/upload_response.json",
+          "timing": "api/r6_review_nize_sauce/upload_timing.json",
+          "tag": "upload",
+          "request_id": "f829de1e-26c6-4a84-bfa3-fb7f801597e8",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r6_review_nize_sauce/request.json",
+          "response": "api/r6_review_nize_sauce/response.json",
+          "timing": "api/r6_review_nize_sauce/timing.json",
+          "tag": "primary",
+          "request_id": "a83cb747-7093-4e47-9e8f-2d9abe62325b",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r6_review_nize_sauce/job_without_render_request.json",
+          "response": "api/r6_review_nize_sauce/job_without_render_response.json",
+          "timing": "api/r6_review_nize_sauce/job_without_render_timing.json",
+          "tag": "job_without_render",
+          "request_id": "05b547b4-195c-4359-b42f-655cd2536bd4",
+          "request_id_match": true
+        }
+      ],
+      "checks": {
+        "app_identity": true,
+        "worker_ready": true,
+        "trusted_https": true,
+        "expected_release": true,
+        "creative_health_enabled": true,
+        "upload_http_201": true,
+        "input_identity": true,
+        "automatically_called_draft_with_empty_payload": true,
+        "creative_mode": true,
+        "draft_success": true,
+        "review_text_bound": true,
+        "grounding_receipt_bound": true,
+        "product_specific_thai_review": true,
+        "no_other_product_or_formula_claims": true,
+        "filename_not_disclosed_in_copy": true,
+        "draft_editable": true,
+        "draft_no_tts_receipt": true,
+        "no_tts_or_media_render_before_submit": true,
+        "no_manual_narration_input": true,
+        "input_bytes_retained": true,
+        "expected_product_class_and_label_facts": true,
+        "timestamped_label_evidence": true,
+        "physical_label_frame_sheet": true,
+        "no_browser_script_errors": true,
+        "brand_name_has_label_evidence": true,
+        "label_sheet_hash_bound": true
+      },
+      "observed_ui": {
+        "build": "app2-20261201_171000-r6",
+        "health": {
+          "app": "sj88-autocute-app2",
+          "build": "app2-20261201_171000-r6",
+          "ok": true,
+          "worker": true,
+          "features": {
+            "original_audio": true,
+            "subtitles": true,
+            "opening_cover": true,
+            "creative": true,
+            "review_draft": true
+          },
+          "limits": {
+            "upload_mib": 256,
+            "seconds": 120,
+            "keep_hours": 24
+          },
+          "queue": {
+            "waiting": 0,
+            "processing": 0
+          }
+        },
+        "https": {
+          "issuer": "Bitdefender Personal CA.Net-Defender",
+          "protocol": "TLS 1.3",
+          "subjectName": "app2.cutdee.com",
+          "validFrom": 1796106662,
+          "validTo": 1803882661
+        },
+        "server_addr": {
+          "ipAddress": "110.164.203.216",
+          "port": 443
+        },
+        "ui_initial_narration_empty": true,
+        "ui_actions": [
+          "choose_file",
+          "disable_cover"
+        ],
+        "job_id": "da9452bdda794d5e87665c36875a34d3",
+        "input_api": {
+          "duration": 20.7333,
+          "width": 2160,
+          "height": 3840,
+          "encoded_width": 3840,
+          "encoded_height": 2160,
+          "rotation": 270,
+          "video_codec": "hevc",
+          "audio_codec": "aac",
+          "has_audio": true,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "size_bytes": 138054850,
+          "sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72"
+        },
+        "upload_name": "VID_20261201_125847.mp4",
+        "local_input": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261201_125847.mp4",
+        "input_sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72",
+        "draft_http": 200,
+        "draft_receipt": {
+          "schema_version": 1,
+          "title": "ซอสปรุงรสอเนกประสงค์ ไนซ์ ซีซันนิ่ง สูตรไม่ใส่น้ำตาล",
+          "cover": "ซุปเห็ดก็ได้ ผัดผักก็เข้า",
+          "evidence": {
+            "model": "pp-ocrv5-mobile-th-onnx",
+            "source_seconds": 20.7333,
+            "sampled_seconds": [
+              0.3,
+              0.95,
+              1.65,
+              2.2,
+              2.592,
+              3.887,
+              5.183,
+              6.479,
+              6.911,
+              7.775,
+              9.071,
+              10.367,
+              11.662,
+              12.958,
+              13.822,
+              14.254,
+              15.55,
+              16.846,
+              18.142,
+              19.437
+            ],
+            "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+            "product": {
+              "class": "all_purpose_sauce",
+              "label": "ซอสปรุงรสอเนกประสงค์",
+              "observations": [
+                {
+                  "observed": "อเนกประสงค์",
+                  "confidence": 0.988,
+                  "at_seconds": 9.1,
+                  "box": [
+                    0.3301,
+                    0.431,
+                    0.5882,
+                    0.4687
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "อเนกประสงค์",
+                  "confidence": 0.996,
+                  "at_seconds": 7.805,
+                  "box": [
+                    0.325,
+                    0.4193,
+                    0.511,
+                    0.4549
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "ALL PURPOSE SAUCE",
+                  "confidence": 0.998,
+                  "at_seconds": 9.1,
+                  "box": [
+                    0.3345,
+                    0.4882,
+                    0.5672,
+                    0.5143
+                  ],
+                  "recognizer_language": "th"
+                }
+              ]
+            },
+            "brand": {
+              "label": "ไนซ์ ซีซันนิ่ง",
+              "observations": [
+                {
+                  "observed": "(ตรา ในซ ซีซันนิ่ง)",
+                  "confidence": 0.946,
+                  "at_seconds": 9.1,
+                  "box": [
+                    0.3307,
+                    0.4645,
+                    0.5801,
+                    0.4932
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "SEASONINGS",
+                  "confidence": 1.0,
+                  "at_seconds": 9.1,
+                  "box": [
+                    0.3739,
+                    0.3811,
+                    0.5651,
+                    0.4054
+                  ],
+                  "recognizer_language": "th"
+                }
+              ]
+            },
+            "qualifiers": {
+              "no_sugar_added": {
+                "observed": "NO SUGAR ADDED",
+                "confidence": 0.996,
+                "at_seconds": 9.1,
+                "box": [
+                  0.3442,
+                  0.5029,
+                  0.5539,
+                  0.5269
+                ],
+                "recognizer_language": "th",
+                "used_in_copy": true
+              }
+            },
+            "menu_basis": "culinary recommendations based on product class"
+          },
+          "id": "da9452bdda794d5e87665c36875a34d3",
+          "text": "ซุปเห็ดร้อน ๆ หรือผัดผักมื้อนี้ เลือกได้ทั้งสอง! ใช้ซอสปรุงรสอเนกประสงค์ ไนซ์ ซีซันนิ่ง สูตรไม่ใส่น้ำตาล ค่อย ๆ เติมในหม้อซุปแล้วชิม วันไหนอยากผัดผักก็หยิบซอสขวดเดิมมาปรุงได้ ใครอยากลองกดตะกร้าเหลืองเลย!",
+          "source_sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72",
+          "script_sha256": "9adc6c3694f8e07296c930d07b96178481884deb4e4e812a876b313aa2b60c33",
+          "generator": "local_food_review",
+          "version": 1,
+          "tts_requests": 0
+        },
+        "ui_workflow": "creative",
+        "ui_status": "ร่างบทรีวิวพร้อมแล้ว",
+        "ui_narration_sha256": "9adc6c3694f8e07296c930d07b96178481884deb4e4e812a876b313aa2b60c33",
+        "ui_narration_text": "ซุปเห็ดร้อน ๆ หรือผัดผักมื้อนี้ เลือกได้ทั้งสอง! ใช้ซอสปรุงรสอเนกประสงค์ ไนซ์ ซีซันนิ่ง สูตรไม่ใส่น้ำตาล ค่อย ๆ เติมในหม้อซุปแล้วชิม วันไหนอยากผัดผักก็หยิบซอสขวดเดิมมาปรุงได้ ใครอยากลองกดตะกร้าเหลืองเลย!",
+        "job_without_render": {
+          "id": "da9452bdda794d5e87665c36875a34d3",
+          "name": "VID_20261201_125847.mp4",
+          "status": "draft",
+          "created_at": 1796120826.1966958,
+          "expires_at": 1796207310.970998,
+          "input": {
+            "duration": 20.7333,
+            "width": 2160,
+            "height": 3840,
+            "encoded_width": 3840,
+            "encoded_height": 2160,
+            "rotation": 270,
+            "video_codec": "hevc",
+            "audio_codec": "aac",
+            "has_audio": true,
+            "container": "mov,mp4,m4a,3gp,3g2,mj2",
+            "size_bytes": 138054850,
+            "sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72"
+          },
+          "settings": {},
+          "poster_url": "/api/jobs/da9452bdda794d5e87665c36875a34d3/poster",
+          "error": null,
+          "video_url": null,
+          "download_url": null,
+          "captions_url": null,
+          "verification": null,
+          "attempts": 0,
+          "error_code": null
+        },
+        "narration_input_events": [],
+        "draft_request_count": 1,
+        "render_requests_before_user_confirm": [],
+        "actual_label_frame_evidence": {
+          "file": "screenshots/r6_review_nize_sauce__actual_label_frames.png",
+          "sha256": "984719426b79d7944f67ada01133c370072d22391e46144ea9157435f37b370c",
+          "observations": [
+            {
+              "kind": "product",
+              "observed": "อเนกประสงค์",
+              "confidence": 0.988,
+              "at_seconds": 9.1,
+              "box": [
+                0.3301,
+                0.431,
+                0.5882,
+                0.4687
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 9.071,
+              "locally_decoded_pts_seconds": 9.099844,
+              "pts_matches": true
+            },
+            {
+              "kind": "product",
+              "observed": "อเนกประสงค์",
+              "confidence": 0.996,
+              "at_seconds": 7.805,
+              "box": [
+                0.325,
+                0.4193,
+                0.511,
+                0.4549
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 7.775,
+              "locally_decoded_pts_seconds": 7.804611,
+              "pts_matches": true
+            },
+            {
+              "kind": "product",
+              "observed": "ALL PURPOSE SAUCE",
+              "confidence": 0.998,
+              "at_seconds": 9.1,
+              "box": [
+                0.3345,
+                0.4882,
+                0.5672,
+                0.5143
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 9.071,
+              "locally_decoded_pts_seconds": 9.099844,
+              "pts_matches": true
+            },
+            {
+              "kind": "brand",
+              "observed": "(ตรา ในซ ซีซันนิ่ง)",
+              "confidence": 0.946,
+              "at_seconds": 9.1,
+              "box": [
+                0.3307,
+                0.4645,
+                0.5801,
+                0.4932
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 9.071,
+              "locally_decoded_pts_seconds": 9.099844,
+              "pts_matches": true
+            },
+            {
+              "kind": "brand",
+              "observed": "SEASONINGS",
+              "confidence": 1.0,
+              "at_seconds": 9.1,
+              "box": [
+                0.3739,
+                0.3811,
+                0.5651,
+                0.4054
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 9.071,
+              "locally_decoded_pts_seconds": 9.099844,
+              "pts_matches": true
+            },
+            {
+              "kind": "no_sugar_added",
+              "observed": "NO SUGAR ADDED",
+              "confidence": 0.996,
+              "at_seconds": 9.1,
+              "box": [
+                0.3442,
+                0.5029,
+                0.5539,
+                0.5269
+              ],
+              "recognizer_language": "th",
+              "used_in_copy": true,
+              "requested_seek_seconds": 9.071,
+              "locally_decoded_pts_seconds": 9.099844,
+              "pts_matches": true
+            }
+          ],
+          "frame_interval_seconds": 0.03321111111111111
+        }
+      },
+      "error": null,
+      "browser_errors": [],
+      "console_errors": [],
+      "physical": null,
+      "render_requested": false,
+      "complete": true,
+      "consistent": true,
+      "verdict": "PASS",
+      "recheck": {
+        "first_binding": "pairs/r6_review_nize_sauce__attempt01_binding.json",
+        "method": "Replay saved receipt against exact original bytes. Match actual OCR PTS to a decoded physical frame.",
+        "network_uploads": 0,
+        "review_api_requests": 0,
+        "tts_requests": 0,
+        "at": "2026-12-01T17:40:55.861+07:00"
+      }
+    },
+    {
+      "pair_id": "r6_review_misleading_filename",
+      "url": "https://app2.cutdee.com",
+      "started_at": "2026-12-01T17:29:02.418+07:00",
+      "finished_at": "2026-12-01T17:29:40.193+07:00",
+      "case": "alias",
+      "test_name": "misleading_filename",
+      "screenshots": [
+        {
+          "file": "screenshots/r6_review_misleading_filename__01_open_page.png",
+          "checkpoint": "01_open_page",
+          "description": "เปิดหน้า Studio และอ่าน runtime health",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "1f9e82de84bebc02a387608373b54d1b1eb4b7d0133868855b51a27eb216825f",
+          "at": "2026-12-01T17:29:02.675+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_misleading_filename__02_input_ready.png",
+          "checkpoint": "02_input_ready",
+          "description": "พร้อมเลือกวิดีโอ ช่องบทพากย์ว่าง",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "1f9e82de84bebc02a387608373b54d1b1eb4b7d0133868855b51a27eb216825f",
+          "at": "2026-12-01T17:29:02.739+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_misleading_filename__03_click_generate.png",
+          "checkpoint": "03_click_generate",
+          "description": "เลือกไฟล์จากเครื่องเพื่อให้เว็บเริ่มร่างบทอัตโนมัติ",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "87c9326c7dc004191f317e113fd25865dc6137f706e98a065e2280d394902d4a",
+          "at": "2026-12-01T17:29:02.838+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_misleading_filename__04_result_state.png",
+          "checkpoint": "04_result_state",
+          "description": "ผลร่างจากวิดีโอในหน้าเดียวกัน",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "989021e636570678ba87fea4f8edf1c21a506f761f1fc51f85fc9b5f3a8bec19",
+          "at": "2026-12-01T17:29:40.061+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_misleading_filename__05_audio_ready_or_error.png",
+          "checkpoint": "05_audio_ready_or_error",
+          "description": "บทพากย์พร้อมให้แก้หรือแสดงเหตุผลเมื่ออ่านสินค้าไม่ได้",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "989021e636570678ba87fea4f8edf1c21a506f761f1fc51f85fc9b5f3a8bec19",
+          "at": "2026-12-01T17:29:40.184+07:00"
+        }
+      ],
+      "transactions": [
+        {
+          "request": "api/r6_review_misleading_filename/health_request.json",
+          "response": "api/r6_review_misleading_filename/health_response.json",
+          "timing": "api/r6_review_misleading_filename/health_timing.json",
+          "tag": "health",
+          "request_id": "70406959-890a-4a1f-8d7b-c55adf621414",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r6_review_misleading_filename/upload_request.json",
+          "response": "api/r6_review_misleading_filename/upload_response.json",
+          "timing": "api/r6_review_misleading_filename/upload_timing.json",
+          "tag": "upload",
+          "request_id": "f53235cd-8f1c-4773-8a16-ad855b46b3d3",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r6_review_misleading_filename/request.json",
+          "response": "api/r6_review_misleading_filename/response.json",
+          "timing": "api/r6_review_misleading_filename/timing.json",
+          "tag": "primary",
+          "request_id": "87bbcdd9-68e9-44c9-8203-9a2a1a653547",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r6_review_misleading_filename/job_without_render_request.json",
+          "response": "api/r6_review_misleading_filename/job_without_render_response.json",
+          "timing": "api/r6_review_misleading_filename/job_without_render_timing.json",
+          "tag": "job_without_render",
+          "request_id": "a34d920c-9b6e-490a-875a-65fcb5deb835",
+          "request_id_match": true
+        }
+      ],
+      "checks": {
+        "app_identity": true,
+        "worker_ready": true,
+        "trusted_https": true,
+        "expected_release": true,
+        "creative_health_enabled": true,
+        "upload_http_201": true,
+        "input_identity": true,
+        "automatically_called_draft_with_empty_payload": true,
+        "creative_mode": true,
+        "draft_success": true,
+        "review_text_bound": true,
+        "grounding_receipt_bound": true,
+        "product_specific_thai_review": true,
+        "no_other_product_or_formula_claims": true,
+        "filename_not_disclosed_in_copy": true,
+        "draft_editable": true,
+        "draft_no_tts_receipt": true,
+        "no_tts_or_media_render_before_submit": true,
+        "no_manual_narration_input": true,
+        "input_bytes_retained": true,
+        "expected_product_class_and_label_facts": true,
+        "timestamped_label_evidence": true,
+        "physical_label_frame_sheet": true,
+        "no_browser_script_errors": true,
+        "brand_name_has_label_evidence": true,
+        "label_sheet_hash_bound": true
+      },
+      "observed_ui": {
+        "build": "app2-20261201_171000-r6",
+        "health": {
+          "app": "sj88-autocute-app2",
+          "build": "app2-20261201_171000-r6",
+          "ok": true,
+          "worker": true,
+          "features": {
+            "original_audio": true,
+            "subtitles": true,
+            "opening_cover": true,
+            "creative": true,
+            "review_draft": true
+          },
+          "limits": {
+            "upload_mib": 256,
+            "seconds": 120,
+            "keep_hours": 24
+          },
+          "queue": {
+            "waiting": 0,
+            "processing": 0
+          }
+        },
+        "https": {
+          "issuer": "Bitdefender Personal CA.Net-Defender",
+          "protocol": "TLS 1.3",
+          "subjectName": "app2.cutdee.com",
+          "validFrom": 1796106662,
+          "validTo": 1803882661
+        },
+        "server_addr": {
+          "ipAddress": "110.164.203.216",
+          "port": 443
+        },
+        "ui_initial_narration_empty": true,
+        "ui_actions": [
+          "choose_file",
+          "disable_cover"
+        ],
+        "job_id": "40b49d79d9ac40d9a6bdb54a46755a75",
+        "input_api": {
+          "duration": 19.6739,
+          "width": 1080,
+          "height": 1920,
+          "encoded_width": 1920,
+          "encoded_height": 1080,
+          "rotation": 270,
+          "video_codec": "hevc",
+          "audio_codec": "aac",
+          "has_audio": true,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "size_bytes": 39724133,
+          "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2"
+        },
+        "upload_name": "green_tea_shoes_demo.mp4",
+        "local_input": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\app2_upload_to_review_20261201_171000\\green_tea_shoes_demo.mp4",
+        "input_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+        "draft_http": 200,
+        "draft_receipt": {
+          "schema_version": 1,
+          "title": "ซอสเคลือบไก่ เพียวฟู้ดส์ สูตรเผ็ดคูณสอง",
+          "cover": "ปีกไก่ฉ่ำซอส สายเผ็ด",
+          "evidence": {
+            "model": "pp-ocrv5-mobile-th-onnx",
+            "source_seconds": 19.6739,
+            "sampled_seconds": [
+              0.3,
+              0.95,
+              1.65,
+              2.2,
+              2.459,
+              3.689,
+              4.918,
+              6.148,
+              6.558,
+              7.378,
+              8.607,
+              9.837,
+              11.067,
+              12.296,
+              13.116,
+              13.526,
+              14.755,
+              15.985,
+              17.215,
+              18.444
+            ],
+            "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+            "product": {
+              "class": "chicken_coating",
+              "label": "ซอสเคลือบไก่",
+              "observations": [
+                {
+                  "observed": "ซอสเคลีอขไก",
+                  "confidence": 0.925,
+                  "at_seconds": 1.661,
+                  "box": [
+                    0.3797,
+                    0.2762,
+                    0.6731,
+                    0.3236
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "ซอสเคลือบใก",
+                  "confidence": 0.898,
+                  "at_seconds": 3.72,
+                  "box": [
+                    0.3734,
+                    0.2654,
+                    0.6751,
+                    0.3105
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "ซอสเคลือบไก่",
+                  "confidence": 0.879,
+                  "at_seconds": 2.491,
+                  "box": [
+                    0.3565,
+                    0.3258,
+                    0.6801,
+                    0.3775
+                  ],
+                  "recognizer_language": "th"
+                }
+              ]
+            },
+            "brand": {
+              "label": "เพียวฟู้ดส์",
+              "observations": [
+                {
+                  "observed": "PURE",
+                  "confidence": 0.999,
+                  "at_seconds": 1.661,
+                  "box": [
+                    0.5091,
+                    0.2414,
+                    0.5843,
+                    0.2621
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "FooDS",
+                  "confidence": 0.846,
+                  "at_seconds": 1.661,
+                  "box": [
+                    0.4892,
+                    0.2558,
+                    0.5856,
+                    0.2764
+                  ],
+                  "recognizer_language": "th"
+                }
+              ]
+            },
+            "qualifiers": {
+              "hot_double": {
+                "observed": "สูตรเผ็ดX2",
+                "confidence": 0.918,
+                "at_seconds": 3.72,
+                "box": [
+                  0.4445,
+                  0.3044,
+                  0.6635,
+                  0.3324
+                ],
+                "recognizer_language": "th",
+                "used_in_copy": true
+              },
+              "hot": {
+                "observed": "สูตรเผ็ดX",
+                "confidence": 0.931,
+                "at_seconds": 2.491,
+                "box": [
+                  0.4215,
+                  0.3638,
+                  0.6145,
+                  0.397
+                ],
+                "recognizer_language": "th",
+                "used_in_copy": false
+              }
+            },
+            "menu_basis": "culinary recommendations based on product class"
+          },
+          "id": "40b49d79d9ac40d9a6bdb54a46755a75",
+          "text": "อยากกินปีกไก่ฉ่ำซอสสักจานไหม? ใช้ซอสเคลือบไก่ เพียวฟู้ดส์ สูตรเผ็ดคูณสอง ลองคลุกไก่ทอดตอนร้อน ๆ ให้ซอสเคลือบทั่ว กินคู่บะหมี่ร้อน ๆ หรือข้าวสวยก็น่าลอง ใครอยากลองกดตะกร้าเหลืองเลย!",
+          "source_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+          "script_sha256": "adfa8ce62c4cf9e0cd31b1fb6d5bcb7c867512cbf4511c164b6aca03e4d54f70",
+          "generator": "local_food_review",
+          "version": 1,
+          "tts_requests": 0
+        },
+        "ui_workflow": "creative",
+        "ui_status": "ร่างบทรีวิวพร้อมแล้ว",
+        "ui_narration_sha256": "adfa8ce62c4cf9e0cd31b1fb6d5bcb7c867512cbf4511c164b6aca03e4d54f70",
+        "ui_narration_text": "อยากกินปีกไก่ฉ่ำซอสสักจานไหม? ใช้ซอสเคลือบไก่ เพียวฟู้ดส์ สูตรเผ็ดคูณสอง ลองคลุกไก่ทอดตอนร้อน ๆ ให้ซอสเคลือบทั่ว กินคู่บะหมี่ร้อน ๆ หรือข้าวสวยก็น่าลอง ใครอยากลองกดตะกร้าเหลืองเลย!",
+        "job_without_render": {
+          "id": "40b49d79d9ac40d9a6bdb54a46755a75",
+          "name": "green_tea_shoes_demo.mp4",
+          "status": "draft",
+          "created_at": 1796120942.907983,
+          "expires_at": 1796207364.4874737,
+          "input": {
+            "duration": 19.6739,
+            "width": 1080,
+            "height": 1920,
+            "encoded_width": 1920,
+            "encoded_height": 1080,
+            "rotation": 270,
+            "video_codec": "hevc",
+            "audio_codec": "aac",
+            "has_audio": true,
+            "container": "mov,mp4,m4a,3gp,3g2,mj2",
+            "size_bytes": 39724133,
+            "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2"
+          },
+          "settings": {},
+          "poster_url": "/api/jobs/40b49d79d9ac40d9a6bdb54a46755a75/poster",
+          "error": null,
+          "video_url": null,
+          "download_url": null,
+          "captions_url": null,
+          "verification": null,
+          "attempts": 0,
+          "error_code": null
+        },
+        "narration_input_events": [],
+        "draft_request_count": 1,
+        "render_requests_before_user_confirm": [],
+        "actual_label_frame_evidence": {
+          "file": "screenshots/r6_review_misleading_filename__actual_label_frames.png",
+          "sha256": "0f2358a4a981f7bb30e894f7deea21f539c03fc3fbd8b13d6395c3805007f96d",
+          "observations": [
+            {
+              "kind": "product",
+              "observed": "ซอสเคลีอขไก",
+              "confidence": 0.925,
+              "at_seconds": 1.661,
+              "box": [
+                0.3797,
+                0.2762,
+                0.6731,
+                0.3236
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 1.65,
+              "locally_decoded_pts_seconds": 1.660556,
+              "pts_matches": true
+            },
+            {
+              "kind": "product",
+              "observed": "ซอสเคลือบใก",
+              "confidence": 0.898,
+              "at_seconds": 3.72,
+              "box": [
+                0.3734,
+                0.2654,
+                0.6751,
+                0.3105
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 3.689,
+              "locally_decoded_pts_seconds": 3.719644,
+              "pts_matches": true
+            },
+            {
+              "kind": "product",
+              "observed": "ซอสเคลือบไก่",
+              "confidence": 0.879,
+              "at_seconds": 2.491,
+              "box": [
+                0.3565,
+                0.3258,
+                0.6801,
+                0.3775
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 2.459,
+              "locally_decoded_pts_seconds": 2.490833,
+              "pts_matches": true
+            },
+            {
+              "kind": "brand",
+              "observed": "PURE",
+              "confidence": 0.999,
+              "at_seconds": 1.661,
+              "box": [
+                0.5091,
+                0.2414,
+                0.5843,
+                0.2621
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 1.65,
+              "locally_decoded_pts_seconds": 1.660556,
+              "pts_matches": true
+            },
+            {
+              "kind": "brand",
+              "observed": "FooDS",
+              "confidence": 0.846,
+              "at_seconds": 1.661,
+              "box": [
+                0.4892,
+                0.2558,
+                0.5856,
+                0.2764
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 1.65,
+              "locally_decoded_pts_seconds": 1.660556,
+              "pts_matches": true
+            },
+            {
+              "kind": "hot_double",
+              "observed": "สูตรเผ็ดX2",
+              "confidence": 0.918,
+              "at_seconds": 3.72,
+              "box": [
+                0.4445,
+                0.3044,
+                0.6635,
+                0.3324
+              ],
+              "recognizer_language": "th",
+              "used_in_copy": true,
+              "requested_seek_seconds": 3.689,
+              "locally_decoded_pts_seconds": 3.719644,
+              "pts_matches": true
+            }
+          ],
+          "frame_interval_seconds": 0.03321111111111111
+        }
+      },
+      "error": null,
+      "browser_errors": [],
+      "console_errors": [],
+      "physical": null,
+      "render_requested": false,
+      "complete": true,
+      "consistent": true,
+      "verdict": "PASS",
+      "recheck": {
+        "first_binding": "pairs/r6_review_misleading_filename__attempt01_binding.json",
+        "method": "Replay saved receipt against exact original bytes. Match actual OCR PTS to a decoded physical frame.",
+        "network_uploads": 0,
+        "review_api_requests": 0,
+        "tts_requests": 0,
+        "at": "2026-12-01T17:40:57.094+07:00"
+      }
+    },
+    {
+      "pair_id": "r6_review_unsupported_control",
+      "url": "https://app2.cutdee.com",
+      "started_at": "2026-12-01T17:29:40.289+07:00",
+      "finished_at": "2026-12-01T17:30:12.217+07:00",
+      "case": "unsupported",
+      "test_name": "unsupported_control",
+      "screenshots": [
+        {
+          "file": "screenshots/r6_review_unsupported_control__01_open_page.png",
+          "checkpoint": "01_open_page",
+          "description": "เปิดหน้า Studio และอ่าน runtime health",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+          "at": "2026-12-01T17:29:40.661+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_unsupported_control__02_input_ready.png",
+          "checkpoint": "02_input_ready",
+          "description": "พร้อมเลือกวิดีโอ ช่องบทพากย์ว่าง",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+          "at": "2026-12-01T17:29:40.754+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_unsupported_control__03_click_generate.png",
+          "checkpoint": "03_click_generate",
+          "description": "เลือกไฟล์จากเครื่องเพื่อให้เว็บเริ่มร่างบทอัตโนมัติ",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2bfa0ea03026b3d0a4ea2a518355222f3ecab6333c7ba13bc04036d2216d3d52",
+          "at": "2026-12-01T17:29:40.886+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_unsupported_control__04_result_state.png",
+          "checkpoint": "04_result_state",
+          "description": "ผลร่างจากวิดีโอในหน้าเดียวกัน",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "b0717832511e1614b0b1082d7730dd64fd79eae1d2d3a4ddb239d8ed149bb1a0",
+          "at": "2026-12-01T17:30:12.114+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_unsupported_control__05_audio_ready_or_error.png",
+          "checkpoint": "05_audio_ready_or_error",
+          "description": "บทพากย์พร้อมให้แก้หรือแสดงเหตุผลเมื่ออ่านสินค้าไม่ได้",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "b0717832511e1614b0b1082d7730dd64fd79eae1d2d3a4ddb239d8ed149bb1a0",
+          "at": "2026-12-01T17:30:12.209+07:00"
+        }
+      ],
+      "transactions": [
+        {
+          "request": "api/r6_review_unsupported_control/health_request.json",
+          "response": "api/r6_review_unsupported_control/health_response.json",
+          "timing": "api/r6_review_unsupported_control/health_timing.json",
+          "tag": "health",
+          "request_id": "7f3f03be-cf02-4248-ab48-70d43999e949",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r6_review_unsupported_control/upload_request.json",
+          "response": "api/r6_review_unsupported_control/upload_response.json",
+          "timing": "api/r6_review_unsupported_control/upload_timing.json",
+          "tag": "upload",
+          "request_id": "182181cb-091a-4ea9-a1be-3fcda42c509f",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r6_review_unsupported_control/request.json",
+          "response": "api/r6_review_unsupported_control/response.json",
+          "timing": "api/r6_review_unsupported_control/timing.json",
+          "tag": "primary",
+          "request_id": "0e7a98de-38e7-4874-a68a-15eb2c0d06cf",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r6_review_unsupported_control/job_without_render_request.json",
+          "response": "api/r6_review_unsupported_control/job_without_render_response.json",
+          "timing": "api/r6_review_unsupported_control/job_without_render_timing.json",
+          "tag": "job_without_render",
+          "request_id": "88a7b85d-e399-41a6-ab7b-a3a9df6fc759",
+          "request_id_match": true
+        }
+      ],
+      "checks": {
+        "app_identity": true,
+        "worker_ready": true,
+        "trusted_https": true,
+        "expected_release": true,
+        "creative_health_enabled": true,
+        "upload_http_201": true,
+        "input_identity": true,
+        "automatically_called_draft_with_empty_payload": true,
+        "creative_mode": true,
+        "unsupported_reported": true,
+        "unsupported_visible_no_invention": true,
+        "no_tts_or_media_render_before_submit": true,
+        "no_manual_narration_input": true,
+        "input_bytes_retained": true,
+        "no_browser_script_errors": true
+      },
+      "observed_ui": {
+        "build": "app2-20261201_171000-r6",
+        "health": {
+          "app": "sj88-autocute-app2",
+          "build": "app2-20261201_171000-r6",
+          "ok": true,
+          "worker": true,
+          "features": {
+            "original_audio": true,
+            "subtitles": true,
+            "opening_cover": true,
+            "creative": true,
+            "review_draft": true
+          },
+          "limits": {
+            "upload_mib": 256,
+            "seconds": 120,
+            "keep_hours": 24
+          },
+          "queue": {
+            "waiting": 0,
+            "processing": 0
+          }
+        },
+        "https": {
+          "issuer": "Bitdefender Personal CA.Net-Defender",
+          "protocol": "TLS 1.3",
+          "subjectName": "app2.cutdee.com",
+          "validFrom": 1796106662,
+          "validTo": 1803882661
+        },
+        "server_addr": {
+          "ipAddress": "110.164.203.216",
+          "port": 443
+        },
+        "ui_initial_narration_empty": true,
+        "ui_actions": [
+          "choose_file"
+        ],
+        "job_id": "9578c816aef344c6b5eab97481b40263",
+        "input_api": {
+          "duration": 8,
+          "width": 720,
+          "height": 1280,
+          "encoded_width": 720,
+          "encoded_height": 1280,
+          "rotation": 0,
+          "video_codec": "h264",
+          "audio_codec": null,
+          "has_audio": false,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "size_bytes": 2764147,
+          "sha256": "4669062bcc0ceae6d8961d5f68d2970bfe89d84815437fe7be97de6547a79465"
+        },
+        "upload_name": "unknown_visual_control.mp4",
+        "local_input": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\app2_upload_to_review_20261201_171000\\unknown_visual_control.mp4",
+        "input_sha256": "4669062bcc0ceae6d8961d5f68d2970bfe89d84815437fe7be97de6547a79465",
+        "draft_http": 422,
+        "draft_receipt": {
+          "error": "REVIEW_LABEL_UNREADABLE",
+          "detail": "อ่านชื่อสินค้าจากคลิปได้ไม่ชัด ลองใช้คลิปที่เห็นด้านหน้าฉลากชัดขึ้น"
+        },
+        "ui_workflow": "creative",
+        "draft_error_code": "REVIEW_LABEL_UNREADABLE",
+        "ui_status": "อ่านชื่อสินค้าจากคลิปได้ไม่ชัด ลองใช้คลิปที่เห็นด้านหน้าฉลากชัดขึ้น",
+        "ui_narration_sha256": null,
+        "job_without_render": {
+          "id": "9578c816aef344c6b5eab97481b40263",
+          "name": "unknown_visual_control.mp4",
+          "status": "draft",
+          "created_at": 1796120980.94137,
+          "expires_at": 1796207384.2826407,
+          "input": {
+            "duration": 8,
+            "width": 720,
+            "height": 1280,
+            "encoded_width": 720,
+            "encoded_height": 1280,
+            "rotation": 0,
+            "video_codec": "h264",
+            "audio_codec": null,
+            "has_audio": false,
+            "container": "mov,mp4,m4a,3gp,3g2,mj2",
+            "size_bytes": 2764147,
+            "sha256": "4669062bcc0ceae6d8961d5f68d2970bfe89d84815437fe7be97de6547a79465"
+          },
+          "settings": {},
+          "poster_url": "/api/jobs/9578c816aef344c6b5eab97481b40263/poster",
+          "error": null,
+          "video_url": null,
+          "download_url": null,
+          "captions_url": null,
+          "verification": null,
+          "attempts": 0,
+          "error_code": null
+        },
+        "narration_input_events": [],
+        "draft_request_count": 1,
+        "render_requests_before_user_confirm": []
+      },
+      "error": null,
+      "browser_errors": [],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 422 ()"
+      ],
+      "physical": null,
+      "render_requested": false,
+      "complete": true,
+      "consistent": true,
+      "verdict": "PASS",
+      "recheck": {
+        "first_binding": "pairs/r6_review_unsupported_control__attempt01_binding.json",
+        "method": "Replay saved receipt against exact original bytes. Match actual OCR PTS to a decoded physical frame.",
+        "network_uploads": 0,
+        "review_api_requests": 0,
+        "tts_requests": 0,
+        "at": "2026-12-01T17:40:58.053+07:00"
+      }
+    },
+    {
+      "pair_id": "r7_powder_jar_nize_pork_jar",
+      "url": "https://app2.cutdee.com",
+      "started_at": "2026-12-01T17:43:19.597+07:00",
+      "finished_at": "2026-12-01T17:45:13.829+07:00",
+      "case": "product",
+      "test_name": "nize_pork_jar",
+      "screenshots": [
+        {
+          "file": "screenshots/r7_powder_jar_nize_pork_jar__01_open_page.png",
+          "checkpoint": "01_open_page",
+          "description": "เปิดหน้า Studio และอ่าน runtime health",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+          "at": "2026-12-01T17:43:20.008+07:00"
+        },
+        {
+          "file": "screenshots/r7_powder_jar_nize_pork_jar__02_input_ready.png",
+          "checkpoint": "02_input_ready",
+          "description": "พร้อมเลือกวิดีโอ ช่องบทพากย์ว่าง",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+          "at": "2026-12-01T17:43:20.098+07:00"
+        },
+        {
+          "file": "screenshots/r7_powder_jar_nize_pork_jar__03_click_generate.png",
+          "checkpoint": "03_click_generate",
+          "description": "เลือกไฟล์จากเครื่องเพื่อให้เว็บเริ่มร่างบทอัตโนมัติ",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2bfa0ea03026b3d0a4ea2a518355222f3ecab6333c7ba13bc04036d2216d3d52",
+          "at": "2026-12-01T17:43:20.234+07:00"
+        },
+        {
+          "file": "screenshots/r7_powder_jar_nize_pork_jar__04_result_state.png",
+          "checkpoint": "04_result_state",
+          "description": "ผลร่างจากวิดีโอในหน้าเดียวกัน",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "ae783f622e32789b25782e2c8842296911b2a57829e00901e24d3fa418cdacb0",
+          "at": "2026-12-01T17:45:12.064+07:00"
+        },
+        {
+          "file": "screenshots/r7_powder_jar_nize_pork_jar__05_audio_ready_or_error.png",
+          "checkpoint": "05_audio_ready_or_error",
+          "description": "บทพากย์พร้อมให้แก้หรือแสดงเหตุผลเมื่ออ่านสินค้าไม่ได้",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "ae783f622e32789b25782e2c8842296911b2a57829e00901e24d3fa418cdacb0",
+          "at": "2026-12-01T17:45:12.226+07:00"
+        }
+      ],
+      "transactions": [
+        {
+          "request": "api/r7_powder_jar_nize_pork_jar/health_request.json",
+          "response": "api/r7_powder_jar_nize_pork_jar/health_response.json",
+          "timing": "api/r7_powder_jar_nize_pork_jar/health_timing.json",
+          "tag": "health",
+          "request_id": "e2c2227b-4880-41b5-8c83-3606e1f0a471",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r7_powder_jar_nize_pork_jar/upload_request.json",
+          "response": "api/r7_powder_jar_nize_pork_jar/upload_response.json",
+          "timing": "api/r7_powder_jar_nize_pork_jar/upload_timing.json",
+          "tag": "upload",
+          "request_id": "67d796f4-cc99-4537-9fff-acb17955a538",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r7_powder_jar_nize_pork_jar/request.json",
+          "response": "api/r7_powder_jar_nize_pork_jar/response.json",
+          "timing": "api/r7_powder_jar_nize_pork_jar/timing.json",
+          "tag": "primary",
+          "request_id": "e3a9d25c-8455-4fba-8aa2-fe5af961238d",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r7_powder_jar_nize_pork_jar/job_without_render_request.json",
+          "response": "api/r7_powder_jar_nize_pork_jar/job_without_render_response.json",
+          "timing": "api/r7_powder_jar_nize_pork_jar/job_without_render_timing.json",
+          "tag": "job_without_render",
+          "request_id": "4e58238e-ba95-491f-b745-f15f6efe573e",
+          "request_id_match": true
+        }
+      ],
+      "checks": {
+        "app_identity": true,
+        "worker_ready": true,
+        "trusted_https": true,
+        "expected_release": true,
+        "creative_health_enabled": true,
+        "upload_http_201": true,
+        "input_identity": true,
+        "automatically_called_draft_with_empty_payload": true,
+        "creative_mode": true,
+        "draft_success": true,
+        "review_text_bound": true,
+        "grounding_receipt_bound": true,
+        "product_specific_thai_review": true,
+        "no_other_product_or_formula_claims": true,
+        "filename_not_disclosed_in_copy": true,
+        "draft_editable": true,
+        "draft_no_tts_receipt": true,
+        "no_tts_or_media_render_before_submit": true,
+        "no_manual_narration_input": true,
+        "input_bytes_retained": true,
+        "brand_name_has_label_evidence": true,
+        "expected_product_class_and_label_facts": true,
+        "timestamped_label_evidence": true,
+        "physical_label_frame_sheet": true,
+        "no_browser_script_errors": true,
+        "label_sheet_hash_bound": true
+      },
+      "observed_ui": {
+        "build": "app2-20261201_171000-r7",
+        "health": {
+          "app": "sj88-autocute-app2",
+          "build": "app2-20261201_171000-r7",
+          "ok": true,
+          "worker": true,
+          "features": {
+            "original_audio": true,
+            "subtitles": true,
+            "opening_cover": true,
+            "creative": true,
+            "review_draft": true
+          },
+          "limits": {
+            "upload_mib": 256,
+            "seconds": 120,
+            "keep_hours": 24
+          },
+          "queue": {
+            "waiting": 0,
+            "processing": 0
+          }
+        },
+        "https": {
+          "issuer": "Bitdefender Personal CA.Net-Defender",
+          "protocol": "TLS 1.3",
+          "subjectName": "app2.cutdee.com",
+          "validFrom": 1796106662,
+          "validTo": 1803882661
+        },
+        "server_addr": {
+          "ipAddress": "110.164.203.216",
+          "port": 443
+        },
+        "ui_initial_narration_empty": true,
+        "ui_actions": [
+          "choose_file",
+          "disable_cover"
+        ],
+        "job_id": "ab2be3d97e2849b79cbcb2b31e4096f2",
+        "input_api": {
+          "duration": 17.7358,
+          "width": 2160,
+          "height": 3840,
+          "encoded_width": 3840,
+          "encoded_height": 2160,
+          "rotation": 270,
+          "video_codec": "hevc",
+          "audio_codec": "aac",
+          "has_audio": true,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "size_bytes": 129013489,
+          "sha256": "85681139d26172f517a726963611e067ae5a27e61683edbb9d9b3e04dd76f1cd"
+        },
+        "upload_name": "VID_20261201_125627.mp4",
+        "local_input": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261201_125627.mp4",
+        "input_sha256": "85681139d26172f517a726963611e067ae5a27e61683edbb9d9b3e04dd76f1cd",
+        "draft_http": 200,
+        "draft_receipt": {
+          "schema_version": 2,
+          "title": "ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรหมูครบรส",
+          "cover": "ซุปเห็ดร้อน ๆ สูตรหมูครบรส",
+          "evidence": {
+            "model": "pp-ocrv5-mobile-th-onnx",
+            "source_seconds": 17.7358,
+            "sampled_seconds": [
+              0.3,
+              0.95,
+              1.65,
+              1.78,
+              2.2,
+              2.217,
+              3.325,
+              4.434,
+              5.542,
+              5.912,
+              6.651,
+              7.759,
+              8.868,
+              9.976,
+              11.085,
+              11.824,
+              12.193,
+              13.302,
+              14.41,
+              15.519,
+              16.627
+            ],
+            "requested_seek_seconds": [
+              0.3,
+              0.95,
+              1.65,
+              1.78,
+              2.2,
+              2.217,
+              3.325,
+              4.434,
+              5.542,
+              5.912,
+              6.651,
+              7.759,
+              8.868,
+              9.976,
+              11.085,
+              11.824,
+              12.193,
+              13.302,
+              14.41,
+              15.519,
+              16.627
+            ],
+            "observed_frame_seconds": [
+              0.332,
+              0.963,
+              1.661,
+              3.354,
+              4.45,
+              5.945,
+              6.675,
+              8.901,
+              11.092,
+              11.856,
+              12.222,
+              13.318,
+              15.543,
+              16.639
+            ],
+            "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+            "product": {
+              "class": "seasoning_powder",
+              "label": "ผงปรุงรส",
+              "observations": [
+                {
+                  "observed": "ผงปรุงรสคลีน",
+                  "confidence": 0.939,
+                  "at_seconds": 11.856,
+                  "box": [
+                    0.4219,
+                    0.5495,
+                    0.6812,
+                    0.5833
+                  ],
+                  "recognizer_language": "th"
+                }
+              ]
+            },
+            "brand": {
+              "label": "ไนซ์ ซีซันนิ่ง",
+              "observations": [
+                {
+                  "observed": "TiZE",
+                  "confidence": 0.912,
+                  "at_seconds": 11.856,
+                  "box": [
+                    0.4405,
+                    0.4408,
+                    0.7043,
+                    0.5055
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "SEASONINGS",
+                  "confidence": 1.0,
+                  "at_seconds": 11.856,
+                  "box": [
+                    0.4351,
+                    0.4954,
+                    0.6962,
+                    0.529
+                  ],
+                  "recognizer_language": "th"
+                }
+              ]
+            },
+            "qualifiers": {
+              "pork": {
+                "observed": "ทกเน้อหมแท",
+                "confidence": 0.816,
+                "at_seconds": 1.661,
+                "box": [
+                  0.3206,
+                  0.4756,
+                  0.4442,
+                  0.498
+                ],
+                "recognizer_language": "th",
+                "used_in_copy": true
+              },
+              "full_flavour": {
+                "observed": "ครบรส",
+                "confidence": 0.53,
+                "at_seconds": 1.661,
+                "box": [
+                  0.3219,
+                  0.4351,
+                  0.411,
+                  0.4618
+                ],
+                "recognizer_language": "th",
+                "corroborating": [
+                  {
+                    "observed": "ครบรส",
+                    "confidence": 0.841,
+                    "at_seconds": 1.793,
+                    "box": [
+                      0.3272,
+                      0.447,
+                      0.4032,
+                      0.473
+                    ],
+                    "recognizer_language": "th"
+                  }
+                ],
+                "used_in_copy": true
+              },
+              "stir_fry": {
+                "observed": "นมก.ผัด.ปรุงนำขูป",
+                "confidence": 0.795,
+                "at_seconds": 11.092,
+                "box": [
+                  0.3999,
+                  0.5817,
+                  0.7466,
+                  0.6215
+                ],
+                "recognizer_language": "th",
+                "used_in_copy": false
+              }
+            },
+            "menu_basis": "culinary recommendations based on product class"
+          },
+          "id": "ab2be3d97e2849b79cbcb2b31e4096f2",
+          "text": "ซุปเห็ดร้อน ๆ กับข้าวสวยสักถ้วย มื้อนี้ลงตัวเลย! ใช้ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรหมูครบรส เติมทีละนิดแล้วชิมให้พอดี โรยต้นหอมก่อนตัก น่าจะเข้ากับน้ำซุปร้อน ๆ",
+          "source_sha256": "85681139d26172f517a726963611e067ae5a27e61683edbb9d9b3e04dd76f1cd",
+          "script_sha256": "8cd48c1be8c64f86372ec6464a4285a674b1aa03e8a55456a6c22faa989046f2",
+          "generator": "local_food_review",
+          "version": 2,
+          "tts_requests": 0
+        },
+        "ui_workflow": "creative",
+        "ui_status": "ร่างบทรีวิวพร้อมแล้ว",
+        "ui_narration_sha256": "8cd48c1be8c64f86372ec6464a4285a674b1aa03e8a55456a6c22faa989046f2",
+        "ui_narration_text": "ซุปเห็ดร้อน ๆ กับข้าวสวยสักถ้วย มื้อนี้ลงตัวเลย! ใช้ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรหมูครบรส เติมทีละนิดแล้วชิมให้พอดี โรยต้นหอมก่อนตัก น่าจะเข้ากับน้ำซุปร้อน ๆ",
+        "job_without_render": {
+          "id": "ab2be3d97e2849b79cbcb2b31e4096f2",
+          "name": "VID_20261201_125627.mp4",
+          "status": "draft",
+          "created_at": 1796121800.3042834,
+          "expires_at": 1796208273.2332082,
+          "input": {
+            "duration": 17.7358,
+            "width": 2160,
+            "height": 3840,
+            "encoded_width": 3840,
+            "encoded_height": 2160,
+            "rotation": 270,
+            "video_codec": "hevc",
+            "audio_codec": "aac",
+            "has_audio": true,
+            "container": "mov,mp4,m4a,3gp,3g2,mj2",
+            "size_bytes": 129013489,
+            "sha256": "85681139d26172f517a726963611e067ae5a27e61683edbb9d9b3e04dd76f1cd"
+          },
+          "settings": {},
+          "poster_url": "/api/jobs/ab2be3d97e2849b79cbcb2b31e4096f2/poster",
+          "error": null,
+          "video_url": null,
+          "download_url": null,
+          "captions_url": null,
+          "verification": null,
+          "attempts": 0,
+          "error_code": null
+        },
+        "narration_input_events": [],
+        "draft_request_count": 1,
+        "render_requests_before_user_confirm": [],
+        "actual_label_frame_evidence": {
+          "file": "screenshots/r7_powder_jar_nize_pork_jar__actual_label_frames.png",
+          "sha256": "bc25059daea760695420c7cab05ae717b1537ac4acb2f452edd8bd348c84a785",
+          "observations": [
+            {
+              "kind": "product",
+              "observed": "ผงปรุงรสคลีน",
+              "confidence": 0.939,
+              "at_seconds": 11.856,
+              "box": [
+                0.4219,
+                0.5495,
+                0.6812,
+                0.5833
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 11.824,
+              "locally_decoded_pts_seconds": 11.856367,
+              "pts_matches": true
+            },
+            {
+              "kind": "brand",
+              "observed": "TiZE",
+              "confidence": 0.912,
+              "at_seconds": 11.856,
+              "box": [
+                0.4405,
+                0.4408,
+                0.7043,
+                0.5055
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 11.824,
+              "locally_decoded_pts_seconds": 11.856367,
+              "pts_matches": true
+            },
+            {
+              "kind": "brand",
+              "observed": "SEASONINGS",
+              "confidence": 1.0,
+              "at_seconds": 11.856,
+              "box": [
+                0.4351,
+                0.4954,
+                0.6962,
+                0.529
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 11.824,
+              "locally_decoded_pts_seconds": 11.856367,
+              "pts_matches": true
+            },
+            {
+              "kind": "pork",
+              "observed": "ทกเน้อหมแท",
+              "confidence": 0.816,
+              "at_seconds": 1.661,
+              "box": [
+                0.3206,
+                0.4756,
+                0.4442,
+                0.498
+              ],
+              "recognizer_language": "th",
+              "used_in_copy": true,
+              "requested_seek_seconds": 1.65,
+              "locally_decoded_pts_seconds": 1.660556,
+              "pts_matches": true
+            },
+            {
+              "kind": "full_flavour",
+              "observed": "ครบรส",
+              "confidence": 0.53,
+              "at_seconds": 1.661,
+              "box": [
+                0.3219,
+                0.4351,
+                0.411,
+                0.4618
+              ],
+              "recognizer_language": "th",
+              "corroborating": [
+                {
+                  "observed": "ครบรส",
+                  "confidence": 0.841,
+                  "at_seconds": 1.793,
+                  "box": [
+                    0.3272,
+                    0.447,
+                    0.4032,
+                    0.473
+                  ],
+                  "recognizer_language": "th"
+                }
+              ],
+              "used_in_copy": true,
+              "requested_seek_seconds": 1.65,
+              "locally_decoded_pts_seconds": 1.660556,
+              "pts_matches": true
+            }
+          ],
+          "frame_interval_seconds": 0.03321111111111111
+        }
+      },
+      "error": null,
+      "browser_errors": [],
+      "console_errors": [],
+      "physical": null,
+      "render_requested": false,
+      "complete": true,
+      "consistent": true,
+      "verdict": "PASS"
+    },
+    {
+      "pair_id": "r7_powder_packet_nize_pork_packet",
+      "url": "https://app2.cutdee.com",
+      "started_at": "2026-12-01T17:43:19.592+07:00",
+      "finished_at": "2026-12-01T17:45:45.969+07:00",
+      "case": "product",
+      "test_name": "nize_pork_packet",
+      "screenshots": [
+        {
+          "file": "screenshots/r7_powder_packet_nize_pork_packet__01_open_page.png",
+          "checkpoint": "01_open_page",
+          "description": "เปิดหน้า Studio และอ่าน runtime health",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+          "at": "2026-12-01T17:43:20.009+07:00"
+        },
+        {
+          "file": "screenshots/r7_powder_packet_nize_pork_packet__02_input_ready.png",
+          "checkpoint": "02_input_ready",
+          "description": "พร้อมเลือกวิดีโอ ช่องบทพากย์ว่าง",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+          "at": "2026-12-01T17:43:20.098+07:00"
+        },
+        {
+          "file": "screenshots/r7_powder_packet_nize_pork_packet__03_click_generate.png",
+          "checkpoint": "03_click_generate",
+          "description": "เลือกไฟล์จากเครื่องเพื่อให้เว็บเริ่มร่างบทอัตโนมัติ",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2bfa0ea03026b3d0a4ea2a518355222f3ecab6333c7ba13bc04036d2216d3d52",
+          "at": "2026-12-01T17:43:20.234+07:00"
+        },
+        {
+          "file": "screenshots/r7_powder_packet_nize_pork_packet__04_result_state.png",
+          "checkpoint": "04_result_state",
+          "description": "ผลร่างจากวิดีโอในหน้าเดียวกัน",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "c357805abdfeb9941c4e9bc3d890768c4019398c4e8aded7456b6443cc4c2323",
+          "at": "2026-12-01T17:45:43.089+07:00"
+        },
+        {
+          "file": "screenshots/r7_powder_packet_nize_pork_packet__05_audio_ready_or_error.png",
+          "checkpoint": "05_audio_ready_or_error",
+          "description": "บทพากย์พร้อมให้แก้หรือแสดงเหตุผลเมื่ออ่านสินค้าไม่ได้",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "c357805abdfeb9941c4e9bc3d890768c4019398c4e8aded7456b6443cc4c2323",
+          "at": "2026-12-01T17:45:43.253+07:00"
+        }
+      ],
+      "transactions": [
+        {
+          "request": "api/r7_powder_packet_nize_pork_packet/health_request.json",
+          "response": "api/r7_powder_packet_nize_pork_packet/health_response.json",
+          "timing": "api/r7_powder_packet_nize_pork_packet/health_timing.json",
+          "tag": "health",
+          "request_id": "fa423baf-b2b6-49d9-bddb-3a3c9f55a376",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r7_powder_packet_nize_pork_packet/upload_request.json",
+          "response": "api/r7_powder_packet_nize_pork_packet/upload_response.json",
+          "timing": "api/r7_powder_packet_nize_pork_packet/upload_timing.json",
+          "tag": "upload",
+          "request_id": "b975a2d4-3d53-47a5-9a62-6f0f65c8469a",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r7_powder_packet_nize_pork_packet/request.json",
+          "response": "api/r7_powder_packet_nize_pork_packet/response.json",
+          "timing": "api/r7_powder_packet_nize_pork_packet/timing.json",
+          "tag": "primary",
+          "request_id": "e2fb36a1-782d-49a6-bcb0-8847d1cedb23",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r7_powder_packet_nize_pork_packet/job_without_render_request.json",
+          "response": "api/r7_powder_packet_nize_pork_packet/job_without_render_response.json",
+          "timing": "api/r7_powder_packet_nize_pork_packet/job_without_render_timing.json",
+          "tag": "job_without_render",
+          "request_id": "a7537e20-0891-4d28-8df1-8aa98ffdf71e",
+          "request_id_match": true
+        }
+      ],
+      "checks": {
+        "app_identity": true,
+        "worker_ready": true,
+        "trusted_https": true,
+        "expected_release": true,
+        "creative_health_enabled": true,
+        "upload_http_201": true,
+        "input_identity": true,
+        "automatically_called_draft_with_empty_payload": true,
+        "creative_mode": true,
+        "draft_success": true,
+        "review_text_bound": true,
+        "grounding_receipt_bound": true,
+        "product_specific_thai_review": true,
+        "no_other_product_or_formula_claims": true,
+        "filename_not_disclosed_in_copy": true,
+        "draft_editable": true,
+        "draft_no_tts_receipt": true,
+        "no_tts_or_media_render_before_submit": true,
+        "no_manual_narration_input": true,
+        "input_bytes_retained": true,
+        "brand_name_has_label_evidence": true,
+        "expected_product_class_and_label_facts": true,
+        "timestamped_label_evidence": true,
+        "physical_label_frame_sheet": true,
+        "no_browser_script_errors": true,
+        "label_sheet_hash_bound": true
+      },
+      "observed_ui": {
+        "build": "app2-20261201_171000-r7",
+        "health": {
+          "app": "sj88-autocute-app2",
+          "build": "app2-20261201_171000-r7",
+          "ok": true,
+          "worker": true,
+          "features": {
+            "original_audio": true,
+            "subtitles": true,
+            "opening_cover": true,
+            "creative": true,
+            "review_draft": true
+          },
+          "limits": {
+            "upload_mib": 256,
+            "seconds": 120,
+            "keep_hours": 24
+          },
+          "queue": {
+            "waiting": 0,
+            "processing": 0
+          }
+        },
+        "https": {
+          "issuer": "Bitdefender Personal CA.Net-Defender",
+          "protocol": "TLS 1.3",
+          "subjectName": "app2.cutdee.com",
+          "validFrom": 1796106662,
+          "validTo": 1803882661
+        },
+        "server_addr": {
+          "ipAddress": "110.164.203.216",
+          "port": 443
+        },
+        "ui_initial_narration_empty": true,
+        "ui_actions": [
+          "choose_file",
+          "disable_cover"
+        ],
+        "job_id": "9b860b109dc643dbacb09b9ba7346204",
+        "input_api": {
+          "duration": 17.8912,
+          "width": 2160,
+          "height": 3840,
+          "encoded_width": 3840,
+          "encoded_height": 2160,
+          "rotation": 270,
+          "video_codec": "hevc",
+          "audio_codec": "aac",
+          "has_audio": true,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "size_bytes": 142120024,
+          "sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526"
+        },
+        "upload_name": "VID_20261201_130102.mp4",
+        "local_input": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261201_130102.mp4",
+        "input_sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526",
+        "draft_http": 200,
+        "draft_receipt": {
+          "schema_version": 2,
+          "title": "ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรหมูกลมกล่อม",
+          "cover": "ซุปเห็ดร้อน ๆ สูตรหมูกลมกล่อม",
+          "evidence": {
+            "model": "pp-ocrv5-mobile-th-onnx",
+            "source_seconds": 17.8912,
+            "sampled_seconds": [
+              0.3,
+              0.95,
+              1.65,
+              2.2,
+              2.236,
+              3.108,
+              3.355,
+              3.388,
+              3.688,
+              3.988,
+              4.473,
+              5.591,
+              5.964,
+              6.709,
+              7.827,
+              8.946,
+              9.816,
+              10.064,
+              10.096,
+              10.396,
+              10.696,
+              10.912,
+              11.182,
+              11.192,
+              11.492,
+              11.792,
+              11.927,
+              12.3,
+              13.418,
+              14.537,
+              15.655,
+              16.773
+            ],
+            "requested_seek_seconds": [
+              0.3,
+              0.95,
+              1.65,
+              2.2,
+              2.236,
+              3.108,
+              3.355,
+              3.388,
+              3.688,
+              3.988,
+              4.473,
+              5.591,
+              5.964,
+              6.709,
+              7.827,
+              8.946,
+              9.816,
+              10.064,
+              10.096,
+              10.396,
+              10.696,
+              10.912,
+              11.182,
+              11.192,
+              11.492,
+              11.792,
+              11.927,
+              12.3,
+              13.418,
+              14.537,
+              15.655,
+              16.773
+            ],
+            "observed_frame_seconds": [
+              3.122,
+              3.388,
+              3.421,
+              3.72,
+              4.019,
+              5.613,
+              8.967,
+              9.83,
+              10.096,
+              10.428,
+              10.727,
+              10.927,
+              11.192,
+              11.823,
+              14.546,
+              15.676,
+              16.805
+            ],
+            "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+            "product": {
+              "class": "seasoning_powder",
+              "label": "ผงปรุงรส",
+              "observations": [
+                {
+                  "observed": "Clean Seasonings",
+                  "confidence": 0.997,
+                  "at_seconds": 16.805,
+                  "box": [
+                    0.3418,
+                    0.4405,
+                    0.6045,
+                    0.4755
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "Clean Seasonings",
+                  "confidence": 0.997,
+                  "at_seconds": 11.192,
+                  "box": [
+                    0.4658,
+                    0.5085,
+                    0.7121,
+                    0.5409
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "Clean Seasonings",
+                  "confidence": 0.973,
+                  "at_seconds": 15.676,
+                  "box": [
+                    0.424,
+                    0.4185,
+                    0.6917,
+                    0.4507
+                  ],
+                  "recognizer_language": "th"
+                }
+              ]
+            },
+            "brand": {
+              "label": "ไนซ์ ซีซันนิ่ง",
+              "observations": [
+                {
+                  "observed": "DiZE",
+                  "confidence": 0.773,
+                  "at_seconds": 14.546,
+                  "box": [
+                    0.2439,
+                    0.2734,
+                    0.4702,
+                    0.3244
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "Seasonings",
+                  "confidence": 0.999,
+                  "at_seconds": 14.546,
+                  "box": [
+                    0.3335,
+                    0.365,
+                    0.5474,
+                    0.4047
+                  ],
+                  "recognizer_language": "th"
+                }
+              ]
+            },
+            "qualifiers": {
+              "no_sugar_added": {
+                "observed": "ไม่ใส่น้ำตาล",
+                "confidence": 0.966,
+                "at_seconds": 10.428,
+                "box": [
+                  0.2188,
+                  0.3551,
+                  0.3065,
+                  0.382
+                ],
+                "recognizer_language": "th",
+                "used_in_copy": false
+              },
+              "pork": {
+                "observed": "สลิตจากเน็้วหมแท",
+                "confidence": 0.741,
+                "at_seconds": 16.805,
+                "box": [
+                  0.6603,
+                  0.4196,
+                  0.802,
+                  0.4411
+                ],
+                "recognizer_language": "th",
+                "used_in_copy": true
+              },
+              "balanced": {
+                "observed": "กลมกล่อม",
+                "confidence": 0.789,
+                "at_seconds": 16.805,
+                "box": [
+                  0.7042,
+                  0.3823,
+                  0.7827,
+                  0.4012
+                ],
+                "recognizer_language": "th",
+                "corroborating": [
+                  {
+                    "observed": "กลมกล่อม",
+                    "confidence": 0.901,
+                    "at_seconds": 10.727,
+                    "box": [
+                      0.6897,
+                      0.4141,
+                      0.7616,
+                      0.4304
+                    ],
+                    "recognizer_language": "th"
+                  }
+                ],
+                "used_in_copy": true
+              },
+              "stir_fry": {
+                "observed": "แมัก.ผัด.ปรุงนา",
+                "confidence": 0.819,
+                "at_seconds": 4.019,
+                "box": [
+                  0.5177,
+                  0.494,
+                  0.7189,
+                  0.5755
+                ],
+                "recognizer_language": "th",
+                "used_in_copy": false
+              }
+            },
+            "menu_basis": "culinary recommendations based on product class"
+          },
+          "id": "9b860b109dc643dbacb09b9ba7346204",
+          "text": "ซุปเห็ดร้อน ๆ กับข้าวสวยสักถ้วย มื้อนี้ลงตัวเลย! ใช้ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรหมูกลมกล่อม เติมทีละนิดแล้วชิมให้พอดี โรยต้นหอมก่อนตัก น่าจะเข้ากับน้ำซุปร้อน ๆ",
+          "source_sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526",
+          "script_sha256": "5d1f19544fb027faab957e3a6e75943c42536d3cf12b8dd9ee81eec532a890f4",
+          "generator": "local_food_review",
+          "version": 2,
+          "tts_requests": 0
+        },
+        "ui_workflow": "creative",
+        "ui_status": "ร่างบทรีวิวพร้อมแล้ว",
+        "ui_narration_sha256": "5d1f19544fb027faab957e3a6e75943c42536d3cf12b8dd9ee81eec532a890f4",
+        "ui_narration_text": "ซุปเห็ดร้อน ๆ กับข้าวสวยสักถ้วย มื้อนี้ลงตัวเลย! ใช้ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรหมูกลมกล่อม เติมทีละนิดแล้วชิมให้พอดี โรยต้นหอมก่อนตัก น่าจะเข้ากับน้ำซุปร้อน ๆ",
+        "job_without_render": {
+          "id": "9b860b109dc643dbacb09b9ba7346204",
+          "name": "VID_20261201_130102.mp4",
+          "status": "draft",
+          "created_at": 1796121800.292191,
+          "expires_at": 1796208280.0930521,
+          "input": {
+            "duration": 17.8912,
+            "width": 2160,
+            "height": 3840,
+            "encoded_width": 3840,
+            "encoded_height": 2160,
+            "rotation": 270,
+            "video_codec": "hevc",
+            "audio_codec": "aac",
+            "has_audio": true,
+            "container": "mov,mp4,m4a,3gp,3g2,mj2",
+            "size_bytes": 142120024,
+            "sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526"
+          },
+          "settings": {},
+          "poster_url": "/api/jobs/9b860b109dc643dbacb09b9ba7346204/poster",
+          "error": null,
+          "video_url": null,
+          "download_url": null,
+          "captions_url": null,
+          "verification": null,
+          "attempts": 0,
+          "error_code": null
+        },
+        "narration_input_events": [],
+        "draft_request_count": 1,
+        "render_requests_before_user_confirm": [],
+        "actual_label_frame_evidence": {
+          "file": "screenshots/r7_powder_packet_nize_pork_packet__actual_label_frames.png",
+          "sha256": "1066d2361dce00fca3804c5e5c8da658b43a8abc9b8371bfe63084e91d01a4b2",
+          "observations": [
+            {
+              "kind": "product",
+              "observed": "Clean Seasonings",
+              "confidence": 0.997,
+              "at_seconds": 16.805,
+              "box": [
+                0.3418,
+                0.4405,
+                0.6045,
+                0.4755
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 16.773,
+              "locally_decoded_pts_seconds": 16.804822,
+              "pts_matches": true
+            },
+            {
+              "kind": "product",
+              "observed": "Clean Seasonings",
+              "confidence": 0.997,
+              "at_seconds": 11.192,
+              "box": [
+                0.4658,
+                0.5085,
+                0.7121,
+                0.5409
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 11.192,
+              "locally_decoded_pts_seconds": 11.192144,
+              "pts_matches": true
+            },
+            {
+              "kind": "product",
+              "observed": "Clean Seasonings",
+              "confidence": 0.973,
+              "at_seconds": 15.676,
+              "box": [
+                0.424,
+                0.4185,
+                0.6917,
+                0.4507
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 15.655,
+              "locally_decoded_pts_seconds": 15.675644,
+              "pts_matches": true
+            },
+            {
+              "kind": "brand",
+              "observed": "DiZE",
+              "confidence": 0.773,
+              "at_seconds": 14.546,
+              "box": [
+                0.2439,
+                0.2734,
+                0.4702,
+                0.3244
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 14.537,
+              "locally_decoded_pts_seconds": 14.546467,
+              "pts_matches": true
+            },
+            {
+              "kind": "brand",
+              "observed": "Seasonings",
+              "confidence": 0.999,
+              "at_seconds": 14.546,
+              "box": [
+                0.3335,
+                0.365,
+                0.5474,
+                0.4047
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 14.537,
+              "locally_decoded_pts_seconds": 14.546467,
+              "pts_matches": true
+            },
+            {
+              "kind": "pork",
+              "observed": "สลิตจากเน็้วหมแท",
+              "confidence": 0.741,
+              "at_seconds": 16.805,
+              "box": [
+                0.6603,
+                0.4196,
+                0.802,
+                0.4411
+              ],
+              "recognizer_language": "th",
+              "used_in_copy": true,
+              "requested_seek_seconds": 16.773,
+              "locally_decoded_pts_seconds": 16.804822,
+              "pts_matches": true
+            },
+            {
+              "kind": "balanced",
+              "observed": "กลมกล่อม",
+              "confidence": 0.789,
+              "at_seconds": 16.805,
+              "box": [
+                0.7042,
+                0.3823,
+                0.7827,
+                0.4012
+              ],
+              "recognizer_language": "th",
+              "corroborating": [
+                {
+                  "observed": "กลมกล่อม",
+                  "confidence": 0.901,
+                  "at_seconds": 10.727,
+                  "box": [
+                    0.6897,
+                    0.4141,
+                    0.7616,
+                    0.4304
+                  ],
+                  "recognizer_language": "th"
+                }
+              ],
+              "used_in_copy": true,
+              "requested_seek_seconds": 16.773,
+              "locally_decoded_pts_seconds": 16.804822,
+              "pts_matches": true
+            }
+          ],
+          "frame_interval_seconds": 0.03321111111111111
+        }
+      },
+      "error": null,
+      "browser_errors": [],
+      "console_errors": [],
+      "physical": null,
+      "render_requested": false,
+      "complete": true,
+      "consistent": true,
+      "verdict": "PASS"
+    },
+    {
+      "pair_id": "r6_review_nize_mellow_jar",
+      "url": "https://app2.cutdee.com",
+      "started_at": "2026-12-01T17:34:24.770+07:00",
+      "finished_at": "2026-12-01T17:36:33.119+07:00",
+      "case": "product",
+      "test_name": "nize_mellow_jar",
+      "screenshots": [
+        {
+          "file": "screenshots/r6_review_nize_mellow_jar__01_open_page.png",
+          "checkpoint": "01_open_page",
+          "description": "เปิดหน้า Studio และอ่าน runtime health",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+          "at": "2026-12-01T17:34:25.249+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_nize_mellow_jar__02_input_ready.png",
+          "checkpoint": "02_input_ready",
+          "description": "พร้อมเลือกวิดีโอ ช่องบทพากย์ว่าง",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+          "at": "2026-12-01T17:34:25.430+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_nize_mellow_jar__03_click_generate.png",
+          "checkpoint": "03_click_generate",
+          "description": "เลือกไฟล์จากเครื่องเพื่อให้เว็บเริ่มร่างบทอัตโนมัติ",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2bfa0ea03026b3d0a4ea2a518355222f3ecab6333c7ba13bc04036d2216d3d52",
+          "at": "2026-12-01T17:34:25.629+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_nize_mellow_jar__04_result_state.png",
+          "checkpoint": "04_result_state",
+          "description": "ผลร่างจากวิดีโอในหน้าเดียวกัน",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "0ef57edcfda35a1973b3f8f43e575bdeb16e1dde22b4a595d69da47b3bca492d",
+          "at": "2026-12-01T17:36:32.911+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_nize_mellow_jar__05_audio_ready_or_error.png",
+          "checkpoint": "05_audio_ready_or_error",
+          "description": "บทพากย์พร้อมให้แก้หรือแสดงเหตุผลเมื่ออ่านสินค้าไม่ได้",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "0ef57edcfda35a1973b3f8f43e575bdeb16e1dde22b4a595d69da47b3bca492d",
+          "at": "2026-12-01T17:36:33.112+07:00"
+        }
+      ],
+      "transactions": [
+        {
+          "request": "api/r6_review_nize_mellow_jar/health_request.json",
+          "response": "api/r6_review_nize_mellow_jar/health_response.json",
+          "timing": "api/r6_review_nize_mellow_jar/health_timing.json",
+          "tag": "health",
+          "request_id": "ed197a4d-fa3a-4571-a677-f058780bf42f",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r6_review_nize_mellow_jar/upload_request.json",
+          "response": "api/r6_review_nize_mellow_jar/upload_response.json",
+          "timing": "api/r6_review_nize_mellow_jar/upload_timing.json",
+          "tag": "upload",
+          "request_id": "21e6e191-d434-46a7-ad0a-f3139e5af502",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r6_review_nize_mellow_jar/request.json",
+          "response": "api/r6_review_nize_mellow_jar/response.json",
+          "timing": "api/r6_review_nize_mellow_jar/timing.json",
+          "tag": "primary",
+          "request_id": "84a90645-a144-4d22-9773-939b39e8b390",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r6_review_nize_mellow_jar/job_without_render_request.json",
+          "response": "api/r6_review_nize_mellow_jar/job_without_render_response.json",
+          "timing": "api/r6_review_nize_mellow_jar/job_without_render_timing.json",
+          "tag": "job_without_render",
+          "request_id": "a21812d6-39be-4122-ba61-2c3894d184a6",
+          "request_id_match": true
+        }
+      ],
+      "checks": {
+        "app_identity": true,
+        "worker_ready": true,
+        "trusted_https": true,
+        "expected_release": true,
+        "creative_health_enabled": true,
+        "upload_http_201": true,
+        "input_identity": true,
+        "automatically_called_draft_with_empty_payload": true,
+        "creative_mode": true,
+        "draft_success": true,
+        "review_text_bound": true,
+        "grounding_receipt_bound": true,
+        "product_specific_thai_review": true,
+        "no_other_product_or_formula_claims": true,
+        "filename_not_disclosed_in_copy": true,
+        "draft_editable": true,
+        "draft_no_tts_receipt": true,
+        "no_tts_or_media_render_before_submit": true,
+        "no_manual_narration_input": true,
+        "input_bytes_retained": true,
+        "expected_product_class_and_label_facts": true,
+        "timestamped_label_evidence": true,
+        "physical_label_frame_sheet": true,
+        "no_browser_script_errors": true,
+        "brand_name_has_label_evidence": true,
+        "label_sheet_hash_bound": true
+      },
+      "observed_ui": {
+        "build": "app2-20261201_171000-r6",
+        "health": {
+          "app": "sj88-autocute-app2",
+          "build": "app2-20261201_171000-r6",
+          "ok": true,
+          "worker": true,
+          "features": {
+            "original_audio": true,
+            "subtitles": true,
+            "opening_cover": true,
+            "creative": true,
+            "review_draft": true
+          },
+          "limits": {
+            "upload_mib": 256,
+            "seconds": 120,
+            "keep_hours": 24
+          },
+          "queue": {
+            "waiting": 0,
+            "processing": 0
+          }
+        },
+        "https": {
+          "issuer": "Bitdefender Personal CA.Net-Defender",
+          "protocol": "TLS 1.3",
+          "subjectName": "app2.cutdee.com",
+          "validFrom": 1796106662,
+          "validTo": 1803882661
+        },
+        "server_addr": {
+          "ipAddress": "110.164.203.216",
+          "port": 443
+        },
+        "ui_initial_narration_empty": true,
+        "ui_actions": [
+          "choose_file",
+          "disable_cover"
+        ],
+        "job_id": "7e8ee7f46d924b6e8bac54f45b405c37",
+        "input_api": {
+          "duration": 24.3589,
+          "width": 2160,
+          "height": 3840,
+          "encoded_width": 3840,
+          "encoded_height": 2160,
+          "rotation": 270,
+          "video_codec": "hevc",
+          "audio_codec": "aac",
+          "has_audio": true,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "size_bytes": 168438235,
+          "sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f"
+        },
+        "upload_name": "VID_20261201_130200.mp4",
+        "local_input": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\nntv_product_review_20261201_161300\\source_recovery\\VID_20261201_130200.mp4",
+        "input_sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f",
+        "draft_http": 200,
+        "draft_receipt": {
+          "schema_version": 1,
+          "title": "ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรวีแกน",
+          "cover": "ซุปเห็ดร้อน ๆ สูตรวีแกน",
+          "evidence": {
+            "model": "pp-ocrv5-mobile-th-onnx",
+            "source_seconds": 24.3589,
+            "sampled_seconds": [
+              0.3,
+              0.95,
+              1.65,
+              2.2,
+              3.045,
+              4.303,
+              4.567,
+              4.583,
+              4.883,
+              5.183,
+              5.831,
+              6.09,
+              6.111,
+              6.411,
+              6.711,
+              7.612,
+              8.12,
+              9.135,
+              10.657,
+              12.179,
+              13.702,
+              15.224,
+              16.239,
+              16.747,
+              18.269,
+              19.792,
+              21.314,
+              22.836
+            ],
+            "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+            "product": {
+              "class": "seasoning_powder",
+              "label": "ผงปรุงรส",
+              "observations": [
+                {
+                  "observed": "ผงปรุงรสคลีน",
+                  "confidence": 0.947,
+                  "at_seconds": 5.214,
+                  "box": [
+                    0.291,
+                    0.454,
+                    0.5166,
+                    0.4936
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "ผงปรุงรสกลิน",
+                  "confidence": 0.942,
+                  "at_seconds": 4.583,
+                  "box": [
+                    0.2803,
+                    0.5147,
+                    0.5169,
+                    0.5469
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "ผงปรุงรสคลืน",
+                  "confidence": 0.942,
+                  "at_seconds": 4.915,
+                  "box": [
+                    0.2687,
+                    0.4442,
+                    0.4848,
+                    0.4781
+                  ],
+                  "recognizer_language": "th"
+                }
+              ]
+            },
+            "brand": {
+              "label": "ไนซ์ ซีซันนิ่ง",
+              "observations": [
+                {
+                  "observed": "DizE",
+                  "confidence": 0.839,
+                  "at_seconds": 5.214,
+                  "box": [
+                    0.2997,
+                    0.3624,
+                    0.533,
+                    0.4249
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "Seasonings",
+                  "confidence": 0.998,
+                  "at_seconds": 5.214,
+                  "box": [
+                    0.3568,
+                    0.4787,
+                    0.5729,
+                    0.5112
+                  ],
+                  "recognizer_language": "th"
+                }
+              ]
+            },
+            "qualifiers": {
+              "vegan": {
+                "observed": "Vegan",
+                "confidence": 0.969,
+                "at_seconds": 6.443,
+                "box": [
+                  0.3313,
+                  0.3454,
+                  0.4393,
+                  0.3843
+                ],
+                "recognizer_language": "en",
+                "used_in_copy": true
+              },
+              "tasty": {
+                "observed": "Tasty",
+                "confidence": 0.985,
+                "at_seconds": 6.742,
+                "box": [
+                  0.2366,
+                  0.3503,
+                  0.3861,
+                  0.4001
+                ],
+                "recognizer_language": "en",
+                "used_in_copy": false
+              }
+            },
+            "menu_basis": "culinary recommendations based on product class"
+          },
+          "id": "7e8ee7f46d924b6e8bac54f45b405c37",
+          "text": "ชอบน้ำซุปร้อน ๆ ที่ตักเห็ดได้เต็มคำไหม? ใช้ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรวีแกน ค่อย ๆ เติมผงลงในน้ำซุปแล้วชิม มื้อไหนอยากงดเนื้อ เอาไปปรุงซุปเห็ดล้วนได้ ใครอยากลองกดตะกร้าเหลืองเลย!",
+          "source_sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f",
+          "script_sha256": "2ee3400658d6db87e8641b2da89458636dd2823a717cfef8679227ca42bcba8b",
+          "generator": "local_food_review",
+          "version": 1,
+          "tts_requests": 0
+        },
+        "ui_workflow": "creative",
+        "ui_status": "ร่างบทรีวิวพร้อมแล้ว",
+        "ui_narration_sha256": "2ee3400658d6db87e8641b2da89458636dd2823a717cfef8679227ca42bcba8b",
+        "ui_narration_text": "ชอบน้ำซุปร้อน ๆ ที่ตักเห็ดได้เต็มคำไหม? ใช้ผงปรุงรส ไนซ์ ซีซันนิ่ง สูตรวีแกน ค่อย ๆ เติมผงลงในน้ำซุปแล้วชิม มื้อไหนอยากงดเนื้อ เอาไปปรุงซุปเห็ดล้วนได้ ใครอยากลองกดตะกร้าเหลืองเลย!",
+        "job_without_render": {
+          "id": "7e8ee7f46d924b6e8bac54f45b405c37",
+          "name": "VID_20261201_130200.mp4",
+          "status": "draft",
+          "created_at": 1796121265.6423383,
+          "expires_at": 1796207744.2695036,
+          "input": {
+            "duration": 24.3589,
+            "width": 2160,
+            "height": 3840,
+            "encoded_width": 3840,
+            "encoded_height": 2160,
+            "rotation": 270,
+            "video_codec": "hevc",
+            "audio_codec": "aac",
+            "has_audio": true,
+            "container": "mov,mp4,m4a,3gp,3g2,mj2",
+            "size_bytes": 168438235,
+            "sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f"
+          },
+          "settings": {},
+          "poster_url": "/api/jobs/7e8ee7f46d924b6e8bac54f45b405c37/poster",
+          "error": null,
+          "video_url": null,
+          "download_url": null,
+          "captions_url": null,
+          "verification": null,
+          "attempts": 0,
+          "error_code": null
+        },
+        "narration_input_events": [],
+        "draft_request_count": 1,
+        "render_requests_before_user_confirm": [],
+        "optional_independently_observed_label_details": {
+          "กลมกล่อม": {
+            "observed_by_ocr": false,
+            "mentioned_in_copy": false,
+            "attributed_as_label_fact": false
+          }
+        },
+        "actual_label_frame_evidence": {
+          "file": "screenshots/r6_review_nize_mellow_jar__actual_label_frames.png",
+          "sha256": "992fc8ad3095c6cbe732292bfcc318514b3ad37f623a0cd1afaab8c8fed5a91d",
+          "observations": [
+            {
+              "kind": "product",
+              "observed": "ผงปรุงรสคลีน",
+              "confidence": 0.947,
+              "at_seconds": 5.214,
+              "box": [
+                0.291,
+                0.454,
+                0.5166,
+                0.4936
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 5.183,
+              "locally_decoded_pts_seconds": 5.214144,
+              "pts_matches": true
+            },
+            {
+              "kind": "product",
+              "observed": "ผงปรุงรสกลิน",
+              "confidence": 0.942,
+              "at_seconds": 4.583,
+              "box": [
+                0.2803,
+                0.5147,
+                0.5169,
+                0.5469
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 4.583,
+              "locally_decoded_pts_seconds": 4.583133,
+              "pts_matches": true
+            },
+            {
+              "kind": "product",
+              "observed": "ผงปรุงรสคลืน",
+              "confidence": 0.942,
+              "at_seconds": 4.915,
+              "box": [
+                0.2687,
+                0.4442,
+                0.4848,
+                0.4781
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 4.883,
+              "locally_decoded_pts_seconds": 4.915244,
+              "pts_matches": true
+            },
+            {
+              "kind": "brand",
+              "observed": "DizE",
+              "confidence": 0.839,
+              "at_seconds": 5.214,
+              "box": [
+                0.2997,
+                0.3624,
+                0.533,
+                0.4249
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 5.183,
+              "locally_decoded_pts_seconds": 5.214144,
+              "pts_matches": true
+            },
+            {
+              "kind": "brand",
+              "observed": "Seasonings",
+              "confidence": 0.998,
+              "at_seconds": 5.214,
+              "box": [
+                0.3568,
+                0.4787,
+                0.5729,
+                0.5112
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 5.183,
+              "locally_decoded_pts_seconds": 5.214144,
+              "pts_matches": true
+            },
+            {
+              "kind": "vegan",
+              "observed": "Vegan",
+              "confidence": 0.969,
+              "at_seconds": 6.443,
+              "box": [
+                0.3313,
+                0.3454,
+                0.4393,
+                0.3843
+              ],
+              "recognizer_language": "en",
+              "used_in_copy": true,
+              "requested_seek_seconds": 6.411,
+              "locally_decoded_pts_seconds": 6.442956,
+              "pts_matches": true
+            }
+          ],
+          "frame_interval_seconds": 0.03331633986928105
+        }
+      },
+      "error": null,
+      "browser_errors": [],
+      "console_errors": [],
+      "physical": null,
+      "render_requested": false,
+      "complete": true,
+      "consistent": true,
+      "verdict": "PASS",
+      "recheck": {
+        "first_binding": "pairs/r6_review_nize_mellow_jar__attempt01_binding.json",
+        "method": "Replay saved receipt against exact original bytes. Match actual OCR PTS to a decoded physical frame.",
+        "network_uploads": 0,
+        "review_api_requests": 0,
+        "tts_requests": 0,
+        "at": "2026-12-01T17:41:04.067+07:00"
+      }
+    },
+    {
+      "pair_id": "r6_review_original_mode_bypass",
+      "url": "https://app2.cutdee.com",
+      "started_at": "2026-12-01T17:36:33.194+07:00",
+      "finished_at": "2026-12-01T17:36:35.029+07:00",
+      "case": "original",
+      "test_name": "original_mode_bypass",
+      "screenshots": [
+        {
+          "file": "screenshots/r6_review_original_mode_bypass__01_open_page.png",
+          "checkpoint": "01_open_page",
+          "description": "เปิดหน้า Studio และอ่าน runtime health",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "d45eeed19f1cf3380a3383ac649b756c922eed59b0fa234ad754c65f301e2d77",
+          "at": "2026-12-01T17:36:33.470+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_original_mode_bypass__02_input_ready.png",
+          "checkpoint": "02_input_ready",
+          "description": "เลือกคงเสียงต้นฉบับก่อนอัปโหลด",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "b1f4a9d18b5948b74f2ae6ad466f88b916a7837adba576573aa5ab3ccfa44d0d",
+          "at": "2026-12-01T17:36:33.527+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_original_mode_bypass__03_click_generate.png",
+          "checkpoint": "03_click_generate",
+          "description": "อัปโหลดในโหมดคงเสียงต้นฉบับ",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "db331d17fb3b3c9985f3bf6e1ac2f47ff5c7adef49dd105c8b8cc16a021de9ee",
+          "at": "2026-12-01T17:36:33.656+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_original_mode_bypass__04_result_state.png",
+          "checkpoint": "04_result_state",
+          "description": "ไฟล์พร้อมในโหมดเสียงต้นฉบับ",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "228c7c2aeeb1ce2ed6470b10a1cfdf7a4c092f121c6853bae1e439c794ca0a02",
+          "at": "2026-12-01T17:36:34.925+07:00"
+        },
+        {
+          "file": "screenshots/r6_review_original_mode_bypass__05_audio_ready_or_error.png",
+          "checkpoint": "05_audio_ready_or_error",
+          "description": "ช่องบทพากย์ยังว่างและไม่มีคำขอร่างรีวิว",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "5c4906fe8b9f340eec13be7288daeae0a6c391fda52ebeafb08794540bf21b0b",
+          "at": "2026-12-01T17:36:35.021+07:00"
+        }
+      ],
+      "transactions": [
+        {
+          "request": "api/r6_review_original_mode_bypass/health_request.json",
+          "response": "api/r6_review_original_mode_bypass/health_response.json",
+          "timing": "api/r6_review_original_mode_bypass/health_timing.json",
+          "tag": "health",
+          "request_id": "8fd61f72-822d-4234-a97f-757c901f1a7a",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r6_review_original_mode_bypass/upload_request.json",
+          "response": "api/r6_review_original_mode_bypass/upload_response.json",
+          "timing": "api/r6_review_original_mode_bypass/upload_timing.json",
+          "tag": "upload",
+          "request_id": "10fa51e1-83cc-4ac3-95b9-507cacf7fab7",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r6_review_original_mode_bypass/job_without_render_request.json",
+          "response": "api/r6_review_original_mode_bypass/job_without_render_response.json",
+          "timing": "api/r6_review_original_mode_bypass/job_without_render_timing.json",
+          "tag": "job_without_render",
+          "request_id": "9f4c947f-059e-4aae-a313-01eda5ae38e1",
+          "request_id_match": true
+        }
+      ],
+      "checks": {
+        "app_identity": true,
+        "worker_ready": true,
+        "trusted_https": true,
+        "expected_release": true,
+        "creative_health_enabled": true,
+        "upload_http_201": true,
+        "input_identity": true,
+        "no_tts_or_media_render_before_submit": true,
+        "no_manual_narration_input": true,
+        "input_bytes_retained": true,
+        "original_bypasses_draft": true,
+        "no_browser_script_errors": true
+      },
+      "observed_ui": {
+        "build": "app2-20261201_171000-r6",
+        "health": {
+          "app": "sj88-autocute-app2",
+          "build": "app2-20261201_171000-r6",
+          "ok": true,
+          "worker": true,
+          "features": {
+            "original_audio": true,
+            "subtitles": true,
+            "opening_cover": true,
+            "creative": true,
+            "review_draft": true
+          },
+          "limits": {
+            "upload_mib": 256,
+            "seconds": 120,
+            "keep_hours": 24
+          },
+          "queue": {
+            "waiting": 0,
+            "processing": 0
+          }
+        },
+        "https": {
+          "issuer": "Bitdefender Personal CA.Net-Defender",
+          "protocol": "TLS 1.3",
+          "subjectName": "app2.cutdee.com",
+          "validFrom": 1796106662,
+          "validTo": 1803882661
+        },
+        "server_addr": {
+          "ipAddress": "110.164.203.216",
+          "port": 443
+        },
+        "ui_initial_narration_empty": true,
+        "ui_actions": [
+          "select_original",
+          "choose_file"
+        ],
+        "ui_workflow": "original",
+        "job_id": "e30912efca48400ebff0746f52e8cb57",
+        "input_api": {
+          "duration": 8,
+          "width": 720,
+          "height": 1280,
+          "encoded_width": 720,
+          "encoded_height": 1280,
+          "rotation": 0,
+          "video_codec": "h264",
+          "audio_codec": null,
+          "has_audio": false,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "size_bytes": 2764147,
+          "sha256": "4669062bcc0ceae6d8961d5f68d2970bfe89d84815437fe7be97de6547a79465"
+        },
+        "upload_name": "unknown_visual_control.mp4",
+        "local_input": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\app2_upload_to_review_20261201_171000\\unknown_visual_control.mp4",
+        "input_sha256": "4669062bcc0ceae6d8961d5f68d2970bfe89d84815437fe7be97de6547a79465",
+        "job_without_render": {
+          "id": "e30912efca48400ebff0746f52e8cb57",
+          "name": "unknown_visual_control.mp4",
+          "status": "draft",
+          "created_at": 1796121393.710428,
+          "expires_at": 1796207794.9252396,
+          "input": {
+            "duration": 8,
+            "width": 720,
+            "height": 1280,
+            "encoded_width": 720,
+            "encoded_height": 1280,
+            "rotation": 0,
+            "video_codec": "h264",
+            "audio_codec": null,
+            "has_audio": false,
+            "container": "mov,mp4,m4a,3gp,3g2,mj2",
+            "size_bytes": 2764147,
+            "sha256": "4669062bcc0ceae6d8961d5f68d2970bfe89d84815437fe7be97de6547a79465"
+          },
+          "settings": {},
+          "poster_url": "/api/jobs/e30912efca48400ebff0746f52e8cb57/poster",
+          "error": null,
+          "video_url": null,
+          "download_url": null,
+          "captions_url": null,
+          "verification": null,
+          "attempts": 0,
+          "error_code": null
+        },
+        "narration_input_events": [],
+        "draft_request_count": 0,
+        "render_requests_before_user_confirm": []
+      },
+      "error": null,
+      "browser_errors": [],
+      "console_errors": [],
+      "physical": null,
+      "render_requested": false,
+      "complete": true,
+      "consistent": true,
+      "verdict": "PASS",
+      "recheck": {
+        "first_binding": "pairs/r6_review_original_mode_bypass__attempt01_binding.json",
+        "method": "Replay saved receipt against exact original bytes. Match actual OCR PTS to a decoded physical frame.",
+        "network_uploads": 0,
+        "review_api_requests": 0,
+        "tts_requests": 0,
+        "at": "2026-12-01T17:41:06.730+07:00"
+      }
+    },
+    {
+      "pair_id": "r7_mala_mala",
+      "url": "https://app2.cutdee.com",
+      "started_at": "2026-12-01T17:40:14.409+07:00",
+      "finished_at": "2026-12-01T17:42:58.544+07:00",
+      "case": "holdout",
+      "test_name": "mala",
+      "screenshots": [
+        {
+          "file": "screenshots/r7_mala_mala__01_open_page.png",
+          "checkpoint": "01_open_page",
+          "description": "เปิดหน้า Studio และอ่าน runtime health",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+          "at": "2026-12-01T17:40:14.761+07:00"
+        },
+        {
+          "file": "screenshots/r7_mala_mala__02_input_ready.png",
+          "checkpoint": "02_input_ready",
+          "description": "พร้อมเลือกวิดีโอ ช่องบทพากย์ว่าง",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2eae4db802c291523045ce798e38e7dd736bc16630d5c2c5338dac057f87b15c",
+          "at": "2026-12-01T17:40:14.846+07:00"
+        },
+        {
+          "file": "screenshots/r7_mala_mala__03_click_generate.png",
+          "checkpoint": "03_click_generate",
+          "description": "เลือกไฟล์จากเครื่องเพื่อให้เว็บเริ่มร่างบทอัตโนมัติ",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "2bfa0ea03026b3d0a4ea2a518355222f3ecab6333c7ba13bc04036d2216d3d52",
+          "at": "2026-12-01T17:40:14.951+07:00"
+        },
+        {
+          "file": "screenshots/r7_mala_mala__04_result_state.png",
+          "checkpoint": "04_result_state",
+          "description": "ผลร่างจากวิดีโอในหน้าเดียวกัน",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "07e95ce1fe01fcc820a26a3be892a4bdf4b1a0cc15cfb504961fa1eba077a4fd",
+          "at": "2026-12-01T17:42:56.699+07:00"
+        },
+        {
+          "file": "screenshots/r7_mala_mala__05_audio_ready_or_error.png",
+          "checkpoint": "05_audio_ready_or_error",
+          "description": "บทพากย์พร้อมให้แก้หรือแสดงเหตุผลเมื่ออ่านสินค้าไม่ได้",
+          "url": "https://app2.cutdee.com/",
+          "sha256": "07e95ce1fe01fcc820a26a3be892a4bdf4b1a0cc15cfb504961fa1eba077a4fd",
+          "at": "2026-12-01T17:42:56.893+07:00"
+        }
+      ],
+      "transactions": [
+        {
+          "request": "api/r7_mala_mala/health_request.json",
+          "response": "api/r7_mala_mala/health_response.json",
+          "timing": "api/r7_mala_mala/health_timing.json",
+          "tag": "health",
+          "request_id": "5dcfbb8f-ef65-4169-90fa-0a20ee12bd8b",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r7_mala_mala/upload_request.json",
+          "response": "api/r7_mala_mala/upload_response.json",
+          "timing": "api/r7_mala_mala/upload_timing.json",
+          "tag": "upload",
+          "request_id": "6f870a66-e72f-48c6-acda-9b8a14badeb6",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r7_mala_mala/request.json",
+          "response": "api/r7_mala_mala/response.json",
+          "timing": "api/r7_mala_mala/timing.json",
+          "tag": "primary",
+          "request_id": "ed550cba-ecb8-479b-8f28-a5acb0e43ac4",
+          "request_id_match": true
+        },
+        {
+          "request": "api/r7_mala_mala/job_without_render_request.json",
+          "response": "api/r7_mala_mala/job_without_render_response.json",
+          "timing": "api/r7_mala_mala/job_without_render_timing.json",
+          "tag": "job_without_render",
+          "request_id": "490dee60-c00f-48be-a229-9d55eb071b7b",
+          "request_id_match": true
+        }
+      ],
+      "checks": {
+        "app_identity": true,
+        "worker_ready": true,
+        "trusted_https": true,
+        "expected_release": true,
+        "creative_health_enabled": true,
+        "upload_http_201": true,
+        "input_identity": true,
+        "automatically_called_draft_with_empty_payload": true,
+        "creative_mode": true,
+        "draft_success": true,
+        "review_text_bound": true,
+        "grounding_receipt_bound": true,
+        "product_specific_thai_review": true,
+        "no_other_product_or_formula_claims": true,
+        "filename_not_disclosed_in_copy": true,
+        "draft_editable": true,
+        "draft_no_tts_receipt": true,
+        "no_tts_or_media_render_before_submit": true,
+        "no_manual_narration_input": true,
+        "input_bytes_retained": true,
+        "brand_name_has_label_evidence": true,
+        "expected_product_class_and_label_facts": true,
+        "timestamped_label_evidence": true,
+        "physical_label_frame_sheet": true,
+        "no_browser_script_errors": true,
+        "label_sheet_hash_bound": true
+      },
+      "observed_ui": {
+        "build": "app2-20261201_171000-r7",
+        "health": {
+          "app": "sj88-autocute-app2",
+          "build": "app2-20261201_171000-r7",
+          "ok": true,
+          "worker": true,
+          "features": {
+            "original_audio": true,
+            "subtitles": true,
+            "opening_cover": true,
+            "creative": true,
+            "review_draft": true
+          },
+          "limits": {
+            "upload_mib": 256,
+            "seconds": 120,
+            "keep_hours": 24
+          },
+          "queue": {
+            "waiting": 0,
+            "processing": 0
+          }
+        },
+        "https": {
+          "issuer": "Bitdefender Personal CA.Net-Defender",
+          "protocol": "TLS 1.3",
+          "subjectName": "app2.cutdee.com",
+          "validFrom": 1796106662,
+          "validTo": 1803882661
+        },
+        "server_addr": {
+          "ipAddress": "110.164.203.216",
+          "port": 443
+        },
+        "ui_initial_narration_empty": true,
+        "ui_actions": [
+          "choose_file",
+          "disable_cover"
+        ],
+        "job_id": "99d363d6081147beaf517d1bbfb4de6e",
+        "input_api": {
+          "duration": 26.8559,
+          "width": 2160,
+          "height": 3840,
+          "encoded_width": 3840,
+          "encoded_height": 2160,
+          "rotation": 270,
+          "video_codec": "hevc",
+          "audio_codec": "aac",
+          "has_audio": true,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "size_bytes": 159893800,
+          "sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626"
+        },
+        "upload_name": "VID_20261129_140916.mp4",
+        "local_input": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\app2_upload_to_review_20261201_171000\\holdout_source_snapshot\\VID_20261129_140916.mp4",
+        "input_sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+        "draft_http": 200,
+        "draft_receipt": {
+          "schema_version": 2,
+          "title": "น้ำจิ้มงาคั่ว เพียวฟู้ดส์ รสหม่าล่า",
+          "cover": "ชาบูจิ้มหม่าล่า",
+          "evidence": {
+            "model": "pp-ocrv5-mobile-th-onnx",
+            "source_seconds": 26.8559,
+            "sampled_seconds": [
+              0.3,
+              0.95,
+              1.65,
+              2.2,
+              3.357,
+              5.035,
+              6.714,
+              8.378,
+              8.392,
+              8.698,
+              8.952,
+              8.978,
+              9.498,
+              9.818,
+              10.071,
+              10.098,
+              11.749,
+              12.857,
+              13.177,
+              13.428,
+              13.457,
+              15.106,
+              16.785,
+              17.904,
+              18.463,
+              20.142,
+              21.82,
+              23.499,
+              25.177
+            ],
+            "requested_seek_seconds": [
+              0.3,
+              0.95,
+              1.65,
+              2.2,
+              3.357,
+              5.035,
+              6.714,
+              8.378,
+              8.392,
+              8.698,
+              8.952,
+              8.978,
+              9.498,
+              9.818,
+              10.071,
+              10.098,
+              11.749,
+              12.857,
+              13.177,
+              13.428,
+              13.457,
+              15.106,
+              16.785,
+              17.904,
+              18.463,
+              20.142,
+              21.82,
+              23.499,
+              25.177
+            ],
+            "observed_frame_seconds": [
+              0.961,
+              1.682,
+              2.203,
+              5.047,
+              6.738,
+              8.418,
+              8.738,
+              8.978,
+              9.018,
+              9.538,
+              9.858,
+              10.098,
+              10.137,
+              11.777,
+              12.897,
+              13.217,
+              13.457,
+              13.497,
+              15.136,
+              16.816,
+              17.936,
+              18.496,
+              20.176,
+              21.856,
+              23.536,
+              25.216
+            ],
+            "timestamp_basis": "FFmpeg frame PTS relative to uploaded media start",
+            "product": {
+              "class": "sesame_dip",
+              "label": "น้ำจิ้มงาคั่ว",
+              "observations": [
+                {
+                  "observed": "มาอิมงาค",
+                  "confidence": 0.7,
+                  "at_seconds": 13.457,
+                  "box": [
+                    0.7633,
+                    0.1584,
+                    0.9547,
+                    0.198
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "มายิมงาคT",
+                  "confidence": 0.666,
+                  "at_seconds": 10.098,
+                  "box": [
+                    0.7568,
+                    0.1386,
+                    0.9503,
+                    0.1806
+                  ],
+                  "recognizer_language": "th"
+                },
+                {
+                  "observed": "Hาอมงา",
+                  "confidence": 0.662,
+                  "at_seconds": 8.978,
+                  "box": [
+                    0.3458,
+                    0.2752,
+                    0.5399,
+                    0.3043
+                  ],
+                  "recognizer_language": "th"
+                }
+              ]
+            },
+            "brand": {
+              "label": "เพียวฟู้ดส์",
+              "observations": [
+                {
+                  "observed": "ตราเพียวฟูดส์",
+                  "confidence": 0.891,
+                  "at_seconds": 8.978,
+                  "box": [
+                    0.4964,
+                    0.169,
+                    0.6005,
+                    0.1826
+                  ],
+                  "recognizer_language": "th"
+                }
+              ]
+            },
+            "qualifiers": {
+              "mala": {
+                "observed": "รคหม่าล่า",
+                "confidence": 0.848,
+                "at_seconds": 8.978,
+                "box": [
+                  0.5339,
+                  0.2705,
+                  0.7372,
+                  0.3248
+                ],
+                "recognizer_language": "th",
+                "used_in_copy": true
+              },
+              "hot_pot": {
+                "observed": "และชาบู",
+                "confidence": 0.873,
+                "at_seconds": 10.098,
+                "box": [
+                  0.6367,
+                  0.3212,
+                  0.7492,
+                  0.3613
+                ],
+                "recognizer_language": "th",
+                "used_in_copy": false
+              }
+            },
+            "menu_basis": "culinary recommendations based on product class"
+          },
+          "id": "99d363d6081147beaf517d1bbfb4de6e",
+          "text": "ชวนทำมื้อปิ้งย่างกับเพื่อน! ใช้น้ำจิ้มงาคั่ว เพียวฟู้ดส์ รสหม่าล่า ลองจิ้มหมูย่างกับน้ำจิ้มทีละนิด จะกินคู่ชาบูร้อน ๆ ก็เข้ากัน ใครอยากลองกดตะกร้าเหลืองเลย!",
+          "source_sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626",
+          "script_sha256": "45cc2d9498d0bc49403c13302479b28a301e871e322a07d76d139af717aebab7",
+          "generator": "local_food_review",
+          "version": 2,
+          "tts_requests": 0
+        },
+        "ui_workflow": "creative",
+        "ui_status": "ร่างบทรีวิวพร้อมแล้ว",
+        "ui_narration_sha256": "45cc2d9498d0bc49403c13302479b28a301e871e322a07d76d139af717aebab7",
+        "ui_narration_text": "ชวนทำมื้อปิ้งย่างกับเพื่อน! ใช้น้ำจิ้มงาคั่ว เพียวฟู้ดส์ รสหม่าล่า ลองจิ้มหมูย่างกับน้ำจิ้มทีละนิด จะกินคู่ชาบูร้อน ๆ ก็เข้ากัน ใครอยากลองกดตะกร้าเหลืองเลย!",
+        "job_without_render": {
+          "id": "99d363d6081147beaf517d1bbfb4de6e",
+          "name": "VID_20261129_140916.mp4",
+          "status": "draft",
+          "created_at": 1796121615.011298,
+          "expires_at": 1796208108.312288,
+          "input": {
+            "duration": 26.8559,
+            "width": 2160,
+            "height": 3840,
+            "encoded_width": 3840,
+            "encoded_height": 2160,
+            "rotation": 270,
+            "video_codec": "hevc",
+            "audio_codec": "aac",
+            "has_audio": true,
+            "container": "mov,mp4,m4a,3gp,3g2,mj2",
+            "size_bytes": 159893800,
+            "sha256": "ec833861a165a85dd34a5ccb17485219f4e523745e0bf7289ebf411539092626"
+          },
+          "settings": {},
+          "poster_url": "/api/jobs/99d363d6081147beaf517d1bbfb4de6e/poster",
+          "error": null,
+          "video_url": null,
+          "download_url": null,
+          "captions_url": null,
+          "verification": null,
+          "attempts": 0,
+          "error_code": null
+        },
+        "narration_input_events": [],
+        "draft_request_count": 1,
+        "render_requests_before_user_confirm": [],
+        "optional_independently_observed_label_details": {
+          "สไตล์จีน": {
+            "observed_by_ocr": false,
+            "mentioned_in_copy": false,
+            "attributed_as_label_fact": false
+          },
+          "ปิ้งย่าง": {
+            "observed_by_ocr": false,
+            "mentioned_in_copy": true,
+            "attributed_as_label_fact": false
+          },
+          "ชาบู": {
+            "observed_by_ocr": true,
+            "mentioned_in_copy": true,
+            "attributed_as_label_fact": false
+          }
+        },
+        "actual_label_frame_evidence": {
+          "file": "screenshots/r7_mala_mala__actual_label_frames.png",
+          "sha256": "e0c09a65a2e5d577e7ec78eebb971825e12489c753e6b13c4080a3574902324d",
+          "observations": [
+            {
+              "kind": "product",
+              "observed": "มาอิมงาค",
+              "confidence": 0.7,
+              "at_seconds": 13.457,
+              "box": [
+                0.7633,
+                0.1584,
+                0.9547,
+                0.198
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 13.428,
+              "locally_decoded_pts_seconds": 13.4567,
+              "pts_matches": true,
+              "independent_seek_attempts": [
+                {
+                  "seek": 13.457,
+                  "decoded_pts": 13.496689
+                },
+                {
+                  "seek": 13.428,
+                  "decoded_pts": 13.4567
+                }
+              ]
+            },
+            {
+              "kind": "product",
+              "observed": "มายิมงาคT",
+              "confidence": 0.666,
+              "at_seconds": 10.098,
+              "box": [
+                0.7568,
+                0.1386,
+                0.9503,
+                0.1806
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 10.071,
+              "locally_decoded_pts_seconds": 10.097522,
+              "pts_matches": true,
+              "independent_seek_attempts": [
+                {
+                  "seek": 10.098,
+                  "decoded_pts": 10.137511
+                },
+                {
+                  "seek": 10.071,
+                  "decoded_pts": 10.097522
+                }
+              ]
+            },
+            {
+              "kind": "product",
+              "observed": "Hาอมงา",
+              "confidence": 0.662,
+              "at_seconds": 8.978,
+              "box": [
+                0.3458,
+                0.2752,
+                0.5399,
+                0.3043
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 8.952,
+              "locally_decoded_pts_seconds": 8.9776,
+              "pts_matches": true,
+              "independent_seek_attempts": [
+                {
+                  "seek": 8.978,
+                  "decoded_pts": 9.017589
+                },
+                {
+                  "seek": 8.952,
+                  "decoded_pts": 8.9776
+                }
+              ]
+            },
+            {
+              "kind": "brand",
+              "observed": "ตราเพียวฟูดส์",
+              "confidence": 0.891,
+              "at_seconds": 8.978,
+              "box": [
+                0.4964,
+                0.169,
+                0.6005,
+                0.1826
+              ],
+              "recognizer_language": "th",
+              "requested_seek_seconds": 8.952,
+              "locally_decoded_pts_seconds": 8.9776,
+              "pts_matches": true,
+              "independent_seek_attempts": [
+                {
+                  "seek": 8.978,
+                  "decoded_pts": 9.017589
+                },
+                {
+                  "seek": 8.952,
+                  "decoded_pts": 8.9776
+                }
+              ]
+            },
+            {
+              "kind": "mala",
+              "observed": "รคหม่าล่า",
+              "confidence": 0.848,
+              "at_seconds": 8.978,
+              "box": [
+                0.5339,
+                0.2705,
+                0.7372,
+                0.3248
+              ],
+              "recognizer_language": "th",
+              "used_in_copy": true,
+              "requested_seek_seconds": 8.952,
+              "locally_decoded_pts_seconds": 8.9776,
+              "pts_matches": true,
+              "independent_seek_attempts": [
+                {
+                  "seek": 8.978,
+                  "decoded_pts": 9.017589
+                },
+                {
+                  "seek": 8.952,
+                  "decoded_pts": 8.9776
+                }
+              ]
+            }
+          ],
+          "frame_interval_seconds": 0.04002362974002319
+        }
+      },
+      "error": null,
+      "browser_errors": [],
+      "console_errors": [],
+      "physical": null,
+      "render_requested": false,
+      "complete": true,
+      "consistent": true,
+      "verdict": "PASS",
+      "recheck": {
+        "first_binding": "pairs/r7_mala_mala__attempt01_binding.json",
+        "method": "Replay saved receipt against exact original bytes. Match actual OCR PTS to a decoded physical frame.",
+        "network_uploads": 0,
+        "review_api_requests": 0,
+        "tts_requests": 0,
+        "at": "2026-12-01T17:44:27.321+07:00"
+      }
+    }
+  ],
+  "r7_attempts": [
+    {
+      "binding": "pairs/r7_render_pure_foods__binding.json",
+      "verdict": "PASS"
+    },
+    {
+      "binding": "pairs/r7_mala_mala__binding.json",
+      "verdict": "PASS"
+    },
+    {
+      "binding": "pairs/r7_powder_jar_nize_pork_jar__binding.json",
+      "verdict": "PASS"
+    },
+    {
+      "binding": "pairs/r7_powder_packet_nize_pork_packet__binding.json",
+      "verdict": "PASS"
+    }
+  ]
+}

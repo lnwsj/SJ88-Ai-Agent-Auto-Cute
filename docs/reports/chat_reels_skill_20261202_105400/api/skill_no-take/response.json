@@ -1,0 +1,13 @@
+{
+  "pair_id": "skill_no-take",
+  "request_id": "d9495b70-ca24-408f-92f2-be948ed7659b",
+  "mode": "reuse",
+  "text_sha256": "a59fb283163531981451363bacf2365ebc31746d1d77184ad1c905487ab31252",
+  "http": 422,
+  "state": "error",
+  "message": "SUMMARY: 1 clip(s)  hard problems=0  warnings=0\r\nCHECKED 1 source(s). Full check: C:\\Users\\sj88888888\\AppData\\Local\\Temp\\sj88-skill-read-27936ad6\\qa-inputs\\no-take\\evidence\\check-VID_20261130_203532.log\r\nSTOP: No complete voice receipt for VID_20261130_203532 in this batch. Inspect the original attempt.\r\n",
+  "detail": {
+    "exit": 1,
+    "observed_rejection": "STOP:"
+  }
+}

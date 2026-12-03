@@ -1,0 +1,11 @@
+{
+  "pair_id": "local_a6_verify_gate",
+  "request_id": "9fae50b0-c34e-47c6-a8ca-524a5d256160",
+  "method": "POST",
+  "url": "http://127.0.0.1:61443/api/jobs/77c83b7406874fa0bbd14fa06cd10106/submit",
+  "data": {
+    "cover": false,
+    "subtitles": false,
+    "cover_text": ""
+  }
+}

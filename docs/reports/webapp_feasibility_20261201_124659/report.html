@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ประเมิน SJ88 AutoCute WebApp</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#173046;font:16px/1.72 "Segoe UI",Tahoma,sans-serif}
+main{max-width:1060px;margin:28px auto;padding:clamp(16px,4vw,46px);background:white;border:1px solid #cbdae3;border-radius:12px}
+h1,h2,h3{line-height:1.4;color:#18394a}h1{font-size:clamp(25px,4vw,39px);margin-top:0}h2{margin-top:2.25rem;border-bottom:1px solid #cbdae3;padding-bottom:.4rem}
+a{color:#075274;text-underline-offset:3px}a:focus-visible{outline:3px solid #d67f25;outline-offset:2px}strong{color:#143c40}code{background:#edf2f5;overflow-wrap:anywhere;padding:1px 4px}
+table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;margin:1rem 0}th,td{padding:.65rem .8rem;text-align:left;border:1px solid #cbdae3;vertical-align:top}th{background:#e9f2f4}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:min(100%,820px);margin:1.25rem auto}
+figure{margin:0;border:1px solid #cbdae3;border-radius:8px;overflow:hidden}figure img{max-width:100%;display:block;margin:auto}figcaption{padding:8px;color:#385563}
+@media(max-width:570px){main{margin:0;border-radius:0}.comparison{grid-template-columns:1fr}}
+</style></head><body><main><h1>ความเป็นไปได้ของ SJ88 AutoCute WebApp</h1>
+<table>
+<thead>
+<tr>
+<th>ข้อมูล</th>
+<th>ค่า</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project ID</td>
+<td>SJ88-Ai-Agent-Auto-Cute</td>
+</tr>
+<tr>
+<td>Repo ที่จะพัฒนา</td>
+<td><code>C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute</code></td>
+</tr>
+<tr>
+<td>Repo อ้างอิง</td>
+<td><code>E:\Voice-GPU\app.cutdee.com</code> ภายใต้ Git root <code>E:\Voice-GPU</code></td>
+</tr>
+<tr>
+<td>Revision</td>
+<td>SJ88 <code>f91bff86e8ff749e9badec3e3fe23419dec6fe0f</code> · Cutdee <code>c5c8a003770da2e81484bc93c74feb86ba6a66bf</code></td>
+</tr>
+<tr>
+<td>Environment</td>
+<td><a href="https://app.cutdee.com/">Cutdee Auto สาธารณะ</a> และ SJ88 สำเนา local</td>
+</tr>
+<tr>
+<td>การบันทึก</td>
+<td><a href="https://www.notion.so/3435a17a475f818bae05c4dca1bb6aba">Second Brain Operating Rules</a></td>
+</tr>
+<tr>
+<td>วันที่</td>
+<td>1 ธันวาคม 2026 เวลาไทย</td>
+</tr>
+</tbody>
+</table>
+<h2>คำตอบ</h2>
+<p><strong>ทำได้</strong> SJ88 มีแกนตัดต่อ Python/FFmpeg, ซับไทย, ปก, เสียงเดิมและเสียงพากย์ พร้อม FastAPI ต้นแบบใน <code>WebApp/</code> ที่ยังอยู่นอก Git HEAD เริ่มจากให้ UI เรียกเครื่องเรนเดอร์เดิมผ่านคิวงาน แล้วให้ผู้ใช้ตรวจคลิปและรับไฟล์ในหน้าเดียว ค่าใช้จ่ายด้านงานพัฒนาอยู่ที่การแยกขั้นอัปโหลด ตรวจ และเรนเดอร์ การเก็บงานให้กลับมาเปิดได้ และการผูกสถานะพร้อมดาวน์โหลดกับผล QA <a href="../../../src/sj88_autocute/pipeline/render.py">แกนเรนเดอร์</a> · <a href="../../WORKFLOW_TTS_ONLY.md">Workflow TTS-only</a> · <a href="logs/source_inventory.json">source inventory</a></p>
+<p>Cutdee เป็นตัวอย่างของการวางหน้าเดียวที่เข้า Auto ทันที เชื่อมกับ Gateway, PostgreSQL, คิว และ GPU ของ Voice8 ผ่านโดเมนเดียวกัน ขั้นตัดต่อและตรวจผลของ SJ88 เรียกผ่าน API ของตัวเองได้ <a href="https://app.cutdee.com/">หน้าอ้างอิง</a> · <a href="logs/reference_source_map.json">ตำแหน่งเอกสารอ้างอิง</a></p>
+<h2>สิ่งที่เห็นในหน้าจอจริง</h2>
+<table>
+<thead>
+<tr>
+<th>ขั้น</th>
+<th>Cutdee Auto</th>
+<th>แนวทางสำหรับ SJ88</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 เลือกวิดีโอ</td>
+<td>พาเข้าหน้า Auto ทันที มีลำดับ 4 ขั้นและระบุชนิดไฟล์กับขนาดที่รับ</td>
+<td>เลือกคลิปแล้วแสดงตัวอย่างกับความยาว พร้อมบอกวิธีแก้ไฟล์ที่อ่านไม่ได้</td>
+</tr>
+<tr>
+<td>2 เลือกเสียงและปก</td>
+<td>แสดงคงเสียงเดิมกับพากย์ AI และพับตัวเลือกย่อย</td>
+<td>ตั้งคงเสียงจริงเป็นค่าเริ่มต้นของรุ่นแรก ให้เปิดปกและซับจาก preset และมีตัวอย่างก่อนยืนยัน</td>
+</tr>
+<tr>
+<td>3 เริ่มงาน</td>
+<td>สรุปค่าตั้งและแสดงคิวสด มีแถบคำสั่งด้านล่างบนมือถือ</td>
+<td>แยกอัปโหลด กำลังรอ ตัดต่อ และตรวจผล ให้สถานะขึ้นจาก worker และมีเลขงาน</td>
+</tr>
+<tr>
+<td>4 รับผลงาน</td>
+<td>มีพื้นที่งานและผลงานสำหรับติดตาม เปิด และดาวน์โหลด</td>
+<td>แสดงผลรายคลิป เปิดวิดีโอและดาวน์โหลดเมื่อ Verify ผ่าน เก็บประวัติและระบุเวลาไฟล์หมดอายุ</td>
+</tr>
+</tbody>
+</table>
+<p>ขั้นเลือกคลิปและคิวสดของ Cutdee ใช้งานจอ 390×844 โดยไม่เลื่อนแนวนอน ต้นแบบ SJ88 ในสถานะปฏิเสธไฟล์บนจอเท่ากันมีพื้นที่กว้าง 415 พิกเซลและปุ่มส่วนล่างถูกตัด ตัวต้นแบบยังใช้คำว่า <code>.env</code>, GPU และ <code>output/Real/</code> ที่ผู้ใช้ทั่วไปไม่ต้องรู้เพื่อทำคลิป <a href="screenshots/a3_cutdee_live_queue__06_mobile_entry.png">ภาพ Cutdee บนมือถือ</a> · <a href="screenshots/a3_cutdee_live_queue__07_mobile_queue.png">ภาพคิว Cutdee บนมือถือ</a> · <a href="screenshots/a2_sj88_invalid_upload__06_mobile_entry.png">ภาพ SJ88 บนมือถือ</a></p>
+<div class="comparison"><figure><img src="screenshots/a3_cutdee_live_queue__06_mobile_entry.png" alt="Cutdee · เลือกคลิปบนมือถือ"><figcaption>Cutdee · เลือกคลิปบนมือถือ</figcaption></figure><figure><img src="screenshots/a2_sj88_invalid_upload__06_mobile_entry.png" alt="SJ88 · สถานะปฏิเสธไฟล์บนมือถือ"><figcaption>SJ88 · สถานะปฏิเสธไฟล์บนมือถือ</figcaption></figure></div>
+
+<p>Cutdee ใช้ frontend จาก Voice8 V6 กับ shell ของตัวเอง ใน source มี upload session สำหรับไฟล์ใหญ่ การส่งไฟล์เป็นส่วน การดึงงานเดิมและติดตามเลขงาน ส่วนการใช้งานบนมือถือในรอบนี้วัดจากหน้า public และคิวสด <a href="logs/reference_source_map.json">ตำแหน่งโค้ดการกู้อัปโหลดและงาน</a></p>
+<h2>ส่วนที่ใช้ต่อได้และงานที่ต้องเพิ่ม</h2>
+<table>
+<thead>
+<tr>
+<th>ส่วน</th>
+<th>ใช้ต่อได้</th>
+<th>งานที่ต้องเพิ่ม</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ตัดต่อ</td>
+<td><code>run_autocute</code>, FFmpeg, draft, manifest, preset, ซับและปก</td>
+<td>ให้ worker สร้างไฟล์ในพื้นที่ของแต่ละ job และแปลง manifest เป็นสถานะที่ UI ใช้ได้</td>
+</tr>
+<tr>
+<td>เขียนบทและเสียง</td>
+<td><code>content.json</code>, <code>tts_only_check</code>, <code>tts_only_render</code> และสายเสียงเดิม</td>
+<td>UI ให้ตรวจข้อความกับปกก่อนจ่ายโควตา TTS โหมดใช้เสียงเดิมต้องเป็นตัวเลือกบน UI</td>
+</tr>
+<tr>
+<td>อัปโหลด</td>
+<td>FastAPI ต้นแบบรับ multipart และมี input probe</td>
+<td>แยกอัปโหลดออกจากคำสั่งเริ่มงาน ตรวจชนิดและขนาดจริงและสร้าง job หลังยืนยัน</td>
+</tr>
+<tr>
+<td>งานเบื้องหลัง</td>
+<td>ตัวต้นแบบเรียกสคริปต์แล้วเปิดสถานะผ่าน <code>/api/jobs/{job_id}</code></td>
+<td>เก็บ job ในฐานข้อมูลและแยก GPU worker เพื่อให้เปิดกลับมาและ retry ได้</td>
+</tr>
+<tr>
+<td>QA และผลสำเร็จ</td>
+<td>ตัวตรวจ offline, Verify, QR audit และข้อมูล export</td>
+<td>ใช้ exit code และผล QA คุมป้ายพร้อมโหลดกับ API ดาวน์โหลด ไม่ใช้สถานะ process เสร็จอย่างเดียว</td>
+</tr>
+<tr>
+<td>เปิดให้หลายผู้ใช้</td>
+<td>มีขอบเขตเครื่อง local ให้เริ่มทดสอบ</td>
+<td>แยกเจ้าของงาน คีย์ฝั่งเซิร์ฟเวอร์ โควตา ที่เก็บไฟล์และอายุไฟล์ก่อนเปิดสาธารณะ</td>
+</tr>
+</tbody>
+</table>
+<p>Worker ในต้นแบบยังใช้ <code>_JOBS</code> ในหน่วยความจำ ผล Verify ถูกเรียกแล้วไหลต่อไปขั้นส่งมอบโดยไม่มีการตรวจรหัสออกจากโปรเซส สองจุดนี้ต้องแก้ก่อนอ้างว่าปิดหน้าแล้วตามงานได้และปล่อยไฟล์เฉพาะเมื่อผ่าน QA <a href="../../../WebApp/app.py">FastAPI ต้นแบบและ worker</a> · <a href="../../../.agents/skills/sj88-auto-cute/scripts/tts_only_verify.py">ตัวตรวจผล TTS-only</a></p>
+<p>ข้อกำหนดปัจจุบันของ SJ88 ให้ Google API สร้างเสียงเท่านั้น การพากย์ AI ใน V1 ควรรับบทที่ได้รับการตรวจผ่าน workflow ของ SJ88 ส่วนโหมดคงเสียงจริงใช้การประมวลผลเสียงและจัดซับในเครื่อง เอาพฤติกรรมหน้า Cutdee มาอ้างอิงได้โดยกำหนด contract สำหรับบทและเสียงของ SJ88 เอง <a href="../../WORKFLOW_TTS_ONLY.md">Workflow TTS-only</a> · <a href="../../../src/sj88_autocute/pipeline/render.py">pipeline แยกแขนงเสียง</a></p>
+<h2>รุ่นแรกที่เสนอ</h2>
+<ol>
+<li><strong>หนึ่งคลิป หนึ่งไฟล์ Reels 9:16</strong> เลือกไฟล์ ดูตัวอย่าง เลือกคงเสียงจริงและเปิดซับ/ปกได้จาก preset ให้ค่าพิเศษอยู่ในเมนูเพิ่มเติม</li>
+<li><strong>ตรวจร่างก่อนเริ่ม</strong> แสดงซับและปกบนเฟรมจริง มีปุ่มเริ่มเพียงปุ่มหลักเดียวบนมือถือ ก่อนเริ่มพากย์ให้ผู้ใช้ยืนยันบทและผ่านตัวตรวจ offline</li>
+<li><strong>ติดตามงานด้วยเลขงาน</strong> ใช้ FastAPI กับฐานข้อมูลบนเครื่องและ GPU worker หนึ่งตัวในช่วงทดสอบ ใช้สถานะแยกสำหรับรอคิว ตัดต่อ ตรวจผล สำเร็จ และต้องแก้ ที่เก็บไฟล์ผูกกับ job ID เก็บข้อมูลพอให้กลับมาเปิดสถานะและ retry โดยไม่สร้าง TTS ซ้ำ</li>
+<li><strong>ตรวจแล้วรับไฟล์</strong> แสดงพรีวิว ปุ่มดาวน์โหลด ไฟล์จริง และสถานะ Verify จากแหล่งเดียวกัน เมื่อ Verify หรือ QR audit ที่เกี่ยวข้องล้มเหลว ให้โชว์เหตุผลและทางกลับไปแก้</li>
+<li><strong>ขยายเมื่อรุ่นแรกใช้งานได้</strong> เพิ่มพากย์ TTS จากบทที่อนุมัติ อัปโหลดหลายคลิปและไฟล์ใหญ่แบบทำต่อได้ แล้วทดสอบการแยกงานและไฟล์ของผู้ใช้ก่อนเปิดใช้งานหลายคน</li>
+</ol>
+<p>เส้นทางทดสอบรับรุ่นแรกคือเลือกคลิปสังเคราะห์หรือคลิปที่ผู้ใช้อนุญาต → ตรวจร่าง → เข้าคิวและกลับมาเปิดหลังรีเฟรช → Verify → เล่นและดาวน์โหลด MP4 ที่มีเสียง คู่ทดสอบต้องมีทั้งงานสำเร็จและงาน QA ล้มเหลว พร้อมตรวจว่าแต่ละไฟล์สัมพันธ์กับเลขงานและแหล่ง input เดิม</p>
+<h2>หลักฐานและข้อจำกัดการตรวจ</h2>
+<table>
+<thead>
+<tr>
+<th>กรณี</th>
+<th>ผล</th>
+<th>หลักฐาน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cutdee public แสดงคิวสด</td>
+<td>PASS · 6/6</td>
+<td><a href="pairs/a3_cutdee_live_queue__binding.json">binding</a> · <a href="api/a3_cutdee_live_queue/request.json">request</a> · <a href="api/a3_cutdee_live_queue/response.json">response</a> · <a href="api/a3_cutdee_live_queue/timing.json">timing</a></td>
+</tr>
+<tr>
+<td>SJ88 local ปฏิเสธไฟล์ที่ไม่ใช่วิดีโอ</td>
+<td>PASS · 8/8</td>
+<td><a href="pairs/a2_sj88_invalid_upload__binding.json">binding</a> · <a href="api/a2_sj88_invalid_upload/request.json">request</a> · <a href="api/a2_sj88_invalid_upload/response.json">response</a> · <a href="api/a2_sj88_invalid_upload/timing.json">timing</a></td>
+</tr>
+</tbody>
+</table>
+<p>สองกรณีข้างต้นมีภาพอย่างน้อย 5 จุดต่อกรณีและจับคู่ request/response/timing ด้วย ID จากเบราว์เซอร์ ค่าคิวและเวลาใน UI ตรงกับ API ส่วน HTTP 400 ของ SJ88 ตรงกับข้อความใน toast และโหมดและข้อความที่ส่งจากฟอร์ม checks ผ่าน <strong>14/14</strong> ความครบและความสอดคล้องของคู่ <strong>100%</strong> ภายในขอบเขตนี้ <a href="summary.json">summary</a> · <a href="test_matrix.json">test matrix และรอบที่ไม่ผ่าน</a></p>
+<p>เริ่มด้วยการลองสลับเสียงใน session แบบอ่านอย่างเดียวของ Cutdee สองครั้ง แต่ไม่ยืนยันว่า radio เปลี่ยน จึงเก็บผล FAIL ไว้และตรวจส่วนคิวสดตามขอบเขตอ่านอย่างเดียว รอบปฏิเสธไฟล์ SJ88 ครั้งแรกได้ HTTP 400 แต่ตัวจับหลักฐานอ่าน response ID เร็วเกินไป รอบซ้ำรอ JSON จริงก่อนจับ ID และตรวจครบ <a href="pairs/a2_cutdee_live_queue__binding.json">รอบเสียง Cutdee</a> · <a href="pairs/a1_sj88_invalid_upload__binding.json">รอบจับ API ครั้งแรก</a> · <a href="logs/browser_preflight.log">ช่องทางจับภาพ</a></p>
+<p>งานรอบนี้ตรวจการเข้าหน้า ตัวเลือกที่ปรากฏ คิวสด และการปฏิเสธ input ไม่มีผลรับงานผ่านการอัปโหลด–เรนเดอร์–ดาวน์โหลดจริงของ production และไม่มีการสร้างเสียงด้วย Google TTS การทดสอบขอบเขตนั้นต้องใช้คลิปที่ได้รับอนุญาตและสภาพแวดล้อมสำหรับส่งงาน <a href="logs/local_webapp_a2.log">บันทึก API ของต้นแบบ</a></p>
+<p>โค้ดที่สำรวจเดิมตรวจ SHA-256 แล้วตรงกับก่อนทดสอบ ผลส่งมอบอยู่ในรายงานการศึกษานี้ AI Full Dev รับงานเริ่มต้น <code>20394</code> และบันทึกระหว่างงาน <code>20395</code></p></main></body></html>

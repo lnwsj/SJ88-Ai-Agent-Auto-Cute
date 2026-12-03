@@ -1,0 +1,212 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SJ88 AutoCute Studio · Deploy report</title><style>
+:root{font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,Arial,sans-serif;color:#143b31;background:#f2f7f5;line-height:1.65}
+body{margin:0;padding:20px}main{max-width:1120px;background:white;border:1px solid #cce0d6;border-radius:18px;margin:0 auto;padding:clamp(15px,4vw,42px)}
+h1{line-height:1.16;font-size:clamp(31px,6vw,53px);margin:0 0 .45em}h2{margin-top:2em;border-bottom:1px solid #d7e4dd}
+h3{margin-top:1.6em}a{color:#075e46;text-underline-offset:.18em}p,li,td{overflow-wrap:anywhere}
+img{display:block;max-width:100%;max-height:720px;object-fit:contain;border:1px solid #d2e1d9;border-radius:12px}
+table{display:block;overflow-x:auto;border-collapse:collapse;max-width:100%;font-size:.92rem}
+th,td{border:1px solid #d2e1d9;text-align:left;vertical-align:top;padding:8px 11px}
+th{background:#e3f3eb}code{background:#eff6f1;padding:.1em .28em;border-radius:4px}ul{padding-left:1.4em}
+@media(max-width:550px){body{padding:8px}main{padding:14px}th,td{padding:6px 8px}}
+</style></head><body><main>
+<h1>SJ88 AutoCute Studio</h1>
+<p><strong>BLOCKED สำหรับ HTTPS สาธารณะ</strong> · ติดตั้ง App บน origin แล้ว · 2026-12-01 เวลาไทย</p>
+<p>App สำหรับทำ Reels ทำงานบนเซิร์ฟเวอร์ 110.164.203.216 ด้วย release <code>app2-20261201-134514-r2</code> การทดสอบผ่าน SSH tunnel จาก Chrome ผ่าน 5/5 กรณีและ 54/54 checks ส่วน <code>https://app2.cutdee.com</code> เปิดไม่ได้เพราะ authoritative DNS คืน <code>NXDOMAIN</code> จึงยังออกใบรับรองไม่ได้ <a href="test_matrix.json">ผล UI+API</a> · <a href="logs/origin_readback.log">สถานะ service</a> · <a href="logs/dns_resolution.json">DNS</a></p>
+<h2>สิ่งที่ติดตั้ง</h2>
+<ul>
+<li>Studio ภาษาไทยสำหรับเลือกวิดีโอ ตั้งค่าซับและปก ดูตัวอย่าง และรับ MP4 แนวตั้ง รองรับ MP4/MOV/M4V สูงสุด 256 MB และ 120 วินาที งานผูกกับเบราว์เซอร์และเก็บ 24 ชั่วโมง <a href="screenshots/origin_a3_reels__01_open_page.png">หน้า Studio</a> · <a href="api/origin_a3_reels/health_response.json">Health</a></li>
+<li><code>sj88-app2-web.service</code> และ <code>sj88-app2-worker.service</code> ทำงานภายใต้ <code>sj88app2</code> API รับบน <code>127.0.0.1:22155</code> และเก็บคิวกับสื่อใน <code>/var/lib/sj88-app2</code> ทั้งสองบริการเป็น <code>active</code> และ <code>enabled</code> <a href="logs/deploy_release_r2.log">หลักฐานการติดตั้ง</a> · <a href="logs/origin_readback.log">Readback</a></li>
+<li>Release ใช้ engine จาก Git <code>f91bff86e8ff749e9badec3e3fe23419dec6fe0f</code> กับโค้ด <code>app2/</code> Archive มี 108 ไฟล์และตรวจ SHA-256 ก่อนเปิดบริการ README ใน checkout เพิ่มหมายเหตุ TorchAudio และ HTTPS หลังสร้าง archive <a href="logs/release_manifest_r2.json">รายการไฟล์ของ release</a> · <a href="logs/denoise_runtime.log">Runtime เสียง</a></li>
+</ul>
+<h2>UI และหลักฐานการทดสอบ</h2>
+<p>ตรวจด้วย Chrome จากเดสก์ท็อป 1440×960 และ viewport มือถือ 390×844 ฝั่ง origin ใช้ SSH tunnel เข้าบริการจริง จับห้าจังหวะต่อเคสและผูก UI กับ request/response/timing ด้วย <code>pair_id</code>, request ID, โหมด และ hash ข้อความ <a href="test_matrix.json">แผนและผลรายเคส</a></p>
+<ul>
+<li><strong>Origin PASS</strong> · 5/5 pairs · 54/54 checks · ความครบและความสอดคล้อง 100% · critical errors 0</li>
+<li><strong>Local PASS</strong> · 3/3 pairs · 31/31 checks · ความครบและความสอดคล้อง 100%</li>
+<li><strong>Public HTTPS BLOCKED</strong> · pair <code>public_https</code> เป็น FAIL เพราะได้เฉพาะหน้าข้อผิดพลาดและไม่มี HTTP response จึงขาดสี่จังหวะของ UI และหลักฐานการจับคู่ <a href="logs/public_https_probe.json">ผล probe</a> · <a href="pairs/public_https__binding.json">Binding</a></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>กรณี</th>
+<th>สถานะ</th>
+<th>UI</th>
+<th>API</th>
+<th>Pair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>อัปโหลด ดูปกจริง เล่นและดาวน์โหลด Reels</td>
+<td>PASS</td>
+<td><a href="screenshots/origin_a3_reels__04_result_state.png">ภาพ</a></td>
+<td><a href="api/origin_a3_reels/request.json">Request</a> · <a href="api/origin_a3_reels/response.json">Response</a> · <a href="api/origin_a3_reels/timing.json">Timing</a></td>
+<td><a href="pairs/origin_a3_reels__binding.json">Binding</a></td>
+</tr>
+<tr>
+<td>ไฟล์ผิดชนิดบนมือถือ 390×844</td>
+<td>PASS</td>
+<td><a href="screenshots/origin_a3_invalid__04_result_state.png">ภาพ</a></td>
+<td><a href="api/origin_a3_invalid/request.json">Request</a> · <a href="api/origin_a3_invalid/response.json">Response</a> · <a href="api/origin_a3_invalid/timing.json">Timing</a></td>
+<td><a href="pairs/origin_a3_invalid__binding.json">Binding</a></td>
+</tr>
+<tr>
+<td>คลิปดำถูกปฏิเสธ</td>
+<td>PASS</td>
+<td><a href="screenshots/origin_a3_verify_gate__04_result_state.png">ภาพ</a></td>
+<td><a href="api/origin_a3_verify_gate/request.json">Request</a> · <a href="api/origin_a3_verify_gate/response.json">Response</a> · <a href="api/origin_a3_verify_gate/timing.json">Timing</a></td>
+<td><a href="pairs/origin_a3_verify_gate__binding.json">Binding</a></td>
+</tr>
+<tr>
+<td>คลิปพูดพร้อมซับและเสียงต้นฉบับ</td>
+<td>PASS</td>
+<td><a href="screenshots/origin_a3_speech__04_result_state.png">ภาพ</a></td>
+<td><a href="api/origin_a3_speech/request.json">Request</a> · <a href="api/origin_a3_speech/response.json">Response</a> · <a href="api/origin_a3_speech/timing.json">Timing</a></td>
+<td><a href="pairs/origin_a3_speech__binding.json">Binding</a></td>
+</tr>
+<tr>
+<td>คลิปตัวอย่างที่อ่าน QR ได้ถูกปฏิเสธ</td>
+<td>PASS</td>
+<td><a href="screenshots/origin_a3_qr__04_result_state.png">ภาพ</a></td>
+<td><a href="api/origin_a3_qr/request.json">Request</a> · <a href="api/origin_a3_qr/response.json">Response</a> · <a href="api/origin_a3_qr/timing.json">Timing</a></td>
+<td><a href="pairs/origin_a3_qr__binding.json">Binding</a></td>
+</tr>
+<tr>
+<td>เปิด app2.cutdee.com จากอินเทอร์เน็ต</td>
+<td>BLOCKED / FAIL</td>
+<td><a href="screenshots/public_https__01_open_page.png">ภาพ</a></td>
+<td><a href="api/public_https/request.json">Request</a> · <a href="api/public_https/response.json">Response</a> · <a href="api/public_https/timing.json">Timing</a></td>
+<td><a href="pairs/public_https__binding.json">Binding</a></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>ไฟล์ Reels ทดสอบมีขนาด 1080×1920 H.264/AAC 5.6 วินาที ใช้ <code>h264_nvenc</code> SHA-256 ตรงกันระหว่างไฟล์ที่ Chrome บันทึก, API ดาวน์โหลด และใบตรวจของ worker ปกไทยปรากฏช่วงเปิดและหายหลัง intro <a href="logs/origin_a3_reels_media.json">หลักฐานไฟล์</a> · <a href="api/origin_a3_reels/terminal_response.json">ผล Verify</a></li>
+<li>คลิปเสียงพูดสังเคราะห์ภาษาอังกฤษยาว 9.000 วินาที เหลือ 7.058 วินาที มีซับ 6 ช่วง ใช้ DeepFilterNet3 บน CPU และเรียก TTS 0 ครั้ง noise floor ของ fixture เท่ากันก่อนและหลังที่ -120 dBFS รอบนี้ยังไม่มีหลักฐานตรวจคำและเสียงภาษาไทยกับคลิปงานจริง <a href="api/origin_a3_speech/terminal_response.json">ผล Verify</a> · <a href="logs/origin_a3_speech_media.json">ไฟล์ที่ Chrome บันทึก</a></li>
+<li>คลิปดำและคลิป QR สังเคราะห์ถูกปฏิเสธ การตรวจ QR ใช้ตัวอย่างเฟรม 2 ครั้งต่อวินาที ผู้ใช้อัปโหลดคลิปที่ปิด QR เบอร์โทรและโลโก้คู่แข่งแล้วตามกติกางาน <a href="api/origin_a3_verify_gate/download_denied_response.json">หลักฐานคลิปดำ</a> · <a href="api/origin_a3_qr/terminal_response.json">หลักฐานคลิป QR</a></li>
+</ul>
+<h3>ภาพต้นแบบเทียบกับหน้าจริง</h3>
+<table>
+<thead>
+<tr>
+<th>จุดตรวจ</th>
+<th>หน้าจริงของ release r2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>การนำทาง</td>
+<td>ชื่อ Studio และสี่ขั้นตอนปรากฏทั้งบนเดสก์ท็อปและมือถือ</td>
+</tr>
+<tr>
+<td>เลือกวิดีโอ</td>
+<td>พื้นที่ลากวางสีเขียวอ่อน มีปุ่มชัดเจนและข้อจำกัดที่ API ใช้จริง</td>
+</tr>
+<tr>
+<td>ตั้งค่า</td>
+<td>ซับกับปกเปิดปิดได้ เสียงจริงแสดงเป็นค่าของ workflow</td>
+</tr>
+<tr>
+<td>ตัวอย่าง</td>
+<td>วิดีโอแนวตั้งและภาพปกจากเฟรมต้นฉบับ</td>
+</tr>
+<tr>
+<td>ตรวจและรับงาน</td>
+<td>สรุปค่าและรายการงานอยู่ในหน้าเดียว เปิดและดาวน์โหลดได้หลัง Verify</td>
+</tr>
+<tr>
+<td>มือถือ</td>
+<td>แผงเรียงหนึ่งคอลัมน์ ปุ่มหลักอยู่ด้านล่าง และหน้ากว้างเท่ากับ viewport 390 พิกเซล</td>
+</tr>
+</tbody>
+</table>
+<p><a href="screenshots/design_concept.png">ภาพต้นแบบ</a> · <a href="screenshots/origin_a3_reels__preview_cover.png">ตัวอย่างปก</a> · <a href="screenshots/origin_a3_speech__05_audio_ready_or_error.png">หน้าผลคลิปพูด</a></p>
+<p><img alt="หน้า Studio จาก Chrome ผ่าน SSH tunnel" src="screenshots/origin_a3_reels__01_open_page.png" /></p>
+<p><img alt="ข้อผิดพลาดไฟล์ไม่รองรับบน 390×844" src="screenshots/origin_a3_invalid__04_result_state.png" /></p>
+<h2>DNS และ SSL</h2>
+<ul>
+<li>DNS เวลา 14:19:10 ICT คืน <code>NXDOMAIN</code> จาก <code>bella.ns.cloudflare.com</code>, <code>oswald.ns.cloudflare.com</code>, <code>1.1.1.1</code> และ <code>8.8.8.8</code> Chrome รายงาน <code>ERR_NAME_NOT_RESOLVED</code> และคำขอ <code>/api/health</code> รายงาน <code>ENOTFOUND</code> ตรวจซ้ำเวลา 14:25:53 ICT ได้ผลเดียวกัน <a href="logs/dns_resolution.json">DNS ดิบ</a> · <a href="logs/dns_closeout.json">ตรวจซ้ำ</a> · <a href="screenshots/public_https__01_open_page.png">ภาพ Chrome</a> · <a href="api/public_https/response.json">API probe</a></li>
+<li>คำขอ HTTP จากภายนอกที่ระบุ IP <code>110.164.203.216</code> กับ host <code>app2.cutdee.com</code> ได้ HTTP 200 ที่พาธ ACME พร้อมเนื้อหาตรงกับไฟล์ทดสอบ หน้า root คืน HTTP 503 ระหว่างรอ HTTPS โฮสต์ยังไม่มีใบรับรองของ app2 <a href="logs/acme_probe.log">HTTP probe</a> · <a href="logs/origin_readback.log">Readback</a></li>
+<li>แก้ Nginx ร่วมสองจุด ย้ายไฟล์ stock <code>sites-enabled/default</code> ที่ประกาศ default ซ้ำไปยัง backup และถอด <code>default_server</code> ที่ซ้ำใน listener 443 ของ <code>sj88-v9-ip</code> โดยใช้ <code>server_name</code> IP เดิม <code>nginx -t</code> ผ่านและ reload โดย master PID 1864 เดิม ตรวจสองเส้นทางผ่าน HTTPS ก่อนและหลังได้ <code>voice5</code> HTTP 302 และ <code>vdotool</code> HTTP 502 ค่า 502 มีตั้งแต่ก่อนเปลี่ยน สำรองที่ <code>/opt/sj88-app2/backups/nginx-preflight-20261201_134514</code> <a href="logs/nginx_stage.log">หลักฐาน Nginx</a></li>
+<li>ต้องใช้สิทธิ์ DNS zone <code>cutdee.com</code> ใน Cloudflare เพื่อเพิ่ม <code>A app2 → 110.164.203.216</code> โหมด DNS only เมื่อชื่อ resolve แล้วจึงรัน Certbot HTTP-01 ติดตั้ง HTTPS vhost และ renewal hook แล้วทดสอบ UI+API ผ่านโดเมนสาธารณะ <a href="https://letsencrypt.org/docs/challenge-types/#http-01-challenge">Let’s Encrypt HTTP-01</a></li>
+</ul>
+<h2>ประวัติแก้ไขและทดสอบซ้ำ</h2>
+<table>
+<thead>
+<tr>
+<th>รอบ</th>
+<th>สาเหตุ</th>
+<th>การแก้และผล</th>
+<th>หลักฐาน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>local_a1</td>
+<td>Chrome ลบ upload response จาก inspector cache</td>
+<td>เก็บ receipt จาก XHR ด้วย request ID (1/3 ผ่าน)</td>
+<td><a href="pairs/local_a1_invalid__binding.json">invalid</a> · <a href="pairs/local_a1_reels__binding.json">reels</a> · <a href="pairs/local_a1_verify_gate__binding.json">verify_gate</a></td>
+</tr>
+<tr>
+<td>local_a2</td>
+<td>ฟังก์ชัน JavaScript ที่เก็บ receipt ยังไม่ถูกเรียก</td>
+<td>แก้การเรียกเมื่อเริ่มโหลดหน้า (0/3 ผ่าน)</td>
+<td><a href="pairs/local_a2_invalid__binding.json">invalid</a> · <a href="pairs/local_a2_reels__binding.json">reels</a> · <a href="pairs/local_a2_verify_gate__binding.json">verify_gate</a></td>
+</tr>
+<tr>
+<td>local_a3</td>
+<td>ช่วงวิดีโอใช้ฟิลด์ผิด จึงเกิด KeyError: 'len'</td>
+<td>ส่ง src/start/len ตามสัญญาของ render_cut (1/3 ผ่าน)</td>
+<td><a href="pairs/local_a3_invalid__binding.json">invalid</a> · <a href="pairs/local_a3_reels__binding.json">reels</a> · <a href="pairs/local_a3_verify_gate__binding.json">verify_gate</a></td>
+</tr>
+<tr>
+<td>local_a4</td>
+<td>การวัดแสงนับพื้นที่ปกทึบรวมกับเฟรม</td>
+<td>วัดแสงจากวิดีโอก่อนวางปกและตรวจภาพดำจากไฟล์สุดท้าย (1/3 ผ่าน)</td>
+<td><a href="pairs/local_a4_invalid__binding.json">invalid</a> · <a href="pairs/local_a4_reels__binding.json">reels</a> · <a href="pairs/local_a4_verify_gate__binding.json">verify_gate</a></td>
+</tr>
+<tr>
+<td>local_a5</td>
+<td>request ID ของตัวทดสอบมี underscore API จึงสร้าง ID ใหม่</td>
+<td>ใช้ UUID ใน API ตรวจดาวน์โหลดทั้งสองทาง (1/3 ผ่าน)</td>
+<td><a href="pairs/local_a5_invalid__binding.json">invalid</a> · <a href="pairs/local_a5_reels__binding.json">reels</a> · <a href="pairs/local_a5_verify_gate__binding.json">verify_gate</a></td>
+</tr>
+<tr>
+<td>local_a6</td>
+<td>รันจาก checkout แยกด้วยตัวจับหลักฐานที่แก้แล้ว</td>
+<td>ครบสามเคส (3/3 ผ่าน)</td>
+<td><a href="pairs/local_a6_invalid__binding.json">invalid</a> · <a href="pairs/local_a6_reels__binding.json">reels</a> · <a href="pairs/local_a6_verify_gate__binding.json">verify_gate</a></td>
+</tr>
+<tr>
+<td>origin_a1</td>
+<td>PyAV 19.0.2 ยกเลิก metadata_errors ที่ faster-whisper 1.2.1 ส่ง</td>
+<td>กำหนด av==17.1.0 และออก release r2 (1/4 ผ่าน)</td>
+<td><a href="pairs/origin_a1_invalid__binding.json">invalid</a> · <a href="pairs/origin_a1_reels__binding.json">reels</a> · <a href="pairs/origin_a1_speech__binding.json">speech</a> · <a href="pairs/origin_a1_verify_gate__binding.json">verify_gate</a></td>
+</tr>
+<tr>
+<td>origin_a2</td>
+<td>DeepFilterNet3 เรียก torchaudio.compliance แต่ runtime ขาด TorchAudio</td>
+<td>ติดตั้ง TorchAudio CPU 2.5.1 ให้ตรงกับ Torch และรัน inference ด้วยบัญชี service (3/4 ผ่าน)</td>
+<td><a href="pairs/origin_a2_invalid__binding.json">invalid</a> · <a href="pairs/origin_a2_reels__binding.json">reels</a> · <a href="pairs/origin_a2_speech__binding.json">speech</a> · <a href="pairs/origin_a2_verify_gate__binding.json">verify_gate</a></td>
+</tr>
+<tr>
+<td>origin_a3</td>
+<td>ทดสอบ release r2 บนเซิร์ฟเวอร์ผ่าน SSH tunnel พร้อมกรณี QR</td>
+<td>ผ่านทั้งห้าเคส (5/5 ผ่าน)</td>
+<td><a href="pairs/origin_a3_invalid__binding.json">invalid</a> · <a href="pairs/origin_a3_qr__binding.json">qr</a> · <a href="pairs/origin_a3_reels__binding.json">reels</a> · <a href="pairs/origin_a3_speech__binding.json">speech</a> · <a href="pairs/origin_a3_verify_gate__binding.json">verify_gate</a></td>
+</tr>
+<tr>
+<td>public_https</td>
+<td>authoritative DNS สองเครื่องคืน NXDOMAIN</td>
+<td>เพิ่ม A record แล้วออกใบรับรองและทดสอบผ่าน URL สาธารณะ (0/1 ผ่าน)</td>
+<td><a href="pairs/public_https__binding.json">https</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/SYSTRAN/faster-whisper/issues/1589">รายละเอียด PyAV จาก faster-whisper</a> · <a href="logs/origin_a1_worker.log">Worker รอบแรก</a> · <a href="logs/origin_a2_worker.log">Worker รอบตรวจเสียง</a></p>
+<h2>ไฟล์หลักฐาน</h2>
+<ul>
+<li>บันทึกเริ่มงาน <code>20399</code> และระหว่างทำ <code>20400</code> และบันทึกปิดงาน <code>20401</code> สถานะ <code>blocked</code> ทั้งสองรายการเดิมได้รับการอัปเดตเป็น <code>blocked</code> แล้ว <a href="logs/tracker_closeout.json">หลักฐาน AI Full Dev</a></li>
+<li><a href="summary.json">ผลสรุป JSON</a> · <a href="test_matrix.json">แผนทดสอบ JSON</a> · <a href="logs/artifact_audit.json">ตรวจความครบของหลักฐาน</a> · <a href="report.md">รายงาน Markdown</a></li>
+</ul>
+</main></body></html>

@@ -1,0 +1,13 @@
+
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]
+Loading weights:  74%|███████▎  | 432/587 [00:00<00:00, 4310.12it/s]
+Loading weights: 100%|██████████| 587/587 [00:00<00:00, 4455.65it/s]
+[transformers] A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> to see related `.generate()` flags.
+[transformers] A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> to see related `.generate()` flags.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+ชิ้นถัดมา (7.92, 8.68) (7.92, 8.68)
+ลองจุ่มลึก (8.68, 9.471) (8.68, 9.471)
+สักครึ่งชิ้น (9.471, 11.06) (9.471, 10.57)
+ชีสดิปข้น (11.06, 11.56) (10.57, 11.377)
+ของชีสโตะจัง (11.56, 12.32) (11.377, 12.32)
+จะเคลือบลอน (12.32, 13.394) (12.32, 13.383)

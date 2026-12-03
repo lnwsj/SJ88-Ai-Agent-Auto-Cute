@@ -1,0 +1,76 @@
+{
+  "project": "SJ88-Ai-Agent-Auto-Cute",
+  "batch": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\dip2_luna_chat_20261202_120222\\takes\\205634",
+  "batch_id": "f41ca16176d4476f8571dd2f4314daa4",
+  "scope": "local file playback with voice exchange",
+  "transport_test_fixture": false,
+  "case_count": 1,
+  "checks_total": 1,
+  "checks_passed": 1,
+  "critical_errors": 0,
+  "offline_pair_completeness": 1.0,
+  "offline_pair_consistency": 1.0,
+  "media_evidence": "PASS",
+  "blocker": "",
+  "strict_web_generate": "FAIL",
+  "strict_web_complete": 0,
+  "cases": [
+    {
+      "stem": "VID_20261130_205634",
+      "pair_id": "f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634",
+      "screenshots": [
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634__01_open_page.png",
+          "sha256": "c448293044031ad18243019d1c6807d4b6186f725c762846e2124685548bfdfc"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634__02_input_ready.png",
+          "sha256": "e1376049fe5acc8432d5594e8603b682e7642cc702ee7cad6692c16606aea2d9"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634__03_click_generate.png",
+          "sha256": "e3e2098410f8a280040a6f15974e9d6f9c8cf5e046c5d6507fa7870c235349b3"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634__04_result_state.png",
+          "sha256": "40dee1fd686d68e328cf2f4e678235202486633ec85311f456f39e1232951e00"
+        },
+        {
+          "file": "screenshots/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634__05_audio_ready_or_error.png",
+          "sha256": "bd7c9e37964f70f2957058c63e42dac707cf4f644327fffeaab2cf628f4eaf84"
+        }
+      ],
+      "player": {
+        "audio_bytes": 20395,
+        "frames": 21,
+        "played": 0.524519,
+        "width": 1080,
+        "height": 1920
+      },
+      "sha256": {
+        "manifest": "d3afea033a8c417ac814593ad1b179824b17e4d8e05c4955d1f7ecbd67fc35b3",
+        "content": "70b541a6508e16e60b5f3d91fbd1d2317c6dd1a4af3fbc9769f671dbfea753d0",
+        "source": "895d7d00a15617556c9eafb2eaecc043c9de444d5dab775d3750995d44aff788",
+        "wav": "13275826849d64b57ed7fac18212d2e89459d8296d9effb9ad3a3f3b4faa39f9",
+        "tiktok": "319ab2abe4a007a3a895695fd1fc727d8ccc3a6e2c73b74062668adb7e789531",
+        "reels": "fdbc27e8b7eebde97f5efd10c64f3369dffeedef691e0069be2c0bc621ae914b",
+        "clean": "106b96dfdf6eac2eee42e1823c8267d2a505c51fe6f691a5d25961443183dfbd",
+        "reels_srt": "fb0801dda4a8ad2df8c6751ffa9c386834c11691bbb20167cc41551bc82a250f"
+      },
+      "request": "api/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634/request.json",
+      "response": "api/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634/response.json",
+      "timing": "api/f41ca16176d4476f8571dd2f4314daa4_VID_20261130_205634/timing.json",
+      "request_id": "22e3ba663b8d4ef7967c5a2cd0063752",
+      "request_id_match": true,
+      "mode_text_hash_match": true,
+      "offline_playback_pair": "PASS",
+      "media": "PASS",
+      "pair_verdict": "FAIL",
+      "strict_web_generate": "MISSING; stage 03 shows the recorded request; chat initiated rendering.",
+      "review": "review/VID_20261130_205634.html",
+      "saved": "../../../../../output/dip2_luna_chat_20261202_120222/takes/205634/Reels/VID_20261130_205634_reels.mp4",
+      "canonical": "../../../../../output/Real/00078/VID_20261130_205634_reels.mp4",
+      "verification_log": "../../../../../output/dip2_luna_chat_20261202_120222/takes/205634/evidence/verify/VID_20261130_205634/42f154b9a37f4f819899c120039e51c9/verify.log"
+    }
+  ]
+}

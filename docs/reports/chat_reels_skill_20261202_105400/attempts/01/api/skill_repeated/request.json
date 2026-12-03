@@ -1,0 +1,15 @@
+{
+  "pair_id": "skill_repeated",
+  "request_id": "9bfa713f-4984-48b5-8b4e-4dab850bd9e9",
+  "mode": "script",
+  "text_sha256": "8219a5453dbbce4bb51bd9f0bdfeabe63311a42901750cf0ba9f14474c765138",
+  "method": "POST",
+  "path": "/api/check",
+  "body": {
+    "case": "repeated",
+    "pair_id": "skill_repeated",
+    "request_id": "9bfa713f-4984-48b5-8b4e-4dab850bd9e9",
+    "mode": "script",
+    "text": "ตรวจบทที่คัดสามวลีมาวนซ้ำ"
+  }
+}

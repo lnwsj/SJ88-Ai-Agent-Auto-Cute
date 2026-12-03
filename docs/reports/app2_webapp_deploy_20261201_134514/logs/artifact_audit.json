@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "selected_pairs": 9,
+  "attempt_bindings": 32,
+  "screenshot_hashes_and_dimensions_verified": 44,
+  "api_transactions_verified": 38,
+  "passed_case_checks": 85,
+  "actual_downloads_sha256_confirmed": [
+    {
+      "pair_id": "origin_a3_reels",
+      "bytes": 174336,
+      "sha256": "89d732a36b0ade4c2ecdf0126f941aa0b1bcf7176be16901293fd0794f567198"
+    },
+    {
+      "pair_id": "origin_a3_speech",
+      "bytes": 241367,
+      "sha256": "0350214068274ceb2a9f4de7001ee11ce54dd817c48a949f7b98bba184ca67f7"
+    },
+    {
+      "pair_id": "local_a6_reels",
+      "bytes": 177999,
+      "sha256": "71944accf142ad01c4c190b1029b352b51d8c2041cb0b80d4f1ec266197da1aa"
+    }
+  ],
+  "release_runtime_files_matched": 17,
+  "html_local_links_verified": 99,
+  "report_rendered_in_chrome": true,
+  "public_https": "BLOCKED"
+}

@@ -1,0 +1,39 @@
+{
+  "pair_id": "local_a3_reels",
+  "request_id": "864c09f5-2c3e-49b0-be8a-be01e3b1ed19",
+  "status": 200,
+  "body": {
+    "jobs": [
+      {
+        "id": "56d7ef577e494c00a337d0f4ba199dcd",
+        "name": "original_tone.mp4",
+        "status": "failed",
+        "created_at": 1796108825.7356293,
+        "expires_at": 1796195229.9926414,
+        "input": {
+          "duration": 5.6,
+          "width": 360,
+          "height": 640,
+          "video_codec": "h264",
+          "audio_codec": "aac",
+          "has_audio": true,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "size_bytes": 60849,
+          "sha256": "fc4d0fba741f651999b7f3189437030a35c7a36c63ac4991ead6c681bb219be2"
+        },
+        "settings": {
+          "cover": true,
+          "cover_text": "คลิปสาธิต",
+          "subtitles": false
+        },
+        "poster_url": "/api/jobs/56d7ef577e494c00a337d0f4ba199dcd/poster",
+        "error": "ตัดต่อไม่สำเร็จ ลองอีกครั้งหรือเลือกไฟล์ใหม่",
+        "video_url": null,
+        "download_url": null,
+        "verification": null,
+        "attempts": 1,
+        "error_code": null
+      }
+    ]
+  }
+}

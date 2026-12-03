@@ -1,0 +1,44 @@
+{
+  "pair_id": "skill_handbook",
+  "case": "เปิดสารบัญคู่มือออฟไลน์ทั้งจอเดสก์ท็อปและมือถือ",
+  "mode": "handbook",
+  "checks": {
+    "files": true,
+    "pair_id": true,
+    "request_id": true,
+    "mode_text_hash": true,
+    "genuine_browser_exchange": true,
+    "expected_http": true,
+    "effect": true,
+    "timing": true
+  },
+  "error": "",
+  "screenshots": [
+    {
+      "file": "screenshots/skill_handbook__01_open_page.png",
+      "sha256": "8bfdb0a7f84668dbd64697a422a12ecd6b955724fd48567f1cf284524b534f53"
+    },
+    {
+      "file": "screenshots/skill_handbook__02_input_ready.png",
+      "sha256": "85604b54c42c2a6e972c869496e63f2de5761111b45b45bf2d37c13bdcc16c9d"
+    },
+    {
+      "file": "screenshots/skill_handbook__03_click_generate.png",
+      "sha256": "22c0577418288d7686eb42173cf3dc77a70d250a2931a347f371fe1699457e45"
+    },
+    {
+      "file": "screenshots/skill_handbook__04_result_state.png",
+      "sha256": "cbd5676834f1540aedf09878b2e1f262c80e3ba1a660737cf7dba5562dfdb40b"
+    },
+    {
+      "file": "screenshots/skill_handbook__05_audio_ready_or_error.png",
+      "sha256": "4a82f0cd65c822164f1016c55dfab8ee8ac3a80f2f3c5a37e23688595c21593b"
+    }
+  ],
+  "request": "api/skill_handbook/request.json",
+  "response": "api/skill_handbook/response.json",
+  "timing": "api/skill_handbook/timing.json",
+  "request_id_match": true,
+  "mode_text_hash_match": true,
+  "pair_verdict": "PASS"
+}

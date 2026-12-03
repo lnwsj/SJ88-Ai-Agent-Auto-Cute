@@ -1,0 +1,7 @@
+{
+  "pair_id": "local_r4_verify_gate",
+  "request_id": "a94efdff-4497-4d2e-825b-acef0fe514c9",
+  "method": "GET",
+  "url": "http://127.0.0.1:54429/api/health",
+  "data": null
+}

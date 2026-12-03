@@ -1,0 +1,33 @@
+{
+  "pair_id": "skill_full-script",
+  "case": "อ่านบทจากผลงานของผู้ทดสอบ Luna",
+  "mode": "script",
+  "checks": {
+    "completed": false
+  },
+  "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+  "screenshots": [
+    {
+      "file": "screenshots/skill_full-script__01_open_page.png",
+      "sha256": "3810a633573a979b008c7676771de0fde93ff52e4e9a959cbcd5f467a611c1eb"
+    },
+    {
+      "file": "screenshots/skill_full-script__02_input_ready.png",
+      "sha256": "0370bc7998f5eea7f3394f446b291a503f31959187b2b14435fbc5b41585dd0c"
+    },
+    {
+      "file": "screenshots/skill_full-script__03_click_generate.png",
+      "sha256": "c9fab7cfa9e726831f86bf73c2d0b6a151f873678709ac8fa4ae3d313c9147cf"
+    },
+    {
+      "file": "screenshots/skill_full-script__04_result_state.png",
+      "sha256": "23fdded4395505594834dcf91d0df1742a65fcb017fe7320d1f83a3d14226dc0"
+    }
+  ],
+  "request": "api/skill_full-script/request.json",
+  "response": "api/skill_full-script/response.json",
+  "timing": "api/skill_full-script/timing.json",
+  "request_id_match": false,
+  "mode_text_hash_match": false,
+  "pair_verdict": "FAIL"
+}

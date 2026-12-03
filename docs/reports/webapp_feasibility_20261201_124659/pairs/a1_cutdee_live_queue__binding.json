@@ -1,0 +1,49 @@
+{
+  "pair_id": "a1_cutdee_live_queue",
+  "scope": "live public read-only",
+  "verdict": "FAIL",
+  "complete": false,
+  "consistent": false,
+  "checks": {},
+  "failure": "Traceback (most recent call last):\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_webapp_feasibility_20261201_124659\\feasibility_check.py\", line 261, in run\n    self.ref_flow() if self.live else self.candidate_flow()\n    ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_webapp_feasibility_20261201_124659\\feasibility_check.py\", line 171, in ref_flow\n    expect(original).to_be_checked()\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 20794, in to_be_checked\n    self._sync(\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_assertions.py\", line 623, in to_be_checked\n    await self._expect_impl(\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_assertions.py\", line 85, in _expect_impl\n    raise AssertionError(\nAssertionError: Locator expected to be checked\nActual value: unchecked \nCall log:\n  - Expect \"to_be_checked\" with timeout 5000ms\n  - waiting for locator(\"#aStep2 input[value=\\\"original\\\"]\")\n    9 × locator resolved to <input type=\"radio\" value=\"original\" name=\"aAudioMode\"/>\n      - unexpected value \"unchecked\"\n\n",
+  "screenshots": [
+    {
+      "file": "screenshots/a1_cutdee_live_queue__01_open_page.png",
+      "sha256": "d327fc842541b33a7cb1fd1b114cc5e32a2ab72eada6a0fc3af9823b19972898",
+      "observed": "หน้า Cutdee Auto จริงโดยเปิดในเซสชันใหม่",
+      "captured_at": "2026-12-01T12:51:41.910+07:00",
+      "checkpoint": "01_open_page",
+      "url": "https://app.cutdee.com/",
+      "ui": {
+        "width": 1440,
+        "height": 1000,
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "file": "screenshots/a1_cutdee_live_queue__diagnostic.png",
+      "sha256": "a139aa835ad0bc46d65f16416b55509a37225b476a36a91dce9d1d02c9d87aa2",
+      "observed": "หน้าจอเมื่อ testcase หยุด",
+      "captured_at": "2026-12-01T12:51:47.057+07:00",
+      "checkpoint": "diagnostic",
+      "url": "https://app.cutdee.com/",
+      "ui": {}
+    }
+  ],
+  "transactions": [],
+  "ui": {},
+  "started_at": "2026-12-01T12:51:41.173+07:00",
+  "finished_at": "2026-12-01T12:51:47.071+07:00",
+  "blocked_requests": [
+    {
+      "method": "GET",
+      "host": "fonts.googleapis.com",
+      "path": "/css2"
+    },
+    {
+      "method": "POST",
+      "host": "app.cutdee.com",
+      "path": "/api/workflow/account/logout"
+    }
+  ]
+}

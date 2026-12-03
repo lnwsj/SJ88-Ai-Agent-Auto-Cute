@@ -1,0 +1,1061 @@
+{
+  "ok": true,
+  "inputs": [
+    {
+      "index": 0,
+      "name": "VID_20261130_203814.mp4",
+      "path": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\nntv\\dip2\\VID_20261130_203814.mp4",
+      "seconds": 18.54,
+      "width": 2160,
+      "height": 3840,
+      "fps": 30.11,
+      "has_audio": true
+    }
+  ],
+  "b_roll": [],
+  "cut_stats": {
+    "mode": "beat",
+    "source_seconds": 18.54
+  },
+  "font": {
+    "family": "Bai Jamjuree",
+    "dir": "C:\\Users\\sj88888888\\AppData\\Local\\Microsoft\\Windows\\Fonts"
+  },
+  "outputs": [
+    {
+      "index": 1,
+      "variant_label": null,
+      "variant_angle": null,
+      "sku": null,
+      "final_mp4": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_edited.mp4",
+      "final_sha256": "a5e184e44798e778cecf33ac5b707f7fa94e3e7733dab1bf5dd4fd7d0fc5f052",
+      "final_probe": {
+        "duration": 21.23,
+        "size": 39217477,
+        "width": 1080,
+        "height": 1920,
+        "rotation": 0,
+        "codec": "h264",
+        "fps": 30.0,
+        "has_audio": true,
+        "audio_codec": "aac",
+        "portrait": true
+      },
+      "thumbnail_jpg": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_thumbnail.jpg",
+      "timeline_json": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_timeline.json",
+      "voice_wav": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_voice.wav",
+      "script_txt": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_script.txt",
+      "subtitles_srt": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_subtitles.srt",
+      "subtitles_ass": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_subtitles.ass",
+      "cache_dir": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\.cache\\VID_20261130_203814",
+      "product_name": "ชีสดิป ชีสโตะจัง",
+      "display_script": "ระหว่างรอ มันฝรั่งสุก เตรียมถ้วยจิ้ม วันนี้ลอง ชีสดิปข้น ๆ ของชีสโตะจัง บีบใส่ถ้วย วางข้างจาน มันฝรั่งหยัก ทอดได้ที่ พักให้สะเด็ด สักนิดก่อน แล้วค่อยหยิบ ชิ้นร้อน ๆ มาจุ่มชีส ร่องมันทอด รับซอสข้น พร้อมทุกคำ ชอบแนวนี้ กดตะกร้าเลย",
+      "tts_script": "ระหว่างรอ มันฝรั่งสุก เตรียมถ้วยจิ้ม วันนี้ลอง ชีสดิปข้น ๆ ของชีสโตะจัง บีบใส่ถ้วย วางข้างจาน มันฝรั่งหยัก ทอดได้ที่ พักให้สะเด็ด สักนิดก่อน แล้วค่อยหยิบ ชิ้นร้อน ๆ มาจุ่มชีส ร่องมันทอด รับซอสข้น พร้อมทุกคำ ชอบแนวนี้ กดตะกร้าเลย",
+      "script": "ระหว่างรอ มันฝรั่งสุก เตรียมถ้วยจิ้ม วันนี้ลอง ชีสดิปข้น ๆ ของชีสโตะจัง บีบใส่ถ้วย วางข้างจาน มันฝรั่งหยัก ทอดได้ที่ พักให้สะเด็ด สักนิดก่อน แล้วค่อยหยิบ ชิ้นร้อน ๆ มาจุ่มชีส ร่องมันทอด รับซอสข้น พร้อมทุกคำ ชอบแนวนี้ กดตะกร้าเลย",
+      "social_pack": {
+        "tiktok_caption": "ระหว่างรอเฟรนช์ฟรายส์ทอด เตรียมชีสดิปไว้ข้างเตา พอตักขึ้นก็ได้จิ้มตอนร้อน",
+        "reels_caption": "ระหว่างรอเฟรนช์ฟรายส์ทอด เตรียมชีสดิปไว้ข้างเตา พอตักขึ้นก็ได้จิ้มตอนร้อน",
+        "youtube_title": "ระหว่างรอเฟรนช์ฟรายส์ทอด เตรียมชีสดิปไว้ข้างเตา พอตักขึ้นก็ได้จิ้มตอนร้อน",
+        "hashtags": [
+          "ชีสโตะจัง",
+          "ชีสดิป",
+          "เฟรนช์ฟรายส์",
+          "ของว่าง"
+        ],
+        "pinned_comment_cta": "คุณชอบจิ้มกับอะไร?"
+      },
+      "social_files": {
+        "json": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_social.json",
+        "txt": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_social.txt"
+      },
+      "compliance": {
+        "profile": "tiktok_shop",
+        "passed": true,
+        "blocker_count": 0,
+        "warning_count": 0,
+        "violations": [],
+        "rewritten": false
+      },
+      "audio_mode": "ai",
+      "audio_master": "tiktok_punch",
+      "target_lang": "th",
+      "bilingual_sub": "en",
+      "cut_mode": "beat",
+      "cut_segments": [
+        {
+          "src": 0,
+          "start": 0.0,
+          "len": 2.481,
+          "zoom": 1.0,
+          "cx": 0.5,
+          "cy": 0.5,
+          "shot": "wide_hook",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 2.481,
+          "len": 2.761,
+          "zoom": 1.14,
+          "cx": 0.485,
+          "cy": 0.525,
+          "shot": "vision_subject_focus",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 5.242,
+          "len": 2.35,
+          "zoom": 1.12,
+          "cx": 0.5,
+          "cy": 0.58,
+          "shot": "punch_mid",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 7.592,
+          "len": 3.1,
+          "zoom": 1.14,
+          "cx": 0.485,
+          "cy": 0.525,
+          "shot": "vision_subject_focus",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 10.692,
+          "len": 2.292,
+          "zoom": 1.12,
+          "cx": 0.5,
+          "cy": 0.58,
+          "shot": "punch_mid",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 12.984,
+          "len": 2.977,
+          "zoom": 1.14,
+          "cx": 0.485,
+          "cy": 0.525,
+          "shot": "vision_subject_focus",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 15.961,
+          "len": 2.515,
+          "zoom": 1.0,
+          "cx": 0.5,
+          "cy": 0.5,
+          "shot": "wide_outro",
+          "beat_synced": true
+        }
+      ],
+      "cut_encoder": "h264_nvenc",
+      "burn_encoder": "h264_nvenc",
+      "platform": "tiktok",
+      "aspect": "9:16",
+      "reframe": {
+        "fit_mode": "smart_crop",
+        "cx": 0.485,
+        "cy": 0.525,
+        "strategy": "product_tracked"
+      },
+      "shot_quality": null,
+      "branding": {
+        "logo_applied": false,
+        "progress_bar": {
+          "applied": true,
+          "height_px": 10,
+          "color": "#FFE84D"
+        },
+        "basket_cta": {
+          "applied": true,
+          "text": "กดตะกร้าเหลือง!",
+          "start": 16.23,
+          "end": 19.35
+        },
+        "end_card": {
+          "applied": true,
+          "cta_text": "กดตะกร้าเลย!",
+          "sub_text": "ชีสดิป ชีสโตะจัง",
+          "duration_seconds": 1.7,
+          "total_duration": 21.23
+        },
+        "product_fx": [
+          {
+            "kind": "shine",
+            "start": 4.5,
+            "end": 5.22,
+            "box": [
+              0.07,
+              0.33,
+              0.9,
+              0.72
+            ],
+            "box_end": [
+              0.07,
+              0.33,
+              0.9,
+              0.72
+            ],
+            "count": 4,
+            "size": 1.0,
+            "at": "ของชีสโตะจัง"
+          },
+          {
+            "kind": "sparkle",
+            "start": 9.9,
+            "end": 10.7,
+            "box": [
+              0.23,
+              0.4,
+              0.82,
+              0.66
+            ],
+            "box_end": [
+              0.23,
+              0.4,
+              0.82,
+              0.66
+            ],
+            "count": 4,
+            "size": 1.0,
+            "at": "พักให้สะเด็ด"
+          }
+        ],
+        "censor": {
+          "applied": false
+        },
+        "exposure": {
+          "source": "VID_20261130_203814.mp4",
+          "mean_before": 110.3,
+          "clipped_white": 0.0005,
+          "look_factor": 0.93,
+          "look_factor_from": "clip",
+          "mode": "brighten",
+          "mean_after": 141.8,
+          "mean_final_est": 131.9,
+          "filter": "eq=gamma=1.54"
+        }
+      },
+      "motion": "dynamic",
+      "transition": "whip",
+      "pacing": {
+        "enabled": true,
+        "strategy": "voice_plus_video_fit",
+        "effective_voice_speed": 1.12,
+        "video_tempo": 0.9361,
+        "needs_script_tighten": false,
+        "ratio": 1.119
+      },
+      "sfx": {
+        "sfx_used": true,
+        "event_count": 15,
+        "sfx_volume": 0.2
+      },
+      "chroma": {
+        "enabled": false
+      },
+      "tts": {
+        "provider": "gemini_38",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Zephyr",
+        "voice_label": "Zephyr · เสียงผู้หญิง · สดใส",
+        "tone_profile": "tiktok",
+        "style": "Natural contemporary Central Thai speech with clear Thai tones. Thai food creator, warm conversational voice. Speak at a relaxed steady pace, articulate the full Thai sentences, keep the middle smooth across short caption groups, and say the brand clearly. No added words.",
+        "api_key_slot": 6,
+        "duration_seconds": 21.22,
+        "bytes": 1026268,
+        "script_sha256": "c4c857bfde9bcd9b270aef72bc4ecb0c68f1561360beb697ef57a03ed9314408",
+        "audio_sha256": "24fc57df6586f77bd0f6e064dcac4b3cd9926f08a772410c8df49be4c9493b06",
+        "http": 200,
+        "target_lang": "th",
+        "pronunciation_similarity": 0.924,
+        "attempt": 1,
+        "dsp": {
+          "duration_seconds": 19.31,
+          "speed": 1.12,
+          "pitch": 0.0,
+          "gain_db": 0.0,
+          "master_preset": "tiktok_punch",
+          "target_lufs": -14.5,
+          "bgm_used": true,
+          "bgm_path": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\.cache\\VID_20261130_203814\\mood_cooking.wav",
+          "bgm_ducking": true
+        },
+        "normalization_rules": []
+      },
+      "mux": {
+        "mode": "replace",
+        "fit": "trim",
+        "voice_seconds": 19.31,
+        "source_seconds": 19.77,
+        "duration": 19.43,
+        "width": 1080,
+        "height": 1920,
+        "size": 39647899
+      },
+      "cover": {
+        "status": "applied",
+        "style": "quality_red_ticket",
+        "style_name": "ตั๋วแดง · ขาวขอบดำ",
+        "position": "top",
+        "scale_factor": 1.0,
+        "duration_mode": "intro_3s",
+        "duration_seconds": 3.0,
+        "animated": true,
+        "text_anim": "slide_lr",
+        "anim_speed": "fast",
+        "custom": null,
+        "lines": [
+          "รอมันทอด",
+          "เตรียมชีสดิป",
+          "จิ้มตอนร้อน"
+        ],
+        "placement": {
+          "stage": "standard",
+          "strategy": "adaptive_face_product",
+          "platform": "tiktok",
+          "position": "top",
+          "top_percent": 7.2,
+          "scale_factor": 1.0,
+          "selected_rect": [
+            0.05,
+            0.072,
+            0.95,
+            0.3029
+          ],
+          "selected_face_overlap": 0.0,
+          "selected_product_overlap": 0.0,
+          "selected_sub_overlap": 0.0,
+          "face_count": 0,
+          "single_frame_faces": 2,
+          "protected_boxes": [
+            {
+              "kind": "product",
+              "label": "มันฝรั่งแท่งหยักในกระทะดำ",
+              "box": [
+                0.07,
+                0.33,
+                0.9,
+                0.72
+              ]
+            }
+          ]
+        }
+      },
+      "visual_callouts": [
+        {
+          "start": 4.63,
+          "end": 6.38,
+          "text": "ตั้งถ้วยรอ"
+        },
+        {
+          "start": 9.28,
+          "end": 11.03,
+          "text": "พักให้สะเด็ด"
+        },
+        {
+          "start": 14.82,
+          "end": 16.57,
+          "text": "รสชีสเต็มปลาย"
+        }
+      ],
+      "product_boxes": [
+        {
+          "kind": "product",
+          "label": "มันฝรั่งแท่งหยักในกระทะดำ",
+          "box": [
+            0.07,
+            0.33,
+            0.9,
+            0.72
+          ]
+        }
+      ],
+      "subtitles": {
+        "enabled": true,
+        "wordsub": true,
+        "anchor_mode": "whisper_words",
+        "whisper": {
+          "model": "openai/whisper-large-v3-turbo",
+          "device": "cuda",
+          "compute_type": "fp16"
+        },
+        "font": "Bai Jamjuree",
+        "font_size": 107,
+        "style": "yellow_pop",
+        "platform": "tiktok",
+        "position_percent": 74,
+        "bilingual": true,
+        "highlighted_keywords": 1,
+        "reaction_icons": 2,
+        "text_anim": "pop",
+        "anim_speed": "fast",
+        "cues": 20
+      },
+      "qa": {
+        "passed": true,
+        "errors": [],
+        "warnings": [],
+        "audio": {
+          "integrated_lufs": -14.8,
+          "true_peak_dbfs": -3.7,
+          "max_volume_db": -3.7,
+          "mean_volume_db": -18.0,
+          "clipping_risk": false,
+          "too_quiet": false
+        },
+        "copy": {
+          "cue_count": 20,
+          "dangling_punctuation_cues": [],
+          "ungrounded_price_promo_tokens": []
+        },
+        "pronunciation_similarity": 0.924,
+        "visual_cover_diff": {
+          "checked": true,
+          "early_second": 1.0,
+          "early_cover_changed_ratio": 0.8153,
+          "cover_visible_early": true,
+          "late_second": 3.55,
+          "late_zone_changed_ratio": 0.0,
+          "cover_cleared_after_intro": true
+        },
+        "qa_sheet": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_qa_sheet.jpg"
+      },
+      "elapsed_seconds": 67.23
+    },
+    {
+      "index": 2,
+      "matrix_source": "VID_20261130_203814",
+      "final_mp4": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_reels.mp4",
+      "final_sha256": "b29ce970c3a43324f7ca6cc60a07583d190c680e549db50ef8a745295517cd8d",
+      "final_probe": {
+        "duration": 21.23,
+        "size": 39297582,
+        "width": 1080,
+        "height": 1920,
+        "rotation": 0,
+        "codec": "h264",
+        "fps": 30.0,
+        "has_audio": true,
+        "audio_codec": "aac",
+        "portrait": true
+      },
+      "thumbnail_jpg": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_reels_thumbnail.jpg",
+      "voice_wav": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_voice.wav",
+      "audio_master": "tiktok_punch",
+      "product_name": "ชีสดิป ชีสโตะจัง",
+      "display_script": "ระหว่างรอ มันฝรั่งสุก เตรียมถ้วยจิ้ม วันนี้ลอง ชีสดิปข้น ๆ ของชีสโตะจัง บีบใส่ถ้วย วางข้างจาน มันฝรั่งหยัก ทอดได้ที่ พักให้สะเด็ด สักนิดก่อน แล้วค่อยหยิบ ชิ้นร้อน ๆ มาจุ่มชีส ร่องมันทอด รับซอสข้น พร้อมทุกคำ ชอบแนวนี้ กดตะกร้าเลย",
+      "tts_script": "ระหว่างรอ มันฝรั่งสุก เตรียมถ้วยจิ้ม วันนี้ลอง ชีสดิปข้น ๆ ของชีสโตะจัง บีบใส่ถ้วย วางข้างจาน มันฝรั่งหยัก ทอดได้ที่ พักให้สะเด็ด สักนิดก่อน แล้วค่อยหยิบ ชิ้นร้อน ๆ มาจุ่มชีส ร่องมันทอด รับซอสข้น พร้อมทุกคำ ชอบแนวนี้ กดตะกร้าเลย",
+      "social_pack": {
+        "tiktok_caption": "ระหว่างรอเฟรนช์ฟรายส์ทอด เตรียมชีสดิปไว้ข้างเตา พอตักขึ้นก็ได้จิ้มตอนร้อน",
+        "reels_caption": "ระหว่างรอเฟรนช์ฟรายส์ทอด เตรียมชีสดิปไว้ข้างเตา พอตักขึ้นก็ได้จิ้มตอนร้อน",
+        "youtube_title": "ระหว่างรอเฟรนช์ฟรายส์ทอด เตรียมชีสดิปไว้ข้างเตา พอตักขึ้นก็ได้จิ้มตอนร้อน",
+        "hashtags": [
+          "ชีสโตะจัง",
+          "ชีสดิป",
+          "เฟรนช์ฟรายส์",
+          "ของว่าง"
+        ],
+        "pinned_comment_cta": "คุณชอบจิ้มกับอะไร?"
+      },
+      "social_files": {
+        "json": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_social.json",
+        "txt": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_social.txt"
+      },
+      "cut_mode": "matrix_beat",
+      "cut_segments": [
+        {
+          "src": 0,
+          "start": 0.0,
+          "len": 2.481,
+          "zoom": 1.0,
+          "cx": 0.5,
+          "cy": 0.5,
+          "shot": "wide_hook",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 2.481,
+          "len": 2.761,
+          "zoom": 1.14,
+          "cx": 0.485,
+          "cy": 0.525,
+          "shot": "vision_subject_focus",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 5.242,
+          "len": 2.35,
+          "zoom": 1.12,
+          "cx": 0.5,
+          "cy": 0.58,
+          "shot": "punch_mid",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 7.592,
+          "len": 3.1,
+          "zoom": 1.14,
+          "cx": 0.485,
+          "cy": 0.525,
+          "shot": "vision_subject_focus",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 10.692,
+          "len": 2.292,
+          "zoom": 1.12,
+          "cx": 0.5,
+          "cy": 0.58,
+          "shot": "punch_mid",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 12.984,
+          "len": 2.977,
+          "zoom": 1.14,
+          "cx": 0.485,
+          "cy": 0.525,
+          "shot": "vision_subject_focus",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 15.961,
+          "len": 2.515,
+          "zoom": 1.0,
+          "cx": 0.5,
+          "cy": 0.5,
+          "shot": "wide_outro",
+          "beat_synced": true
+        }
+      ],
+      "platform": "reels",
+      "aspect": "9:16",
+      "tts": {
+        "voice": "Zephyr",
+        "reused": true
+      },
+      "cover": {
+        "status": "applied",
+        "style": "quality_red_ticket",
+        "style_name": "ตั๋วแดง · ขาวขอบดำ",
+        "position": "top",
+        "scale_factor": 1.0,
+        "duration_mode": "intro_3s",
+        "duration_seconds": 3.0,
+        "animated": true,
+        "text_anim": "slide_lr",
+        "anim_speed": "fast",
+        "custom": null,
+        "lines": [
+          "รอมันทอด",
+          "เตรียมชีสดิป",
+          "จิ้มตอนร้อน"
+        ],
+        "placement": {
+          "stage": "standard",
+          "strategy": "adaptive_face_product",
+          "platform": "reels",
+          "position": "top",
+          "top_percent": 6.8,
+          "scale_factor": 1.0,
+          "selected_rect": [
+            0.05,
+            0.068,
+            0.95,
+            0.2989
+          ],
+          "selected_face_overlap": 0.0,
+          "selected_product_overlap": 0.0,
+          "selected_sub_overlap": 0.0,
+          "face_count": 0,
+          "single_frame_faces": 2,
+          "protected_boxes": [
+            {
+              "kind": "product",
+              "label": "มันฝรั่งแท่งหยักในกระทะดำ",
+              "box": [
+                0.07,
+                0.33,
+                0.9,
+                0.72
+              ]
+            }
+          ]
+        }
+      },
+      "visual_callouts": [
+        {
+          "start": 4.63,
+          "end": 6.38,
+          "text": "ตั้งถ้วยรอ"
+        },
+        {
+          "start": 9.28,
+          "end": 11.03,
+          "text": "พักให้สะเด็ด"
+        },
+        {
+          "start": 14.82,
+          "end": 16.57,
+          "text": "รสชีสเต็มปลาย"
+        }
+      ],
+      "subtitles": {
+        "font": "Bai Jamjuree",
+        "font_size": 107,
+        "style": "yellow_pop",
+        "platform": "reels",
+        "position_percent": 74,
+        "bilingual": true,
+        "highlighted_keywords": 1,
+        "reaction_icons": 2,
+        "text_anim": "pop",
+        "anim_speed": "fast",
+        "cues": 20
+      },
+      "branding": {
+        "logo_applied": false,
+        "progress_bar": {
+          "applied": true,
+          "height_px": 10,
+          "color": "#FFE84D"
+        },
+        "basket_cta": {
+          "applied": true,
+          "text": "กดตะกร้าเหลือง!",
+          "start": 16.23,
+          "end": 19.35
+        },
+        "end_card": {
+          "applied": true,
+          "cta_text": "กดตะกร้าเลย!",
+          "sub_text": "ชีสดิป ชีสโตะจัง",
+          "duration_seconds": 1.7,
+          "total_duration": 21.23
+        },
+        "product_fx": [
+          {
+            "kind": "shine",
+            "start": 4.5,
+            "end": 5.22,
+            "box": [
+              0.07,
+              0.33,
+              0.9,
+              0.72
+            ],
+            "box_end": [
+              0.07,
+              0.33,
+              0.9,
+              0.72
+            ],
+            "count": 4,
+            "size": 1.0,
+            "at": "ของชีสโตะจัง"
+          },
+          {
+            "kind": "sparkle",
+            "start": 9.9,
+            "end": 10.7,
+            "box": [
+              0.23,
+              0.4,
+              0.82,
+              0.66
+            ],
+            "box_end": [
+              0.23,
+              0.4,
+              0.82,
+              0.66
+            ],
+            "count": 4,
+            "size": 1.0,
+            "at": "พักให้สะเด็ด"
+          }
+        ],
+        "censor": {
+          "applied": false
+        },
+        "exposure": {
+          "source": "VID_20261130_203814.mp4",
+          "mean_before": 110.3,
+          "clipped_white": 0.0005,
+          "look_factor": 0.93,
+          "look_factor_from": "clip",
+          "mode": "brighten",
+          "mean_after": 141.8,
+          "mean_final_est": 131.9,
+          "filter": "eq=gamma=1.54"
+        }
+      },
+      "qa": {
+        "passed": true,
+        "errors": [],
+        "warnings": [],
+        "audio": {
+          "integrated_lufs": -14.8,
+          "true_peak_dbfs": -3.7,
+          "max_volume_db": -3.7,
+          "mean_volume_db": -18.0,
+          "clipping_risk": false,
+          "too_quiet": false
+        },
+        "copy": {
+          "cue_count": 20,
+          "dangling_punctuation_cues": [],
+          "ungrounded_price_promo_tokens": []
+        },
+        "pronunciation_similarity": 0.924,
+        "visual_cover_diff": {
+          "checked": true,
+          "early_second": 1.0,
+          "early_cover_changed_ratio": 0.8192,
+          "cover_visible_early": true,
+          "late_second": 3.55,
+          "late_zone_changed_ratio": 0.0,
+          "cover_cleared_after_intro": true
+        },
+        "qa_sheet": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_reels_qa_sheet.jpg"
+      },
+      "elapsed_seconds": 9.75
+    },
+    {
+      "index": 3,
+      "matrix_source": "VID_20261130_203814",
+      "final_mp4": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_clean_1x1.mp4",
+      "final_sha256": "d334f709f1320b2c5c59dbf755fd97a6943212697d3a18de488f3fe04ebbb5b7",
+      "final_probe": {
+        "duration": 21.23,
+        "size": 25045496,
+        "width": 1080,
+        "height": 1080,
+        "rotation": 0,
+        "codec": "h264",
+        "fps": 30.0,
+        "has_audio": true,
+        "audio_codec": "aac",
+        "portrait": false
+      },
+      "thumbnail_jpg": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_clean_1x1_thumbnail.jpg",
+      "voice_wav": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_voice.wav",
+      "audio_master": "tiktok_punch",
+      "product_name": "ชีสดิป ชีสโตะจัง",
+      "display_script": "ระหว่างรอ มันฝรั่งสุก เตรียมถ้วยจิ้ม วันนี้ลอง ชีสดิปข้น ๆ ของชีสโตะจัง บีบใส่ถ้วย วางข้างจาน มันฝรั่งหยัก ทอดได้ที่ พักให้สะเด็ด สักนิดก่อน แล้วค่อยหยิบ ชิ้นร้อน ๆ มาจุ่มชีส ร่องมันทอด รับซอสข้น พร้อมทุกคำ ชอบแนวนี้ กดตะกร้าเลย",
+      "tts_script": "ระหว่างรอ มันฝรั่งสุก เตรียมถ้วยจิ้ม วันนี้ลอง ชีสดิปข้น ๆ ของชีสโตะจัง บีบใส่ถ้วย วางข้างจาน มันฝรั่งหยัก ทอดได้ที่ พักให้สะเด็ด สักนิดก่อน แล้วค่อยหยิบ ชิ้นร้อน ๆ มาจุ่มชีส ร่องมันทอด รับซอสข้น พร้อมทุกคำ ชอบแนวนี้ กดตะกร้าเลย",
+      "social_pack": {
+        "tiktok_caption": "ระหว่างรอเฟรนช์ฟรายส์ทอด เตรียมชีสดิปไว้ข้างเตา พอตักขึ้นก็ได้จิ้มตอนร้อน",
+        "reels_caption": "ระหว่างรอเฟรนช์ฟรายส์ทอด เตรียมชีสดิปไว้ข้างเตา พอตักขึ้นก็ได้จิ้มตอนร้อน",
+        "youtube_title": "ระหว่างรอเฟรนช์ฟรายส์ทอด เตรียมชีสดิปไว้ข้างเตา พอตักขึ้นก็ได้จิ้มตอนร้อน",
+        "hashtags": [
+          "ชีสโตะจัง",
+          "ชีสดิป",
+          "เฟรนช์ฟรายส์",
+          "ของว่าง"
+        ],
+        "pinned_comment_cta": "คุณชอบจิ้มกับอะไร?"
+      },
+      "social_files": {
+        "json": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_social.json",
+        "txt": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_social.txt"
+      },
+      "cut_mode": "matrix_beat",
+      "cut_segments": [
+        {
+          "src": 0,
+          "start": 0.0,
+          "len": 2.481,
+          "zoom": 1.0,
+          "cx": 0.5,
+          "cy": 0.5,
+          "shot": "wide_hook",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 2.481,
+          "len": 2.761,
+          "zoom": 1.14,
+          "cx": 0.485,
+          "cy": 0.525,
+          "shot": "vision_subject_focus",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 5.242,
+          "len": 2.35,
+          "zoom": 1.12,
+          "cx": 0.5,
+          "cy": 0.58,
+          "shot": "punch_mid",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 7.592,
+          "len": 3.1,
+          "zoom": 1.14,
+          "cx": 0.485,
+          "cy": 0.525,
+          "shot": "vision_subject_focus",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 10.692,
+          "len": 2.292,
+          "zoom": 1.12,
+          "cx": 0.5,
+          "cy": 0.58,
+          "shot": "punch_mid",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 12.984,
+          "len": 2.977,
+          "zoom": 1.14,
+          "cx": 0.485,
+          "cy": 0.525,
+          "shot": "vision_subject_focus",
+          "beat_synced": true
+        },
+        {
+          "src": 0,
+          "start": 15.961,
+          "len": 2.515,
+          "zoom": 1.0,
+          "cx": 0.5,
+          "cy": 0.5,
+          "shot": "wide_outro",
+          "beat_synced": true
+        }
+      ],
+      "platform": "clean",
+      "aspect": "1:1",
+      "branding": {
+        "logo_applied": false,
+        "progress_bar": {
+          "applied": true,
+          "height_px": 10,
+          "color": "#FFE84D"
+        },
+        "basket_cta": {
+          "applied": true,
+          "text": "กดตะกร้าเหลือง!",
+          "start": 16.23,
+          "end": 19.35
+        },
+        "end_card": {
+          "applied": true,
+          "cta_text": "กดตะกร้าเลย!",
+          "sub_text": "ชีสดิป ชีสโตะจัง",
+          "duration_seconds": 1.7,
+          "total_duration": 21.23
+        },
+        "product_fx": [
+          {
+            "kind": "shine",
+            "start": 4.5,
+            "end": 5.22,
+            "box": [
+              0.07,
+              0.33,
+              0.9,
+              0.72
+            ],
+            "box_end": [
+              0.07,
+              0.33,
+              0.9,
+              0.72
+            ],
+            "count": 4,
+            "size": 1.0,
+            "at": "ของชีสโตะจัง"
+          },
+          {
+            "kind": "sparkle",
+            "start": 9.9,
+            "end": 10.7,
+            "box": [
+              0.23,
+              0.4,
+              0.82,
+              0.66
+            ],
+            "box_end": [
+              0.23,
+              0.4,
+              0.82,
+              0.66
+            ],
+            "count": 4,
+            "size": 1.0,
+            "at": "พักให้สะเด็ด"
+          }
+        ],
+        "censor": {
+          "applied": false
+        },
+        "exposure": {
+          "source": "VID_20261130_203814.mp4",
+          "mean_before": 110.3,
+          "clipped_white": 0.0005,
+          "look_factor": 0.93,
+          "look_factor_from": "clip",
+          "mode": "brighten",
+          "mean_after": 141.8,
+          "mean_final_est": 131.9,
+          "filter": "eq=gamma=1.54"
+        }
+      },
+      "tts": {
+        "voice": "Zephyr",
+        "reused": true
+      },
+      "cover": {
+        "status": "applied",
+        "style": "quality_red_ticket",
+        "style_name": "ตั๋วแดง · ขาวขอบดำ",
+        "position": "top",
+        "scale_factor": 1.0,
+        "duration_mode": "intro_3s",
+        "duration_seconds": 3.0,
+        "animated": true,
+        "text_anim": "slide_lr",
+        "anim_speed": "fast",
+        "custom": null,
+        "lines": [
+          "รอมันทอด",
+          "เตรียมชีสดิป",
+          "จิ้มตอนร้อน"
+        ],
+        "placement": {
+          "stage": "standard",
+          "strategy": "adaptive_face_product",
+          "platform": "clean",
+          "position": "top",
+          "top_percent": 4.8,
+          "scale_factor": 1.0,
+          "selected_rect": [
+            0.2369,
+            0.048,
+            0.7631,
+            0.288
+          ],
+          "selected_face_overlap": 0.0,
+          "selected_product_overlap": 0.0,
+          "selected_sub_overlap": 0.0,
+          "face_count": 1,
+          "single_frame_faces": 2,
+          "protected_boxes": [
+            {
+              "kind": "face",
+              "label": "face",
+              "box": [
+                0.7069,
+                0.4784,
+                0.8509,
+                0.6314
+              ]
+            },
+            {
+              "kind": "product",
+              "label": "มันฝรั่งแท่งหยักในกระทะดำ",
+              "box": [
+                0.07,
+                0.33,
+                0.9,
+                0.72
+              ]
+            }
+          ]
+        }
+      },
+      "visual_callouts": [
+        {
+          "start": 4.63,
+          "end": 6.38,
+          "text": "ตั้งถ้วยรอ"
+        },
+        {
+          "start": 9.28,
+          "end": 11.03,
+          "text": "พักให้สะเด็ด"
+        },
+        {
+          "start": 14.82,
+          "end": 16.57,
+          "text": "รสชีสเต็มปลาย"
+        }
+      ],
+      "subtitles": {
+        "font": "Bai Jamjuree",
+        "font_size": 107,
+        "style": "yellow_pop",
+        "platform": "clean",
+        "position_percent": 74,
+        "bilingual": true,
+        "highlighted_keywords": 1,
+        "reaction_icons": 2,
+        "text_anim": "pop",
+        "anim_speed": "fast",
+        "cues": 20
+      },
+      "qa": {
+        "passed": true,
+        "errors": [],
+        "warnings": [],
+        "audio": {
+          "integrated_lufs": -14.8,
+          "true_peak_dbfs": -3.7,
+          "max_volume_db": -3.7,
+          "mean_volume_db": -18.0,
+          "clipping_risk": false,
+          "too_quiet": false
+        },
+        "copy": {
+          "cue_count": 20,
+          "dangling_punctuation_cues": [],
+          "ungrounded_price_promo_tokens": []
+        },
+        "pronunciation_similarity": 0.924,
+        "visual_cover_diff": {
+          "checked": true,
+          "early_second": 1.0,
+          "early_cover_changed_ratio": 0.8448,
+          "cover_visible_early": true,
+          "late_second": 3.55,
+          "late_zone_changed_ratio": 0.0,
+          "cover_cleared_after_intro": true
+        },
+        "qa_sheet": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_clean_1x1_qa_sheet.jpg"
+      },
+      "elapsed_seconds": 18.94
+    }
+  ],
+  "total_elapsed_seconds": 95.97,
+  "manifest_path": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\manifest.json",
+  "html_report": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\report.html",
+  "zip_export": {
+    "zip_path": "output\\batch_20261202_dip2_chat\\VID_20261130_203814\\VID_20261130_203814_deliverables.zip",
+    "zip_sha256": "3628d9dc4a41a14736c82c197f925dc7ff39defb043a978ce52aa9e8e8bd08a6",
+    "files_packed": 17,
+    "bytes": 104823199
+  }
+}

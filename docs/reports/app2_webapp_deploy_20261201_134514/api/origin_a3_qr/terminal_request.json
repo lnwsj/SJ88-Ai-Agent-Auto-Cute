@@ -1,0 +1,7 @@
+{
+  "pair_id": "origin_a3_qr",
+  "request_id": "d47cd4be-e1cc-4fd6-b8fa-6ad033eb157d",
+  "method": "GET",
+  "url": "http://127.0.0.1:64991/api/jobs",
+  "data": null
+}

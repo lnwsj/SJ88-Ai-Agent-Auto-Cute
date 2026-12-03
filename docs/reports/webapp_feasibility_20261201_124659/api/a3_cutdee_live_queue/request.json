@@ -1,0 +1,12 @@
+{
+  "pair_id": "a3_cutdee_live_queue",
+  "request_id": "191468.140",
+  "id_source": "Chromium CDP",
+  "method": "GET",
+  "url": "https://app.cutdee.com/api/stats/live-queue",
+  "fields": {},
+  "files": [],
+  "headers": {
+    "accept": "*/*"
+  }
+}

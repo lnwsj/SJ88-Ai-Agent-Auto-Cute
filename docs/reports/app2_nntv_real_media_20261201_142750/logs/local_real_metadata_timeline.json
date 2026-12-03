@@ -1,0 +1,158 @@
+[
+  {
+    "file": "input/nntv/new/VID_20261201_125627.mp4",
+    "metadata": {
+      "duration": 17.7358,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    "reference_vad_input": 17.74,
+    "reference_vad_kept": 4.57,
+    "auto_timeline": {
+      "mode": "keep",
+      "reason": "preserve_footage",
+      "sections": [
+        [
+          0.0,
+          17.74
+        ]
+      ],
+      "kept_seconds": 17.74
+    }
+  },
+  {
+    "file": "input/nntv/new/VID_20261201_125847.mp4",
+    "metadata": {
+      "duration": 20.7333,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    "reference_vad_input": 20.73,
+    "reference_vad_kept": 12.7,
+    "auto_timeline": {
+      "mode": "trim",
+      "reason": "speech_pauses",
+      "sections": [
+        [
+          0.184,
+          2.006
+        ],
+        [
+          2.552,
+          5.814
+        ],
+        [
+          8.728,
+          10.128
+        ],
+        [
+          11.64,
+          13.238
+        ],
+        [
+          13.976,
+          18.594
+        ]
+      ],
+      "kept_seconds": 12.7
+    }
+  },
+  {
+    "file": "input/nntv/new/VID_20261201_130102.mp4",
+    "metadata": {
+      "duration": 17.8912,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    "reference_vad_input": 17.89,
+    "reference_vad_kept": 5.894,
+    "auto_timeline": {
+      "mode": "keep",
+      "reason": "preserve_footage",
+      "sections": [
+        [
+          0.0,
+          17.89
+        ]
+      ],
+      "kept_seconds": 17.89
+    }
+  },
+  {
+    "file": "input/nntv/new/VID_20261201_130200.mp4",
+    "metadata": {
+      "duration": 24.3589,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    "reference_vad_input": 24.36,
+    "reference_vad_kept": 14.514,
+    "auto_timeline": {
+      "mode": "keep",
+      "reason": "preserve_footage",
+      "sections": [
+        [
+          0.0,
+          24.36
+        ]
+      ],
+      "kept_seconds": 24.36
+    }
+  },
+  {
+    "file": "input/nntv/VID_20261126_213040.mp4",
+    "metadata": {
+      "duration": 19.6739,
+      "width": 1080,
+      "height": 1920,
+      "encoded_width": 1920,
+      "encoded_height": 1080,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    "reference_vad_input": 19.67,
+    "reference_vad_kept": 4.586,
+    "auto_timeline": {
+      "mode": "keep",
+      "reason": "preserve_footage",
+      "sections": [
+        [
+          0.0,
+          19.67
+        ]
+      ],
+      "kept_seconds": 19.67
+    }
+  }
+]

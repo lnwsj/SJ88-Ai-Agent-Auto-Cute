@@ -1,0 +1,13 @@
+{
+  "pair_id": "skill_wrong-source",
+  "request_id": "be1a80b5-d8f9-4e9e-81fd-a227f09b57e3",
+  "mode": "check",
+  "text_sha256": "e3f1e2a3e47206f88348bec948073e0febeda7379d45933c417003bad433207b",
+  "http": 422,
+  "state": "error",
+  "message": "STOP: VID_20261130_203532: source path, SHA-256 or duration changed. Start a fresh batch.\r\n",
+  "detail": {
+    "exit": 1,
+    "observed_rejection": "source path, SHA-256 or duration changed"
+  }
+}

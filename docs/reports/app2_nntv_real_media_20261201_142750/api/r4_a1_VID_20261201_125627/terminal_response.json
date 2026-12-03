@@ -1,0 +1,113 @@
+{
+  "pair_id": "r4_a1_VID_20261201_125627",
+  "request_id": "6303063a-2346-437f-a9e9-0108aa007318",
+  "status": 200,
+  "body": {
+    "id": "1be83336b14443969fa25ef94bbc2569",
+    "name": "VID_20261201_125627.mp4",
+    "status": "ready",
+    "created_at": 1796112047.7489858,
+    "expires_at": 1796198630.0168161,
+    "input": {
+      "duration": 17.7358,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 129013489,
+      "sha256": "85681139d26172f517a726963611e067ae5a27e61683edbb9d9b3e04dd76f1cd"
+    },
+    "settings": {
+      "caption_language": "th",
+      "cover": true,
+      "cover_text": "ปรุงซุปหม้อนี้",
+      "edit_mode": "auto",
+      "subtitles": true
+    },
+    "poster_url": "/api/jobs/1be83336b14443969fa25ef94bbc2569/poster",
+    "error": null,
+    "video_url": "/api/jobs/1be83336b14443969fa25ef94bbc2569/video",
+    "download_url": "/api/jobs/1be83336b14443969fa25ef94bbc2569/download",
+    "captions_url": "/api/jobs/1be83336b14443969fa25ef94bbc2569/captions",
+    "verification": {
+      "verified": true,
+      "checks": {
+        "portrait_h264": true,
+        "duration": true,
+        "original_audio": true,
+        "cover_burned": true,
+        "cue_order": true,
+        "brightness": true,
+        "speech_cleanup": true
+      },
+      "media": {
+        "duration": 17.706,
+        "width": 1080,
+        "height": 1920,
+        "encoded_width": 1080,
+        "encoded_height": 1920,
+        "rotation": 0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "has_audio": true,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "cover": {
+        "checked": true,
+        "early_second": 1,
+        "early_cover_changed_ratio": 0.1825,
+        "cover_visible_early": true,
+        "late_second": 3.55,
+        "late_zone_changed_ratio": 0,
+        "cover_cleared_after_intro": true
+      },
+      "luma": {
+        "input": 132.1,
+        "footage": 131.45,
+        "output": 128.45,
+        "target": 132.1
+      },
+      "subtitle_cues": 2,
+      "audio": "original",
+      "tts_requests": 0,
+      "denoise": {
+        "tool": "deepfilternet3",
+        "model": "DeepFilterNet3",
+        "seconds": 17.707,
+        "gain_db": 0,
+        "device": "cpu",
+        "noise_floor_before_dbfs": -50.9,
+        "noise_floor_after_dbfs": -91.1
+      },
+      "sha256": "a3bbee723dc2e6d8d01e4bfffabec4084ce205972b6fab5b15a6730e7227427c",
+      "size_bytes": 36608170,
+      "encoder": "h264_nvenc",
+      "build": "app2-20261201_142750-r4",
+      "qr_sampled_frames": 35,
+      "source_sha256": "85681139d26172f517a726963611e067ae5a27e61683edbb9d9b3e04dd76f1cd",
+      "speech": true,
+      "audio_seconds_kept": 17.736,
+      "timeline": {
+        "mode": "keep",
+        "reason": "preserve_footage",
+        "sections": [
+          [
+            0,
+            17.736
+          ]
+        ],
+        "kept_seconds": 17.736
+      },
+      "speech_seconds": 3.552,
+      "subtitle_language": "th",
+      "subtitle_sha256": "71fcdd2ed10fbcb5a1e0837d6a113fc9ddcb2aa74b808679dedc7e2d7317ff5e"
+    },
+    "attempts": 1,
+    "error_code": null
+  }
+}

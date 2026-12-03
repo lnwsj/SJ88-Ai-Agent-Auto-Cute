@@ -1,0 +1,39 @@
+{
+  "stem": "VID_20261201_103350",
+  "initial_presentation": {
+    "tiktok": [],
+    "reels": [],
+    "clean": []
+  },
+  "cover": {
+    "position": "bottom",
+    "scale": 0.73
+  },
+  "retimed": [
+    {
+      "text": "เริ่มบาง ๆ ก่อน",
+      "anchor": "แค่แตะชีส",
+      "cue_start": 5.22,
+      "start": 5.07,
+      "end": 6.67
+    },
+    {
+      "text": "เพิ่มชีสอีกนิด",
+      "anchor": "เกือบครึ่งชิ้น",
+      "cue_start": 10.522,
+      "start": 10.37,
+      "end": 11.97
+    },
+    {
+      "text": "เลือกแบบที่ชอบ",
+      "anchor": "เลือกได้เลย",
+      "cue_start": 16.74,
+      "start": 16.59,
+      "end": 18.19
+    }
+  ],
+  "source_sha256": "65f19c9a0cefbeadc03581af8438e485ba412b0471db35088728ac698e485e69",
+  "initial_reels_sha256": "ee1fd28793a1fe8dd15caf3e7837adac0fe710c1dca6a266cdbb294e23d43da3",
+  "original_take_sha256": "de0c76004d1f8446eabf0c73ac7ea532293e85e67d01ce39da1c1817c0dc3d30",
+  "first_cut_count": 8
+}

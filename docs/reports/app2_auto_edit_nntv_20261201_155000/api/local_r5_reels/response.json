@@ -1,0 +1,41 @@
+{
+  "pair_id": "local_r5_reels",
+  "request_id": "8ceb762f-4981-4826-907b-89466ebf7743",
+  "status": 202,
+  "body": {
+    "id": "d9430edf27404288885b2afe1b1f0908",
+    "name": "original_tone.mp4",
+    "status": "queued",
+    "created_at": 1796115347.205087,
+    "expires_at": 1796201747.5959482,
+    "input": {
+      "duration": 5.6,
+      "width": 360,
+      "height": 640,
+      "encoded_width": 360,
+      "encoded_height": 640,
+      "rotation": 0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 60849,
+      "sha256": "fc4d0fba741f651999b7f3189437030a35c7a36c63ac4991ead6c681bb219be2"
+    },
+    "settings": {
+      "caption_language": "auto",
+      "cover": true,
+      "cover_text": "คลิปสาธิต",
+      "edit_mode": "auto",
+      "subtitles": false
+    },
+    "poster_url": "/api/jobs/d9430edf27404288885b2afe1b1f0908/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

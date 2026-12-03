@@ -1,0 +1,16 @@
+{
+  "pair_id": "product_review_VID_20261126_213040",
+  "request_id": "2912dff6-d33a-4126-9777-81265fab6282",
+  "collected_at": "2026-12-01T16:55:47.811+07:00",
+  "timing": {
+    "startTime": 1796118928703.0972,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.399,
+    "responseStart": 19082.793,
+    "responseEnd": 19083.808
+  }
+}

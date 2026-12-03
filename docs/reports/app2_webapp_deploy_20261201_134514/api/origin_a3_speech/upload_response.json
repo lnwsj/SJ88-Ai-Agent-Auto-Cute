@@ -1,0 +1,31 @@
+{
+  "pair_id": "origin_a3_speech",
+  "request_id": "bb125113-2aee-4507-8484-d2dfedda6cc3",
+  "status": 201,
+  "body": {
+    "id": "da18f37e72484d1eb00de2464bfaa368",
+    "name": "speech_with_cover.mp4",
+    "status": "draft",
+    "created_at": 1796109464.2394388,
+    "expires_at": 1796195864.521169,
+    "input": {
+      "duration": 9,
+      "width": 360,
+      "height": 640,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 62138,
+      "sha256": "be8b3a43252b184b9665d69c6abe17a24c9a693b4bb63c83bdbe265c4a8ca6bf"
+    },
+    "settings": {},
+    "poster_url": "/api/jobs/da18f37e72484d1eb00de2464bfaa368/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

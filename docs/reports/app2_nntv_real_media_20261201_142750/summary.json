@@ -1,0 +1,983 @@
+{
+  "task": "app2_nntv_real_media_20261201_142750",
+  "generated_at": "2026-12-01T15:13:25+07:00",
+  "overall": "PASS_TECHNICAL",
+  "release": "app2-20261201_142750-r4",
+  "engine_head": "f91bff86e8ff749e9badec3e3fe23419dec6fe0f",
+  "tls": {
+    "status": "PASS",
+    "domain": "app2.cutdee.com",
+    "ip": "110.164.203.216",
+    "issuer": "Let's Encrypt YE2",
+    "certificate_valid_until": "2027-03-01T06:31:01Z",
+    "http_redirect": 308,
+    "https_status": 200,
+    "renewal_dry_run": "PASS",
+    "origin": "logs/ssl_origin_readback.log",
+    "public": "logs/ssl_release_r4_readback.log",
+    "renewal": "logs/ssl_renewal_dry_run.log",
+    "live_chain": "logs/ssl_certificate_live_chain.log"
+  },
+  "groups": {
+    "real_auto": {
+      "pairs": 5,
+      "pass": 5,
+      "complete_pct": 100.0,
+      "consistent_pct": 100.0,
+      "checks_passed": 145,
+      "checks_total": 145
+    },
+    "real_trim_override": {
+      "pairs": 1,
+      "pass": 1,
+      "complete_pct": 100.0,
+      "consistent_pct": 100.0,
+      "checks_passed": 29,
+      "checks_total": 29
+    },
+    "local_regression": {
+      "pairs": 3,
+      "pass": 3,
+      "complete_pct": 100.0,
+      "consistent_pct": 100.0,
+      "checks_passed": 31,
+      "checks_total": 31
+    }
+  },
+  "critical_errors": 0,
+  "media_failures": [],
+  "source_count": 5,
+  "total_source_bytes": 617350731,
+  "real_export_count": 5,
+  "thai_caption_semantic_review": "pending human confirmation",
+  "clips": [
+    {
+      "pair_id": "r4_a1_VID_20261201_125627",
+      "input": "input/nntv/new/VID_20261201_125627.mp4",
+      "input_sha256": "85681139d26172f517a726963611e067ae5a27e61683edbb9d9b3e04dd76f1cd",
+      "source_unchanged": true,
+      "dimensions": [
+        2160,
+        3840
+      ],
+      "source_bytes": 129013489,
+      "source_duration": 17.735792,
+      "output_duration": 17.706,
+      "edit_mode": "keep",
+      "timeline_reason": "preserve_footage",
+      "timeline": {
+        "mode": "keep",
+        "reason": "preserve_footage",
+        "sections": [
+          [
+            0,
+            17.736
+          ]
+        ],
+        "kept_seconds": 17.736
+      },
+      "subtitle_count": 2,
+      "artifact_mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_nntv_real_media_20261201_142750\\r4_a1\\VID_20261201_125627\\VID_20261201_125627_reels.mp4",
+      "artifact_srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_nntv_real_media_20261201_142750\\r4_a1\\VID_20261201_125627\\VID_20261201_125627_reels.srt",
+      "sha256_mp4": "a3bbee723dc2e6d8d01e4bfffabec4084ce205972b6fab5b15a6730e7227427c",
+      "sha256_srt": "71fcdd2ed10fbcb5a1e0837d6a113fc9ddcb2aa74b808679dedc7e2d7317ff5e",
+      "tts_requests": 0,
+      "denoise": {
+        "tool": "deepfilternet3",
+        "model": "DeepFilterNet3",
+        "seconds": 17.707,
+        "gain_db": 0,
+        "device": "cpu",
+        "noise_floor_before_dbfs": -50.9,
+        "noise_floor_after_dbfs": -91.1
+      },
+      "luma": {
+        "input": 132.1,
+        "footage": 131.45,
+        "output": 128.45,
+        "target": 132.1
+      },
+      "cover": {
+        "checked": true,
+        "early_second": 1,
+        "early_cover_changed_ratio": 0.1825,
+        "cover_visible_early": true,
+        "late_second": 3.55,
+        "late_zone_changed_ratio": 0,
+        "cover_cleared_after_intro": true
+      },
+      "qr_sampled_frames": 35,
+      "bytes": 36608170,
+      "audio_alignment": {
+        "method": "normalized bandpassed audio correlation at mapped output times",
+        "matched": 12,
+        "examined": 12,
+        "max_abs_offset_s": 0.0,
+        "windows": [
+          {
+            "at": 0.15,
+            "offset_s": 0.0,
+            "correlation": 0.838
+          },
+          {
+            "at": 0.8,
+            "offset_s": 0.0,
+            "correlation": 0.828
+          },
+          {
+            "at": 2.1,
+            "offset_s": 0.0,
+            "correlation": 0.756
+          },
+          {
+            "at": 8.6,
+            "offset_s": 0.0,
+            "correlation": 0.887
+          },
+          {
+            "at": 9.25,
+            "offset_s": 0.0,
+            "correlation": 0.972
+          },
+          {
+            "at": 9.9,
+            "offset_s": 0.0,
+            "correlation": 0.991
+          },
+          {
+            "at": 11.85,
+            "offset_s": 0.0,
+            "correlation": 0.857
+          },
+          {
+            "at": 12.5,
+            "offset_s": 0.0,
+            "correlation": 0.996
+          },
+          {
+            "at": 13.15,
+            "offset_s": 0.0,
+            "correlation": 0.996
+          },
+          {
+            "at": 13.8,
+            "offset_s": 0.0,
+            "correlation": 0.445
+          },
+          {
+            "at": 14.45,
+            "offset_s": 0.0,
+            "correlation": 0.719
+          },
+          {
+            "at": 15.75,
+            "offset_s": 0.0,
+            "correlation": 0.521
+          }
+        ]
+      },
+      "output_loudness": {
+        "integrated_lufs": -26.08,
+        "true_peak_dbtp": -8.99,
+        "loudness_range_lu": 23.5
+      },
+      "source_loudness": {
+        "integrated_lufs": -29.2,
+        "true_peak_dbtp": -8.54,
+        "loudness_range_lu": 16.9
+      },
+      "subtitle_duration_min": 1.09,
+      "independent_asr_agreement": 0.32,
+      "checks": {
+        "peak_below_zero": true,
+        "audio_delay_under_one_second": true,
+        "portrait_frame_agreement": true,
+        "subtitle_time_and_count": true
+      },
+      "moments": "screenshots/r4_a1_VID_20261201_125627_moments.jpg",
+      "sub_sync": "screenshots/r4_a1_VID_20261201_125627_sub_sync.jpg",
+      "analysis": "logs/r4_a1_VID_20261201_125627_inspection.json",
+      "transcript_review": "logs/r4_a1_VID_20261201_125627_speech_asr_review.json",
+      "source_asr": "logs/source_VID_20261201_125627_asr.json",
+      "source_silero_speech_seconds": 2.24
+    },
+    {
+      "pair_id": "r4_a1_VID_20261201_125847",
+      "input": "input/nntv/new/VID_20261201_125847.mp4",
+      "input_sha256": "b251fc473b74a833798258551192485e974f5508c9f877e7ec61062bd593de72",
+      "source_unchanged": true,
+      "dimensions": [
+        2160,
+        3840
+      ],
+      "source_bytes": 138054850,
+      "source_duration": 20.733333,
+      "output_duration": 14.471,
+      "edit_mode": "trim",
+      "timeline_reason": "speech_pauses",
+      "timeline": {
+        "mode": "trim",
+        "reason": "speech_pauses",
+        "sections": [
+          [
+            0,
+            6.214
+          ],
+          [
+            8.328,
+            10.118
+          ],
+          [
+            11.528,
+            13.222
+          ],
+          [
+            14.088,
+            18.866
+          ]
+        ],
+        "kept_seconds": 14.476
+      },
+      "subtitle_count": 11,
+      "artifact_mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_nntv_real_media_20261201_142750\\r4_a1\\VID_20261201_125847\\VID_20261201_125847_reels.mp4",
+      "artifact_srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_nntv_real_media_20261201_142750\\r4_a1\\VID_20261201_125847\\VID_20261201_125847_reels.srt",
+      "sha256_mp4": "cec932a20fcbda8f69a1c676e378deb25b9178fc4de28c9f332c8f5b28e7f2b9",
+      "sha256_srt": "4f679e188317f3c5787f480ffb33de2d3c8fa0e1d307c58c599a08fe58425993",
+      "tts_requests": 0,
+      "denoise": {
+        "tool": "deepfilternet3",
+        "model": "DeepFilterNet3",
+        "seconds": 14.471,
+        "gain_db": 0,
+        "device": "cpu",
+        "noise_floor_before_dbfs": -50.9,
+        "noise_floor_after_dbfs": -93.2
+      },
+      "luma": {
+        "input": 129.2,
+        "footage": 137.31,
+        "output": 129.4,
+        "target": 132
+      },
+      "cover": {
+        "checked": true,
+        "early_second": 1,
+        "early_cover_changed_ratio": 0.1815,
+        "cover_visible_early": true,
+        "late_second": 3.55,
+        "late_zone_changed_ratio": 0.0096,
+        "cover_cleared_after_intro": true
+      },
+      "qr_sampled_frames": 41,
+      "bytes": 28777911,
+      "audio_alignment": {
+        "method": "normalized bandpassed audio correlation at mapped output times",
+        "matched": 10,
+        "examined": 10,
+        "max_abs_offset_s": 0.0136,
+        "windows": [
+          {
+            "at": 2.1,
+            "offset_s": 0.0,
+            "correlation": 0.994
+          },
+          {
+            "at": 2.75,
+            "offset_s": 0.0,
+            "correlation": 0.997
+          },
+          {
+            "at": 3.4,
+            "offset_s": 0.0,
+            "correlation": 0.996
+          },
+          {
+            "at": 4.05,
+            "offset_s": 0.0,
+            "correlation": 0.959
+          },
+          {
+            "at": 4.7,
+            "offset_s": 0.0,
+            "correlation": 0.983
+          },
+          {
+            "at": 8.6,
+            "offset_s": 0.0036,
+            "correlation": 0.958
+          },
+          {
+            "at": 11.2,
+            "offset_s": 0.0136,
+            "correlation": 0.995
+          },
+          {
+            "at": 11.85,
+            "offset_s": 0.0136,
+            "correlation": 0.996
+          },
+          {
+            "at": 12.5,
+            "offset_s": 0.0136,
+            "correlation": 0.995
+          },
+          {
+            "at": 13.15,
+            "offset_s": 0.0136,
+            "correlation": 0.839
+          }
+        ]
+      },
+      "output_loudness": {
+        "integrated_lufs": -17.33,
+        "true_peak_dbtp": -0.73,
+        "loudness_range_lu": 18.7
+      },
+      "source_loudness": {
+        "integrated_lufs": -17.2,
+        "true_peak_dbtp": -1.17,
+        "loudness_range_lu": 22.8
+      },
+      "subtitle_duration_min": 0.5,
+      "independent_asr_agreement": 0.595,
+      "checks": {
+        "peak_below_zero": true,
+        "audio_delay_under_one_second": true,
+        "portrait_frame_agreement": true,
+        "subtitle_time_and_count": true
+      },
+      "moments": "screenshots/r4_a1_VID_20261201_125847_moments.jpg",
+      "sub_sync": "screenshots/r4_a1_VID_20261201_125847_sub_sync.jpg",
+      "analysis": "logs/r4_a1_VID_20261201_125847_inspection.json",
+      "transcript_review": "logs/r4_a1_VID_20261201_125847_speech_asr_review.json",
+      "source_asr": "logs/source_VID_20261201_125847_asr.json",
+      "source_silero_speech_seconds": 10.624
+    },
+    {
+      "pair_id": "r4_a1_VID_20261201_130102",
+      "input": "input/nntv/new/VID_20261201_130102.mp4",
+      "input_sha256": "7bc7bb204e3ba5a2998ee59eddd3db43b83080dbb514c186b7b2663cf62d0526",
+      "source_unchanged": true,
+      "dimensions": [
+        2160,
+        3840
+      ],
+      "source_bytes": 142120024,
+      "source_duration": 17.891229,
+      "output_duration": 17.8667,
+      "edit_mode": "keep",
+      "timeline_reason": "preserve_footage",
+      "timeline": {
+        "mode": "keep",
+        "reason": "preserve_footage",
+        "sections": [
+          [
+            0,
+            17.891
+          ]
+        ],
+        "kept_seconds": 17.891
+      },
+      "subtitle_count": 3,
+      "artifact_mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_nntv_real_media_20261201_142750\\r4_a1\\VID_20261201_130102\\VID_20261201_130102_reels.mp4",
+      "artifact_srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_nntv_real_media_20261201_142750\\r4_a1\\VID_20261201_130102\\VID_20261201_130102_reels.srt",
+      "sha256_mp4": "60adbc4c05f62df2e30bfeb37cebff5ff2e46e3a63432621eff77ab8a50095dd",
+      "sha256_srt": "2f44dc0b25ad9f08216634ae1756a1723714a797b15b721561c863ce409d548c",
+      "tts_requests": 0,
+      "denoise": {
+        "tool": "deepfilternet3",
+        "model": "DeepFilterNet3",
+        "seconds": 17.877,
+        "gain_db": 0,
+        "device": "cpu",
+        "noise_floor_before_dbfs": -47.9,
+        "noise_floor_after_dbfs": -89.8
+      },
+      "luma": {
+        "input": 132,
+        "footage": 128.28,
+        "output": 127.19,
+        "target": 132
+      },
+      "cover": {
+        "checked": true,
+        "early_second": 1,
+        "early_cover_changed_ratio": 0.1431,
+        "cover_visible_early": true,
+        "late_second": 3.55,
+        "late_zone_changed_ratio": 0.0132,
+        "cover_cleared_after_intro": true
+      },
+      "qr_sampled_frames": 36,
+      "bytes": 36595781,
+      "audio_alignment": {
+        "method": "normalized bandpassed audio correlation at mapped output times",
+        "matched": 12,
+        "examined": 12,
+        "max_abs_offset_s": 0.0,
+        "windows": [
+          {
+            "at": 2.75,
+            "offset_s": 0.0,
+            "correlation": 0.876
+          },
+          {
+            "at": 3.4,
+            "offset_s": 0.0,
+            "correlation": 0.919
+          },
+          {
+            "at": 4.05,
+            "offset_s": 0.0,
+            "correlation": 0.581
+          },
+          {
+            "at": 4.7,
+            "offset_s": 0.0,
+            "correlation": 0.63
+          },
+          {
+            "at": 5.35,
+            "offset_s": 0.0,
+            "correlation": 0.869
+          },
+          {
+            "at": 6.0,
+            "offset_s": 0.0,
+            "correlation": 0.884
+          },
+          {
+            "at": 7.3,
+            "offset_s": 0.0,
+            "correlation": 0.931
+          },
+          {
+            "at": 7.95,
+            "offset_s": 0.0,
+            "correlation": 0.982
+          },
+          {
+            "at": 8.6,
+            "offset_s": 0.0,
+            "correlation": 0.971
+          },
+          {
+            "at": 13.8,
+            "offset_s": 0.0,
+            "correlation": 0.462
+          },
+          {
+            "at": 14.45,
+            "offset_s": 0.0,
+            "correlation": 0.516
+          },
+          {
+            "at": 16.4,
+            "offset_s": 0.0,
+            "correlation": 0.625
+          }
+        ]
+      },
+      "output_loudness": {
+        "integrated_lufs": -35.58,
+        "true_peak_dbtp": -19.38,
+        "loudness_range_lu": 20.6
+      },
+      "source_loudness": {
+        "integrated_lufs": -33.77,
+        "true_peak_dbtp": -11.9,
+        "loudness_range_lu": 8.9
+      },
+      "subtitle_duration_min": 1.02,
+      "independent_asr_agreement": 0.133,
+      "checks": {
+        "peak_below_zero": true,
+        "audio_delay_under_one_second": true,
+        "portrait_frame_agreement": true,
+        "subtitle_time_and_count": true
+      },
+      "moments": "screenshots/r4_a1_VID_20261201_130102_moments.jpg",
+      "sub_sync": "screenshots/r4_a1_VID_20261201_130102_sub_sync.jpg",
+      "analysis": "logs/r4_a1_VID_20261201_130102_inspection.json",
+      "transcript_review": "logs/r4_a1_VID_20261201_130102_speech_asr_review.json",
+      "source_asr": "logs/source_VID_20261201_130102_asr.json",
+      "source_silero_speech_seconds": 4.544
+    },
+    {
+      "pair_id": "r4_a1_VID_20261201_130200",
+      "input": "input/nntv/new/VID_20261201_130200.mp4",
+      "input_sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f",
+      "source_unchanged": true,
+      "dimensions": [
+        2160,
+        3840
+      ],
+      "source_bytes": 168438235,
+      "source_duration": 24.358854,
+      "output_duration": 16.504,
+      "edit_mode": "trim",
+      "timeline_reason": "speech_pauses",
+      "timeline": {
+        "mode": "trim",
+        "reason": "speech_pauses",
+        "sections": [
+          [
+            4.584,
+            8.134
+          ],
+          [
+            10.184,
+            23.154
+          ]
+        ],
+        "kept_seconds": 16.52
+      },
+      "subtitle_count": 12,
+      "artifact_mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_nntv_real_media_20261201_142750\\r4_a1\\VID_20261201_130200\\VID_20261201_130200_reels.mp4",
+      "artifact_srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_nntv_real_media_20261201_142750\\r4_a1\\VID_20261201_130200\\VID_20261201_130200_reels.srt",
+      "sha256_mp4": "c02aa190f20fe6977353858ea12e5668548addc98d38263f4f1d1d00458d1178",
+      "sha256_srt": "0a7ea04bf7d91bd96422dac7508f577bb88113416507c8c052b90f70ecf61aa3",
+      "tts_requests": 0,
+      "denoise": {
+        "tool": "deepfilternet3",
+        "model": "DeepFilterNet3",
+        "seconds": 16.504,
+        "gain_db": 0,
+        "device": "cpu",
+        "noise_floor_before_dbfs": -48.2,
+        "noise_floor_after_dbfs": -101.2
+      },
+      "luma": {
+        "input": 128.5,
+        "footage": 134.88,
+        "output": 127.69,
+        "target": 132
+      },
+      "cover": {
+        "checked": true,
+        "early_second": 1,
+        "early_cover_changed_ratio": 0.1812,
+        "cover_visible_early": true,
+        "late_second": 3.55,
+        "late_zone_changed_ratio": 0.0083,
+        "cover_cleared_after_intro": true
+      },
+      "qr_sampled_frames": 49,
+      "bytes": 33628908,
+      "audio_alignment": {
+        "method": "normalized bandpassed audio correlation at mapped output times",
+        "matched": 12,
+        "examined": 12,
+        "max_abs_offset_s": 0.0227,
+        "windows": [
+          {
+            "at": 4.05,
+            "offset_s": 0.0227,
+            "correlation": 0.956
+          },
+          {
+            "at": 4.7,
+            "offset_s": 0.0227,
+            "correlation": 0.972
+          },
+          {
+            "at": 7.95,
+            "offset_s": 0.0227,
+            "correlation": 0.987
+          },
+          {
+            "at": 8.6,
+            "offset_s": 0.0227,
+            "correlation": 0.937
+          },
+          {
+            "at": 9.25,
+            "offset_s": 0.0227,
+            "correlation": 0.972
+          },
+          {
+            "at": 9.9,
+            "offset_s": 0.0227,
+            "correlation": 0.941
+          },
+          {
+            "at": 10.55,
+            "offset_s": 0.0227,
+            "correlation": 0.935
+          },
+          {
+            "at": 11.85,
+            "offset_s": 0.0227,
+            "correlation": 0.938
+          },
+          {
+            "at": 12.5,
+            "offset_s": 0.0227,
+            "correlation": 0.917
+          },
+          {
+            "at": 13.15,
+            "offset_s": 0.0227,
+            "correlation": 0.985
+          },
+          {
+            "at": 13.8,
+            "offset_s": 0.0227,
+            "correlation": 0.97
+          },
+          {
+            "at": 14.45,
+            "offset_s": 0.0227,
+            "correlation": 0.956
+          }
+        ]
+      },
+      "output_loudness": {
+        "integrated_lufs": -31.81,
+        "true_peak_dbtp": -11.37,
+        "loudness_range_lu": 7.6
+      },
+      "source_loudness": {
+        "integrated_lufs": -31.77,
+        "true_peak_dbtp": -7.71,
+        "loudness_range_lu": 11.4
+      },
+      "subtitle_duration_min": 0.5,
+      "independent_asr_agreement": 0.248,
+      "checks": {
+        "peak_below_zero": true,
+        "audio_delay_under_one_second": true,
+        "portrait_frame_agreement": true,
+        "subtitle_time_and_count": true
+      },
+      "moments": "screenshots/r4_a1_VID_20261201_130200_moments.jpg",
+      "sub_sync": "screenshots/r4_a1_VID_20261201_130200_sub_sync.jpg",
+      "analysis": "logs/r4_a1_VID_20261201_130200_inspection.json",
+      "transcript_review": "logs/r4_a1_VID_20261201_130200_speech_asr_review.json",
+      "source_asr": "logs/source_VID_20261201_130200_asr.json",
+      "source_silero_speech_seconds": 12.416
+    },
+    {
+      "pair_id": "r4_a1_VID_20261126_213040",
+      "input": "input/nntv/VID_20261126_213040.mp4",
+      "input_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+      "source_unchanged": true,
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "source_bytes": 39724133,
+      "source_duration": 19.673854,
+      "output_duration": 19.6667,
+      "edit_mode": "keep",
+      "timeline_reason": "preserve_footage",
+      "timeline": {
+        "mode": "keep",
+        "reason": "preserve_footage",
+        "sections": [
+          [
+            0,
+            19.674
+          ]
+        ],
+        "kept_seconds": 19.674
+      },
+      "subtitle_count": 2,
+      "artifact_mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_nntv_real_media_20261201_142750\\r4_a1\\VID_20261126_213040\\VID_20261126_213040_reels.mp4",
+      "artifact_srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_nntv_real_media_20261201_142750\\r4_a1\\VID_20261126_213040\\VID_20261126_213040_reels.srt",
+      "sha256_mp4": "06cced753ea706d4dcb32c587c5b97771ff771e0335618241a22d1f0dc3a0560",
+      "sha256_srt": "2669a580988542a6a25c33748958da7ffcb0a85d9e9ba423ecf16dacf8063818",
+      "tts_requests": 0,
+      "denoise": {
+        "tool": "deepfilternet3",
+        "model": "DeepFilterNet3",
+        "seconds": 19.669,
+        "gain_db": 0,
+        "device": "cpu",
+        "noise_floor_before_dbfs": -59.9,
+        "noise_floor_after_dbfs": -120
+      },
+      "luma": {
+        "input": 131.7,
+        "footage": 130.4,
+        "output": 126.41,
+        "target": 132
+      },
+      "cover": {
+        "checked": true,
+        "early_second": 1,
+        "early_cover_changed_ratio": 0.1732,
+        "cover_visible_early": true,
+        "late_second": 3.55,
+        "late_zone_changed_ratio": 0,
+        "cover_cleared_after_intro": true
+      },
+      "qr_sampled_frames": 39,
+      "bytes": 39280069,
+      "audio_alignment": {
+        "method": "normalized bandpassed audio correlation at mapped output times",
+        "matched": 13,
+        "examined": 13,
+        "max_abs_offset_s": 0.583,
+        "windows": [
+          {
+            "at": 0.15,
+            "offset_s": -0.0136,
+            "correlation": 0.753
+          },
+          {
+            "at": 0.8,
+            "offset_s": 0.0,
+            "correlation": 0.577
+          },
+          {
+            "at": 2.75,
+            "offset_s": 0.0,
+            "correlation": 0.697
+          },
+          {
+            "at": 3.4,
+            "offset_s": 0.0,
+            "correlation": 0.453
+          },
+          {
+            "at": 4.7,
+            "offset_s": 0.0,
+            "correlation": 0.448
+          },
+          {
+            "at": 5.35,
+            "offset_s": -0.583,
+            "correlation": 0.409
+          },
+          {
+            "at": 6.0,
+            "offset_s": 0.0,
+            "correlation": 0.739
+          },
+          {
+            "at": 6.65,
+            "offset_s": 0.0,
+            "correlation": 0.967
+          },
+          {
+            "at": 7.3,
+            "offset_s": 0.0,
+            "correlation": 0.995
+          },
+          {
+            "at": 7.95,
+            "offset_s": 0.0,
+            "correlation": 0.934
+          },
+          {
+            "at": 16.4,
+            "offset_s": 0.0,
+            "correlation": 0.744
+          },
+          {
+            "at": 17.05,
+            "offset_s": 0.0,
+            "correlation": 0.839
+          },
+          {
+            "at": 17.7,
+            "offset_s": 0.0,
+            "correlation": 0.402
+          }
+        ]
+      },
+      "output_loudness": {
+        "integrated_lufs": -25.38,
+        "true_peak_dbtp": -11.28,
+        "loudness_range_lu": 19.6
+      },
+      "source_loudness": {
+        "integrated_lufs": -28.2,
+        "true_peak_dbtp": -7.0,
+        "loudness_range_lu": 16.4
+      },
+      "subtitle_duration_min": 0.57,
+      "independent_asr_agreement": 0.957,
+      "checks": {
+        "peak_below_zero": true,
+        "audio_delay_under_one_second": true,
+        "portrait_frame_agreement": true,
+        "subtitle_time_and_count": true
+      },
+      "moments": "screenshots/r4_a1_VID_20261126_213040_moments.jpg",
+      "sub_sync": "screenshots/r4_a1_VID_20261126_213040_sub_sync.jpg",
+      "analysis": "logs/r4_a1_VID_20261126_213040_inspection.json",
+      "transcript_review": "logs/r4_a1_VID_20261126_213040_speech_asr_review.json",
+      "source_asr": "logs/source_VID_20261126_213040_asr.json",
+      "source_silero_speech_seconds": 3.936
+    },
+    {
+      "pair_id": "r4_trim_VID_20261126_213040",
+      "input": "input/nntv/VID_20261126_213040.mp4",
+      "input_sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2",
+      "source_unchanged": true,
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "source_bytes": 39724133,
+      "source_duration": 19.673854,
+      "output_duration": 5.385,
+      "edit_mode": "trim",
+      "timeline_reason": "speech_pauses",
+      "timeline": {
+        "mode": "trim",
+        "reason": "speech_pauses",
+        "sections": [
+          [
+            3.624,
+            9.01
+          ]
+        ],
+        "kept_seconds": 5.386
+      },
+      "subtitle_count": 2,
+      "artifact_mp4": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_nntv_real_media_20261201_142750\\r4_trim\\VID_20261126_213040\\VID_20261126_213040_reels.mp4",
+      "artifact_srt": "C:\\Users\\sj88888888\\Documents\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\app2_nntv_real_media_20261201_142750\\r4_trim\\VID_20261126_213040\\VID_20261126_213040_reels.srt",
+      "sha256_mp4": "5f97e5b2c3c6e0be5a30fee2583ec3b854375999f2226b98ed25aa64b4785073",
+      "sha256_srt": "9e5bec139133b4cd8feac8c2e869c2c67fee47f174c3695169a0c689ff8e6479",
+      "tts_requests": 0,
+      "denoise": {
+        "tool": "deepfilternet3",
+        "model": "DeepFilterNet3",
+        "seconds": 5.386,
+        "gain_db": 0,
+        "device": "cpu",
+        "noise_floor_before_dbfs": -59,
+        "noise_floor_after_dbfs": -120
+      },
+      "luma": {
+        "input": 131.7,
+        "footage": 128.74,
+        "output": 125.51,
+        "target": 132
+      },
+      "cover": {
+        "checked": true,
+        "early_second": 1,
+        "early_cover_changed_ratio": 0.1701,
+        "cover_visible_early": true,
+        "late_second": 3.55,
+        "late_zone_changed_ratio": 0.0103,
+        "cover_cleared_after_intro": true
+      },
+      "qr_sampled_frames": 39,
+      "bytes": 10399710,
+      "audio_alignment": {
+        "method": "normalized bandpassed audio correlation at mapped output times",
+        "matched": 4,
+        "examined": 4,
+        "max_abs_offset_s": 0.0032,
+        "windows": [
+          {
+            "at": 1.45,
+            "offset_s": 0.0032,
+            "correlation": 0.948
+          },
+          {
+            "at": 2.75,
+            "offset_s": 0.0032,
+            "correlation": 0.942
+          },
+          {
+            "at": 3.4,
+            "offset_s": 0.0032,
+            "correlation": 0.957
+          },
+          {
+            "at": 4.05,
+            "offset_s": 0.0032,
+            "correlation": 0.985
+          }
+        ]
+      },
+      "output_loudness": {
+        "integrated_lufs": -26.07,
+        "true_peak_dbtp": -12.7,
+        "loudness_range_lu": 2.6
+      },
+      "source_loudness": {
+        "integrated_lufs": -28.2,
+        "true_peak_dbtp": -7.0,
+        "loudness_range_lu": 16.4
+      },
+      "subtitle_duration_min": 0.57,
+      "independent_asr_agreement": 0.647,
+      "checks": {
+        "peak_below_zero": true,
+        "audio_delay_under_one_second": true,
+        "portrait_frame_agreement": true,
+        "subtitle_time_and_count": true
+      },
+      "moments": "screenshots/r4_trim_VID_20261126_213040_moments.jpg",
+      "sub_sync": "screenshots/r4_trim_VID_20261126_213040_sub_sync.jpg",
+      "analysis": "logs/r4_trim_VID_20261126_213040_inspection.json",
+      "transcript_review": "logs/r4_trim_VID_20261126_213040_speech_asr_review.json",
+      "source_asr": "logs/source_VID_20261126_213040_asr.json",
+      "source_silero_speech_seconds": 3.936
+    }
+  ],
+  "tracker": {
+    "started": {
+      "id": 20402,
+      "http": 201,
+      "ok": true,
+      "status": "in_progress"
+    },
+    "during": {
+      "id": 20403,
+      "http": 201,
+      "ok": true,
+      "status": "in_progress",
+      "at": "2026-12-01T14:35:33.1358865+07:00"
+    },
+    "caption_fix": {
+      "id": 20404,
+      "http": 201,
+      "ok": true,
+      "status": "in_progress",
+      "at": "2026-12-01T14:59:40.1946554+07:00"
+    },
+    "closeout": {
+      "at": "2026-12-01T15:13:24.3033246+07:00",
+      "final": {
+        "id": 20405,
+        "http": 201,
+        "ok": true,
+        "status": "done"
+      },
+      "patches": [
+        {
+          "id": 20402,
+          "http": 200,
+          "ok": true,
+          "status": "done"
+        },
+        {
+          "id": 20403,
+          "http": 200,
+          "ok": true,
+          "status": "done"
+        },
+        {
+          "id": 20404,
+          "http": 200,
+          "ok": true,
+          "status": "done"
+        },
+        {
+          "id": 20401,
+          "http": 200,
+          "ok": true,
+          "status": "done"
+        }
+      ]
+    }
+  }
+}

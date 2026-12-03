@@ -1,0 +1,11 @@
+{
+  "pair_id": "product_review_VID_20261126_213040",
+  "request_id": "2912dff6-d33a-4126-9777-81265fab6282",
+  "method": "POST",
+  "url": "https://app2.cutdee.com/api/uploads",
+  "data": {
+    "file": "input/nntv/VID_20261126_213040.mp4",
+    "size": 39724133,
+    "sha256": "83f20a99ca10f700c02ec8770eefcc0248ea17822f17dce7577549b72a7bb2d2"
+  }
+}

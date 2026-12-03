@@ -1,0 +1,68 @@
+{
+  "pair_id": "local_a2_invalid",
+  "verdict": "FAIL",
+  "url": "http://127.0.0.1:56778",
+  "complete": false,
+  "consistent": false,
+  "screenshots": [
+    {
+      "file": "screenshots/local_a2_invalid__01_open_page.png",
+      "checkpoint": "01_open_page",
+      "description": "เปิดหน้า Studio และอ่าน runtime health",
+      "url": "http://127.0.0.1:56778/",
+      "sha256": "cb796d6ef0f78b0074f3073657101f4335662fda3aaa8190eef55c9393ca1aac",
+      "at": "2026-12-01T14:05:38.472+07:00"
+    },
+    {
+      "file": "screenshots/local_a2_invalid__02_input_ready.png",
+      "checkpoint": "02_input_ready",
+      "description": "มือถือรอเลือกไฟล์และแสดงชนิดคลิปที่รับ",
+      "url": "http://127.0.0.1:56778/",
+      "sha256": "cb796d6ef0f78b0074f3073657101f4335662fda3aaa8190eef55c9393ca1aac",
+      "at": "2026-12-01T14:05:38.542+07:00"
+    },
+    {
+      "file": "screenshots/local_a2_invalid__03_click_generate.png",
+      "checkpoint": "03_click_generate",
+      "description": "กดเลือกวิดีโอเพื่อทดสอบการปฏิเสธ",
+      "url": "http://127.0.0.1:56778/",
+      "sha256": "756af9e92a5ff4848c1a19242a3b7caba1dc28494957fc245f6a112dd2196bc4",
+      "at": "2026-12-01T14:05:38.663+07:00"
+    },
+    {
+      "file": "screenshots/local_a2_invalid__diagnostic.png",
+      "checkpoint": "diagnostic",
+      "description": "หน้าเว็บขณะเกิดข้อผิดพลาด",
+      "url": "http://127.0.0.1:56778/",
+      "sha256": "5f8ad8e312b6ac8a30684d6b5fa292cf6207d901621c1d51f1745b73a5dcfaba",
+      "at": "2026-12-01T14:05:38.788+07:00"
+    }
+  ],
+  "transactions": [
+    {
+      "request": "api/local_a2_invalid/health_request.json",
+      "response": "api/local_a2_invalid/health_response.json",
+      "timing": "api/local_a2_invalid/health_timing.json",
+      "tag": "health",
+      "request_id": "43d52070-ace0-4969-af31-004645574bec",
+      "request_id_match": true
+    }
+  ],
+  "checks": {
+    "app_identity": true,
+    "worker_ready": true,
+    "no_script_errors": false
+  },
+  "started_at": "2026-12-01T14:05:38.224+07:00",
+  "finished_at": "2026-12-01T14:05:38.802+07:00",
+  "observed_ui": {
+    "build": "local_a2"
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 297, in run\n    action()\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 346, in <lambda>\n    verdicts.append(current.run(lambda:action(current)))\n                                       ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 337, in <lambda>\n    (\"invalid\",390,844,lambda c:c.invalid()),\n                                ^^^^^^^^^^^\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 254, in invalid\n    body=self.packet(response,posted={\"filename\":req_filename})\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SJ8888~1\\AppData\\Local\\Temp\\sj88_app2_deploy_20261201_134514\\qa_app2.py\", line 135, in packet\n    self.page.wait_for_function(\"id => window.app2UploadReceipts[id] !== undefined\",arg=serverid)\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 11942, in wait_for_function\n    self._sync(\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_page.py\", line 1122, in wait_for_function\n    return await self._main_frame.wait_for_function(**locals_to_params(locals()))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 878, in wait_for_function\n    await self._channel.send(\"waitForFunction\", self._timeout, params)\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 69, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 559, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Page.wait_for_function: TypeError: Cannot read properties of undefined (reading '2f910662-e873-4df4-9932-4b0f80418172')\n    at eval (eval at predicate (eval at evaluate (:302:30)), <anonymous>:1:32)\n    at predicate (eval at evaluate (:302:30), <anonymous>:13:25)\n    at next (eval at evaluate (:302:30), <anonymous>:29:29)\n    at eval (eval at evaluate (:302:30), <anonymous>:42:9)\n    at UtilityScript.evaluate (<anonymous>:304:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n",
+  "browser_errors": [
+    "Cannot read properties of undefined (reading '2f910662-e873-4df4-9932-4b0f80418172')"
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 415 (Unsupported Media Type)"
+  ]
+}

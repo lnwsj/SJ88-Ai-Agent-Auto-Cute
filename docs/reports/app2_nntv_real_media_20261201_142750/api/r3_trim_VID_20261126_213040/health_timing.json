@@ -1,0 +1,16 @@
+{
+  "pair_id": "r3_trim_VID_20261126_213040",
+  "request_id": "10c5ed12-be86-416f-b869-aa005d4acce6",
+  "collected_at": "2026-12-01T14:46:16.402+07:00",
+  "timing": {
+    "startTime": 1796111176368.67,
+    "domainLookupStart": -1,
+    "domainLookupEnd": -1,
+    "connectStart": -1,
+    "secureConnectionStart": -1,
+    "connectEnd": -1,
+    "requestStart": 0.339,
+    "responseStart": 23.46,
+    "responseEnd": 24.045
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "pair_id": "r3_trim_VID_20261126_213040",
+  "request_id": "29bfe620-480c-4d01-99f4-a2b367942093",
+  "status": 200,
+  "body": {
+    "bytes": 10400866,
+    "sha256": "b65d5ca031189560f96a02961951328a9d4f8d77e4827120f6a481ab4e4e62c0",
+    "content_type": "video/mp4"
+  }
+}

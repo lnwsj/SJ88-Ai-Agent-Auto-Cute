@@ -1,0 +1,44 @@
+{
+  "pair_id": "skill_wrong-source",
+  "case": "ตรวจต้นฉบับเมื่อ SHA ในบทผิด",
+  "mode": "check",
+  "checks": {
+    "files": true,
+    "pair_id": true,
+    "request_id": true,
+    "mode_text_hash": true,
+    "genuine_browser_exchange": true,
+    "expected_http": true,
+    "effect": true,
+    "timing": true
+  },
+  "error": "",
+  "screenshots": [
+    {
+      "file": "screenshots/skill_wrong-source__01_open_page.png",
+      "sha256": "640b6c05921788d71cdbefe05df670c4566689beeadc85e9b7b927f9c3198d3f"
+    },
+    {
+      "file": "screenshots/skill_wrong-source__02_input_ready.png",
+      "sha256": "de7b786e637fa520941a968f17de0ed0e192542367c93f8674f2c9dca1a96688"
+    },
+    {
+      "file": "screenshots/skill_wrong-source__03_click_generate.png",
+      "sha256": "a8ba90f634f4d5f9af950af429412fe633332b983990b262dcbe6470920115f5"
+    },
+    {
+      "file": "screenshots/skill_wrong-source__04_result_state.png",
+      "sha256": "159b176714fb91d0f8b54d370a046bd6abb56b659c288b79be0ae412466c2206"
+    },
+    {
+      "file": "screenshots/skill_wrong-source__05_audio_ready_or_error.png",
+      "sha256": "ecf91cfcb779f76d69a6c117eb8071d92f5c90905b14d8bc74eb915ea9a18fc6"
+    }
+  ],
+  "request": "api/skill_wrong-source/request.json",
+  "response": "api/skill_wrong-source/response.json",
+  "timing": "api/skill_wrong-source/timing.json",
+  "request_id_match": true,
+  "mode_text_hash_match": true,
+  "pair_verdict": "PASS"
+}

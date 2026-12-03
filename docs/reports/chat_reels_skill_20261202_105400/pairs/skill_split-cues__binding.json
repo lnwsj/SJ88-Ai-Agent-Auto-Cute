@@ -1,0 +1,44 @@
+{
+  "pair_id": "skill_split-cues",
+  "case": "แบ่งบทไทยเป็น cue และเก็บคำแปลไว้ให้ผู้เขียน",
+  "mode": "cues",
+  "checks": {
+    "files": true,
+    "pair_id": true,
+    "request_id": true,
+    "mode_text_hash": true,
+    "genuine_browser_exchange": true,
+    "expected_http": true,
+    "effect": true,
+    "timing": true
+  },
+  "error": "",
+  "screenshots": [
+    {
+      "file": "screenshots/skill_split-cues__01_open_page.png",
+      "sha256": "fabd21bbb8e0b50b577581f0cfb84245836d240afbdaf424c13a9f0762acfc60"
+    },
+    {
+      "file": "screenshots/skill_split-cues__02_input_ready.png",
+      "sha256": "a44250cccc6bd248146277322bf5072f566f1a4ac4f4799f6dbd09a07231b1ce"
+    },
+    {
+      "file": "screenshots/skill_split-cues__03_click_generate.png",
+      "sha256": "9361e33feba8f038dc89bcee6ab1988edf351d33d0819d196cea3a9c0eb744c6"
+    },
+    {
+      "file": "screenshots/skill_split-cues__04_result_state.png",
+      "sha256": "d2bb75319d7c7b970b7bcf33e6ace2828054d9274c27e038e56a447f1a5eafeb"
+    },
+    {
+      "file": "screenshots/skill_split-cues__05_audio_ready_or_error.png",
+      "sha256": "255399b9d62ec0851feaf3967d4639f17542a0b3ee7058e3fe665ef921271016"
+    }
+  ],
+  "request": "api/skill_split-cues/request.json",
+  "response": "api/skill_split-cues/response.json",
+  "timing": "api/skill_split-cues/timing.json",
+  "request_id_match": true,
+  "mode_text_hash_match": true,
+  "pair_verdict": "PASS"
+}

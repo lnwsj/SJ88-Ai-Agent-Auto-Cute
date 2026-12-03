@@ -1,0 +1,15 @@
+{
+  "pair_id": "skill_handbook",
+  "request_id": "4c24603c-5ffc-4717-b7fe-fed0dfe43a46",
+  "mode": "handbook",
+  "text_sha256": "3878d587a59c391c68a23a6b4c6ac1b4419446907bf1dbba01bf8774da79cee4",
+  "method": "POST",
+  "path": "/api/check",
+  "body": {
+    "case": "handbook",
+    "pair_id": "skill_handbook",
+    "request_id": "4c24603c-5ffc-4717-b7fe-fed0dfe43a46",
+    "mode": "handbook",
+    "text": "เปิดสารบัญคู่มือออฟไลน์ทั้งจอเดสก์ท็อปและมือถือ"
+  }
+}

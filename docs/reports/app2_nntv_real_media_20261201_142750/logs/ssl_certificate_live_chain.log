@@ -1,0 +1,17 @@
+Verification: OK
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Verify return code: 0 (ok)
+depth=3 C = US, O = Internet Security Research Group, CN = ISRG Root X2
+depth=2 C = US, O = ISRG, CN = Root YE
+depth=1 C = US, O = Let's Encrypt, CN = YE2
+depth=0 CN = app2.cutdee.com
+subject=CN = app2.cutdee.com
+issuer=C = US, O = Let's Encrypt, CN = YE2
+notBefore=Dec  1 06:31:02 2026 GMT
+notAfter=Mar  1 06:31:01 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:app2.cutdee.com
+sha256 Fingerprint=82:34:40:B7:E6:19:DA:09:40:59:49:F6:A5:BC:FF:67:41:60:EA:FF:2E:FA:88:ED:19:A3:28:3A:14:92:E6:53
+origin_certificate_match=PASS
+dns=110.164.203.216
+build={"app":"sj88-autocute-app2","build":"app2-20261201_142750-r4","ok":true,"worker":true,"features":{"original_audio":true,"subtitles":true,"opening_cover":true},"limits":{"upload_mib":256,"seconds":120,"keep_hours":24},"queue":{"waiting":0,"processing":1}}

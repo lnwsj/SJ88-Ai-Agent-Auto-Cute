@@ -1,0 +1,44 @@
+{
+  "pair_id": "skill_short-script",
+  "case": "ตรวจว่าฮุกสั้นยังใช้เป็นบทเต็มไม่ได้",
+  "mode": "script",
+  "checks": {
+    "files": true,
+    "pair_id": true,
+    "request_id": true,
+    "mode_text_hash": true,
+    "genuine_browser_exchange": true,
+    "expected_http": true,
+    "effect": true,
+    "timing": true
+  },
+  "error": "",
+  "screenshots": [
+    {
+      "file": "screenshots/skill_short-script__01_open_page.png",
+      "sha256": "e218487365e392bb79d9600e4d8065e42fde5624c7d2fd600e5d5df3351b17e7"
+    },
+    {
+      "file": "screenshots/skill_short-script__02_input_ready.png",
+      "sha256": "b2e8bf8722e9796f28abcedd1a306b881ecd4d059a6884e3b218e7bd96ca6bb3"
+    },
+    {
+      "file": "screenshots/skill_short-script__03_click_generate.png",
+      "sha256": "34f99808d2bcba6dee9feaa347059b9b9b34f1eaf181f5883aba11714f3fae9e"
+    },
+    {
+      "file": "screenshots/skill_short-script__04_result_state.png",
+      "sha256": "d89526e62a6731b3853e12946d0a473f02a34120500fafe23983f6fec3c5cf39"
+    },
+    {
+      "file": "screenshots/skill_short-script__05_audio_ready_or_error.png",
+      "sha256": "bf0f66393ae4b94e4c439fb97b8d93e377197d0b53fc8d3256e1386fab22c814"
+    }
+  ],
+  "request": "api/skill_short-script/request.json",
+  "response": "api/skill_short-script/response.json",
+  "timing": "api/skill_short-script/timing.json",
+  "request_id_match": true,
+  "mode_text_hash_match": true,
+  "pair_verdict": "PASS"
+}

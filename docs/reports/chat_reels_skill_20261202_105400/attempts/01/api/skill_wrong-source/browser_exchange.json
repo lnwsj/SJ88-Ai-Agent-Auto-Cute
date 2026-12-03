@@ -1,0 +1,23 @@
+{
+  "request": {
+    "case": "wrong-source",
+    "pair_id": "skill_wrong-source",
+    "request_id": "8eed470b-a914-4eb3-b54b-f87ca7ebfe3c",
+    "mode": "check",
+    "text": "ตรวจต้นฉบับเมื่อ SHA ในบทผิด"
+  },
+  "response": {
+    "pair_id": "skill_wrong-source",
+    "request_id": "8eed470b-a914-4eb3-b54b-f87ca7ebfe3c",
+    "mode": "check",
+    "text_sha256": "e3f1e2a3e47206f88348bec948073e0febeda7379d45933c417003bad433207b",
+    "http": 422,
+    "state": "error",
+    "message": "STOP: VID_20261130_203532: source path, SHA-256 or duration changed. Start a fresh batch.\r\n",
+    "detail": {
+      "exit": 1,
+      "observed_rejection": "source path, SHA-256 or duration changed"
+    }
+  },
+  "status": 422
+}

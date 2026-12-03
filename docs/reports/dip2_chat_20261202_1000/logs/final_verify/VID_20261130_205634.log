@@ -1,0 +1,15 @@
+
+===== VID_20261130_205634  |  ชีสดิป ชีสโตะจัง  |  18 phrases
+  - tiktok 9:16 20.0s | cues 18/18 exact 18 min 0.57s | QA passed=True warn=[] | LUFS -14.8 | cover quality_red_ticket 7.2% x1.0 ov 0.01 | callouts 3 | voice x1.04 tempo 1.0 | fx 2/2 | light out 135 src 133 brighten eq=gamma=1.13
+  - reels 9:16 20.0s | cues 18/18 exact 18 min 0.57s | QA passed=True warn=[] | LUFS -14.8 | cover quality_red_ticket 6.8% x1.0 ov 0.00 | callouts 3 | fx 2/2
+  - clean 1:1 20.0s | cues 18/18 exact 18 min 0.57s | QA passed=True warn=[] | LUFS -14.8 | cover quality_red_ticket 4.8% x1.0 ov 0.00 | callouts 3 | fx 1/2
+  - TTS: gemini_38 gemini-3.8-flash-tts voice Zephyr slot#6 18.36s  similarity 0.954
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_205634_moments.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_205634_fx.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261130_205634_sub_sync.jpg
+  - raw take: 18.4s  10.6 chars/s  similarity 0.951
+    transcript: แล้ววงกันแม่มันทอดหนึ่งจานวางตรงกลางลองวิธีนี้แบ่งชีสดิบไว้ข้างจานใครหยิบก่อนก็จิ้มก่อนอยากได้ซอดแค่ด้านเดียวลองปาดขอบถ้วยเบาๆถ้าชอบชีสจุ่มเต็มปลายชีสดิบถุงเนี้ยของชีสตะจังจับคู่มันทอดแล้วกดตะกล้า
+  - final-mix sync: compared 7 cues  mean off 0.049s  max 0.252s  >0.5s: 0  worst [(0.252, 'ล้อมวงกันไหม'), (0.020000000000000018, 'ลองวิธีนี้'), (0.019999999999999574, 'ถ้าชอบชีส')]
+  warn: clean: 1/2 product FX events drawn (others outside the clip or phrase not found)
+
+RESULT: PASS

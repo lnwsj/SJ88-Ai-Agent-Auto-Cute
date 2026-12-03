@@ -1,0 +1,43 @@
+{
+  "pair_id": "r5_batch_VID_20261201_130200",
+  "request_id": "b5def91e-7fe2-42ae-9942-d6b50298bbee",
+  "status": 202,
+  "body": {
+    "id": "3fa4ac2580c44fac945a785f55b98369",
+    "name": "VID_20261201_130200.mp4",
+    "status": "queued",
+    "created_at": 1796115731.0461237,
+    "expires_at": 1796202219.5126448,
+    "input": {
+      "duration": 24.3589,
+      "width": 2160,
+      "height": 3840,
+      "encoded_width": 3840,
+      "encoded_height": 2160,
+      "rotation": 270,
+      "video_codec": "hevc",
+      "audio_codec": "aac",
+      "has_audio": true,
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "size_bytes": 168438235,
+      "sha256": "3a6f2ffe2f54aa40a132face68c79577c93c1579a84798a197e88405fbd7789f"
+    },
+    "settings": {
+      "caption_language": "auto",
+      "cover": true,
+      "cover_text": "ซุปหม้อร้อน",
+      "edit_mode": "auto",
+      "narration_text": "ยกกระปุกฉลากสีน้ำเงินให้ดู\nในหม้อมีชิ้นไก่และเห็ด\nกระบวยตักให้เห็นน้ำซุปใกล้ ๆ",
+      "subtitles": true,
+      "workflow": "creative"
+    },
+    "poster_url": "/api/jobs/3fa4ac2580c44fac945a785f55b98369/poster",
+    "error": null,
+    "video_url": null,
+    "download_url": null,
+    "captions_url": null,
+    "verification": null,
+    "attempts": 0,
+    "error_code": null
+  }
+}

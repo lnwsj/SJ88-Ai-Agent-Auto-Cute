@@ -1,0 +1,15 @@
+
+===== VID_20261201_102842  |  ชีสดิป ชีสโตะจัง  |  21 phrases
+  - tiktok 9:16 22.7s | cues 21/21 exact 21 min 0.59s | QA passed=True warn=[] | LUFS -14.6 | cover gold_editorial 7.2% x1.0 ov 0.00 | callouts 3 | voice x1.12 tempo 0.9636 | fx 2/2 | light out 124 src 133 brighten eq=gamma=1.14
+  - reels 9:16 22.7s | cues 21/21 exact 21 min 0.59s | QA passed=True warn=[] | LUFS -14.6 | cover gold_editorial 6.8% x1.0 ov 0.00 | callouts 3 | fx 2/2
+  - clean 1:1 22.7s | cues 21/21 exact 21 min 0.59s | QA passed=True warn=[] | LUFS -14.6 | cover gold_editorial 4.8% x1.0 ov 0.00 | callouts 3 | fx 2/2
+  - TTS: gemini_38 gemini-3.8-flash-tts voice Zephyr slot#7 22.97s  similarity 0.94
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261201_102842_moments.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261201_102842_fx.jpg
+  - sheet: C:\Users\sj88888888\Documents\codex\SJ88-Ai-Agent-Auto-Cute\output\batch_20261202_dip2_chat\final\verify\VID_20261201_102842_sub_sync.jpg
+  - raw take: 23.0s  10.2 chars/s  similarity 0.938
+    transcript: ของว้างบ่ายมีลองจิ้มปลายมันฝรั่งทอดร้อนร้อนที่มีชีสซอสของเราคือชีสโตจังจุ่มแค่ปลายแล้วดึงขึ้นเนื้อซอสค้นเก่อมันฝรั่งพักสึกนิดเหนือปากถ้วยให้ส่วนเกินหยดคืนถ้วยอยากจัดถาดลองเพิ่มนักเก็ดข้างมันทอดจิ้มคำต่อคำสลับกันกินอยากชิมบ้างกดต่อกล้าเลย
+  - final-mix sync: compared 18 cues  mean off 0.041s  max 0.168s  >0.5s: 0  worst [(0.1679999999999997, 'ซอสของเรา'), (0.1479999999999997, 'ที่มีชีส'), (0.13399999999999856, 'เนื้อซอสข้น')]
+  warn: tiktok: voice sped up to x1.12 (script longer than the clip)
+
+RESULT: PASS

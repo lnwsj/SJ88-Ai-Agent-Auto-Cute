@@ -1,0 +1,9 @@
+{
+  "pair_id": "local_r5_a2_verify_gate",
+  "request_id": "cd17098d-7350-4609-b478-0627ef525206",
+  "method": "GET",
+  "url": "http://127.0.0.1:53221/api/jobs/d4aecda447784281a64cc65f32bc8e57/download",
+  "data": {
+    "linked_job": "d4aecda447784281a64cc65f32bc8e57"
+  }
+}

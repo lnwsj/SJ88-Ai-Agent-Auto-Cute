@@ -1,0 +1,16 @@
+/tmp/app2-20261201-134514-r2.tgz: OK
+Collecting av==17.1.0 (from -r app2/requirements.txt (line 8))
+  Downloading av-17.1.0-cp311-abi3-manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+Downloading av-17.1.0-cp311-abi3-manylinux_2_28_x86_64.whl (35.4 MB)
+    Uninstalling av-19.0.2:
+      Successfully uninstalled av-19.0.2
+Successfully installed av-17.1.0
+No broken requirements found.
+audio_decode=PASS 17.1.0 89771
+release_imports=PASS
+active
+active
+loopback_health={"app":"sj88-autocute-app2","build":"app2-20261201-134514-r2","ok":true,"worker":true,"features":{"original_audio":true,"subtitles":true,"opening_cover":true},"limits":{"upload_mib":256,"seconds":120,"keep_hours":24},"queue":{"waiting":0,"processing":0}}
+current=/opt/sj88-app2/releases/app2-20261201-134514-r2
+
+SSH exit status 0

@@ -1,0 +1,22 @@
+{
+  "pair_id": "a2_sj88_invalid_upload",
+  "request_id": "196672.10",
+  "id_source": "Chromium CDP",
+  "method": "POST",
+  "url": "http://127.0.0.1:65054/api/autopilot/upload-and-run",
+  "fields": {
+    "product_hint": "ทดสอบไฟล์ผิดชนิด",
+    "mode": "dry",
+    "auto_qr": "false"
+  },
+  "files": [
+    {
+      "field": "files",
+      "filename": "not-a-video.txt"
+    }
+  ],
+  "headers": {
+    "content-type": "multipart/form-data; boundary=----WebKitFormBoundaryNGBIxG9BJHE0AxgZ",
+    "accept": "*/*"
+  }
+}
