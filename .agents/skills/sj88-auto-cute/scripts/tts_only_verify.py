@@ -134,7 +134,9 @@ def light_check(clip: dict[str, Any], output: dict[str, Any], *, auto_light: boo
     ffmpeg = find_tool("ffmpeg")
     source = resolve(clip["input"])
     src_mean = float(report.get("mean_before") or source_luma(ffmpeg, source).mean())
-    out_mean = float(source_luma(ffmpeg, resolve(output["final_mp4"])).mean())
+    end_card = float((((output.get("branding") or {}).get("end_card")) or {}).get("duration_seconds") or 0.0)
+    footage = max(1.0, media_duration(resolve(output["final_mp4"])) - end_card)   # the end card is a dark blurred still, not the clip
+    out_mean = float(source_luma(ffmpeg, resolve(output["final_mp4"]), until=footage).mean())
     note = f" | light out {out_mean:.0f} src {src_mean:.0f}"
     failures: list[str] = []
     warnings: list[str] = []

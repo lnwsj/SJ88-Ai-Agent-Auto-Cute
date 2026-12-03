@@ -100,6 +100,10 @@ class ApiKeyRing:
 
 
 def find_tool(name: str) -> str:
+    if os.name == "nt" and name in ("ffmpeg", "ffprobe"):
+        bundled = REPO_ROOT / "runtime" / "ffmpeg" / (name + ".exe")
+        if bundled.is_file():
+            return str(bundled)
     found = shutil.which(name)
     if found:
         return found
@@ -115,6 +119,9 @@ def detect_thai_font(preferred: str = "") -> tuple[str, Path, Path | None]:
     """Detect best available Thai font -> (family_name, fonts_dir, bold_ttf_path)."""
     load_env_files()
     wanted = (preferred or os.environ.get("AUTOCUTE_FONT") or "").strip()
+    bundled = REPO_ROOT / "runtime" / "fonts" / "BaiJamjuree-Bold.ttf"
+    if bundled.is_file() and wanted.casefold() in ("", "bai jamjuree"):
+        return "Bai Jamjuree", bundled.parent, bundled
 
     if os.name == "nt":
         user_fonts = Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft" / "Windows" / "Fonts"

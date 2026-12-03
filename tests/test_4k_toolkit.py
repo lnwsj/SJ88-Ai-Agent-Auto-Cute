@@ -142,6 +142,21 @@ def test_night_scenes_are_lifted_by_half_and_light_sources_may_clip():
     assert exposure.eq_lut(FFMPEG, 0.0, 1.0, chosen)[night].mean() == pytest.approx(120, abs=6)
 
 
+def test_the_look_is_measured_on_the_clip_itself(tmp_path: Path):
+    dark = _lavfi(tmp_path, "exp_shadow", "color=c=0x303030:s=64x96:d=1")   # a dark clip and a look that lifts only its shadows:
+    shadows = ["curves=all='0/0 0.25/0.40 0.5/0.5 1/1'"]                   # mid grey stays put, so a grey probe learns nothing
+    assert exposure.look_factor(FFMPEG, shadows) == pytest.approx(1.0, abs=0.02)
+    plain, looked = exposure.source_luma(FFMPEG, dark), exposure.source_luma(FFMPEG, dark, shadows)
+    assert exposure.measured_look_factor(plain, looked) > 1.4              # on the clip itself the look does the lifting
+    result = exposure.auto_exposure_filter(FFMPEG, dark, shadows)
+    report = exposure.exposure_report(dark)
+    # the look already lifts the clip past its target, so the exposure tones it down — a grey probe would have lifted it again
+    assert result and float(result.split("gamma=")[1]) < 1.0 and report["mode"] == "tone_down"
+    assert report["look_factor_from"] == "clip" and report["look_factor"] > 1.4
+    assert report["mean_final_est"] == pytest.approx(exposure.final_target(48), abs=6)
+    assert exposure.measured_look_factor(plain[:0], looked) is None
+
+
 # ------------------------------------------------------------------ censor stickers
 def test_tracker_follows_a_moving_patch(moving_square: Path):
     tracks = track_seeds(moving_square, [{"at": 0.5, "box": [0.25, 0.352, 0.50, 0.493]}])

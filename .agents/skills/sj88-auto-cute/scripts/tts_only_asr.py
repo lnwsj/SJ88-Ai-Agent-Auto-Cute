@@ -70,12 +70,20 @@ def load_large_asr(device: str = "cuda:0"):
     """
 
     def build():
+        # Transformers also invokes ffmpeg by name when decoding file inputs.
+        ffmpeg_dir = REPO_ROOT / "runtime" / "ffmpeg"
+        if (ffmpeg_dir / "ffmpeg.exe").is_file() and str(ffmpeg_dir) not in os.get_exec_path():
+            os.environ["PATH"] = str(ffmpeg_dir) + os.pathsep + os.environ.get("PATH", "")
         import torch
         from transformers import pipeline
 
         options = {"model": WHISPER_LARGE, "device": device,
                    "dtype": torch.float16 if str(device).startswith("cuda") else torch.float32}
-        if os.environ.get("HF_HUB_OFFLINE", "") not in ("", "0"):
+        bundled = REPO_ROOT / "runtime" / "whisper-large-v3-turbo"
+        if bundled.is_dir():
+            options["model"] = str(bundled)
+            print(f"[asr] loading bundled model from {bundled}", file=sys.stderr, flush=True)
+        elif os.environ.get("HF_HUB_OFFLINE", "") not in ("", "0"):
             from huggingface_hub import snapshot_download
             from huggingface_hub.errors import LocalEntryNotFoundError
 

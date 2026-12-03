@@ -28,7 +28,7 @@ from .overlays import (
     append_basket_cta_ass,
 )
 from .product_fx import PRODUCT_FX_KINDS, anchor_time, append_product_fx_ass, fx_view_for_output, normalize_fx_events
-from .censor import append_censor_ass, censor_runs
+from .censor import append_censor_ass, build_loupe_png, censor_runs, overlay_censor_loupe
 from .tracker import map_to_output, track_seeds
 
 __all__ = [
@@ -81,7 +81,9 @@ __all__ = [
     "fx_view_for_output",
     "normalize_fx_events",
     "append_censor_ass",
+    "build_loupe_png",
     "censor_runs",
+    "overlay_censor_loupe",
     "map_to_output",
     "track_seeds",
 ]

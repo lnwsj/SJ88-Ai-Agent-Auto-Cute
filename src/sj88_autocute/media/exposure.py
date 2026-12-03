@@ -1,7 +1,8 @@
 """Auto exposure: keep a clip well lit without guessing — measured luma, FFmpeg's own `eq` mapping, no blown highlights.
 
-`auto_exposure_filter()` measures the key frames of the source, asks FFmpeg how the colour look will shift a
-mid-grey picture, and returns the filter to put in front of the look (or None when the clip is already fine).
+`auto_exposure_filter()` measures the key frames of the source, measures again how the colour look shifts those very
+frames (a flat mid-grey frame is only the fallback: a look that lifts grey may leave bright saturated footage alone),
+and returns the filter to put in front of the look (or None when the clip is already fine).
 Everything is judged on the *final* picture (source x look) against one target curve (`final_target`):
   * a dark clip is lifted by up to NIGHT_GAIN (never past BRIGHTEN_TO: dusk and night scenes only look washed
     out at daylight level), a well-exposed clip keeps its own level through the look (a vignette look may not hand
@@ -35,6 +36,7 @@ MIN_KEY_FRAMES = 8       # fewer key frames than this (a long-GOP render) -> dec
 MAX_NEW_CLIPPING = 0.004 # at most this share of the picture may turn fully white (on top of 1.15x what already is)
 GAMMA_MIN, GAMMA_MAX = 0.50, 2.40  # gamma search range: 1/g pivots on white, so highlights stay put either way
 ROLLOFF = "curves=all='0/0 0.70/0.70 1/0.94'"
+CACHE_VERSION = "clip-look-factor"  # decisions cached before the look was measured on the clip itself are not reused
 
 _cache: dict[tuple, tuple[str | None, dict[str, Any]]] = {}
 REPORTS: dict[str, dict[str, Any]] = {}
@@ -47,17 +49,21 @@ def _gray(ffmpeg: str, args: list[str]) -> np.ndarray:
     return np.frombuffer(res.stdout or b"", dtype=np.uint8)
 
 
-def source_luma(ffmpeg: str, path: Path) -> np.ndarray:
+def source_luma(ffmpeg: str, path: Path, extra: Sequence[str] = (), until: float | None = None) -> np.ndarray:
     """Luma of the picture, 160 px wide: every key frame of `path` (a full 4K decode is not needed), or
-    `SAMPLES` evenly spaced frames when the clip has too few key frames to be a fair sample."""
+    `SAMPLES` evenly spaced frames when the clip has too few key frames to be a fair sample. `extra` filters
+    (the colour look) run on the same frames before `format=gray`, so one clip can be measured with and without them.
+    `until` measures only the first so many seconds (a rendered clip's end card is not its footage)."""
     probe = probe_video(path)
     width, height = max(1, int(probe["width"])), max(1, int(probe["height"]))
     pixels = SAMPLE_WIDTH * max(2, round(SAMPLE_WIDTH * height / width / 2) * 2)
-    key = _gray(ffmpeg, ["-skip_frame", "nokey", "-i", str(path), "-an", "-vf", f"scale={SAMPLE_WIDTH}:-2,format=gray"])
+    tail = ",".join([f for f in extra if str(f).strip()] + ["format=gray"])
+    limit = ["-t", f"{until:.3f}"] if until else []
+    key = _gray(ffmpeg, ["-skip_frame", "nokey", "-i", str(path), *limit, "-an", "-vf", f"scale={SAMPLE_WIDTH}:-2,{tail}"])
     count = key.size // pixels
     if count < MIN_KEY_FRAMES:
-        duration = max(1.0, float(probe["duration"]))
-        return _gray(ffmpeg, ["-i", str(path), "-an", "-vf", f"fps={SAMPLES}/{duration:.3f},scale={SAMPLE_WIDTH}:-2,format=gray"])
+        duration = max(1.0, min(float(probe["duration"]), until) if until else float(probe["duration"]))
+        return _gray(ffmpeg, ["-i", str(path), "-t", f"{duration:.3f}", "-an", "-vf", f"fps={SAMPLES}/{duration:.3f},scale={SAMPLE_WIDTH}:-2,{tail}"])
     stride = -(-count // 96)  # all-intra sources: keep about a hundred evenly spaced frames
     return key.reshape(count, pixels)[::stride].reshape(-1)
 
@@ -68,6 +74,13 @@ def look_factor(ffmpeg: str, look_filters: Sequence[str]) -> float:
     chain = ",".join([f for f in look_filters if str(f).strip()] + ["format=gray"])
     frame = _gray(ffmpeg, ["-f", "lavfi", "-i", lavfi, "-vf", chain, "-frames:v", "1"])
     return float(frame.mean()) / 128.0 if frame.size else 1.0
+
+
+def measured_look_factor(plain: np.ndarray, looked: np.ndarray) -> float | None:
+    """How the look shifts THIS clip: mean luma of the same sampled frames with and without it; None without frames."""
+    if not plain.size or not looked.size or float(plain.mean()) < 1.0:
+        return None
+    return float(looked.mean()) / float(plain.mean())
 
 
 def eq_lut(ffmpeg: str, brightness: float, contrast: float, gamma: float) -> np.ndarray:
@@ -173,17 +186,18 @@ def auto_exposure_filter(ffmpeg: str, path: Path, look_filters: Sequence[str]) -
     """Filter chain to put in front of the look, or None when the clip is already well exposed. Cached per source."""
     _load_cache()
     stat = path.stat()
-    key = (str(path.resolve()), stat.st_size, stat.st_mtime_ns, tuple(look_filters))
+    key = (str(path.resolve()), stat.st_size, stat.st_mtime_ns, tuple(look_filters), CACHE_VERSION)
     if key in _cache:
         result, report = _cache[key]
         REPORTS[path.name] = report
         return result
     luma = source_luma(ffmpeg, path)
-    factor = look_factor(ffmpeg, look_filters)
+    measured = measured_look_factor(luma, source_luma(ffmpeg, path, look_filters)) if any(str(f).strip() for f in look_filters) else None
+    factor = measured if measured else look_factor(ffmpeg, look_filters)
     mean = float(luma.mean()) if luma.size else 0.0
     white = float((luma >= 250).mean()) if luma.size else 0.0
     report: dict[str, Any] = {"source": path.name, "mean_before": round(mean, 1), "clipped_white": round(white, 4),
-                              "look_factor": round(factor, 3), "mode": "off"}
+                              "look_factor": round(factor, 3), "look_factor_from": "clip" if measured else "grey", "mode": "off"}
     target, mode = target_for(mean, mean * factor, white)
     gamma = choose_exposure(ffmpeg, luma, target / max(0.5, factor)) if target else None
     parts: list[str] = []
@@ -207,4 +221,4 @@ def exposure_report(path: Path) -> dict[str, Any]:
 
 
 __all__ = ["BRIGHTEN_TO", "REPORTS", "ROLLOFF", "auto_exposure_filter", "choose_exposure", "eq_lut", "exposure_report",
-           "final_target", "look_factor", "source_luma", "target_for"]
+           "final_target", "look_factor", "measured_look_factor", "source_luma", "target_for"]

@@ -12,7 +12,7 @@ import sys
 import time
 from typing import Any
 
-from .config import ApiKeyRing, detect_thai_font, find_tool, parse_api_keys
+from .config import REPO_ROOT, ApiKeyRing, detect_thai_font, find_tool, parse_api_keys
 from .media import has_encoder
 
 
@@ -106,6 +106,9 @@ def run_doctor(output_dir: Path = Path("output"), *, ping_api: bool = False) -> 
     hf_cache = Path.home() / ".cache" / "huggingface" / "hub"
     whisper_cached = sorted(p.name for p in hf_cache.glob("models--*whisper*")) if hf_cache.is_dir() else []
     checks["compute"] = {"cuda_available": cuda_ok, "gpu_name": gpu_name, "whisper_cached_models": whisper_cached}
+    bundled_model = REPO_ROOT / "runtime" / "whisper-large-v3-turbo"
+    if (bundled_model / "model.safetensors").is_file():
+        checks["compute"]["bundled_whisper"] = str(bundled_model)
 
     # 4. Thai Font
     font_fam, font_dir, font_ttf = detect_thai_font("")
@@ -117,7 +120,7 @@ def run_doctor(output_dir: Path = Path("output"), *, ping_api: bool = False) -> 
 
     # 5. Google API Keys (NEVER expose full keys — show only count + last 4 chars)
     keys = parse_api_keys()
-    slots = [{"slot": i + 1, "hint": f"***{k[-4:]}" if len(k) >= 6 else "***"} for i, k in enumerate(keys)]
+    slots = [{"slot": i + 1, "hint": "***"} for i in range(len(keys))]
     if not keys:
         issues.append("no_google_api_keys_configured")
     api_probe: dict[str, Any] = {"checked": False}

@@ -7,7 +7,8 @@ from typing import Any
 
 from ..config import ApiKeyRing
 from ..cover import (
-    append_censor_ass, append_product_fx_ass, censor_runs, map_to_output, normalize_fx_events, track_seeds,
+    append_censor_ass, append_product_fx_ass, build_loupe_png, censor_runs, map_to_output, normalize_fx_events,
+    overlay_censor_loupe, track_seeds,
     append_basket_cta_ass, append_opening_cover_ass, append_progress_bar_ass,
     append_visual_callouts_ass, append_watermark_ass, choose_adaptive_cover_layout,
     choose_callout_top_percent, render_cover_preview_jpg, resolve_cover_duration,
@@ -220,11 +221,19 @@ def _render_overlays_and_burn(
 
     # Censor stickers (a QR code on the pouch, ...): followed once on the source, pushed through this output's cut
     censor_meta: dict[str, Any] = {"applied": False}
+    loupe_runs: list[list[dict[str, Any]]] = []
+    loupe_seed: dict[str, Any] | None = None
+    censor_tracks: list[list[dict[str, Any]]] = []
     if censor_seeds and censor_source is not None:
-        tracks = censor_track or [t for t in track_seeds(censor_source, censor_seeds) if t]
-        if tracks:
-            censor_meta = append_censor_ass(ass_path, width=width, height=height, runs=censor_runs(tracks, shots))
-            censor_meta.update({"track": tracks, "seeds": len(censor_seeds)})
+        censor_tracks = censor_track or [t for t in track_seeds(censor_source, censor_seeds) if t]
+        if censor_tracks:
+            runs = censor_runs(censor_tracks, shots)
+            loupe_seed = next((s for s in censor_seeds if str(s.get("style", "")).lower() in ("loupe", "magnifier")), None)
+            if loupe_seed is not None:
+                loupe_runs = runs
+            else:
+                censor_meta = append_censor_ass(ass_path, width=width, height=height, runs=runs)
+                censor_meta.update({"track": censor_tracks, "seeds": len(censor_seeds)})
 
     thumb_out: str | None = None
     if thumbnail_path and opening_frames:
@@ -251,6 +260,17 @@ def _render_overlays_and_burn(
             thumb_out = str(thumbnail_path)
 
     burn_encoder = burn_ass_to_mp4(muxed_mp4, ass_path, final_mp4, fonts_dir=fonts_dir)
+
+    if loupe_seed is not None and loupe_runs and censor_source is not None:
+        loupe_png = final_mp4.parent / f"{final_mp4.stem}_loupe.png"
+        sample_at = float(loupe_seed.get("loupe_at", 4.0))
+        raw_box = loupe_seed.get("loupe_box", [0.18, 0.30, 0.82, 0.72])
+        crop_box = (float(raw_box[0]), float(raw_box[1]), float(raw_box[2]), float(raw_box[3]))
+        build_loupe_png(censor_source, sample_at=sample_at, crop_box=crop_box, out_png=loupe_png)
+        censor_meta = overlay_censor_loupe(
+            final_mp4, final_mp4, loupe_png=loupe_png, width=width, height=height, runs=loupe_runs,
+        )
+        censor_meta.update({"track": censor_tracks, "seeds": len(censor_seeds), "loupe_png": str(loupe_png)})
 
     # Optional v4/v6 Brand PNG Logo, Progress Bar, Floating Basket CTA & End-Card metadata
     branding_meta: dict[str, Any] = {
