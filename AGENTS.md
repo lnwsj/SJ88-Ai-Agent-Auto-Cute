@@ -14,6 +14,7 @@ into a reusable AI Agent studio.
   - [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md) — All 12 subcommands, 100+ flags, JSON/CSV schemas
   - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Deep technical internals across all 22 modules
   - [docs/MCP_AND_AGENT_GUIDE.md](docs/MCP_AND_AGENT_GUIDE.md) — MCP Server (9 typed tools) & Agent playbook
+  - [docs/PRODUCTION_PLAYBOOK.md](docs/PRODUCTION_PLAYBOOK.md) — v6 Viral production workflow, category presets, multi-key pool, QA & benchmarks
   - [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) — QA Gate thresholds & troubleshooting cookbook
   - [.agents/skills/sj88-auto-cute/references/catalog.md](.agents/skills/sj88-auto-cute/references/catalog.md) — Complete catalog (30 voices, 55 covers, 9 kinetic text animations, 8 subs, 4 masters, 7 languages)
 

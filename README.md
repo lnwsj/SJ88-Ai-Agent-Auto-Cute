@@ -40,7 +40,8 @@
 | **[docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md)** | คู่มือคำสั่งและแฟล็กครบทุกตัว (100+ Flags) + โครงสร้างไฟล์ JSON/CSV ทั้งหมด |
 | **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** | สถาปัตยกรรมภายในเชิงลึกครบทั้ง 22 โมดูล, อัลกอริทึมเสียง/ภาพ/ซับ/อนิเมชั่น และ Smart 3-Tier Cache |
 | **[docs/MCP_AND_AGENT_GUIDE.md](docs/MCP_AND_AGENT_GUIDE.md)** | คู่มือเชื่อมต่อ MCP Server (9 Tools) สำหรับ Antigravity, Claude Desktop, Cursor, Codex และสคริปต์ |
-| **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)** | ตารางค่ามาตรฐาน QA Gate + วิธีแก้ปัญหาที่พบบ่อย (FFmpeg, CUDA, 429, ฟอนต์ไทย, Compliance) |
+| **[docs/PRODUCTION_PLAYBOOK.md](docs/PRODUCTION_PLAYBOOK.md)** | คู่มือโปรดักชัน v6 Viral ฉบับจริง: สูตร AutoCute Max ตามหมวดสินค้า, Multi-Key Pool, EXTRA_WORDS, QA & Benchmark |
+| **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)** | ตารางค่ามาตรฐาน QA Gate + วิธีแก้ปัญหาที่พบบ่อย (FFmpeg, CUDA, 429, IPv6 pip, Key Failover, ฟอนต์ไทย, Compliance) |
 | **[.agents/skills/sj88-auto-cute/SKILL.md](.agents/skills/sj88-auto-cute/SKILL.md)** | ไฟล์สกิลหลักสำหรับ AI Agent เรียกใช้งานอัตโนมัติ |
 | **[.agents/skills/sj88-auto-cute/references/catalog.md](.agents/skills/sj88-auto-cute/references/catalog.md)** | แคตตาล็อกเต็ม: 30 เสียงพากย์, 55 ปก, 8 ซับ, 9 อนิเมชั่น, 4 Audio Master, 4 BGM, 7 ภาษา, 5 กฎ Compliance |
 
@@ -270,6 +271,7 @@ SJ88-Ai-Agent-Auto-Cute/
 │   ├── ARCHITECTURE.md           # สถาปัตยกรรมเชิงลึกครบทั้ง 22 โมดูล
 │   ├── CLI_REFERENCE.md          # คู่มือคำสั่ง 12 Subcommands + 100+ Flags + JSON/CSV Schemas
 │   ├── MCP_AND_AGENT_GUIDE.md    # คู่มือ MCP Server 9 Tools & Playbook สำหรับ AI Agent
+│   ├── PRODUCTION_PLAYBOOK.md    # คู่มือโปรดักชัน v6 Viral, Multi-Key, QA & Benchmark
 │   ├── TROUBLESHOOTING.md        # เกณฑ์ QA Gate และคู่มือแก้ปัญหา
 │   └── assets/                   # ภาพ QA Contact Sheet & Motion Strip ตัวอย่างจริง
 ├── presets/

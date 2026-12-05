@@ -76,3 +76,27 @@
 
 ### 2.10 งาน `batch` หยุดกลางคันเพราะเน็ตหลุดหรือไฟดับ
 - **วิธีแก้**: รันคำสั่ง `batch` เดิมซ้ำพร้อมแฟล็ก **`--resume`** ระบบจะตรวจสอบ SHA256 checkpoint แล้วข้ามงานที่ทำเสร็จแล้วทันที ทำต่อเฉพาะงานที่ค้างอยู่
+
+### 2.11 ติดตั้ง `pythainlp` ผ่าน `pip` แล้วค้างหน้า `Downloading ...` (Windows IPv6 Stall)
+- **สาเหตุ**: บางเครือข่ายบน Windows เชื่อมต่อไปยัง `files.pythonhosted.org` ผ่าน IPv6 ช้ามากหรือค้าง
+- **วิธีแก้**: ดึงไฟล์ `.whl` ผ่าน `curl.exe -4` (บังคับ IPv4) แล้วติดตั้งจากไฟล์ในเครื่อง:
+  ```powershell
+  $u = (Invoke-RestMethod https://pypi.org/pypi/pythainlp/json).urls | Where-Object { $_.packagetype -eq 'bdist_wheel' } | Select-Object -First 1
+  curl.exe -4 -L -f -o "$env:TEMP\$($u.filename)" $u.url
+  py -3.11 -m pip install --no-deps "$env:TEMP\$($u.filename)"
+  ```
+
+### 2.12 ผสมคีย์ Google API หลายแบบ (`AIzaSy...` + `AQ.Ab8RN6...`) แล้วเจอ HTTP 400/404 บางสล็อต
+- **สาเหตุ**: คีย์ต่างรูปแบบรองรับพารามิเตอร์หรือโมเดล fallback ต่างกัน และโมเดลรุ่นเก่าอย่าง `gemini-2.5-flash-lite` ถูกปลดระวางแล้ว
+- **วิธีแก้**: อัปเดตเป็นเวอร์ชันล่าสุดใน `src/sj88_autocute/vision_script.py` ซึ่ง:
+  - ใช้ลำดับ Fallback `gemini-3.8-flash` → `gemini-2.5-flash` → `gemini-3.5-flash-lite` พร้อม timeout `45s`
+  - ข้ามคีย์ที่ตอบ `400/401/404` ไปลองคีย์ถัดไปใน Key-Ring อัตโนมัติโดยไม่หยุดงานกลางคัน
+
+### 2.13 ซับไทยตัดชื่อแบรนด์หรือชื่อเมนูขาดกลางคำ (เช่น `ชีสดิ` + `ป`)
+- **วิธีแก้**:
+  1. ตรวจสอบว่าติดตั้ง `pythainlp` แล้ว (`py -3.11 scripts/autocute.py doctor` ต้องขึ้น `'pythainlp': True`)
+  2. เพิ่มชื่อแบรนด์หรือคำเฉพาะลงในชุด `EXTRA_WORDS` ใน `src/sj88_autocute/subtitles.py`
+  3. หากเรนเดอร์ไปแล้ว ใช้คำสั่ง `restyle` (Tier 0, ~4–13 วิ, 0 TTS) เพื่อเบิร์นซับใหม่จากแคชเดิมได้ทันที
+
+### 2.14 Faster-Whisper พยายามดาวน์โหลดโมเดล `small` ใหม่ทั้งที่มี `medium` แคชไว้แล้ว
+- **วิธีแก้**: ระบุ `--whisper-model medium` ในคำสั่ง หรือตั้ง `AUTOCUTE_WHISPER_MODEL=medium` ใน `.env` เพื่อโหลดจากแคชที่มีอยู่ในเครื่องทันที

@@ -129,7 +129,7 @@ def _parse_json(text: str) -> dict[str, Any]:
     raise RuntimeError(f"Gemini ส่งข้อมูลที่ไม่ใช่ JSON: {text[:240]}")
 
 
-FALLBACK_VISION_MODELS = ("gemini-2.5-flash", "gemini-2.5-flash-lite")
+FALLBACK_VISION_MODELS = ("gemini-2.5-flash", "gemini-3.5-flash-lite")
 
 
 def _call_gemini_generate(
@@ -137,7 +137,7 @@ def _call_gemini_generate(
     payload: dict[str, Any],
     *,
     key_ring: ApiKeyRing,
-    timeout: float = 28.0,
+    timeout: float = 45.0,
 ) -> tuple[str, int, str]:
     req_body = {
         **payload,
@@ -187,6 +187,9 @@ def _call_gemini_generate(
                 if res.status_code in _RETRYABLE_HTTP:
                     if attempt_idx + 1 < len(attempts):
                         time.sleep(1.0)
+                    continue
+                # Key-specific 400/401/404 (e.g. Vertex AQ.* key vs AI Studio AIza* key): try next key before abandoning model
+                if res.status_code in {400, 401, 404} and attempt_idx + 1 < len(attempts):
                     continue
                 break
 
