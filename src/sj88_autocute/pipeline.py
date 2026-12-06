@@ -26,11 +26,12 @@ from typing import Any
 
 from .agent_ops import allocate_sku_stem, append_usage_log, resolve_under_directory, sanitize_job_dirname
 from .logging_util import get_logger
-from .audio_dsp import concat_dialogue_wavs, mix_sfx_into_wav, prepare_original_media, process_voice_audio
+from .audio_dsp import AUDIO_MASTER_PRESETS, concat_dialogue_wavs, mix_sfx_into_wav, prepare_original_media, process_voice_audio
 from .batch_report import discover_batch_jobs, export_deliverable_zip, generate_html_qa_gallery, write_social_pack
-from .compliance import audit_compliance, auto_rewrite_compliant
+from .compliance import COMPLIANCE_PROFILES, audit_compliance, auto_rewrite_compliant
 from .config import ApiKeyRing, VIDEO_SUFFIXES, detect_thai_font
 from .cover import (
+    ALL_COVER_STYLES,
     append_basket_cta_ass,
     append_opening_cover_ass,
     append_progress_bar_ass,
@@ -43,8 +44,9 @@ from .cover import (
     resolve_cover_duration,
     sanitize_cover_custom,
 )
-from .google_tts_38 import synthesize_tts_38
+from .google_tts_38 import VIP_VOICES, VOICE_TONE_PROFILES, synthesize_tts_38
 from .media import (
+    COLOR_LOOK_PRESETS,
     CUT_OVERSHOOT,
     SCRIPT_LENGTH_SCALE,
     composite_green,
@@ -69,6 +71,8 @@ from .photo_reel import (
     render_photo_reel,
 )
 from .platform_safe import (
+    ASPECT_PRESETS,
+    PLATFORM_PROFILES,
     compute_smart_reframe_center,
     get_platform_profile,
     resolve_aspect_dimensions,
@@ -77,10 +81,12 @@ from .platform_safe import (
 from .qa_verify import run_qa_audit, text_similarity
 from .shot_scorer import score_video_timeline
 from .spoken_hook import choose_spoken_hooks
-from .subtitles import anchors_from_audio, build_cues, burn_ass_to_mp4, warmup_whisper, write_ass, write_srt
+from .subtitles import SUBTITLE_STYLES, anchors_from_audio, build_cues, burn_ass_to_mp4, warmup_whisper, write_ass, write_srt
+from .text_anim import ANIM_SPEED_SCALES, TEXT_ANIM_PRESETS
 from .thai_normalizer import normalize_for_tts
 from .timeline import export_timeline_json, load_timeline_json, parse_export_matrix
 from .translator import (
+    LANGUAGE_PROFILES,
     get_language_profile,
     transcribe_source_speech,
     translate_and_adapt_script,
@@ -88,12 +94,13 @@ from .translator import (
 )
 from .vision_script import (
     CHARS_PER_SEC,
+    HOOK_FRAMEWORKS,
     analyze_frames_and_write_script,
     parse_dialogue_turns,
     strip_dialogue_markers,
     tighten_script_to_fit,
 )
-from .voice_lab import synthesize_mood_bgm
+from .voice_lab import BGM_MOODS, synthesize_mood_bgm
 
 _log = get_logger("pipeline")
 
@@ -252,9 +259,90 @@ class AutoCuteConfig:
     api_keys_raw: str = ""
 
 
+def _enum_error(field: str, value: Any, allowed: list[str] | tuple[str, ...] | set[str]) -> str:
+    choices = ", ".join(sorted(str(x) for x in allowed))
+    return f"{field}={value!r} not in [{choices}]"
+
+
+def validate_config_enums(cfg: AutoCuteConfig, *, source: str = "config") -> None:
+    """Fail fast when catalog enums / numeric ranges on ``cfg`` are invalid."""
+    errors: list[str] = []
+
+    def _need(field: str, value: Any, allowed: Any, *, allow_empty: bool = False) -> None:
+        text = "" if value is None else str(value).strip()
+        if allow_empty and not text:
+            return
+        if text not in allowed:
+            errors.append(_enum_error(field, text or value, allowed))
+
+    _need("voice", cfg.voice, VIP_VOICES)
+    _need("voice_b", cfg.voice_b, VIP_VOICES, allow_empty=True)
+    _need("tone_profile", cfg.tone_profile, VOICE_TONE_PROFILES)
+    _need("audio_master", cfg.audio_master, AUDIO_MASTER_PRESETS)
+    _need("cover_style", cfg.cover_style, ALL_COVER_STYLES)
+    _need("sub_style", cfg.sub_style, SUBTITLE_STYLES)
+    _need("text_anim", cfg.text_anim, TEXT_ANIM_PRESETS)
+    _need("sub_anim", cfg.sub_anim, TEXT_ANIM_PRESETS, allow_empty=True)
+    _need("anim_speed", cfg.anim_speed, ANIM_SPEED_SCALES)
+    _need("look", cfg.look, COLOR_LOOK_PRESETS)
+    _need("hook_framework", cfg.hook_framework, HOOK_FRAMEWORKS)
+    _need("platform", cfg.platform, PLATFORM_PROFILES)
+    _need("compliance", cfg.compliance, COMPLIANCE_PROFILES)
+    _need("target_lang", cfg.target_lang, LANGUAGE_PROFILES)
+    _need("bilingual_sub", cfg.bilingual_sub, LANGUAGE_PROFILES, allow_empty=True)
+    _need("bgm_mood", cfg.bgm_mood, BGM_MOODS, allow_empty=True)
+
+    _need("cut_mode", cfg.cut_mode, {"auto", "beat", "smart", "autocute", "abroll", "keep"})
+    _need("motion", cfg.motion, {"none", "kenburns", "dynamic"})
+    _need("transition", cfg.transition, {"cut", "fade", "whip", "zoom"})
+    _need("fit_mode", cfg.fit_mode, {"smart_crop", "blur_pad", "center"})
+    _need("fit_pace", cfg.fit_pace, {"auto", "off"})
+    _need("cover_position", cfg.cover_position, {"auto", "top", "center", "bottom"})
+    _need("cover_duration_mode", cfg.cover_duration_mode, {"intro_3s", "intro_5s", "full", "custom"})
+    _need("cover_source", cfg.cover_source, {"vision", "spoken_hook", "manual"})
+    _need("logo_pos", cfg.logo_pos, {"top_right", "top_left", "bottom_right", "bottom_left"})
+    _need("audio_mode", cfg.audio_mode, {"ai", "original"})
+    _need("mix_mode", cfg.mix_mode, {"replace", "mix"})
+
+    aspect = str(cfg.aspect or "source").strip()
+    if aspect != "source" and aspect not in ASPECT_PRESETS:
+        errors.append(_enum_error("aspect", aspect, ["source", *ASPECT_PRESETS.keys()]))
+
+    hl = str(cfg.highlight_keywords or "auto").strip().lower()
+    if hl not in {"auto", "off"} and not str(cfg.highlight_keywords or "").strip():
+        errors.append("highlight_keywords must be 'auto', 'off', or a non-empty keyword list")
+
+    def _range(field: str, value: float, lo: float, hi: float) -> None:
+        try:
+            num = float(value)
+        except (TypeError, ValueError):
+            errors.append(f"{field}={value!r} is not a number")
+            return
+        if not (lo <= num <= hi):
+            errors.append(f"{field}={num} out of range [{lo}..{hi}]")
+
+    _range("voice_speed", cfg.voice_speed, 0.5, 2.0)
+    _range("voice_pitch", cfg.voice_pitch, -12.0, 12.0)
+    _range("voice_gain_db", cfg.voice_gain_db, -24.0, 24.0)
+    _range("bgm_volume", cfg.bgm_volume, 0.0, 1.0)
+    _range("sfx_volume", cfg.sfx_volume, 0.0, 1.0)
+    _range("cover_duration", cfg.cover_duration, 0.5, 60.0)
+    _range("end_card_sec", cfg.end_card_sec, 0.5, 15.0)
+    _range("transition_sec", cfg.transition_sec, 0.05, 2.0)
+    _range("sub_position", cfg.sub_position, 0, 100)
+    _range("logo_scale", cfg.logo_scale, 0.01, 1.0)
+    _range("callout_count", cfg.callout_count, 0, 12)
+
+    if errors:
+        raise ValueError(f"Invalid {source}: " + "; ".join(errors))
+
+
 def apply_preset_file(cfg: AutoCuteConfig, preset_path: Path, explicit_cli_keys: set[str] | None = None) -> AutoCuteConfig:
     """Load Brand Preset JSON into cfg without clobbering explicitly supplied CLI flags."""
-    data = json.loads(Path(preset_path).read_text(encoding="utf-8"))
+    path = Path(preset_path)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"preset {path.name} must be a JSON object")
     explicit = explicit_cli_keys or set()
     for key in PRESET_FIELDS:
         if key in data and key not in explicit and data[key] is not None:
@@ -262,6 +350,7 @@ def apply_preset_file(cfg: AutoCuteConfig, preset_path: Path, explicit_cli_keys:
             if key in ("bgm_path", "logo_path") and val:
                 val = Path(val)
             setattr(cfg, key, val)
+    validate_config_enums(cfg, source=f"preset {path.name}")
     return cfg
 
 

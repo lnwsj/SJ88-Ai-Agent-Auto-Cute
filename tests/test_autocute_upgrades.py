@@ -136,6 +136,38 @@ def test_brand_preset_roundtrip(tmp_path: Path):
     assert loaded.watermark == "@MyShop"
 
 
+def test_preset_enum_validation_rejects_unknown_catalog_values(tmp_path: Path):
+    from sj88_autocute.pipeline import validate_config_enums
+
+    spicy = REPO_ROOT / "presets" / "spicy_review.json"
+    cfg = AutoCuteConfig(input_path=Path("input"), output_dir=tmp_path)
+    apply_preset_file(cfg, spicy)
+    assert cfg.cover_style == "quality_red_ticket"
+    assert cfg.sub_style == "hormozi_pill"
+    assert cfg.motion == "dynamic"
+    validate_config_enums(cfg, source="spicy_review")
+
+    bad = tmp_path / "bad_preset.json"
+    bad.write_text(
+        json.dumps({
+            "voice": "NotAVoice",
+            "cover_style": "totally_fake_cover",
+            "look": "neon_slime",
+            "voice_speed": 9.9,
+        }),
+        encoding="utf-8",
+    )
+    loaded = AutoCuteConfig(input_path=Path("input"), output_dir=tmp_path)
+    try:
+        apply_preset_file(loaded, bad)
+        assert False, "expected ValueError for invalid preset enums"
+    except ValueError as exc:
+        msg = str(exc)
+        assert "preset bad_preset.json" in msg
+        assert "voice=" in msg and "cover_style=" in msg and "look=" in msg
+        assert "voice_speed=" in msg
+
+
 # ---------------------------------------------------------------------------
 # SJ88 AutoCute v3 Upgrade Tests (All 5 New Upgrades)
 # ---------------------------------------------------------------------------
