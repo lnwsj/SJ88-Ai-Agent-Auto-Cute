@@ -15,6 +15,45 @@ from typing import Any
 from .config import ApiKeyRing, detect_thai_font, find_tool, parse_api_keys
 from .media import has_encoder
 
+# Windows device names that cannot be used as a bare directory segment.
+_WIN_RESERVED_NAMES = frozenset(
+    {
+        "CON", "PRN", "AUX", "NUL",
+        *(f"COM{i}" for i in range(1, 10)),
+        *(f"LPT{i}" for i in range(1, 10)),
+    }
+)
+
+
+def sanitize_job_dirname(name: str, *, fallback: str = "job", max_len: int = 80) -> str:
+    """Collapse an untrusted job/drop name into a single safe directory segment.
+
+    Strips path separators and ``..`` so CSV/JSON ``name`` fields (or inbox
+    stems) cannot escape the intended output / outbox root.
+    """
+    text = str(name or "").strip().replace("\\", "/")
+    text = text.rstrip("/").split("/")[-1] if text else ""
+    text = "".join(ch for ch in text if ch.isprintable() and ch not in '<>:"|?*')
+    text = re.sub(r"[^\w.\-]+", "_", text, flags=re.UNICODE)
+    text = text.strip("._")
+    if not text or text in {".", ".."}:
+        text = fallback
+    stem = text.split(".", 1)[0].upper()
+    if stem in _WIN_RESERVED_NAMES:
+        text = f"_{text}"
+    return text[: max(1, int(max_len))]
+
+
+def resolve_under_directory(root: Path, *parts: str | Path) -> Path:
+    """Join ``parts`` under ``root`` and reject any result that escapes ``root``."""
+    root_resolved = Path(root).expanduser().resolve()
+    candidate = root_resolved.joinpath(*(str(p) for p in parts)).resolve()
+    try:
+        candidate.relative_to(root_resolved)
+    except ValueError as exc:
+        raise ValueError(f"path escapes output root: {candidate}") from exc
+    return candidate
+
 
 def allocate_sku_stem(output_dir: Path, sku: str, *, created_at: float | None = None) -> str:
     """Allocate an atomic collision-free `{sku}_{YYYYMMDDHHMM}_v{n}` stem (ported from Voice8 tt/sp_download_names.py)."""

@@ -22,7 +22,7 @@ import sys
 import time
 from typing import Any
 
-from .agent_ops import allocate_sku_stem, append_usage_log
+from .agent_ops import allocate_sku_stem, append_usage_log, resolve_under_directory, sanitize_job_dirname
 from .audio_dsp import concat_dialogue_wavs, mix_sfx_into_wav, prepare_original_media, process_voice_audio
 from .batch_report import discover_batch_jobs, export_deliverable_zip, generate_html_qa_gallery, write_social_pack
 from .compliance import audit_compliance, auto_rewrite_compliant
@@ -2130,7 +2130,7 @@ def run_batch(
             rel_candidate = batch_source.parent / in_path
             if rel_candidate.exists():
                 in_path = rel_candidate
-        job_name = row.get("name") or in_path.stem
+        job_name = sanitize_job_dirname(str(row.get("name") or in_path.stem), fallback=f"job{idx:02d}")
         fp = _job_fingerprint(in_path, row, base_cfg)
 
         prev = checkpoints.get(fp)
@@ -2143,7 +2143,11 @@ def run_batch(
 
         job_cfg = deepcopy(base_cfg)
         job_cfg.input_path = in_path
-        job_cfg.output_dir = base_cfg.output_dir / job_name if len(jobs) > 1 else base_cfg.output_dir
+        job_cfg.output_dir = (
+            resolve_under_directory(base_cfg.output_dir, job_name)
+            if len(jobs) > 1
+            else Path(base_cfg.output_dir).expanduser().resolve()
+        )
         job_cfg.export_html = False
         job_cfg.export_zip = False
         if row.get("preset"):
@@ -2229,7 +2233,8 @@ def run_watch(
                 continue
             job_cfg = deepcopy(base_cfg)
             job_cfg.input_path = item
-            job_cfg.output_dir = outbox / item.stem
+            drop_name = sanitize_job_dirname(item.stem, fallback="drop")
+            job_cfg.output_dir = resolve_under_directory(outbox, drop_name)
             print(f"[watch] New drop detected: {item.name} -> {job_cfg.output_dir}", file=sys.stderr, flush=True)
             manifest = run_autocute(job_cfg)
             processed[str(item)] = sig

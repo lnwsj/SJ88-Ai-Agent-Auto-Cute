@@ -720,4 +720,26 @@ def test_v6_viral_hormozi_pill_icons_basket_cta_progress_bar_sfx_and_looks(tmp_p
         assert wf.getnchannels() == 2 and wf.getframerate() == 48000 and wf.getnframes() == 48000 * 5
 
 
+def test_batch_job_dirname_sanitizes_path_traversal(tmp_path: Path):
+    from sj88_autocute.agent_ops import resolve_under_directory, sanitize_job_dirname
+
+    assert sanitize_job_dirname("../../etc/passwd") == "passwd"
+    assert sanitize_job_dirname("..\\..\\Windows\\System32") == "System32"
+    assert sanitize_job_dirname("ซอสเผ็ด/X2") == "X2"
+    assert sanitize_job_dirname("spicy_review") == "spicy_review"
+    assert sanitize_job_dirname("CON") == "_CON"
+    assert sanitize_job_dirname("...") == "job"
+    assert sanitize_job_dirname("", fallback="job07") == "job07"
+
+    out_root = tmp_path / "outbox"
+    out_root.mkdir()
+    safe = resolve_under_directory(out_root, sanitize_job_dirname("../escape_me"))
+    assert safe == (out_root.resolve() / "escape_me")
+    assert str(safe).startswith(str(out_root.resolve()))
+
+    # Nested sanitized segments still cannot climb above root via crafted parts
+    nested = resolve_under_directory(out_root, sanitize_job_dirname("sku_a"), sanitize_job_dirname("v1"))
+    assert nested == (out_root.resolve() / "sku_a" / "v1")
+
+
 
