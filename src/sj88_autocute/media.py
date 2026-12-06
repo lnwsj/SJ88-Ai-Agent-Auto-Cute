@@ -6,6 +6,7 @@ Ported from Voice8 `app/video_routes.py` and `app/autocut_routes.py`, extended w
 """
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import math
 import os
@@ -119,6 +120,102 @@ def probe_video(path: Path) -> dict[str, Any]:
     }
 
 
+def _frame_midpoint_timestamps(duration: float, count: int) -> list[float]:
+    if duration <= 0:
+        return [0.0] * count
+    return [duration * (i + 0.5) / count for i in range(count)]
+
+
+def _collect_numbered_frames(out_dir: Path, count: int) -> list[Path]:
+    paths: list[Path] = []
+    for i in range(count):
+        out = out_dir / f"f{i:02d}.jpg"
+        if out.is_file() and out.stat().st_size > 0:
+            paths.append(out)
+    return paths
+
+
+def _extract_frames_single_pass(
+    ffmpeg: str,
+    source: Path,
+    out_dir: Path,
+    *,
+    duration: float,
+    count: int,
+    scale_width: int,
+) -> list[Path]:
+    """Decode once: trim to first midpoint, then sample ``count`` frames at count/duration fps."""
+    if duration <= 0:
+        return []
+    first = duration * 0.5 / count
+    fps = count / duration
+    # Keep a tiny tail pad so the last midpoint is still inside the trimmed window.
+    window = max(duration - first + (duration / count) * 0.25, duration / count)
+    pattern = str(out_dir / "f%02d.jpg")
+    res = run_subprocess([
+        ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-nostdin",
+        "-i", str(source),
+        "-vf", (
+            f"trim=start={first:.4f}:duration={window:.4f},setpts=PTS-STARTPTS,"
+            f"fps={fps:.10f},scale={scale_width}:-2"
+        ),
+        "-frames:v", str(count),
+        "-q:v", "3",
+        "-start_number", "0",
+        pattern,
+    ], timeout=180)
+    if res.returncode != 0:
+        return []
+    return _collect_numbered_frames(out_dir, count)
+
+
+def _extract_one_frame_at(
+    ffmpeg: str,
+    source: Path,
+    ts: float,
+    out: Path,
+    scale_width: int,
+) -> Path | None:
+    res = run_subprocess([
+        ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-nostdin",
+        "-ss", f"{ts:.3f}", "-i", str(source),
+        "-frames:v", "1", "-q:v", "3", "-vf", f"scale={scale_width}:-2", str(out),
+    ], timeout=120)
+    if res.returncode == 0 and out.is_file() and out.stat().st_size > 0:
+        return out
+    return None
+
+
+def _extract_frames_parallel(
+    ffmpeg: str,
+    source: Path,
+    out_dir: Path,
+    timestamps: list[float],
+    scale_width: int,
+) -> list[Path]:
+    """Seek each midpoint concurrently (exact legacy timestamps; used as fallback)."""
+    workers = max(1, min(len(timestamps), 8))
+    found: dict[int, Path] = {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {
+            pool.submit(
+                _extract_one_frame_at,
+                ffmpeg,
+                source,
+                ts,
+                out_dir / f"f{i:02d}.jpg",
+                scale_width,
+            ): i
+            for i, ts in enumerate(timestamps)
+        }
+        for fut in as_completed(futures):
+            idx = futures[fut]
+            path = fut.result()
+            if path is not None:
+                found[idx] = path
+    return [found[i] for i in range(len(timestamps)) if i in found]
+
+
 def extract_frames(
     source: Path,
     out_dir: Path,
@@ -127,29 +224,31 @@ def extract_frames(
     opening_seconds: float = 0.0,
     scale_width: int = 768,
 ) -> list[Path]:
-    """Extract evenly-spaced display-oriented JPEG frames (ported from Voice8 video_routes)."""
+    """Extract evenly-spaced display-oriented JPEG frames (ported from Voice8 video_routes).
+
+    Prefers a single FFmpeg decode pass; falls back to parallel seeks if the
+    pass returns too few frames (keeps the original midpoint sampling contract).
+    """
     info = probe_video(source)
     duration = float(info.get("duration") or 0)
     if opening_seconds > 0:
         duration = min(duration, opening_seconds)
     count = max(2, min(16, int(count)))
+    timestamps = _frame_midpoint_timestamps(duration, count)
 
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     ffmpeg = find_tool("ffmpeg")
-    paths: list[Path] = []
-    for i in range(count):
-        ts = duration * (i + 0.5) / count if duration > 0 else 0.0
-        out = out_dir / f"f{i:02d}.jpg"
-        res = run_subprocess([
-            ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-nostdin",
-            "-ss", f"{ts:.3f}", "-i", str(source),
-            "-frames:v", "1", "-q:v", "3", "-vf", f"scale={scale_width}:-2", str(out),
-        ], timeout=120)
-        if res.returncode == 0 and out.is_file() and out.stat().st_size > 0:
-            paths.append(out)
+    paths = _extract_frames_single_pass(
+        ffmpeg, source, out_dir, duration=duration, count=count, scale_width=scale_width,
+    )
+    if len(paths) < count:
+        for leftover in out_dir.glob("f*.jpg"):
+            leftover.unlink(missing_ok=True)
+        paths = _extract_frames_parallel(ffmpeg, source, out_dir, timestamps, scale_width)
+
     if not paths:
         raise RuntimeError(f"แตกเฟรมไม่สำเร็จจาก {source}")
     return paths

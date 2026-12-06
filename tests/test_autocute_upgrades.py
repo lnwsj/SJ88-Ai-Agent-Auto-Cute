@@ -779,3 +779,32 @@ def test_api_key_ring_cooldown_retry_after_and_sticky_success():
     assert [slot for slot, _ in ring.ordered_attempts(max_wait=0)][0] == 1
 
 
+def test_extract_frames_single_pass_or_parallel(tmp_path: Path):
+    from sj88_autocute.config import find_tool
+    from sj88_autocute.media import (
+        _frame_midpoint_timestamps,
+        extract_frames,
+        run_subprocess,
+    )
+
+    assert _frame_midpoint_timestamps(10.0, 4) == [1.25, 3.75, 6.25, 8.75]
+
+    ffmpeg = find_tool("ffmpeg")
+    sample = tmp_path / "sample.mp4"
+    gen = run_subprocess([
+        ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-nostdin",
+        "-f", "lavfi", "-i", "color=c=red:s=320x240:d=2.0:r=25",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", str(sample),
+    ], timeout=60)
+    assert gen.returncode == 0 and sample.is_file()
+
+    out_dir = tmp_path / "frames"
+    frames = extract_frames(sample, out_dir, count=4, scale_width=160)
+    assert len(frames) == 4
+    assert [p.name for p in frames] == ["f00.jpg", "f01.jpg", "f02.jpg", "f03.jpg"]
+    assert all(p.is_file() and p.stat().st_size > 0 for p in frames)
+
+    opening = extract_frames(sample, tmp_path / "opening", count=3, opening_seconds=1.0, scale_width=160)
+    assert len(opening) == 3
+
+
