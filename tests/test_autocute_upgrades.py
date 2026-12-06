@@ -937,7 +937,7 @@ def test_dialogue_tts_synthesizes_turns_in_parallel(tmp_path: Path, monkeypatch)
             "style": "test",
         }
 
-    monkeypatch.setattr("sj88_autocute.pipeline.synthesize_tts_38", _fake_tts)
+    monkeypatch.setattr("sj88_autocute.pipeline_ops.synthesize_tts_38", _fake_tts)
 
     script = "A: สวัสดีค่ะ ซอสเผ็ดสูตรใหม่\nB: หอมฉ่ำมากเลย\nA: ต้องลองสักครั้ง!"
     receipt = _synthesize_single_or_dialogue(

@@ -41,7 +41,7 @@ def test_stubbed_render_keep_mode_writes_manifest_and_mp4(tmp_path: Path, monkey
             "model": "mock",
         }
 
-    monkeypatch.setattr("sj88_autocute.pipeline.synthesize_tts_38", fake_tts)
+    monkeypatch.setattr("sj88_autocute.pipeline_ops.synthesize_tts_38", fake_tts)
     monkeypatch.setattr("sj88_autocute.pipeline.anchors_from_audio", fake_anchors)
     monkeypatch.setenv("AUTOCUTE_SKIP_WHISPER_WARM", "1")
 
