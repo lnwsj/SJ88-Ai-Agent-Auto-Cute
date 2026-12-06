@@ -782,6 +782,66 @@ def test_api_key_ring_cooldown_retry_after_and_sticky_success():
     assert [slot for slot, _ in ring.ordered_attempts(max_wait=0)][0] == 1
 
 
+def test_dialogue_tts_synthesizes_turns_in_parallel(tmp_path: Path, monkeypatch):
+    import threading
+    import time
+    import wave
+
+    from sj88_autocute.config import ApiKeyRing
+    from sj88_autocute.pipeline import _synthesize_single_or_dialogue
+
+    active = 0
+    max_active = 0
+    lock = threading.Lock()
+    call_order: list[str] = []
+
+    def _fake_tts(text, *, voice, tone_profile, delivery_style, target_lang, key_ring, output_wav):
+        nonlocal active, max_active
+        with lock:
+            active += 1
+            max_active = max(max_active, active)
+            call_order.append(f"{voice}:{text[:8]}")
+        time.sleep(0.08)
+        output_wav.parent.mkdir(parents=True, exist_ok=True)
+        with wave.open(str(output_wav), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(24000)
+            wf.writeframes(b"\x00\x00" * 2400)
+        with lock:
+            active -= 1
+        return b"", {
+            "duration_seconds": 0.1,
+            "api_key_slot": 1,
+            "voice": voice,
+            "style": "test",
+        }
+
+    monkeypatch.setattr("sj88_autocute.pipeline.synthesize_tts_38", _fake_tts)
+
+    script = "A: สวัสดีค่ะ ซอสเผ็ดสูตรใหม่\nB: หอมฉ่ำมากเลย\nA: ต้องลองสักครั้ง!"
+    receipt = _synthesize_single_or_dialogue(
+        script,
+        voice_a="Zephyr",
+        voice_b="Puck",
+        dialogue=True,
+        tone_profile="tiktok",
+        delivery_style="",
+        target_lang="th",
+        key_ring=ApiKeyRing(["dummy-key"]),
+        raw_wav=tmp_path / "dialogue.wav",
+        cache_dir=tmp_path / "cache",
+    )
+    assert receipt["provider"] == "gemini_38_dialogue"
+    assert receipt["dialogue_parallel_workers"] == 3
+    assert len(receipt["dialogue_turns"]) == 3
+    assert [t["speaker"] for t in receipt["dialogue_turns"]] == ["A", "B", "A"]
+    assert [t["voice"] for t in receipt["dialogue_turns"]] == ["Zephyr", "Puck", "Zephyr"]
+    assert (tmp_path / "dialogue.wav").is_file()
+    # Three overlapping sleeps of 0.08s prove concurrency (serial would keep max_active == 1)
+    assert max_active >= 2
+
+
 def test_whisper_warmup_reuses_process_cache(monkeypatch):
     import sys
     import types

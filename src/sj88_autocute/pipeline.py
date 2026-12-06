@@ -12,6 +12,7 @@ v2 + v3 + v4 capabilities:
 """
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 import hashlib
@@ -326,13 +327,17 @@ def _synthesize_single_or_dialogue(
     raw_wav: Path,
     cache_dir: Path,
 ) -> dict[str, Any]:
-    """Synthesize standard single-voice or 2-speaker alternating dialogue via Google TTS 3.8."""
+    """Synthesize standard single-voice or 2-speaker alternating dialogue via Google TTS 3.8.
+
+    Dialogue turns are synthesized concurrently (same pool pattern as Voice Audition Lab)
+    then concatenated in script order so A/B latency drops nearly in half on multi-turn scripts.
+    """
     turns = parse_dialogue_turns(tts_script) if (dialogue or voice_b) else []
     if len(turns) >= 2:
         vb = voice_b.strip() or ("Puck" if voice_a != "Puck" else "Zephyr")
-        turn_wavs: list[Path] = []
-        turn_receipts: list[dict[str, Any]] = []
-        for idx, (speaker, line_text) in enumerate(turns):
+        cache_dir.mkdir(parents=True, exist_ok=True)
+
+        def _synth_turn(idx: int, speaker: str, line_text: str) -> tuple[int, Path, dict[str, Any]]:
             v_id = voice_a if speaker == "A" else vb
             twav = cache_dir / f"turn_{idx:02d}_{speaker}.wav"
             _, rec = synthesize_tts_38(
@@ -344,8 +349,26 @@ def _synthesize_single_or_dialogue(
                 key_ring=key_ring,
                 output_wav=twav,
             )
-            turn_wavs.append(twav)
-            turn_receipts.append({"speaker": speaker, "voice": v_id, "duration": rec["duration_seconds"]})
+            return idx, twav, {
+                "speaker": speaker,
+                "voice": v_id,
+                "duration": rec["duration_seconds"],
+                "api_key_slot": rec.get("api_key_slot"),
+            }
+
+        workers = max(1, min(4, len(turns)))
+        completed: dict[int, tuple[Path, dict[str, Any]]] = {}
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [
+                pool.submit(_synth_turn, idx, speaker, line_text)
+                for idx, (speaker, line_text) in enumerate(turns)
+            ]
+            for fut in as_completed(futures):
+                idx, twav, receipt = fut.result()
+                completed[idx] = (twav, receipt)
+
+        turn_wavs = [completed[i][0] for i in range(len(turns))]
+        turn_receipts = [completed[i][1] for i in range(len(turns))]
         total_dur = concat_dialogue_wavs(turn_wavs, raw_wav, gap_sec=0.12)
         return {
             "provider": "gemini_38_dialogue",
@@ -355,6 +378,7 @@ def _synthesize_single_or_dialogue(
             "voice_b": vb,
             "target_lang": target_lang,
             "dialogue_turns": turn_receipts,
+            "dialogue_parallel_workers": workers,
             "duration_seconds": total_dur,
             "http": 200,
         }
