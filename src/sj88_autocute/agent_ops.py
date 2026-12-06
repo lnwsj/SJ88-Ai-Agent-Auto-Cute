@@ -14,6 +14,7 @@ from typing import Any
 
 from .config import ApiKeyRing, detect_thai_font, find_tool, parse_api_keys
 from .media import has_encoder
+from .subtitles import whisper_cache_stats
 
 # Windows device names that cannot be used as a bare directory segment.
 _WIN_RESERVED_NAMES = frozenset(
@@ -144,7 +145,12 @@ def run_doctor(output_dir: Path = Path("output"), *, ping_api: bool = False) -> 
             pass
     hf_cache = Path.home() / ".cache" / "huggingface" / "hub"
     whisper_cached = sorted(p.name for p in hf_cache.glob("models--*whisper*")) if hf_cache.is_dir() else []
-    checks["compute"] = {"cuda_available": cuda_ok, "gpu_name": gpu_name, "whisper_cached_models": whisper_cached}
+    checks["compute"] = {
+        "cuda_available": cuda_ok,
+        "gpu_name": gpu_name,
+        "whisper_cached_models": whisper_cached,
+        "whisper_process_cache": whisper_cache_stats(),
+    }
 
     # 4. Thai Font
     font_fam, font_dir, font_ttf = detect_thai_font("")

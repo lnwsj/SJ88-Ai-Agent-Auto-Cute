@@ -16,6 +16,7 @@ from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -74,7 +75,7 @@ from .platform_safe import (
 from .qa_verify import run_qa_audit, text_similarity
 from .shot_scorer import score_video_timeline
 from .spoken_hook import choose_spoken_hooks
-from .subtitles import anchors_from_audio, build_cues, burn_ass_to_mp4, write_ass, write_srt
+from .subtitles import anchors_from_audio, build_cues, burn_ass_to_mp4, warmup_whisper, write_ass, write_srt
 from .thai_normalizer import normalize_for_tts
 from .timeline import export_timeline_json, load_timeline_json, parse_export_matrix
 from .translator import (
@@ -2110,6 +2111,14 @@ def run_batch(
     """Run independent product jobs from a folder or CSV/JSON manifest with SHA256 checkpoint resume & unified QA gallery."""
     started = time.time()
     jobs = discover_batch_jobs(batch_source)
+    if os.environ.get("AUTOCUTE_SKIP_WHISPER_WARM", "").strip().lower() not in {"1", "true", "yes"}:
+        warm = warmup_whisper(base_cfg.whisper_model, base_cfg.whisper_device)
+        print(
+            f"[batch] Whisper warm: model={warm.get('model')} device={warm.get('device')} "
+            f"cached={warm.get('cached')} ({warm.get('elapsed_seconds')}s)",
+            file=sys.stderr,
+            flush=True,
+        )
     base_cfg.output_dir.mkdir(parents=True, exist_ok=True)
     checkpoint_path = base_cfg.output_dir / ".batch_checkpoint.json"
     checkpoints: dict[str, Any] = {}
@@ -2211,6 +2220,14 @@ def run_watch(
     outbox = Path(outbox)
     inbox.mkdir(parents=True, exist_ok=True)
     outbox.mkdir(parents=True, exist_ok=True)
+    if os.environ.get("AUTOCUTE_SKIP_WHISPER_WARM", "").strip().lower() not in {"1", "true", "yes"}:
+        warm = warmup_whisper(base_cfg.whisper_model, base_cfg.whisper_device)
+        print(
+            f"[watch] Whisper warm: model={warm.get('model')} device={warm.get('device')} "
+            f"cached={warm.get('cached')} ({warm.get('elapsed_seconds')}s)",
+            file=sys.stderr,
+            flush=True,
+        )
     state_file = outbox / ".watch_state.json"
     processed: dict[str, Any] = json.loads(state_file.read_text(encoding="utf-8")) if state_file.is_file() else {}
     completed_now: list[dict[str, Any]] = []

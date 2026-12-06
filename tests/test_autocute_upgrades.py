@@ -546,9 +546,12 @@ def test_timeline_json_roundtrip_and_export_matrix_parser(tmp_path: Path):
     assert len(loaded["video_track"]) == 1 and len(loaded["sfx_track"]) == 1
 
 
-def test_mcp_server_jsonrpc_and_highlight_fallback():
+def test_mcp_server_jsonrpc_and_highlight_fallback(monkeypatch):
     import importlib.util
+    from sj88_autocute.config import ApiKeyRing
     from sj88_autocute.highlights import select_viral_highlights
+
+    monkeypatch.setenv("AUTOCUTE_SKIP_WHISPER_WARM", "1")
 
     spec = importlib.util.spec_from_file_location("mcp_server", REPO_ROOT / "scripts" / "mcp_server.py")
     assert spec and spec.loader
@@ -579,14 +582,14 @@ def test_mcp_server_jsonrpc_and_highlight_fallback():
     comp_data = json.loads(comp_resp["result"]["content"][0]["text"])
     assert comp_data["passed"] is False and comp_data["blocker_count"] >= 2
 
-    # Deterministic fallback highlight selector (no API call)
+    # Deterministic fallback: empty key ring forces the no-API highlight windows path
     segs = [
         {"start": 0.0, "end": 8.0, "text": "ทักทายทุกคน"},
         {"start": 8.0, "end": 18.0, "text": "ซอสเคลือบไก่เผ็ด x2 แค่คลุกก็หอมฉ่ำ"},
         {"start": 18.0, "end": 30.0, "text": "อร่อยเข้มข้นเหมือนที่ร้าน"},
         {"start": 30.0, "end": 42.0, "text": "สรุปวิธีทำง่ายๆ ภายใน 1 นาที"},
     ]
-    hls = select_viral_highlights(segs, 42.0, count=2, min_sec=10.0, max_sec=20.0, key_ring=None)
+    hls = select_viral_highlights(segs, 42.0, count=2, min_sec=10.0, max_sec=20.0, key_ring=ApiKeyRing([]))
     assert len(hls) == 2
     assert all(h["end"] > h["start"] for h in hls)
 
@@ -777,6 +780,49 @@ def test_api_key_ring_cooldown_retry_after_and_sticky_success():
     assert ring.is_available(1) is True
     ring.mark_success(1)
     assert [slot for slot, _ in ring.ordered_attempts(max_wait=0)][0] == 1
+
+
+def test_whisper_warmup_reuses_process_cache(monkeypatch):
+    import sys
+    import types
+
+    from sj88_autocute import subtitles as sub
+
+    loads: list[tuple[str, str, str]] = []
+
+    class FakeWhisperModel:
+        def __init__(self, model_name, device="cpu", compute_type="int8"):
+            loads.append((str(model_name), str(device), str(compute_type)))
+
+    fake_fw = types.ModuleType("faster_whisper")
+    fake_fw.WhisperModel = FakeWhisperModel
+    monkeypatch.setitem(sys.modules, "faster_whisper", fake_fw)
+    monkeypatch.setattr(sub, "_WHISPER_CACHE", {})
+    monkeypatch.setattr(sub, "_WHISPER_LAST_META", {})
+
+    first = sub.warmup_whisper("tiny", "cpu")
+    second = sub.warmup_whisper("tiny", "cpu")
+    assert first["ok"] is True and first["cached"] is False
+    assert second["cached"] is True
+    assert len(loads) == 1
+    assert sub.whisper_cache_stats()["count"] == 1
+
+    # CUDA failure should log fallback and still cache a CPU model
+    loads.clear()
+    monkeypatch.setattr(sub, "_WHISPER_CACHE", {})
+    monkeypatch.setattr(sub, "_WHISPER_LAST_META", {})
+
+    class FlakyWhisperModel:
+        def __init__(self, model_name, device="cpu", compute_type="int8"):
+            if device == "cuda":
+                raise RuntimeError("cuda boom")
+            loads.append((str(model_name), str(device), str(compute_type)))
+
+    fake_fw.WhisperModel = FlakyWhisperModel
+    fell = sub.warmup_whisper("tiny", "cuda")
+    assert fell["device"] == "cpu"
+    assert fell["cuda_fallback"] is True
+    assert loads == [("tiny", "cpu", "int8")]
 
 
 def test_extract_frames_single_pass_or_parallel(tmp_path: Path):

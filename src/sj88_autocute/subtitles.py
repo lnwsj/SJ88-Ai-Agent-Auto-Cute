@@ -10,6 +10,9 @@ import math
 import os
 from pathlib import Path
 import re
+import sys
+import threading
+import time
 import unicodedata
 import uuid
 from typing import Any
@@ -24,6 +27,8 @@ SIDE_MARGIN = 0.06
 # Ported from Voice8 EXTRA_WORDS + food/e-commerce vocabulary so Thai tokenizer never splits compounds awkwardly
 EXTRA_WORDS = {
     "โซล่าเซลล์", "โซลาร์เซลล์", "โซล่า", "โซลาร์", "สปอร์ตไลท์", "สปอตไลท์", "ไฟสปอร์ตไลท์",
+    "ไฟประดับ", "ไฟเชอร์รี่", "ไฟแต่งสวน", "ไฟคริสตัล", "ไฟดอกซากุระ", "ไฟดอกไม้", "ดอกซากุระ", "ซากุระ", "แผงโซลาร์", "แผงโซล่า", "วอร์มไวท์", "อาร์จีบี", "ค่าไฟ", "ประหยัดไฟ", "ติดอัตโนมัติ",
+    "ไฟสาย", "ไฟกระพริบ", "ไฟพุ่ม", "ไฟดอกไม้ไฟ", "ไฟหิ่งห้อย", "ไฟสวน", "กลางคืน", "ลูกบอลคริสตัล", "ไฟลูกบอล", "แสงวอร์มไวท์",
     "แอลอีดี", "ไอพี", "ยูเอสบี", "บลูทูธ", "ไวไฟ", "ไร้สาย", "พาวเวอร์แบงค์", "สมาร์ทโฟน",
     "แบตเตอรี่", "ทัชสกรีน", "เซ็นเซอร์", "รีโมท", "ไอโฟน", "แอนดรอยด์", "เอียร์บัด", "ไมโครโฟน",
     "ลำโพง", "หูฟัง", "กันน้ำ", "กันฝุ่น", "กันกระแทก", "ชาร์จเร็ว", "ไทป์ซี", "แอมป์", "วัตต์",
@@ -31,6 +36,8 @@ EXTRA_WORDS = {
     "เพียวฟู้ดส์", "ซอสเคลือบไก่", "ซอสเคลือบ", "สูตรเผ็ด", "คูณสอง", "ไก่ทอด", "บะหมี่", "มาม่า", "เกาหลี", "ซอสเกาหลี",
     "ชีสดิป", "ชีสโตะจัง", "ดิปชีส", "ซอสชีส", "เฟรนช์ฟรายส์", "ของทอด",
     "ชาบู", "ซุปชาบู", "ซุปน้ำดำ", "ชาบูน้ำดำ", "น้ำดำ", "หม้อไฟ", "หมูสไลด์", "เนื้อสไลด์",
+    "งาคั่ว", "น้ำสลัด", "น้ำสลัดงา", "น้ำสลัดงาคั่ว", "งาคั่วญี่ปุ่น", "ซอสงา", "น้ำจิ้มงา", "งาขาว", "ผักสลัด",
+    "น้ำดอง", "ซอสดอง", "ซอสสำหรับดอง", "ดองซีอิ๊ว", "ซีอิ๊วเกาหลี", "กุ้งดอง", "แซลมอนดอง", "ปูดอง", "ไข่ดอง", "แซลมอน",
     "เผ็ดจี๊ด", "จัดเต็ม", "กลมกล่อม", "ทำง่าย", "แค่คลุก", "ต้องลอง", "ห้ามพลาด", "สายแซ่บ",
     "เต็มรส", "จัดจ้าน", "สะใจ", "อร่อยฟิน", "หอมฉ่ำ", "ฟินสุดๆ", "น่ากิน", "เข้มข้น", "กรอบนอกนุ่มใน",
 }
@@ -123,6 +130,8 @@ def _vector_icon_rows(kind: str, c1: str, c2: str, x: int, y: int, start: float,
 
 _TOKENIZER = None
 _WHISPER_CACHE: dict[tuple[str, str, str], Any] = {}
+_WHISPER_LOCK = threading.RLock()
+_WHISPER_LAST_META: dict[str, Any] = {}
 
 
 def _tokenize(text: str) -> list[str]:
@@ -137,10 +146,17 @@ def _tokenize(text: str) -> list[str]:
         return [text[i:i + 6] for i in range(0, len(text), 6)]
 
 
-def _load_whisper(model_name: str, device: str) -> tuple[Any, str, str]:
-    from faster_whisper import WhisperModel
+def resolve_whisper_settings(model_name: str = "", device: str = "") -> tuple[str, str]:
+    """Resolve model/device from explicit args or ``AUTOCUTE_WHISPER_*`` env defaults."""
+    load_env_files()
+    model = (model_name or os.environ.get("AUTOCUTE_WHISPER_MODEL") or "small").strip() or "small"
+    dev = (device or os.environ.get("AUTOCUTE_WHISPER_DEVICE") or "auto").strip() or "auto"
+    return model, dev
 
-    dev = device.strip().lower()
+
+def _resolve_whisper_device(device: str) -> tuple[str, str]:
+    """Return ``(device, compute_type)`` for Faster-Whisper."""
+    dev = (device or "auto").strip().lower() or "auto"
     if dev == "auto":
         try:
             import torch
@@ -148,19 +164,118 @@ def _load_whisper(model_name: str, device: str) -> tuple[Any, str, str]:
         except Exception:
             dev = "cpu"
     compute_type = "float16" if dev == "cuda" else "int8"
-    key = (model_name, dev, compute_type)
-    if key not in _WHISPER_CACHE:
+    return dev, compute_type
+
+
+def whisper_cache_stats() -> dict[str, Any]:
+    """Inspect in-process Whisper model cache (used by doctor / agents)."""
+    with _WHISPER_LOCK:
+        entries = [
+            {"model": model, "device": device, "compute_type": ctype}
+            for (model, device, ctype) in _WHISPER_CACHE.keys()
+        ]
+        return {
+            "count": len(entries),
+            "entries": entries,
+            "last_load": dict(_WHISPER_LAST_META),
+        }
+
+
+def _load_whisper(model_name: str, device: str) -> tuple[Any, str, str]:
+    """Load Faster-Whisper once per ``(model, device, compute_type)`` in this process."""
+    from faster_whisper import WhisperModel
+
+    global _WHISPER_LAST_META
+    resolved_model, resolved_device = resolve_whisper_settings(model_name, device)
+    requested_dev, compute_type = _resolve_whisper_device(resolved_device)
+
+    with _WHISPER_LOCK:
+        key = (resolved_model, requested_dev, compute_type)
+        if key in _WHISPER_CACHE:
+            _WHISPER_LAST_META = {
+                "model": resolved_model,
+                "device": requested_dev,
+                "compute_type": compute_type,
+                "cached": True,
+                "cuda_fallback": False,
+            }
+            return _WHISPER_CACHE[key], requested_dev, compute_type
+
         try:
-            _WHISPER_CACHE[key] = WhisperModel(model_name, device=dev, compute_type=compute_type)
-        except Exception:
-            if dev == "cuda":
-                dev, compute_type = "cpu", "int8"
-                key = (model_name, dev, compute_type)
-                if key not in _WHISPER_CACHE:
-                    _WHISPER_CACHE[key] = WhisperModel(model_name, device=dev, compute_type=compute_type)
-            else:
+            _WHISPER_CACHE[key] = WhisperModel(
+                resolved_model, device=requested_dev, compute_type=compute_type,
+            )
+            _WHISPER_LAST_META = {
+                "model": resolved_model,
+                "device": requested_dev,
+                "compute_type": compute_type,
+                "cached": False,
+                "cuda_fallback": False,
+            }
+            return _WHISPER_CACHE[key], requested_dev, compute_type
+        except Exception as exc:
+            if requested_dev != "cuda":
                 raise
-    return _WHISPER_CACHE[key], dev, compute_type
+            # CUDA load failed (driver/OOM) — fall back to CPU and keep serving.
+            fallback_dev, fallback_ctype = "cpu", "int8"
+            fallback_key = (resolved_model, fallback_dev, fallback_ctype)
+            reason = f"{type(exc).__name__}: {exc}"
+            print(
+                f"[whisper] CUDA load failed for model={resolved_model!r} ({reason}); "
+                f"falling back to CPU/{fallback_ctype}",
+                file=sys.stderr,
+                flush=True,
+            )
+            if fallback_key not in _WHISPER_CACHE:
+                _WHISPER_CACHE[fallback_key] = WhisperModel(
+                    resolved_model, device=fallback_dev, compute_type=fallback_ctype,
+                )
+                cached = False
+            else:
+                cached = True
+            _WHISPER_LAST_META = {
+                "model": resolved_model,
+                "device": fallback_dev,
+                "compute_type": fallback_ctype,
+                "cached": cached,
+                "cuda_fallback": True,
+                "fallback_reason": reason,
+            }
+            return _WHISPER_CACHE[fallback_key], fallback_dev, fallback_ctype
+
+
+def warmup_whisper(model_name: str = "", device: str = "") -> dict[str, Any]:
+    """Preload Faster-Whisper into the process cache for batch / watch / MCP reuse."""
+    started = time.time()
+    resolved_model, resolved_device = resolve_whisper_settings(model_name, device)
+    _model, actual_dev, compute_type = _load_whisper(resolved_model, resolved_device)
+    elapsed = round(time.time() - started, 3)
+    meta = {
+        "ok": True,
+        "model": resolved_model,
+        "requested_device": resolved_device,
+        "device": actual_dev,
+        "compute_type": compute_type,
+        "elapsed_seconds": elapsed,
+        "cached": bool(_WHISPER_LAST_META.get("cached")),
+        "cuda_fallback": bool(_WHISPER_LAST_META.get("cuda_fallback")),
+        "cache": whisper_cache_stats(),
+    }
+    if _WHISPER_LAST_META.get("fallback_reason"):
+        meta["fallback_reason"] = _WHISPER_LAST_META["fallback_reason"]
+    return meta
+
+
+def start_whisper_warmup_background(model_name: str = "", device: str = "") -> threading.Thread:
+    """Fire-and-forget preload (MCP initialize) so the first tool call is warm."""
+    thread = threading.Thread(
+        target=warmup_whisper,
+        kwargs={"model_name": model_name, "device": device},
+        name="sj88-whisper-warmup",
+        daemon=True,
+    )
+    thread.start()
+    return thread
 
 
 def reassemble_thai_asr(anchors: list[tuple[float, float, str]], mode: str) -> str:
@@ -185,9 +300,7 @@ def anchors_from_audio(
     language: str = "th",
 ) -> tuple[list[tuple[float, float, str]], str, dict[str, Any]]:
     """Run faster-whisper as a multi-language timing oracle; returns (anchors, mode, metadata including asr_text)."""
-    load_env_files()
-    model_name = (whisper_model or os.environ.get("AUTOCUTE_WHISPER_MODEL") or "small").strip()
-    device = (whisper_device or os.environ.get("AUTOCUTE_WHISPER_DEVICE") or "auto").strip()
+    model_name, device = resolve_whisper_settings(whisper_model, whisper_device)
     lang_code = (language or "th").strip().lower() or None
 
     try:

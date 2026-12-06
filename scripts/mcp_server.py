@@ -10,8 +10,10 @@ Usage:
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import sys
+import threading
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -35,7 +37,7 @@ from sj88_autocute.pipeline import (  # noqa: E402
     run_translate,
 )
 from sj88_autocute.platform_safe import ASPECT_PRESETS, PLATFORM_PROFILES  # noqa: E402
-from sj88_autocute.subtitles import SUBTITLE_STYLES  # noqa: E402
+from sj88_autocute.subtitles import SUBTITLE_STYLES, start_whisper_warmup_background  # noqa: E402
 from sj88_autocute.text_anim import TEXT_ANIM_PRESETS  # noqa: E402
 from sj88_autocute.timeline import parse_export_matrix  # noqa: E402
 from sj88_autocute.translator import LANGUAGE_PROFILES  # noqa: E402
@@ -44,6 +46,20 @@ from sj88_autocute.voice_lab import BGM_MOODS, run_voice_audition  # noqa: E402
 
 SERVER_INFO = {"name": "sj88-auto-cute-mcp", "version": "5.0.0"}
 PROTOCOL_VERSION = "2024-11-05"
+_WHISPER_WARM_STARTED = False
+_WHISPER_WARM_LOCK = threading.Lock()
+
+
+def _ensure_whisper_warmup() -> None:
+    """Start a background Faster-Whisper preload once per MCP process."""
+    global _WHISPER_WARM_STARTED
+    if os.environ.get("AUTOCUTE_SKIP_WHISPER_WARM", "").strip().lower() in {"1", "true", "yes"}:
+        return
+    with _WHISPER_WARM_LOCK:
+        if _WHISPER_WARM_STARTED:
+            return
+        start_whisper_warmup_background()
+        _WHISPER_WARM_STARTED = True
 
 TOOLS: list[dict[str, Any]] = [
     {
@@ -354,6 +370,7 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
     if method == "notifications/initialized" or req_id is None:
         return None
     if method == "initialize":
+        _ensure_whisper_warmup()
         return {
             "jsonrpc": "2.0",
             "id": req_id,
