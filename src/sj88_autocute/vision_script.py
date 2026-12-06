@@ -16,6 +16,7 @@ from typing import Any
 import httpx
 
 from .config import ApiKeyRing, vision_model
+from .contracts import VisionResult
 
 GEMINI_MODELS_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
@@ -339,7 +340,7 @@ def analyze_frames_and_write_script(
     loop_ending: bool = False,
     model: str | None = None,
     key_ring: ApiKeyRing | None = None,
-) -> dict[str, Any]:
+) -> VisionResult:
     """Send ordered video frames to Gemini Vision and get script, cover, callouts, product ROIs, social pack & optional Hook A/B/C variants."""
     if not frame_paths:
         raise ValueError("ต้องมีอย่างน้อย 1 เฟรมสำหรับวิเคราะห์ภาพ")
@@ -474,17 +475,18 @@ def analyze_frames_and_write_script(
                 "box": [round(x1, 4), round(y1, 4), round(x2, 4), round(y2, 4)],
             })
 
-    return {
+    result: VisionResult = {
         "product_name": product_name,
         "script": script,
         "cover_lines": cover_lines,
-        "visual_callouts": clean_callouts,
-        "product_boxes": product_boxes,
-        "social_pack": social_pack,
-        "variants": parsed_variants,
+        "visual_callouts": clean_callouts,  # type: ignore[typeddict-item]
+        "product_boxes": product_boxes,  # type: ignore[typeddict-item]
+        "social_pack": social_pack,  # type: ignore[typeddict-item]
+        "variants": parsed_variants,  # type: ignore[typeddict-item]
         "chars": len(script),
         "estimated_seconds": round(len(script) / CHARS_PER_SEC, 1),
         "model": actual_model,
         "api_key_slot": key_slot,
         "frames_used": len(frame_paths),
     }
+    return result

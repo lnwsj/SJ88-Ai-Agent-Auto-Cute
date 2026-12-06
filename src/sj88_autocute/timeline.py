@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .contracts import TIMELINE_SCHEMA, TimelineDocument, validate_timeline
 from .platform_safe import ASPECT_PRESETS, PLATFORM_PROFILES
 
 
@@ -58,8 +59,8 @@ def export_timeline_json(
     branding: dict[str, Any],
 ) -> str:
     """Write a clean, human- and AI-Agent-editable storyboard timeline JSON (`*_timeline.json`)."""
-    payload = {
-        "schema": "sj88.autocute.timeline.v1",
+    payload: TimelineDocument = {
+        "schema": TIMELINE_SCHEMA,
         "stem": stem,
         "source_video": source_video,
         "canvas": {"width": width, "height": height, "duration": round(float(duration), 3), "platform": platform, "aspect": aspect},
@@ -72,7 +73,7 @@ def export_timeline_json(
             "lines": cover.get("lines") or [],
             "custom": cover.get("custom"),
         },
-        "visual_callouts": visual_callouts,
+        "visual_callouts": visual_callouts,  # type: ignore[typeddict-item]
         "subtitle_track": [
             {
                 "start": round(float(c["start"]), 3),
@@ -91,9 +92,7 @@ def export_timeline_json(
     return str(path)
 
 
-def load_timeline_json(path: Path) -> dict[str, Any]:
+def load_timeline_json(path: Path) -> TimelineDocument:
     """Load an edited `*_timeline.json` storyboard so `render --from-timeline` honors exact tweaks."""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise ValueError("ไฟล์ timeline JSON ไม่ถูกต้อง")
-    return data
+    return validate_timeline(data, source=Path(path).name)

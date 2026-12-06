@@ -18,6 +18,7 @@ import uuid
 from typing import Any
 
 from .config import detect_thai_font, find_tool, load_env_files
+from .contracts import SubtitleCue
 from .media import has_encoder, media_duration, run_subprocess
 
 MIN_CUE_SEC = 0.35
@@ -571,11 +572,11 @@ def build_cues(
     *,
     wordsub: bool = False,
     tts_script: str = "",
-) -> list[dict[str, Any]]:
+) -> list[SubtitleCue]:
     clean = re.sub(r"\s+", "", script)
     tts_clean = re.sub(r"\s+", "", tts_script) if tts_script else ""
     tmap = _TimeMap(anchors, len(clean), display_clean=clean, tts_clean=tts_clean)
-    cues: list[dict[str, Any]] = []
+    cues: list[SubtitleCue] = []
     for line in build_lines(script, max_chars, wordsub=wordsub):
         words = [{"text": w, "start": tmap.t(a), "end": tmap.t(b), "phrase": nf} for w, a, b, nf in line]
         start, end = words[0]["start"], words[-1]["end"]

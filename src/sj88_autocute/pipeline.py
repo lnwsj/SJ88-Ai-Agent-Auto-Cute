@@ -30,6 +30,7 @@ from .audio_dsp import AUDIO_MASTER_PRESETS, concat_dialogue_wavs, mix_sfx_into_
 from .batch_report import discover_batch_jobs, export_deliverable_zip, generate_html_qa_gallery, write_social_pack
 from .compliance import COMPLIANCE_PROFILES, audit_compliance, auto_rewrite_compliant
 from .config import ApiKeyRing, VIDEO_SUFFIXES, detect_thai_font
+from .contracts import dump_cache_state, empty_vision_result, load_cache_state, stamp_manifest
 from .cover import (
     ALL_COVER_STYLES,
     append_basket_cta_ass,
@@ -873,7 +874,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             callout_count=cfg.callout_count if cfg.enable_callouts else 0,
             dialogue=cfg.dialogue or bool(cfg.voice_b),
             key_ring=key_ring,
-        ) if not cfg.script_override.strip() else {"product_name": "", "script": cfg.script_override, "cover_lines": [], "visual_callouts": [], "product_boxes": [], "social_pack": {}}
+        ) if not cfg.script_override.strip() else empty_vision_result(script=cfg.script_override)
 
         raw_script = cfg.script_override.strip() or vision_data["script"]
         display_script = strip_dialogue_markers(raw_script)
@@ -958,7 +959,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             qa_sheet_path=cfg.output_dir / f"{base_stem}_qa_sheet.jpg", platform=cfg.platform,
         ) if cfg.run_verify else {"skipped": True}
 
-        (cache_dir / "state.json").write_text(json.dumps({
+        dump_cache_state({
             "stem": base_stem, "width": width, "height": height, "final_duration": final_dur,
             "cut_base_mp4": str(cut_mp4), "muxed_mp4": str(muxed_mp4),
             "opening_frames": [str(p) for p in opening_frames],
@@ -977,7 +978,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             "logo_path": str(cfg.logo_path) if cfg.logo_path else "", "logo_pos": cfg.logo_pos,
             "end_card": cfg.end_card, "end_card_sub": cfg.end_card_sub, "end_card_sec": cfg.end_card_sec,
             "note": cfg.note, "product_name": vision_data.get("product_name", ""),
-        }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        }, cache_dir / "state.json")
 
         out_entry = {
             "index": 1, "photo_mode": True, "final_mp4": str(final_mp4), "final_sha256": _sha256_file(final_mp4),
@@ -1002,9 +1003,11 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
         manifest["manifest_path"] = str(mp)
         if cfg.export_html:
             manifest["html_report"] = generate_html_qa_gallery(manifest, cfg.output_dir / "report.html")
+        manifest = stamp_manifest(manifest)
         mp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if cfg.export_zip:
             manifest["zip_export"] = export_deliverable_zip(manifest, cfg.output_dir / f"{base_stem}_deliverables.zip")
+            manifest = stamp_manifest(manifest)
             mp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         append_usage_log(cfg.output_dir, {
             "cmd": "render_photo_reel",
@@ -1612,7 +1615,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             "note": cfg.note,
             "product_name": vision_data.get("product_name", ""),
         }
-        (cache_dir / "state.json").write_text(json.dumps(cache_state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        dump_cache_state(cache_state, cache_dir / "state.json")
 
         qa_report: dict[str, Any] = {"skipped": True}
         if cfg.run_verify:
@@ -1824,10 +1827,12 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
     if cfg.export_html:
         manifest["html_report"] = generate_html_qa_gallery(manifest, cfg.output_dir / "report.html")
 
+    manifest = stamp_manifest(manifest)
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     if cfg.export_zip:
         manifest["zip_export"] = export_deliverable_zip(manifest, cfg.output_dir / f"{raw_inputs[0].stem}_deliverables.zip")
+        manifest = stamp_manifest(manifest)
         manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     return manifest
@@ -1882,7 +1887,7 @@ def run_restyle(
     if not state_path.is_file():
         raise FileNotFoundError(f"ไม่พบแคช state.json ใน {cache_dir} — รัน render ก่อนจึงจะใช้ restyle ได้")
 
-    state = json.loads(state_path.read_text(encoding="utf-8"))
+    state = load_cache_state(state_path)
     muxed_mp4 = Path(state["muxed_mp4"])
     if not muxed_mp4.is_file():
         raise FileNotFoundError(f"ไม่พบไฟล์แคช {muxed_mp4}")
@@ -1974,7 +1979,7 @@ def run_restyle(
         "text_calls": 1 if eff_bilingual else 0,
         "warnings": list((qa_report.get("warnings") or [])[:12]),
     })
-    return {
+    return stamp_manifest({
         "ok": True,
         "mode": "restyle",
         "tier": 0,
@@ -1993,7 +1998,7 @@ def run_restyle(
         "subtitles": sub_meta,
         "qa": qa_report,
         "elapsed_seconds": round(time.time() - started, 2),
-    }
+    })
 
 
 # ---------------------------------------------------------------------------
@@ -2049,7 +2054,7 @@ def run_patch(
     state_path = Path(cache_dir) / "state.json"
     if not state_path.is_file():
         raise FileNotFoundError(f"ไม่พบแคช state.json ใน {cache_dir}")
-    state = json.loads(state_path.read_text(encoding="utf-8"))
+    state = load_cache_state(state_path)
 
     audio_changed = any(
         x is not None for x in (voice, voice_speed, voice_pitch, voice_gain_db, tone_profile, delivery_style, script, sfx, bgm_mood, bgm_path, target_lang)
@@ -2185,7 +2190,7 @@ def run_patch(
         "whisper_sec": float((whisper_meta or {}).get("elapsed_seconds") or 0.0),
         "warnings": list((qa_report.get("warnings") or [])[:12]),
     })
-    return {
+    return stamp_manifest({
         "ok": True,
         "mode": "patch",
         "tier": 1,
@@ -2201,7 +2206,7 @@ def run_patch(
         "branding": brand_meta,
         "qa": qa_report,
         "elapsed_seconds": round(time.time() - started, 2),
-    }
+    })
 
 
 # ---------------------------------------------------------------------------
@@ -2373,10 +2378,12 @@ def run_batch(
     if base_cfg.export_html:
         batch_manifest["html_report"] = generate_html_qa_gallery(batch_manifest, base_cfg.output_dir / "report.html")
 
+    batch_manifest = stamp_manifest(batch_manifest)
     manifest_path.write_text(json.dumps(batch_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     if export_zip or base_cfg.export_zip:
         batch_manifest["zip_export"] = export_deliverable_zip(batch_manifest, base_cfg.output_dir / "batch_deliverables.zip")
+        batch_manifest = stamp_manifest(batch_manifest)
         manifest_path.write_text(json.dumps(batch_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     append_usage_log(base_cfg.output_dir, {

@@ -599,6 +599,73 @@ def test_timeline_json_roundtrip_and_export_matrix_parser(tmp_path: Path):
     assert len(loaded["video_track"]) == 1 and len(loaded["sfx_track"]) == 1
 
 
+def test_contracts_vision_cache_state_and_manifest(tmp_path: Path):
+    from sj88_autocute.contracts import (
+        CACHE_STATE_SCHEMA,
+        MANIFEST_SCHEMA,
+        coerce_subtitle_cue,
+        coerce_vision_result,
+        dump_cache_state,
+        empty_vision_result,
+        load_cache_state,
+        stamp_manifest,
+        validate_cache_state,
+        validate_timeline,
+    )
+
+    vision = coerce_vision_result({
+        "product_name": "ซอสเผ็ด",
+        "script": "ลองซอสนี้สิ",
+        "cover_lines": ["ซอสเผ็ด X2"],
+        "visual_callouts": [{"start": 3.0, "end": 5.0, "text": "หอม"}],
+        "product_boxes": [{"kind": "product", "label": "bottle", "box": [0.1, 0.2, 0.5, 0.8]}],
+        "social_pack": {"tiktok_caption": "ลองเลย", "hashtags": ["รีวิว"]},
+        "variants": [{"label": "A", "angle": "Hook", "script": "ลองซอสนี้สิ", "cover_lines": ["ซอสเผ็ด X2"]}],
+    })
+    assert vision["product_name"] == "ซอสเผ็ด"
+    assert vision["social_pack"]["hashtags"] == ["รีวิว"]
+    assert vision["variants"][0]["label"] == "A"
+    assert empty_vision_result(script="hello")["chars"] == 5
+
+    cue = coerce_subtitle_cue({"text": "hi", "start": 0.0, "end": 1.0, "words": [{"text": "hi", "start": 0.0, "end": 1.0}]})
+    assert cue["words"][0]["text"] == "hi"
+
+    legacy = {
+        "stem": "demo",
+        "width": 1080,
+        "height": 1920,
+        "final_duration": 12.5,
+        "muxed_mp4": str(tmp_path / "mux.mp4"),
+        "display_script": "สวัสดี",
+    }
+    migrated = validate_cache_state(legacy, source="legacy.json")
+    assert migrated["schema"] == CACHE_STATE_SCHEMA
+    assert migrated["tts_script"] == "สวัสดี"
+    assert migrated["opening_frames"] == []
+
+    state_path = tmp_path / "state.json"
+    dump_cache_state(legacy, state_path)
+    loaded = load_cache_state(state_path)
+    assert loaded["schema"] == CACHE_STATE_SCHEMA
+    assert loaded["stem"] == "demo"
+
+    try:
+        validate_cache_state({"stem": "x"}, source="bad.json")
+        assert False, "expected missing fields error"
+    except ValueError as exc:
+        assert "missing required fields" in str(exc)
+
+    try:
+        validate_timeline({"schema": "not.a.timeline", "canvas": []}, source="bad_tl.json")
+        assert False, "expected timeline schema error"
+    except ValueError as exc:
+        assert "unsupported schema" in str(exc) or "canvas must be an object" in str(exc)
+
+    stamped = stamp_manifest({"ok": True, "outputs": []})
+    assert stamped["schema"] == MANIFEST_SCHEMA
+    assert stamped["errors"] == []
+
+
 def test_mcp_server_jsonrpc_and_highlight_fallback(monkeypatch):
     import importlib.util
     from sj88_autocute.config import ApiKeyRing
