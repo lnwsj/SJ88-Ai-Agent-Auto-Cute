@@ -129,7 +129,7 @@ def _parse_json(text: str) -> dict[str, Any]:
     raise RuntimeError(f"Gemini ส่งข้อมูลที่ไม่ใช่ JSON: {text[:240]}")
 
 
-FALLBACK_VISION_MODELS = ("gemini-2.5-flash", "gemini-3.5-flash-lite")
+FALLBACK_VISION_MODELS = ("gemini-3.5-flash-lite", "gemini-2.5-flash")
 
 
 def _call_gemini_generate(
@@ -137,7 +137,7 @@ def _call_gemini_generate(
     payload: dict[str, Any],
     *,
     key_ring: ApiKeyRing,
-    timeout: float = 45.0,
+    timeout: float = 30.0,
 ) -> tuple[str, int, str]:
     req_body = {
         **payload,
@@ -152,15 +152,32 @@ def _call_gemini_generate(
     with httpx.Client(timeout=httpx.Timeout(timeout, connect=8.0)) as client:
         for active_model in models_to_try:
             url = f"{GEMINI_MODELS_BASE}/{active_model}:generateContent"
-            attempts = key_ring.ordered_attempts()
+            model_body = req_body
+            if "lite" in active_model.lower() and isinstance(req_body.get("generationConfig"), dict) and "thinkingConfig" in req_body["generationConfig"]:
+                gc = dict(req_body["generationConfig"])
+                gc.pop("thinkingConfig", None)
+                model_body = {**req_body, "generationConfig": gc}
+            try:
+                attempts = key_ring.ordered_attempts(max_wait=5.0)
+            except RuntimeError as exc:
+                last_error = str(exc)
+                continue
+            overload_hits = 0
             for attempt_idx, (key_slot, api_key) in enumerate(attempts):
+                if not key_ring.is_available(key_slot):
+                    continue
                 try:
-                    res = client.post(url, headers={"x-goog-api-key": api_key}, json=req_body)
+                    res = client.post(url, headers={"x-goog-api-key": api_key}, json=model_body)
                 except httpx.RequestError as exc:
                     last_error = f"{active_model} key#{key_slot + 1} network error: {key_ring.redact(exc)}"
-                    # Timeout on an overloaded model -> switch model promptly instead of blocking all keys
+                    wait = key_ring.mark_unavailable(key_slot)
+                    # Try several keys before switching model on transient timeout
                     if isinstance(exc, httpx.TimeoutException):
-                        break
+                        overload_hits += 1
+                        if overload_hits >= 10:
+                            break
+                    if attempt_idx + 1 < len(attempts):
+                        time.sleep(min(wait, 0.5))
                     continue
 
                 if res.status_code == 200:
@@ -174,6 +191,7 @@ def _call_gemini_generate(
                     if not text:
                         last_error = f"{active_model} key#{key_slot + 1} empty response (finishReason={finish})"
                         continue
+                    key_ring.mark_success(key_slot)
                     return text, key_slot + 1, active_model
 
                 try:
@@ -181,15 +199,28 @@ def _call_gemini_generate(
                 except Exception:
                     msg = res.text
                 last_error = f"{active_model} key#{key_slot + 1} HTTP {res.status_code}: {key_ring.redact(msg)}"
-                # 503 high demand affects the whole model across keys -> fail over to next model immediately
-                if res.status_code == 503:
-                    break
-                if res.status_code in _RETRYABLE_HTTP:
-                    if attempt_idx + 1 < len(attempts):
-                        time.sleep(1.0)
+                # Key-specific 400/401/404 (e.g. Vertex AQ.* key vs AI Studio AIza* key)
+                if res.status_code in {400, 401, 404}:
+                    key_ring.mark_invalid(key_slot)
                     continue
-                # Key-specific 400/401/404 (e.g. Vertex AQ.* key vs AI Studio AIza* key): try next key before abandoning model
-                if res.status_code in {400, 401, 404} and attempt_idx + 1 < len(attempts):
+                # 503 high demand can be key/region-specific -> cool the slot, try next key
+                if res.status_code == 503:
+                    overload_hits += 1
+                    wait = key_ring.mark_unavailable(key_slot)
+                    if overload_hits >= 10:
+                        break
+                    if attempt_idx + 1 < len(attempts):
+                        time.sleep(min(wait, 0.5))
+                    continue
+                if res.status_code == 429:
+                    wait = key_ring.mark_rate_limited(key_slot, response=res)
+                    if attempt_idx + 1 < len(attempts):
+                        time.sleep(min(wait, 2.0))
+                    continue
+                if res.status_code in _RETRYABLE_HTTP:
+                    wait = key_ring.mark_unavailable(key_slot)
+                    if attempt_idx + 1 < len(attempts):
+                        time.sleep(min(wait, 1.0))
                     continue
                 break
 

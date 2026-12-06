@@ -742,4 +742,40 @@ def test_batch_job_dirname_sanitizes_path_traversal(tmp_path: Path):
     assert nested == (out_root.resolve() / "sku_a" / "v1")
 
 
+def test_api_key_ring_cooldown_retry_after_and_sticky_success():
+    import time
+    from types import SimpleNamespace
+
+    from sj88_autocute.config import ApiKeyRing, parse_retry_after
+
+    assert parse_retry_after("12") == 12.0
+    assert parse_retry_after(None) is None
+    assert parse_retry_after("not-a-date") is None
+
+    ring = ApiKeyRing(["key-aaa", "key-bbb", "key-ccc"])
+    ring.mark_success(1)
+    first = [slot for slot, _ in ring.ordered_attempts(max_wait=0)]
+    assert first[0] == 1  # sticky preferred slot
+
+    ring.mark_rate_limited(1, retry_after=0.35)
+    assert ring.is_available(1) is False
+    ready = [slot for slot, _ in ring.ordered_attempts(max_wait=0)]
+    assert 1 not in ready and ready  # other keys still usable
+
+    ring.mark_invalid(2)
+    assert ring.is_available(2) is False
+    remaining = [slot for slot, _ in ring.ordered_attempts(max_wait=0)]
+    assert 2 not in remaining and 0 in remaining
+
+    fake_429 = SimpleNamespace(headers={"Retry-After": "2"})
+    waited = ring.mark_rate_limited(0, response=fake_429)
+    assert waited == 2.0
+    assert ring.is_available(0) is False
+
+    # After short cooldown expires, preferred key returns while slot 0 is still cooling
+    time.sleep(0.45)
+    assert ring.is_available(1) is True
+    ring.mark_success(1)
+    assert [slot for slot, _ in ring.ordered_attempts(max_wait=0)][0] == 1
+
 

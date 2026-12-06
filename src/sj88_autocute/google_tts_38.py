@@ -177,12 +177,14 @@ def synthesize_tts_38(
         "generation_config": {"speech_config": [{"voice": voice}]},
     }
 
-    attempts = ring.ordered_attempts()
-    # Up to 2 full passes across the key ring on transient 429/503 spikes
+    attempts = ring.ordered_attempts(max_wait=5.0)
+    # Up to 2 full passes across currently usable keys on transient 429/503 spikes
     schedule = [(pass_no, slot, key) for pass_no in range(2) for slot, key in attempts]
     last_error = "Google TTS 3.8 ไม่สามารถสร้างเสียงได้"
     with httpx.Client(timeout=httpx.Timeout(timeout, connect=12.0)) as client:
         for idx, (pass_no, key_slot, api_key) in enumerate(schedule):
+            if not ring.is_available(key_slot):
+                continue
             try:
                 response = client.post(
                     INTERACTIONS_ENDPOINT,
@@ -191,9 +193,15 @@ def synthesize_tts_38(
                 )
             except httpx.TimeoutException:
                 last_error = f"key#{key_slot + 1} timeout"
+                wait = ring.mark_unavailable(key_slot)
+                if idx + 1 < len(schedule):
+                    time.sleep(min(wait, 1.5 if pass_no == 0 else 3.0))
                 continue
             except httpx.RequestError as exc:
                 last_error = f"key#{key_slot + 1} network error: {ring.redact(exc)}"
+                wait = ring.mark_unavailable(key_slot)
+                if idx + 1 < len(schedule):
+                    time.sleep(min(wait, 1.5))
                 continue
 
             if response.is_success:
@@ -208,6 +216,7 @@ def synthesize_tts_38(
                 if output_wav is not None:
                     output_wav.parent.mkdir(parents=True, exist_ok=True)
                     output_wav.write_bytes(audio)
+                ring.mark_success(key_slot)
                 receipt = {
                     "provider": "gemini_38",
                     "model": selected_model,
@@ -229,8 +238,21 @@ def synthesize_tts_38(
             except Exception:
                 msg = response.text
             last_error = f"key#{key_slot + 1} HTTP {response.status_code}: {ring.redact(msg)}"
+            if response.status_code in {401, 404}:
+                ring.mark_invalid(key_slot)
+                continue
+            if response.status_code == 400:
+                # Often key/model mismatch — skip this slot for the rest of the process.
+                ring.mark_invalid(key_slot)
+                continue
+            if response.status_code == 429:
+                wait = ring.mark_rate_limited(key_slot, response=response)
+                if idx + 1 < len(schedule):
+                    time.sleep(min(wait, 2.0 if pass_no == 0 else 3.0))
+                continue
             if response.status_code in _RETRYABLE_HTTP and idx + 1 < len(schedule):
-                time.sleep(1.5 if pass_no == 0 else 3.0)
+                wait = ring.mark_unavailable(key_slot)
+                time.sleep(min(wait, 1.5 if pass_no == 0 else 3.0))
                 continue
             if response.status_code not in _RETRYABLE_HTTP:
                 break
