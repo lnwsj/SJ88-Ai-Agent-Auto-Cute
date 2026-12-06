@@ -10,11 +10,15 @@ import time
 from typing import Any
 import uuid
 
+from .agent_ops import append_usage_log
 from .batch_report import export_deliverable_zip, generate_html_qa_gallery
 from .config import ApiKeyRing, find_tool, load_env_files, vision_model
+from .logging_util import get_logger
 from .media import _video_encoder_args, discover_input_videos, has_encoder, probe_video, run_subprocess
 from .subtitles import _load_whisper
 from .vision_script import _call_gemini_generate, _parse_json
+
+_log = get_logger("highlights")
 
 
 def transcribe_timestamped_segments(
@@ -152,8 +156,9 @@ Transcript:
         if picked:
             picked.sort(key=lambda x: x["viral_score"], reverse=True)
             return picked[:n]
-    except Exception:
-        pass
+        _log.warning("Gemini highlight ranker returned no usable windows; using deterministic fallback")
+    except Exception as exc:
+        _log.warning("Gemini highlight ranker failed (%s); using deterministic fallback", exc)
     return _fallback_highlight_windows(dur, n, eff_min, eff_max)
 
 
@@ -255,4 +260,13 @@ def run_clip_highlights(
     if base_cfg.export_zip:
         manifest["zip_export"] = export_deliverable_zip(manifest, base_cfg.output_dir / f"{primary.stem}_highlights.zip")
         mp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    append_usage_log(base_cfg.output_dir, {
+        "cmd": "clip_highlights",
+        "stem": primary.stem,
+        "vision_calls": 0,
+        "text_calls": 1,
+        "highlights": len(picks),
+        "elapsed_seconds": manifest["total_elapsed_seconds"],
+        "qa_passed": all(bool((o.get("qa") or {}).get("passed", True)) for o in all_outputs),
+    })
     return manifest

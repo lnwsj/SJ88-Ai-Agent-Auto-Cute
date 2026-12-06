@@ -382,19 +382,40 @@ def test_bilingual_subtitles_ass_and_srt(tmp_path: Path):
 
 
 def test_doctor_atomic_sku_versions_and_usage_ledger(tmp_path: Path):
-    from sj88_autocute.agent_ops import allocate_sku_stem, append_usage_log, run_doctor
+    from sj88_autocute.agent_ops import (
+        allocate_sku_stem,
+        append_usage_log,
+        estimate_usage_cost_usd,
+        run_doctor,
+        summarize_usage_log,
+    )
+    from sj88_autocute.logging_util import get_logger
 
     doc = run_doctor(tmp_path, ping_api=False)
     assert "checks" in doc and "ffmpeg" in doc["checks"] and "api_keys" in doc["checks"]
+    assert "usage_log" in doc["checks"]["storage"]
 
     s1 = allocate_sku_stem(tmp_path, "1130417", created_at=1795600000.0)
     s2 = allocate_sku_stem(tmp_path, "1130417", created_at=1795600000.0)
     assert s1.endswith("_v1") and s2.endswith("_v2")
     assert s1.startswith("1130417_")
 
-    log_p = append_usage_log(tmp_path, {"cmd": "test", "qa_passed": True})
+    log_p = append_usage_log(tmp_path, {
+        "cmd": "test",
+        "qa_passed": True,
+        "vision_calls": 2,
+        "tts_chars": 1000,
+        "elapsed": 3.5,
+    })
     lines = log_p.read_text(encoding="utf-8").strip().splitlines()
-    assert len(lines) == 1 and json.loads(lines[0])["cmd"] == "test"
+    row = json.loads(lines[0])
+    assert row["cmd"] == "test"
+    assert row["schema"] == "sj88.autocute.usage.v1"
+    assert row["elapsed_seconds"] == 3.5
+    assert row["estimated_usd"] == estimate_usage_cost_usd(vision_calls=2, tts_chars=1000)
+    summary = summarize_usage_log(tmp_path)
+    assert summary["entries"] == 1 and summary["by_cmd"]["test"] == 1
+    assert get_logger("pipeline").name == "sj88_autocute.pipeline"
 
 
 def test_language_profiles_and_preset_v4_fields(tmp_path: Path):

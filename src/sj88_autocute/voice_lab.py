@@ -11,6 +11,7 @@ import time
 from typing import Any
 import wave
 
+from .agent_ops import append_usage_log
 from .config import ApiKeyRing
 
 _THAI_RE = re.compile(r"[\u0E00-\u0E7F]")
@@ -293,4 +294,12 @@ button{{background:#238636;color:#fff;border:0;border-radius:6px;padding:6px 12p
         "elapsed_seconds": round(time.time() - started, 2),
     }
     (out_dir / "audition.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    append_usage_log(Path(output_dir), {
+        "cmd": "audition",
+        "tts_chars": len(spoken) * len(results),
+        "tts_calls": len(results),
+        "vision_calls": 0,
+        "elapsed_seconds": receipt["elapsed_seconds"],
+        "voices": [r["voice"] for r in results],
+    })
     return receipt

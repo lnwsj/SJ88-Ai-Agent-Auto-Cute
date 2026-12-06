@@ -13,8 +13,62 @@ import time
 from typing import Any
 
 from .config import ApiKeyRing, detect_thai_font, find_tool, parse_api_keys
+from .logging_util import get_logger
 from .media import has_encoder
 from .subtitles import whisper_cache_stats
+
+_log = get_logger("agent_ops")
+
+# Rough planning estimates (USD). Update when Google list prices change; not billing-grade.
+_COST_VISION_CALL_USD = 0.0025
+_COST_TEXT_CALL_USD = 0.0015
+_COST_TTS_PER_1K_CHARS_USD = 0.016
+
+
+def estimate_usage_cost_usd(
+    *,
+    vision_calls: int = 0,
+    text_calls: int = 0,
+    tts_chars: int = 0,
+) -> float:
+    """Estimate API spend for a single usage-log row (local Whisper is $0)."""
+    return round(
+        max(0, int(vision_calls)) * _COST_VISION_CALL_USD
+        + max(0, int(text_calls)) * _COST_TEXT_CALL_USD
+        + (max(0, int(tts_chars)) / 1000.0) * _COST_TTS_PER_1K_CHARS_USD,
+        6,
+    )
+
+
+def summarize_usage_log(output_dir: Path) -> dict[str, Any]:
+    """Aggregate ``.usage_log.jsonl`` for doctor / agent cost dashboards."""
+    log_path = Path(output_dir) / ".usage_log.jsonl"
+    if not log_path.is_file():
+        return {"entries": 0, "estimated_usd_total": 0.0, "by_cmd": {}}
+    entries = 0
+    usd_total = 0.0
+    by_cmd: dict[str, int] = {}
+    for line in log_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        entries += 1
+        cmd = str(row.get("cmd") or "unknown")
+        by_cmd[cmd] = by_cmd.get(cmd, 0) + 1
+        try:
+            usd_total += float(row.get("estimated_usd") or 0.0)
+        except (TypeError, ValueError):
+            pass
+    return {
+        "entries": entries,
+        "estimated_usd_total": round(usd_total, 6),
+        "by_cmd": by_cmd,
+        "path": str(log_path),
+    }
 
 # Windows device names that cannot be used as a bare directory segment.
 _WIN_RESERVED_NAMES = frozenset(
@@ -94,15 +148,39 @@ def allocate_sku_stem(output_dir: Path, sku: str, *, created_at: float | None = 
 
 
 def append_usage_log(output_dir: Path, entry: dict[str, Any]) -> Path:
-    """Append a redacted telemetry record to `output/.usage_log.jsonl` for AI-Agent cost/health tracking."""
+    """Append a redacted telemetry record to ``output/.usage_log.jsonl``.
+
+    Schema ``sj88.autocute.usage.v1`` fields (optional unless noted):
+    ``cmd`` (required), ``stem``, ``elapsed_seconds``, ``tts_chars``, ``tts_calls``,
+    ``vision_calls``, ``text_calls``, ``whisper_sec``, ``api_key_slot(s)``,
+    ``qa_passed``, ``warnings``, ``estimated_usd`` (auto-filled when omitted).
+    """
     output_dir.mkdir(parents=True, exist_ok=True)
     log_path = output_dir / ".usage_log.jsonl"
+    payload = dict(entry or {})
+    if "elapsed" in payload and "elapsed_seconds" not in payload:
+        payload["elapsed_seconds"] = payload.pop("elapsed")
+    vision_calls = int(payload.get("vision_calls") or 0)
+    text_calls = int(payload.get("text_calls") or 0)
+    tts_chars = int(payload.get("tts_chars") or 0)
+    if "estimated_usd" not in payload:
+        payload["estimated_usd"] = estimate_usage_cost_usd(
+            vision_calls=vision_calls, text_calls=text_calls, tts_chars=tts_chars,
+        )
     record = {
+        "schema": "sj88.autocute.usage.v1",
         "ts": datetime.now(timezone(timedelta(hours=7))).isoformat(timespec="seconds"),
-        **entry,
+        **payload,
     }
     with log_path.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+    _log.info(
+        "usage cmd=%s stem=%s usd≈%s qa=%s",
+        record.get("cmd"),
+        record.get("stem"),
+        record.get("estimated_usd"),
+        record.get("qa_passed"),
+    )
     return log_path
 
 
@@ -191,9 +269,12 @@ def run_doctor(output_dir: Path = Path("output"), *, ping_api: bool = False) -> 
     free_gb = round(usage.free / (1024 ** 3), 2)
     if free_gb < 1.0:
         issues.append("low_disk_space_under_1gb")
-    usage_log = output_dir / ".usage_log.jsonl"
-    logged_runs = len(usage_log.read_text(encoding="utf-8").splitlines()) if usage_log.is_file() else 0
-    checks["storage"] = {"free_gb": free_gb, "usage_log_entries": logged_runs}
+    usage_summary = summarize_usage_log(output_dir)
+    checks["storage"] = {
+        "free_gb": free_gb,
+        "usage_log_entries": usage_summary["entries"],
+        "usage_log": usage_summary,
+    }
 
     return {
         "ok": len(issues) == 0,

@@ -25,6 +25,7 @@ import time
 from typing import Any
 
 from .agent_ops import allocate_sku_stem, append_usage_log, resolve_under_directory, sanitize_job_dirname
+from .logging_util import get_logger
 from .audio_dsp import concat_dialogue_wavs, mix_sfx_into_wav, prepare_original_media, process_voice_audio
 from .batch_report import discover_batch_jobs, export_deliverable_zip, generate_html_qa_gallery, write_social_pack
 from .compliance import audit_compliance, auto_rewrite_compliant
@@ -93,6 +94,8 @@ from .vision_script import (
     tighten_script_to_fit,
 )
 from .voice_lab import synthesize_mood_bgm
+
+_log = get_logger("pipeline")
 
 PRESET_FIELDS = (
     "voice", "voice_b", "dialogue", "tone", "tone_profile", "delivery_style", "target_lang", "bilingual_sub",
@@ -732,6 +735,15 @@ def run_draft(cfg: AutoCuteConfig) -> dict[str, Any]:
     draft_path = cfg.output_dir / f"{stem}_draft.json"
     draft_path.write_text(json.dumps(draft, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     draft["draft_path"] = str(draft_path)
+    append_usage_log(cfg.output_dir, {
+        "cmd": "draft",
+        "stem": stem,
+        "vision_calls": 1,
+        "tts_chars": 0,
+        "tts_calls": 0,
+        "elapsed_seconds": draft["elapsed_seconds"],
+        "api_key_slot": vision_data.get("api_key_slot"),
+    })
     return draft
 
 
@@ -905,7 +917,17 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
         if cfg.export_zip:
             manifest["zip_export"] = export_deliverable_zip(manifest, cfg.output_dir / f"{base_stem}_deliverables.zip")
             mp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        append_usage_log(cfg.output_dir, {"cmd": "render_photo_reel", "stem": base_stem, "elapsed": manifest["total_elapsed_seconds"], "qa_passed": qa_rep.get("passed")})
+        append_usage_log(cfg.output_dir, {
+            "cmd": "render_photo_reel",
+            "stem": base_stem,
+            "elapsed_seconds": manifest["total_elapsed_seconds"],
+            "qa_passed": qa_rep.get("passed"),
+            "vision_calls": 0 if cfg.script_override.strip() else 1,
+            "tts_chars": len(strip_dialogue_markers(tts_script)),
+            "tts_calls": 1,
+            "api_key_slot": tts_receipt.get("api_key_slot"),
+            "whisper_sec": float((whisper_meta or {}).get("elapsed_seconds") or 0.0),
+        })
         return manifest
 
     # --- Standard Video Pipeline ---
@@ -1691,6 +1713,11 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             "lufs": (qa_report.get("audio") or {}).get("integrated_lufs"),
             "qa_passed": qa_report.get("passed"),
             "elapsed_seconds": round(time.time() - clip_started, 2),
+            "tts_chars": len(strip_dialogue_markers(tts_script or "")),
+            "tts_calls": 1 if tts_receipt.get("provider", "").startswith("gemini") else 0,
+            "vision_calls": 1 if vision_data.get("script") else 0,
+            "whisper_sec": float((whisper_meta or {}).get("elapsed_seconds") or 0.0),
+            "warnings": list((qa_report.get("warnings") or [])[:12]),
         })
 
     manifest = {
@@ -1847,7 +1874,17 @@ def run_restyle(
             qa_sheet_path=output_dir / f"{out_stem}_qa_sheet.jpg", platform=eff_platform,
         )
 
-    append_usage_log(output_dir, {"cmd": "restyle", "stem": out_stem, "elapsed_seconds": round(time.time() - started, 2), "qa_passed": qa_report.get("passed")})
+    append_usage_log(output_dir, {
+        "cmd": "restyle",
+        "stem": out_stem,
+        "elapsed_seconds": round(time.time() - started, 2),
+        "qa_passed": qa_report.get("passed"),
+        "vision_calls": 0,
+        "tts_chars": 0,
+        "tts_calls": 0,
+        "text_calls": 1 if eff_bilingual else 0,
+        "warnings": list((qa_report.get("warnings") or [])[:12]),
+    })
     return {
         "ok": True,
         "mode": "restyle",
@@ -2046,7 +2083,19 @@ def run_patch(
         qa_sheet_path=output_dir / f"{out_stem}_qa_sheet.jpg", platform=eff_platform,
     ) if run_verify else {"skipped": True}
 
-    append_usage_log(output_dir, {"cmd": "patch_tier1", "stem": out_stem, "voice": eff_voice, "elapsed_seconds": round(time.time() - started, 2), "qa_passed": qa_report.get("passed")})
+    append_usage_log(output_dir, {
+        "cmd": "patch_tier1",
+        "stem": out_stem,
+        "voice": eff_voice,
+        "elapsed_seconds": round(time.time() - started, 2),
+        "qa_passed": qa_report.get("passed"),
+        "vision_calls": 0,
+        "tts_chars": len(tts_script or ""),
+        "tts_calls": 1,
+        "api_key_slot": tts_receipt.get("api_key_slot"),
+        "whisper_sec": float((whisper_meta or {}).get("elapsed_seconds") or 0.0),
+        "warnings": list((qa_report.get("warnings") or [])[:12]),
+    })
     return {
         "ok": True,
         "mode": "patch",
@@ -2103,6 +2152,18 @@ def run_translate(cfg: AutoCuteConfig, *, source_lang: str = "") -> dict[str, An
         "source_transcript": src_text,
         "localized_script": loc["script"],
     }
+    append_usage_log(cfg.output_dir, {
+        "cmd": "translate",
+        "stem": primary.stem,
+        "source_lang": asr.get("detected_language"),
+        "target_lang": cfg.target_lang,
+        "vision_calls": 0 if asr.get("text", "").strip() else 1,
+        "text_calls": 1,
+        "tts_chars": len(loc.get("script") or ""),
+        "tts_calls": 1,
+        "elapsed_seconds": manifest.get("total_elapsed_seconds"),
+        "qa_passed": all(bool((o.get("qa") or {}).get("passed", True)) for o in manifest.get("outputs") or []),
+    })
     return manifest
 
 
@@ -2203,6 +2264,7 @@ def run_batch(
         except Exception as exc:
             failed_count += 1
             job_reports.append({"job": job_name, "status": "failed", "fingerprint": fp, "error": str(exc)})
+            _log.warning("batch job failed name=%s error=%s", job_name, exc)
             print(f"[batch {idx}/{len(jobs)}] FAILED {job_name}: {exc}", file=sys.stderr, flush=True)
 
     batch_manifest: dict[str, Any] = {
@@ -2228,6 +2290,16 @@ def run_batch(
         batch_manifest["zip_export"] = export_deliverable_zip(batch_manifest, base_cfg.output_dir / "batch_deliverables.zip")
         manifest_path.write_text(json.dumps(batch_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    append_usage_log(base_cfg.output_dir, {
+        "cmd": "batch",
+        "jobs_total": len(jobs),
+        "jobs_resumed": skipped_count,
+        "jobs_failed": failed_count,
+        "jobs_completed": len(jobs) - skipped_count - failed_count,
+        "elapsed_seconds": batch_manifest["total_elapsed_seconds"],
+        "qa_passed": failed_count == 0,
+        "warnings": [j["error"] for j in job_reports if j.get("status") == "failed"][:12],
+    })
     return batch_manifest
 
 
@@ -2277,10 +2349,18 @@ def run_watch(
             drop_name = sanitize_job_dirname(item.stem, fallback="drop")
             job_cfg.output_dir = resolve_under_directory(outbox, drop_name)
             print(f"[watch] New drop detected: {item.name} -> {job_cfg.output_dir}", file=sys.stderr, flush=True)
+            drop_started = time.time()
             manifest = run_autocute(job_cfg)
             processed[str(item)] = sig
             state_file.write_text(json.dumps(processed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             completed_now.append({"item": item.name, "outputs": len(manifest["outputs"]), "manifest": manifest["manifest_path"]})
+            append_usage_log(outbox, {
+                "cmd": "watch",
+                "stem": drop_name,
+                "item": item.name,
+                "elapsed_seconds": round(time.time() - drop_started, 2),
+                "qa_passed": all(bool((o.get("qa") or {}).get("passed", True)) for o in manifest.get("outputs") or []),
+            })
             new_count += 1
         return new_count
 

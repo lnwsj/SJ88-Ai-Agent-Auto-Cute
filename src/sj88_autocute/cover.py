@@ -12,6 +12,10 @@ import re
 import unicodedata
 from typing import Any
 
+from .logging_util import get_logger
+
+_log = get_logger("cover")
+
 REVIEW_STYLE = "review_pill"
 
 COVER_PRESETS: dict[str, dict[str, Any]] = {
@@ -634,8 +638,10 @@ def detect_faces_3dir(frames: list[Path]) -> dict[str, Any]:
             frontal = cv2.CascadeClassifier(str(casc_dir / "haarcascade_frontalface_default.xml"))
         profile = cv2.CascadeClassifier(str(casc_dir / "haarcascade_profileface.xml"))
         if frontal.empty():
+            _log.warning("OpenCV Haar face cascades unavailable; cover face avoidance disabled")
             return {"confirmed": [], "single": [], "sampled": 0, "available": False}
-    except Exception:
+    except Exception as exc:
+        _log.warning("Face detection init failed (%s); cover face avoidance disabled", exc)
         return {"confirmed": [], "single": [], "sampled": 0, "available": False}
 
     raw_hits: list[tuple[int, str, tuple[float, float, float, float]]] = []
@@ -707,7 +713,8 @@ def detect_salient_product_boxes(frames: list[Path]) -> list[dict[str, Any]]:
     try:
         import cv2
         import numpy as np
-    except Exception:
+    except Exception as exc:
+        _log.warning("OpenCV unavailable for product ROI fallback (%s)", exc)
         return []
     if not frames:
         return []
