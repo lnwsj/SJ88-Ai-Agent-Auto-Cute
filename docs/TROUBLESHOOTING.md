@@ -32,7 +32,11 @@
      ```env
      GOOGLE_TTS_API_KEYS=KEY_1,KEY_2,KEY_3
      ```
-     ตัว `ApiKeyRing` จะสลับไปใช้คีย์ถัดไปและจำสล็อตที่ใช้งานได้ให้โดยอัตโนมัติ
+     ตัว `ApiKeyRing` จะ:
+     - อ่าน **`Retry-After`** แล้วใส่ per-key cooldown
+     - mark คีย์ `401/400/404` เป็น invalid ในโปรเซสนี้
+     - **sticky success** — รอบถัดไปเริ่มจากสล็อตที่เพิ่งสำเร็จ
+  3. ดูรายละเอียดใน [RELIABILITY_AND_PLATFORM_UPGRADES.md](RELIABILITY_AND_PLATFORM_UPGRADES.md) ข้อ 2
 
 ### 2.3 ตัวอักษรภาษาไทยขึ้นเป็นสี่เหลี่ยม (`□□□`) หรือสระลอย
 - **สาเหตุ**: เครื่องไม่มีฟอนต์ไทยตระกูล modern หรือ `fontsdir` หาไฟล์ `.ttf` ไม่เจอ
@@ -50,6 +54,8 @@
 - **วิธีแก้**:
   - ตรวจด้วย `doctor` ว่า `compute.cuda_available == true`
   - หากเพิ่งรันครั้งแรก Faster-Whisper จะดาวน์โหลดโมเดล `small` (~480 MB) มาเก็บไว้ใน HuggingFace cache เพียงครั้งเดียว ครั้งต่อไปจะโหลดจากเครื่องทันที
+  - `batch` / `watch` / MCP `initialize` จะ **warm Whisper ในโปรเซส** อัตโนมัติ (`warmup_whisper`)
+  - เทส/CI: ตั้ง `$env:AUTOCUTE_SKIP_WHISPER_WARM='1'` เพื่อไม่ให้ดูเหมือน hang
   - หากต้องการบังคับอุปกรณ์/โมเดล ใช้ `--whisper-device cuda --whisper-model small` (หรือตั้งใน `.env` ผ่าน `AUTOCUTE_WHISPER_MODEL` / `AUTOCUTE_WHISPER_DEVICE`)
 
 ### 2.6 เสียงพากย์ยาวกว่าวิดีโอต้นฉบับ
@@ -89,8 +95,26 @@
 ### 2.12 ผสมคีย์ Google API หลายแบบ (`AIzaSy...` + `AQ.Ab8RN6...`) แล้วเจอ HTTP 400/404 บางสล็อต
 - **สาเหตุ**: คีย์ต่างรูปแบบรองรับพารามิเตอร์หรือโมเดล fallback ต่างกัน และโมเดลรุ่นเก่าอย่าง `gemini-2.5-flash-lite` ถูกปลดระวางแล้ว
 - **วิธีแก้**: อัปเดตเป็นเวอร์ชันล่าสุดใน `src/sj88_autocute/vision_script.py` ซึ่ง:
-  - ใช้ลำดับ Fallback `gemini-3.8-flash` → `gemini-2.5-flash` → `gemini-3.5-flash-lite` พร้อม timeout `45s`
-  - ข้ามคีย์ที่ตอบ `400/401/404` ไปลองคีย์ถัดไปใน Key-Ring อัตโนมัติโดยไม่หยุดงานกลางคัน
+  - ใช้ลำดับ Fallback `gemini-3.8-flash` → `gemini-3.5-flash-lite` → `gemini-2.5-flash` (timeout ต่อคำขอประมาณ `30s`, connect `8s`)
+  - ข้ามคีย์ที่ตอบ `400/401/404` (`mark_invalid`) แล้วลองคีย์ถัดไปใน Key-Ring โดยไม่หยุดงานกลางคัน
+
+### 2.15 Preset แจ้ง `Invalid preset ... not in [...]`
+- **สาเหตุ**: ค่าใน JSON preset อยู่นอกแคตตาล็อก (`voice`, `cover_style`, `look`, `text_anim`, …) หรือตัวเลขหลุดช่วง (`voice_speed`, …)
+- **วิธีแก้**: แก้ preset ให้ตรงกับ `.agents/skills/sj88-auto-cute/references/catalog.md` หรือรัน `autocute_list_catalog` ผ่าน MCP — ระบบ **fail-fast ตอนโหลด** เพื่อไม่เสียรอบ Vision/TTS
+
+### 2.16 `restyle` / `patch` หา `state.json` ไม่เจอ หรือ schema ไม่ผ่าน
+- **วิธีแก้**:
+  1. รัน `render` ด้วย cache เปิดไว้ (`keep_cache` ค่าเริ่มต้นเป็น true)
+  2. ตรวจว่า `output/.cache/<stem>/state.json` มี `"schema": "sj88.autocute.cache_state.v1"`
+  3. Legacy state ที่ไม่มี schema ยังโหลดได้ถ้ามีฟิลด์จำเป็นครบ (`stem`, `width`, `height`, `final_duration`, `muxed_mp4`, `display_script`)
+
+### 2.17 MCP / highlights เทสค้างหลังพิมพ์ `calling` / ไม่มี output
+- **สาเหตุเก่า**: `select_viral_highlights(..., key_ring=ApiKeyRing([]))` ยังเรียก Gemini แล้วรอ timeout
+- **สถานะปัจจุบัน**: empty ring → **deterministic fallback ทันที** (ไม่ยิงเน็ต)
+- เทส MCP ควรตั้ง `AUTOCUTE_SKIP_WHISPER_WARM=1` ด้วย
+
+### 2.18 โฟลเดอร์ batch/watch ชื่อแปลก / หนี path
+- ชื่อจาก CSV `name` หรือไฟล์ inbox ถูก sanitize แล้ว — `../`, separator, และ Windows reserved names ถูกตัดออกอัตโนมัติ
 
 ### 2.13 ซับไทยตัดชื่อแบรนด์หรือชื่อเมนูขาดกลางคำ (เช่น `ชีสดิ` + `ป`)
 - **วิธีแก้**:

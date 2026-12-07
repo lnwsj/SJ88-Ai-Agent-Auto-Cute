@@ -14,11 +14,15 @@ description: >-
   doctor, atomic SKU naming, watch daemon, resumable batch factory, HTML QA Gallery, and ZIP export.
 ---
 
-# SJ88 AutoCute Skill v5 (Voice8 + Google TTS 3.8 + MCP Server)
+# SJ88 AutoCute Skill v6 (Voice8 + Google TTS 3.8 + MCP Server + Reliability Wave)
 
 Complete AI-Agent short-form video production studio ported from `voice8.cutdee.com` and powered by
 Google Gemini Vision + **Google TTS 3.8 (`gemini-3.8-flash-tts`)**, accessible via both CLI (12 commands)
 and a native zero-dependency local **MCP Server** (`scripts/mcp_server.py`).
+
+Platform reliability upgrades (path sanitize, ApiKeyRing cooldown, parallel frames/TTS, Whisper warm,
+usage ledger, preset validation, TypedDict contracts, integration tests, pipeline module split):
+see [`docs/RELIABILITY_AND_PLATFORM_UPGRADES.md`](../../../docs/RELIABILITY_AND_PLATFORM_UPGRADES.md).
 
 ## Prerequisites
 
@@ -117,6 +121,8 @@ Full catalog: [references/catalog.md](./references/catalog.md).
 
 ## Mandatory Verification Checklist
 
-1. Check `output/manifest.json` → `outputs[i].qa.passed == true`, `errors == []`, `qa.audio.integrated_lufs` in `-16.5..-13.0 LUFS` (even with BGM), `qa.visual_cover_diff.cover_visible_early == true`, `qa.audio.clipping_risk == false`.
+1. Check `output/manifest.json` → `schema` is `sj88.autocute.manifest.v1`, `outputs[i].qa.passed == true`, `errors == []`, `qa.audio.integrated_lufs` in `-16.5..-13.0 LUFS` (even with BGM), `qa.visual_cover_diff.cover_visible_early == true`, `qa.audio.clipping_risk == false`.
 2. Inspect `output/<stem>_qa_sheet.jpg`, `output/<stem>_subtitles.srt`, and `output/report.html` visually to verify clean Thai clause-aware WordSub, keyword pop-highlights, and zero UI/face/logo occlusion.
-3. Never commit Google API keys; keep them exclusively in gitignored `.env`.
+3. For restyle/patch, confirm `output/.cache/<stem>/state.json` exists with `schema: sj88.autocute.cache_state.v1`.
+4. Never commit Google API keys; keep them exclusively in gitignored `.env`.
+5. Invalid preset enums fail at load — fix against [references/catalog.md](./references/catalog.md) before re-running.

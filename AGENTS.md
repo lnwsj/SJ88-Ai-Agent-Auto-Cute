@@ -1,4 +1,4 @@
-# SJ88-Ai-Agent-Auto-Cute — Agent Instructions (v5 + Kinetic Motion)
+# SJ88-Ai-Agent-Auto-Cute — Agent Instructions (v6 + Reliability Wave)
 
 This repository packages Voice8 (`voice8.cutdee.com`) short-form video editing, kinetic Thai/bilingual
 cover & subtitle rendering, Thai e-commerce compliance checks, long-video viral highlight clipping,
@@ -12,7 +12,8 @@ into a reusable AI Agent studio.
 - Full references:
   - [README.md](README.md) — Overview, visual showcase, installation, 10 production recipes
   - [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md) — All 12 subcommands, 100+ flags, JSON/CSV schemas
-  - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Deep technical internals across all 22 modules
+  - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Deep technical internals across **29 modules**
+  - [docs/RELIABILITY_AND_PLATFORM_UPGRADES.md](docs/RELIABILITY_AND_PLATFORM_UPGRADES.md) — **Detailed platform upgrades 1–10** (security, ApiKeyRing, frames, Whisper warm, parallel TTS, usage ledger, preset validation, TypedDict, integration tests, pipeline split)
   - [docs/MCP_AND_AGENT_GUIDE.md](docs/MCP_AND_AGENT_GUIDE.md) — MCP Server (9 typed tools) & Agent playbook
   - [docs/PRODUCTION_PLAYBOOK.md](docs/PRODUCTION_PLAYBOOK.md) — v6 Viral production workflow, category presets, multi-key pool, QA & benchmarks
   - [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) — QA Gate thresholds & troubleshooting cookbook
@@ -36,4 +37,8 @@ py -3.11 scripts/mcp_server.py
 - Put Google API keys ONLY in local `.env` (gitignored) via `GOOGLE_TTS_API_KEYS=key1,key2,key3`. NEVER commit or hardcode keys.
 - Use `gemini-3.8-flash-tts` via the Gemini Interactions API for narration and `gemini-3.8-flash` for vision/OCR/script writing/compliance rewrite.
 - Prefer `restyle` (Tier 0) or `patch` (Tier 0/1) over full re-renders when iterating on overlays, animations, voice, or script.
-- Always verify rendered MP4 frames visually via `output/<stem>_qa_sheet.jpg` and check `output/manifest.json` (`qa.passed == true`, `errors == []`) after every export.
+- Always verify rendered MP4 frames visually via `output/<stem>_qa_sheet.jpg` and check `output/manifest.json` (`schema` / `qa.passed == true`, `errors == []`) after every export.
+- Invalid presets fail at load (`validate_config_enums`) — fix catalog values before spending Vision/TTS.
+- Cache for restyle/patch is `output/.cache/<stem>/state.json` with schema `sj88.autocute.cache_state.v1`.
+- For local pytest, set `AUTOCUTE_SKIP_WHISPER_WARM=1`. Never use `key_ring or ApiKeyRing()` with empty rings (use `is not None`).
+- Public imports stay on `sj88_autocute.pipeline` (facade); internals live in `config_model` / `pipeline_ops` / `overlay_burn` / `iterate` / `factory` / `contracts`.

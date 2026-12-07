@@ -34,10 +34,11 @@ AUTOCUTE_WHISPER_DEVICE=auto
 ```
 
 - **รองรับคีย์หลายรูปแบบพร้อมกัน**: สามารถผสมคีย์จาก AI Studio (`AIzaSy_...`) และคีย์รูปแบบใหม่ (`AQ.Ab8RN6_...`) ใน `GOOGLE_TTS_API_KEYS` ได้เลย
-- **กลไก Failover ใน `src/sj88_autocute/vision_script.py`**:
-  - ตั้ง timeout สำหรับงาน Vision (8 เฟรม + JSON) ไว้ที่ **`45.0s`**
-  - หากคีย์สล็อตใดตอบ **`HTTP 400 / 401 / 404`** (เช่น ความต่างของพารามิเตอร์ระหว่างคีย์ `AQ.*` กับ `AIzaSy*`) ระบบจะข้ามไปลองคีย์ถัดไปใน Key-Ring ทันทีโดยไม่หยุดงานกลางคัน
-  - ลำดับโมเดล Vision Fallback ปัจจุบัน: `gemini-3.8-flash` → `gemini-2.5-flash` → `gemini-3.5-flash-lite`
+- **กลไก Failover (`ApiKeyRing` + `vision_script` / `google_tts_38`)**:
+  - Per-key **cooldown** จาก header **`Retry-After`** (429) + sticky success หลัง HTTP 200
+  - คีย์ที่ตอบ **`HTTP 400 / 401 / 404`** ถูก `mark_invalid` ในโปรเซสนี้ แล้วลองสล็อตถัดไปทันที
+  - Vision timeout ต่อคำขอประมาณ **`30s`** (connect `8s`); ลำดับ fallback โมเดล: `gemini-3.8-flash` → `gemini-3.5-flash-lite` → `gemini-2.5-flash`
+  - ดูรายละเอียดเต็ม: [RELIABILITY_AND_PLATFORM_UPGRADES.md](RELIABILITY_AND_PLATFORM_UPGRADES.md)
 - **ตรวจสอบคีย์จริงก่อนผลิตเสมอ**:
   ```powershell
   py -3.11 scripts/autocute.py doctor --ping-api

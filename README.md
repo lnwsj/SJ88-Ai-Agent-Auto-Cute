@@ -6,7 +6,7 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](#ความต้องการระบบและการติดตั้ง)
 [![Google TTS 3.8](https://img.shields.io/badge/Google%20TTS-3.8%20(30%20Voices)-4285F4?logo=google&logoColor=white)](.agents/skills/sj88-auto-cute/references/catalog.md)
 [![MCP Server](https://img.shields.io/badge/MCP%20Server-9%20Typed%20Tools-10B981)](docs/MCP_AND_AGENT_GUIDE.md)
-[![Tests](https://img.shields.io/badge/Unit%20Tests-23%2F23%20Passing-22C55E)](#การทดสอบระบบ-unit-tests--qa)
+[![Tests](https://img.shields.io/badge/Tests-Unit%20%2B%20Integration-22C55E)](#การทดสอบระบบ-unit-tests--qa)
 
 ---
 
@@ -38,10 +38,11 @@
 | :--- | :--- |
 | **[README.md](README.md)** *(หน้านี้)* | ภาพรวมทั้งระบบ, การติดตั้ง, 12 คำสั่งหลัก, สูตรใช้งานจริง 10 รูปแบบ และผังโปรเจกต์ |
 | **[docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md)** | คู่มือคำสั่งและแฟล็กครบทุกตัว (100+ Flags) + โครงสร้างไฟล์ JSON/CSV ทั้งหมด |
-| **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** | สถาปัตยกรรมภายในเชิงลึกครบทั้ง 22 โมดูล, อัลกอริทึมเสียง/ภาพ/ซับ/อนิเมชั่น และ Smart 3-Tier Cache |
+| **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** | สถาปัตยกรรมภายในเชิงลึกครบ **29 โมดูล**, อัลกอริทึมเสียง/ภาพ/ซับ/อนิเมชั่น และ Smart 3-Tier Cache |
+| **[docs/RELIABILITY_AND_PLATFORM_UPGRADES.md](docs/RELIABILITY_AND_PLATFORM_UPGRADES.md)** | **อัปเกรดแพลตฟอร์ม 10 ข้อแบบละเอียด**: path sanitize, ApiKeyRing, frames, Whisper warm, parallel TTS, usage ledger, preset validate, TypedDict, integration tests, pipeline split |
 | **[docs/MCP_AND_AGENT_GUIDE.md](docs/MCP_AND_AGENT_GUIDE.md)** | คู่มือเชื่อมต่อ MCP Server (9 Tools) สำหรับ Antigravity, Claude Desktop, Cursor, Codex และสคริปต์ |
 | **[docs/PRODUCTION_PLAYBOOK.md](docs/PRODUCTION_PLAYBOOK.md)** | คู่มือโปรดักชัน v6 Viral ฉบับจริง: สูตร AutoCute Max ตามหมวดสินค้า, Multi-Key Pool, EXTRA_WORDS, QA & Benchmark |
-| **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)** | ตารางค่ามาตรฐาน QA Gate + วิธีแก้ปัญหาที่พบบ่อย (FFmpeg, CUDA, 429, IPv6 pip, Key Failover, ฟอนต์ไทย, Compliance) |
+| **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)** | ตารางค่ามาตรฐาน QA Gate + วิธีแก้ปัญหาที่พบบ่อย (FFmpeg, CUDA, 429/`Retry-After`, Whisper warm, preset enum, cache schema, Compliance) |
 | **[.agents/skills/sj88-auto-cute/SKILL.md](.agents/skills/sj88-auto-cute/SKILL.md)** | ไฟล์สกิลหลักสำหรับ AI Agent เรียกใช้งานอัตโนมัติ |
 | **[.agents/skills/sj88-auto-cute/references/catalog.md](.agents/skills/sj88-auto-cute/references/catalog.md)** | แคตตาล็อกเต็ม: 30 เสียงพากย์, 55 ปก, 8 ซับ, 9 อนิเมชั่น, 4 Audio Master, 4 BGM, 7 ภาษา, 5 กฎ Compliance |
 
@@ -268,42 +269,51 @@ SJ88-Ai-Agent-Auto-Cute/
 │   ├── SKILL.md                  # คู่มือสกิลหลักสำหรับ AI Agent
 │   └── references/catalog.md     # แคตตาล็อกเต็ม 30 เสียง, 55 ปก, 8 ซับ, 9 อนิเมชั่น, ฯลฯ
 ├── docs/
-│   ├── ARCHITECTURE.md           # สถาปัตยกรรมเชิงลึกครบทั้ง 22 โมดูล
-│   ├── CLI_REFERENCE.md          # คู่มือคำสั่ง 12 Subcommands + 100+ Flags + JSON/CSV Schemas
-│   ├── MCP_AND_AGENT_GUIDE.md    # คู่มือ MCP Server 9 Tools & Playbook สำหรับ AI Agent
-│   ├── PRODUCTION_PLAYBOOK.md    # คู่มือโปรดักชัน v6 Viral, Multi-Key, QA & Benchmark
-│   ├── TROUBLESHOOTING.md        # เกณฑ์ QA Gate และคู่มือแก้ปัญหา
-│   └── assets/                   # ภาพ QA Contact Sheet & Motion Strip ตัวอย่างจริง
+│   ├── ARCHITECTURE.md                        # สถาปัตยกรรมเชิงลึก 29 โมดูล
+│   ├── RELIABILITY_AND_PLATFORM_UPGRADES.md   # อัปเกรดแพลตฟอร์ม 10 ข้อแบบละเอียด
+│   ├── CLI_REFERENCE.md                       # 12 Subcommands + 100+ Flags + JSON/CSV Schemas
+│   ├── MCP_AND_AGENT_GUIDE.md                 # MCP Server 9 Tools & Agent Playbook
+│   ├── PRODUCTION_PLAYBOOK.md                 # โปรดักชัน v6 Viral, Multi-Key, QA & Benchmark
+│   ├── TROUBLESHOOTING.md                     # QA Gate + cookbook แก้ปัญหา
+│   └── assets/                                # QA Contact Sheet & Motion Strip ตัวอย่างจริง
 ├── presets/
 │   └── spicy_review.json         # Brand Preset ตัวอย่างพร้อมใช้งาน
 ├── scripts/
 │   ├── autocute.py               # CLI หลัก (12 Subcommands)
 │   └── mcp_server.py             # Native Local MCP Server (JSON-RPC 2.0 stdio, 9 Tools)
-├── src/sj88_autocute/            # เอนจินหลัก 22 โมดูล
-│   ├── agent_ops.py              # doctor, Atomic SQLite SKU, .usage_log.jsonl, watch
-│   ├── audio_dsp.py              # Vocal Mastering (4 presets), amix normalize=0, ducking, SFX
-│   ├── batch_report.py           # Social Pack, HTML QA Gallery, Verified ZIP, CSV/JSON Batch
-│   ├── compliance.py             # TikTok Shop / Shopee / Thai FDA Guard + Auto-Safe Rewrite
-│   ├── config.py                 # .env loader, ApiKeyRing failover, tool & Thai font finder
-│   ├── cover.py                  # 55 Voice8 covers, Custom Cover, 3-Dir Face + ROI Adaptive Layout
-│   ├── google_tts_38.py          # Google TTS 3.8 client (30 voices, 11 tones, multi-lang)
-│   ├── highlights.py             # Long-Video Whisper ASR + Gemini Viral Highlight Clipper
-│   ├── media.py                  # Beat/AutoCute Max/A-B-Roll/Green Screen/Ken Burns/Auto-Fit
-│   ├── photo_reel.py             # Photo-to-Reel, PNG Brand Logo Overlay, Animated CTA End-Card
-│   ├── pipeline.py               # Orchestrator (render, draft, restyle, patch, translate, batch)
-│   ├── platform_safe.py          # TikTok/Reels/Shorts UI Safe-Zone + Smart Auto-Reframe
-│   ├── qa_verify.py              # Automated QA Gate (LUFS/Peak/ASR/Copy/Cover Diff) + Contact Sheet
-│   ├── shot_scorer.py            # CV Sharpness/Exposure/Scene Scorer + Auto-Trim + Hero Hook
-│   ├── spoken_hook.py            # Spoken Hook headline extractor
-│   ├── subtitles.py              # Clause-Aware Thai WordSub, Keyword Highlight, Bilingual ASS/SRT
-│   ├── text_anim.py              # Kinetic 2-Phase Enter/Hold/Exit Motion Engine (9 presets)
-│   ├── thai_normalizer.py        # Dual-Track Thai TTS Normalizer (brands, units, dates, ฿, x2)
-│   ├── timeline.py               # Export Matrix Parser + Editable *_timeline.json I/O
-│   ├── translator.py             # 7-Language Transcribe, Translate, Dub & Bilingual Cues
-│   ├── vision_script.py          # Gemini 3.8 Vision OCR, ROI Boxes, Script, A/B/C Variants, Dialogue
-│   └── voice_lab.py              # Parallel Voice Audition Lab + Thai Delivery Translator + Mood BGM
+├── src/sj88_autocute/            # เอนจินหลัก 29 โมดูล runtime
+│   ├── agent_ops.py              # doctor, SKU, usage.v1 ledger, path sanitize
+│   ├── audio_dsp.py              # Vocal Mastering, ducking, SFX, dialogue concat
+│   ├── batch_report.py           # Social Pack, HTML Gallery, Verified ZIP, batch discovery
+│   ├── compliance.py             # TikTok Shop / Shopee / Thai FDA + auto rewrite
+│   ├── config.py                 # .env + ApiKeyRing (cooldown / Retry-After / sticky)
+│   ├── config_model.py           # AutoCuteConfig + preset enum validation
+│   ├── contracts.py              # TypedDict Vision/Cue/CacheState/Manifest/Timeline
+│   ├── cover.py                  # 55 covers, Custom Cover, 3-Dir Face + ROI layout
+│   ├── factory.py                # batch + watch (path-safe job dirs)
+│   ├── google_tts_38.py          # Gemini Interactions TTS 3.8 client
+│   ├── highlights.py             # Viral highlight clipper (empty-ring → fallback)
+│   ├── iterate.py                # restyle (T0) + patch (T0/T1)
+│   ├── logging_util.py           # Structured logging
+│   ├── media.py                  # extract_frames (single-pass+parallel), cut, mux, NVENC
+│   ├── overlay_burn.py           # Shared ASS compose + burn
+│   ├── photo_reel.py             # Photo-to-Reel, logo, CTA end-card
+│   ├── pipeline.py               # Facade: draft / render / translate (+ re-exports)
+│   ├── pipeline_ops.py           # Parallel dialogue TTS + cover/BGM helpers
+│   ├── platform_safe.py          # Safe-zones + smart reframe
+│   ├── qa_verify.py              # QA Gate + contact sheet
+│   ├── shot_scorer.py            # CV scorer + auto-trim + hero hook
+│   ├── spoken_hook.py            # Spoken hook extractor
+│   ├── subtitles.py              # WordSub + Whisper warm/cache + bilingual ASS
+│   ├── text_anim.py              # Kinetic 2-phase motion (9 presets)
+│   ├── thai_normalizer.py        # Dual-track Thai TTS normalizer
+│   ├── timeline.py               # Export matrix + timeline.v1 I/O
+│   ├── translator.py             # 7-language dub + bilingual cues
+│   ├── vision_script.py          # Gemini Vision OCR/ROI/script/variants
+│   └── voice_lab.py              # Audition lab + mood BGM
 ├── tests/
-│   └── test_autocute_upgrades.py # 22 Unit Tests ครอบคลุม v2 + v3 + v4 + v5 + Kinetic Motion
+│   ├── test_autocute_upgrades.py # Unit / upgrade suite
+│   └── integration/              # TTS mock, NVENC→x264, MCP edges, stub render
 ├── .env.example                  # เทมเพลตตั้งค่าคีย์ (คัดลอกเป็น .env)
 ├── AGENTS.md                     # กฎและคำสั่งด่วนสำหรับ AI Agent ประจำ Repo
 └── requirements.txt              # Python dependencies
@@ -314,8 +324,14 @@ SJ88-Ai-Agent-Auto-Cute/
 ## ✅ การทดสอบระบบ (Unit Tests & QA)
 
 ```powershell
-# รันชุดทดสอบ Unit Tests ทั้งหมด (22 tests ครอบคลุมทุกฟีเจอร์และ FFmpeg/MCP จริง)
-py -3.11 -m pytest tests/test_autocute_upgrades.py -v
+# แนะนำ: ข้าม Whisper warm ในเทสท้องถิ่น/CI
+$env:AUTOCUTE_SKIP_WHISPER_WARM = "1"
+
+# Unit + Integration ทั้งชุด
+py -3.11 -m pytest tests/test_autocute_upgrades.py tests/integration -q
+
+# เฉพาะ integration (TTS mock / NVENC fallback / MCP edges / stub render)
+py -3.11 -m pytest tests/integration -v
 
 # ตรวจเครื่อง + ทดสอบคีย์ API จริง
 py -3.11 scripts/autocute.py doctor --ping-api

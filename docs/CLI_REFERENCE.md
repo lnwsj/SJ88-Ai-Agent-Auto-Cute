@@ -204,6 +204,10 @@ py -3.11 scripts/autocute.py [command] [flags...]
 }
 ```
 
+**Validation (Reliability Wave):** ตอน `--preset` / MCP apply preset ระบบเรียก `validate_config_enums`  
+ถ้า `voice` / `cover_style` / `look` / `text_anim` / ฯลฯ อยู่นอกแคตตาล็อก หรือตัวเลขหลุดช่วง จะได้ `ValueError` ทันทีก่อน Vision/TTS  
+รายละเอียด: [RELIABILITY_AND_PLATFORM_UPGRADES.md](RELIABILITY_AND_PLATFORM_UPGRADES.md) ข้อ 7
+
 ### 3.2 Editable Storyboard Timeline (`output/*_timeline.json`)
 สร้างอัตโนมัติทุกครั้งที่รัน `render` — สามารถแก้ไขข้อความสคริปต์, ช่วงเวลาตัด `video_track`, หัวปก, `visual_callouts`, `sfx_track`, `branding.end_card` แล้วส่งกลับเข้า `--from-timeline` ได้เลย:
 ```json
@@ -253,3 +257,13 @@ input,name,sku,voice,platform,preset,note
 input/product_a.mp4,sauce_x2,1130417,Zephyr,tiktok,presets/spicy_review.json,ซอสเคลือบไก่สูตรเผ็ด X2
 input/photos_b,serum_b,1130418,Aoede,reels,,เซรั่มบำรุงผิวสูตรอ่อนโยน
 ```
+
+คอลัมน์ `name` ถูก **sanitize** ก่อนสร้างโฟลเดอร์ภายใต้ `--output` (กัน `../` / path traversal)
+
+### 3.6 Cache State (`output/.cache/<stem>/state.json`)
+เขียนอัตโนมัติหลัง `render` สำเร็จ (schema `sj88.autocute.cache_state.v1`) — ใช้โดย `restyle` / `patch`  
+ฟิลด์จำเป็น: `stem`, `width`, `height`, `final_duration`, `muxed_mp4`, `display_script` (+ anchors, cover, platform, …)
+
+### 3.7 Usage Ledger (`output/.usage_log.jsonl`)
+หนึ่งบรรทัด JSON ต่อคำสั่ง (`schema: sj88.autocute.usage.v1`) มี `cmd`, `tts_chars`, `vision_calls`, `whisper_sec`, `estimated_usd`, `qa_passed`, …  
+ดูสรุปใน `doctor` / `summarize_usage_log`

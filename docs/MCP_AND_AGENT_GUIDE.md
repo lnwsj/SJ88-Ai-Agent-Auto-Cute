@@ -1,6 +1,9 @@
-# 🤖 MCP Server & AI Agent Integration Guide — SJ88 AutoCute v5
+# 🤖 MCP Server & AI Agent Integration Guide — SJ88 AutoCute v6
 
 `scripts/mcp_server.py` คือ **Native Local MCP Server** ที่พัฒนาด้วย Python Standard Library 100% (ไม่ต้องลงไลบรารี `mcp`/`fastmcp` เพิ่ม) สื่อสารผ่าน **JSON-RPC 2.0 over stdio** (`protocolVersion: 2024-11-05`) ทำให้ AI Agent ทุกค่ายเรียกใช้ SJ88 AutoCute ด้วยพารามิเตอร์ JSON ที่มี Schema ชัดเจน ปราศจากปัญหา PowerShell escaping/quoting
+
+**หลัง Reliability Wave**: ตอน `initialize` จะ warm Faster-Whisper ในพื้นหลัง (ยกเว้น `AUTOCUTE_SKIP_WHISPER_WARM=1`); tool error คืน `isError: true` + JSON `{ok:false,error:...}`; preset ผิด enum ล้มทันที; `autocute_patch` อ่าน `state.json` ผ่าน schema `sj88.autocute.cache_state.v1`  
+รายละเอียดเต็ม: [RELIABILITY_AND_PLATFORM_UPGRADES.md](RELIABILITY_AND_PLATFORM_UPGRADES.md)
 
 ---
 
@@ -204,3 +207,20 @@ flowchart TD
 2. **ใช้ `autocute_patch` เสมอเมื่อผู้ใช้ขอปรับแก้งานเดิม**: หลีกเลี่ยงการสั่ง `autocute_render` เต็มรอบซ้ำโดยไม่จำเป็น
 3. **ใช้ `export_matrix` แทนการเรนเดอร์แยกทีละแพลตฟอร์ม**: ได้ทั้ง TikTok, Reels, Shorts, 1:1 และ 4:5 โดยเสีย TTS แค่ 1 ครั้ง
 4. **ตรวจภาพ QA Sheet ทุกครั้งก่อนส่งงาน**: อ่านไฟล์ `output/<stem>_qa_sheet.jpg` เพื่อยืนยันด้วยตาว่าฟอนต์ไทยคมชัด ปกไม่บังสินค้า/หน้า และซับไม่ชนปุ่ม UI
+5. **ตรวจ schema ใน manifest/cache**: `sj88.autocute.manifest.v1` และ `sj88.autocute.cache_state.v1` ต้องมีก่อน restyle/patch
+6. **Edge cases ที่เทสแล้ว**: unknown tool / missing `cache_dir` / patch ไม่มี `state.json` → `isError: true` (ดู `tests/integration/test_mcp_edge_cases.py`)
+
+---
+
+## 4. Whisper Warm & Local Test Hygiene
+
+```powershell
+# Production MCP (warm on initialize — good for batch of tool calls)
+py -3.11 scripts/mcp_server.py
+
+# Unit/integration tests (skip warm to avoid false hangs)
+$env:AUTOCUTE_SKIP_WHISPER_WARM = "1"
+py -3.11 -m pytest tests/integration/test_mcp_edge_cases.py tests/test_autocute_upgrades.py::test_mcp_server_jsonrpc_and_highlight_fallback -q
+```
+
+`autocute_clip_highlights` / `select_viral_highlights` with an **empty** `ApiKeyRing` now returns deterministic windows immediately (no Gemini wait).

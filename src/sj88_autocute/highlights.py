@@ -97,8 +97,12 @@ def select_viral_highlights(
     if not transcript_segments or len(transcript_segments) < 2:
         return _fallback_highlight_windows(dur, n, eff_min, eff_max)
 
-    # Use `is not None` so an empty ApiKeyRing([]) (falsy via __len__) still forces no-API fallback.
+    # Use `is not None` so an empty ApiKeyRing([]) is not replaced by .env keys.
+    # An empty ring must skip Gemini entirely (otherwise httpx waits on invalid/missing keys).
     ring = key_ring if key_ring is not None else ApiKeyRing()
+    if len(ring) == 0:
+        return _fallback_highlight_windows(dur, n, eff_min, eff_max)
+
     # Keep prompt compact even for 30-minute recordings
     lines = [f"[{s['start']:.1f}-{s['end']:.1f}] {s['text']}" for s in transcript_segments[:280]]
     extra = f"\nบริบทสินค้า/หัวข้อ: {note.strip()}" if note.strip() else ""

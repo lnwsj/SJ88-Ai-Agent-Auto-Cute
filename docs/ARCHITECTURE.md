@@ -1,18 +1,27 @@
-# 🏛️ Architecture & Engineering Internals — SJ88 AutoCute v5
+# 🏛️ Architecture & Engineering Internals — SJ88 AutoCute v6 (+ Reliability Wave)
 
-เอกสารอธิบายสถาปัตยกรรมภายในเชิงลึกครบทุกโมดูล (`22` โมดูลใน `src/sj88_autocute/` + `2` entry points ใน `scripts/`) พร้อมกลไกอัลกอริทึมสำคัญสำหรับการพัฒนาต่อและดีบัก
+เอกสารอธิบายสถาปัตยกรรมภายในเชิงลึกครบทุกโมดูล (`29` โมดูล runtime ใน `src/sj88_autocute/` + `2` entry points ใน `scripts/`) พร้อมกลไกอัลกอริทึมสำคัญสำหรับการพัฒนาต่อและดีบัก
+
+> อัปเกรดความทนทาน / ประสิทธิภาพ / typed contracts ฉบับละเอียด: **[RELIABILITY_AND_PLATFORM_UPGRADES.md](RELIABILITY_AND_PLATFORM_UPGRADES.md)**
 
 ---
 
-## 1. แผนผังโมดูลทั้งหมด (22 Core Modules + 2 Scripts)
+## 1. แผนผังโมดูลทั้งหมด (29 Core Modules + 2 Scripts)
 
 | หมวด | ไฟล์ | หน้าที่และความรับผิดชอบหลัก |
 | :--- | :--- | :--- |
 | **Entry Points** | `scripts/autocute.py` | CLI Parser 12 Subcommands, 100+ Flags, Explicit-Flag Precedence, Summary Formatter |
-| | `scripts/mcp_server.py` | Zero-Dependency JSON-RPC 2.0 Stdio MCP Server (9 Typed Tools) |
-| **Orchestration** | `pipeline.py` | `AutoCuteConfig`, `PRESET_FIELDS`, `run_autocute` (Video & Photo-to-Reel), `run_draft`, `run_restyle` (T0), `run_patch` (T0/T1), `run_translate`, `run_batch`, `run_watch`, Matrix Export Loop |
-| | `config.py` | โหลด `.env` (UTF-8), `ApiKeyRing` สลับคีย์อัตโนมัติพร้อมจำสล็อตที่ใช้ได้, ค้นหา `ffmpeg`/`ffprobe` และฟอนต์ไทย |
-| | `timeline.py` | `parse_export_matrix`, `export_timeline_json`, `load_timeline_json` (`sj88.autocute.timeline.v1`) |
+| | `scripts/mcp_server.py` | Zero-Dependency JSON-RPC 2.0 Stdio MCP Server (9 Typed Tools) + Whisper warm on `initialize` |
+| **Orchestration** | `pipeline.py` | Facade: `run_draft` / `run_autocute` / `run_translate` + re-export API สาธารณะ (CLI/MCP เข้าทางนี้) |
+| | `config_model.py` | `AutoCuteConfig`, `PRESET_FIELDS`, `validate_config_enums`, apply/save preset, variant rotations |
+| | `pipeline_ops.py` | Key ring helper, cover-line resolve, **parallel dialogue TTS**, BGM mood resolve, SHA256 |
+| | `overlay_burn.py` | `render_overlays_and_burn` — ASS + bilingual + keyword pop + logo + CTA + NVENC/x264 burn |
+| | `iterate.py` | Smart 3-Tier: `run_restyle` (T0) + `run_patch` (T0/T1) อ่าน `state.json` ผ่าน contracts |
+| | `factory.py` | `run_batch` (SHA256 resume + path sanitize) + `run_watch` inbox daemon |
+| | `config.py` | โหลด `.env` (UTF-8), **`ApiKeyRing` cooldown / Retry-After / sticky success**, ค้นหา `ffmpeg`/`ffprobe` และฟอนต์ไทย |
+| | `contracts.py` | TypedDict: Vision / Cue / CacheState v1 / Manifest v1 / Timeline v1 + load/dump/migrate |
+| | `logging_util.py` | Structured `logging` (`get_logger`) สำหรับ pipeline/factory/ops |
+| | `timeline.py` | `parse_export_matrix`, `export_timeline_json`, `load_timeline_json` (`sj88.autocute.timeline.v1` + validate) |
 | **AI Vision & Copy** | `vision_script.py` | Gemini 3.8 Vision: วิเคราะห์เฟรม, OCR ชื่อสินค้า, หา `product_boxes` (ROI), เขียนสคริปต์, Callouts, Social Pack, Hook A/B/C Variants, Dialogue (`A:`/`B:`), `tighten_script_to_fit` |
 | | `compliance.py` | กฎ Regex ตรวจโฆษณาไทย (`_FDA_RULES`, `_TIKTOK_SHOP_RULES`, `_SHOPEE_RULES`) + `auto_rewrite_compliant` |
 | | `spoken_hook.py` | ดึงประโยคเปิด (Hook) 1–3 บรรทัดจากบทพูดเมื่อไม่ใช้ Vision cover |
@@ -21,23 +30,23 @@
 | | `thai_normalizer.py` | Dual-Track Normalizer: แปลงแบรนด์อังกฤษ, หน่วย (`ml/kg/cm`), เปอร์เซ็นต์, `x2`, IP68, วันที่ไทย, เงินบาท `฿` สำหรับ TTS โดยคงข้อความแสดงผลเดิม |
 | | `audio_dsp.py` | 4 Vocal Master Presets (`tiktok_punch/broadcast/podcast_warm/asmr_soft`), FFmpeg `amix:normalize=0` + Sidechain Ducking + Post-Mix `loudnorm`, Silence Trim + Denoise, Procedural SFX (`pop/whoosh/chime`), Dialogue WAV Concat |
 | | `voice_lab.py` | Parallel Voice Audition Lab + `audition.html`, Thai Delivery Style Translator (`ผู้หญิงวัยรุ่น สดใส` → English style directives), Procedural Mood BGM Synthesizer (`upbeat/lofi/cooking/luxury`) |
-| **Video & CV** | `media.py` | `probe_video`, `extract_frames`, `plan_beat_synced_cuts`, `plan_autocute_outputs`, `plan_autocute_maximum`, `plan_abroll_segments`, `compute_autofit_pacing`, `render_cut` (Smart Crop/Blur Pad/Ken Burns/`xfade`/NVENC), `composite_green`, `mux_video_and_audio` |
+| **Video & CV** | `media.py` | `probe_video`, **`extract_frames` (single-pass + parallel seek fallback)**, `plan_beat_synced_cuts`, `plan_autocute_*`, `plan_abroll_segments`, `compute_autofit_pacing`, `render_cut` (NVENC→libx264 fallback), `composite_green`, `mux_video_and_audio` |
 | | `shot_scorer.py` | OpenCV Laplacian sharpness + brightness/contrast + HSV histogram scene diff: หา `usable_start..usable_end`, `best_hook` 2 วิ, และ `rescue_filter` |
 | | `photo_reel.py` | `discover_input_media`, `render_photo_reel` (Ken Burns + `xfade`), `overlay_brand_logo` (PNG/WebP), `append_cta_end_card` (Blurred hold + Animated CTA) |
-| | `highlights.py` | `transcribe_timestamped_segments`, `select_viral_highlights` (Gemini ranker + deterministic fallback), `extract_subclip`, `run_clip_highlights` |
+| | `highlights.py` | `transcribe_timestamped_segments`, `select_viral_highlights` (Gemini ranker; **empty `ApiKeyRing` → instant fallback**), `extract_subclip`, `run_clip_highlights` |
 | **Overlays & Motion** | `cover.py` | คลังปก Voice8 55 แบบ + Custom Cover, 3-Dir OpenCV Face Detector (multi-frame confirmation) + Product ROI Adaptive Placement, Visual Callout Pills, Watermark, Cover Preview JPG |
-| | `subtitles.py` | PyThaiNLP `newmm` + Custom Compound Dict, Clause-Aware Thai WordSub Chunker, Keyword Pop-Highlight (`\1c`), Zero-Drift Dual-Track Sequence Alignment, `CaptionWidthFitter`, Bilingual ASS/SRT, NVENC/x264 Burn |
+| | `subtitles.py` | PyThaiNLP `newmm` + EXTRA_WORDS, Clause-Aware WordSub, Keyword Pop, Dual-Track Alignment, Bilingual ASS/SRT, burn, **`warmup_whisper` / process cache** |
 | | `text_anim.py` | 9 Kinetic Enter/Hold/Exit Motion Presets (`slide_alt`, `slide_lr`, `slide_rl`, `whip_pan`, `slide_up`, `drop_in`, `zoom_pop`, `pop`, `none`), 2-Phase Centisecond Handoff, `\fax` Motion Shear |
 | | `platform_safe.py` | โปรไฟล์ Safe-Zone + UI HUD Rects สำหรับ `tiktok`, `reels`, `shorts`, `clean` + Aspect Resolver (`9:16/4:5/1:1/16:9`) + `compute_smart_reframe_center` |
 | **QA, Ops & Reports** | `qa_verify.py` | Automated QA Gate (`audit_audio_levels` ebur128/volumedetect, SRT/Copy/Price Guard, ASR similarity, Early/Late Pixel Diff Cover Check, Aspect-Preserving 5-Panel QA Contact Sheet + Platform HUD) |
 | | `batch_report.py` | Social Pack Writer (deduplicated hashtags), Interactive `report.html` QA Gallery, Atomic Verified ZIP (`SHA256SUMS.txt`), CSV/JSON/Folder Batch Discovery |
-| | `agent_ops.py` | `run_doctor` (redacted keys + optional API ping), Atomic SQLite `allocate_sku_stem`, `append_usage_log` (`.usage_log.jsonl`), `run_watch` daemon |
+| | `agent_ops.py` | `run_doctor`, Atomic SQLite `allocate_sku_stem`, **`append_usage_log` (`sj88.autocute.usage.v1` + `estimated_usd`)**, **`sanitize_job_dirname` / `resolve_under_directory`**, usage summarize |
 
 ---
 
 ## 2. Smart 3-Tier Cache Architecture (`restyle` / `patch` / `render`)
 
-ทุกครั้งที่รัน `render` (หากไม่ใส่ `--no-cache`) ระบบจะบันทึกแคชลง `output/.cache/<stem>/` ประกอบด้วย `state.json`, `cut_base.mp4`, `muxed.mp4` และ `opening_frames/` ทำให้แก้ไขงานแบบแบ่งชั้นได้โดยไม่ต้องเริ่มใหม่ตั้งแต่ต้น:
+ทุกครั้งที่รัน `render` (หากไม่ใส่ `--no-cache`) ระบบจะบันทึกแคชลง `output/.cache/<stem>/` ประกอบด้วย **`state.json` (schema `sj88.autocute.cache_state.v1`)**, `cut_base.mp4`, `muxed.mp4` และ `opening_frames/` ทำให้แก้ไขงานแบบแบ่งชั้นได้โดยไม่ต้องเริ่มใหม่ตั้งแต่ต้น:
 
 ```mermaid
 flowchart LR
@@ -91,3 +100,19 @@ flowchart LR
 - `1.15 < ratio <= 1.24`: `voice_plus_video_fit` (เร่งเสียง + ชะลอวิดีโอเล็กน้อย `video_tempo >= 0.88x` กันวนลูป)
 - `ratio > 1.24`: ตั้งธง `needs_script_tighten=True` ให้ Gemini กระชับสคริปต์แล้วพากย์ใหม่ 1 รอบ
 - `ratio < 0.90`: `video_tempo_preserve_ending` (เร่งวิดีโอสูงสุด `1.12x` เพื่อรักษาซีนจบสำคัญของคลิปไว้ครบ)
+
+### 3.7 ApiKeyRing Cooldown & Sticky Success (`config.py`)
+- แต่ละสล็อตมีสถานะ: available / cooldown (จาก `Retry-After` หรือ transient) / invalid (401/400/404)
+- `mark_success` ทำให้รอบถัดไป sticky ไปที่คีย์ที่เพิ่งสำเร็จ
+- TTS (`google_tts_38`) และ Vision (`vision_script`) ใช้ schedule 2 รอบบนคีย์ที่ยังใช้ได้
+
+### 3.8 Frame Extraction Strategy (`media.extract_frames`)
+1. พยายาม **single-pass** FFmpeg (fps/select บนช่วงเวลา)
+2. หากไม่ครบ → **parallel seek** ทีละ timestamp (thread pool)
+3. ใช้ทั้ง Vision (6–8 เฟรม), reframe preview, และ opening cover frames
+
+### 3.9 Typed Cache / Manifest Contracts (`contracts.py`)
+- `dump_cache_state` / `load_cache_state` บังคับฟิลด์จำเป็น (`stem`, `width`, `height`, `final_duration`, `muxed_mp4`, `display_script`) และ stamp `sj88.autocute.cache_state.v1`
+- Legacy `state.json` ที่ไม่มี schema ยังโหลดได้ (migrate in-memory)
+- `stamp_manifest` → `sj88.autocute.manifest.v1`
+- ดูรายละเอียดเต็มใน [RELIABILITY_AND_PLATFORM_UPGRADES.md](RELIABILITY_AND_PLATFORM_UPGRADES.md) หมวด #8 และ #10
