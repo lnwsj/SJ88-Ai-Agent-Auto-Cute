@@ -1,0 +1,9 @@
+{
+  "status": "BLOCKED",
+  "reason": "Documentation-only change; no Browser UI or paired API test performed",
+  "checks_passed": 0,
+  "checks_total": 1,
+  "critical_errors": 1,
+  "pair_completeness": 0,
+  "pair_consistency": 0
+}
