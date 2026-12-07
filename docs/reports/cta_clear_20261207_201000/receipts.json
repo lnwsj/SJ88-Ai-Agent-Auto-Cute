@@ -1,0 +1,44 @@
+[
+  {
+    "clip": "clip_01",
+    "tone": "tiktok",
+    "duration": 2.5,
+    "wav_sha256": "ba9831550a818555d74ae759b79f74fb31b6eb13dc8ccbccffe6495d2fec00da",
+    "request_id_local": "de4c5679-4bb7-4c79-b49f-04986db6febe"
+  },
+  {
+    "clip": "clip_02",
+    "tone": "friendly",
+    "duration": 2.54,
+    "wav_sha256": "ea51dd3397ec3050493c4d1727e3ed7d5365112535cc72c4cf1f20b65832ee90",
+    "request_id_local": "4017d612-cb5a-46ac-9ed4-2ff50414acbd"
+  },
+  {
+    "clip": "clip_03",
+    "tone": "playful",
+    "duration": 2.62,
+    "wav_sha256": "b34bbbbc52b17c2c949f125d417cc895e06339303e7c915670a90c5575db9563",
+    "request_id_local": "32e34ce7-b5c1-4b7b-9479-5583f33745ac"
+  },
+  {
+    "clip": "clip_04",
+    "tone": "warm",
+    "duration": 3.34,
+    "wav_sha256": "6148597cbd99c7487b799b20c6f61c15d97f38a86b55d35365f095231faff8fc",
+    "request_id_local": "c834255f-e24d-4111-bf9a-5893196ee56f"
+  },
+  {
+    "clip": "clip_05",
+    "tone": "high_energy",
+    "duration": 2.67,
+    "wav_sha256": "c567e50adcc5d50d0b69055fb5f579172e771f66227c9cd329437c7302137a37",
+    "request_id_local": "fdcd963c-b841-4d88-a3f9-ff0c2ebc5913"
+  },
+  {
+    "clip": "clip_06",
+    "tone": "confident_review",
+    "duration": 2.89,
+    "wav_sha256": "7fad2faadf9e1b8990baa2fa59997da01d0600dbbe713d9f76c379d187024604",
+    "request_id_local": "caabd154-37df-45fa-b113-9af78f26fbe2"
+  }
+]

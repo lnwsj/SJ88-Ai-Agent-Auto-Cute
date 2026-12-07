@@ -1,0 +1,40 @@
+{
+  "id": "caabd154-37df-45fa-b113-9af78f26fbe2",
+  "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "body": {
+    "model": "gemini-3.8-flash-tts",
+    "store": false,
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "ใครสนใจ กดตะกร้าด้านล่างได้เลยนะ",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "Natural contemporary Central Thai speech with clear Thai tones. Sound decisive and assured. Emphasize the product benefit with firm downbeats and clean endings."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio",
+      "mime_type": "audio/wav",
+      "sample_rate": 24000
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Kore"
+        }
+      ]
+    }
+  },
+  "headers": {
+    "x-goog-api-key": "[REDACTED]"
+  }
+}

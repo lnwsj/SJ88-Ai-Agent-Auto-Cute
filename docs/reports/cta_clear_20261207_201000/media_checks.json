@@ -1,0 +1,44 @@
+[
+  {
+    "clip": 1,
+    "duration_12s": true,
+    "cta_fits": true,
+    "start": 9.0,
+    "tts_duration": 2.5
+  },
+  {
+    "clip": 2,
+    "duration_12s": true,
+    "cta_fits": true,
+    "start": 9.0,
+    "tts_duration": 2.54
+  },
+  {
+    "clip": 3,
+    "duration_12s": true,
+    "cta_fits": true,
+    "start": 9.0,
+    "tts_duration": 2.62
+  },
+  {
+    "clip": 4,
+    "duration_12s": true,
+    "cta_fits": true,
+    "start": 8.51,
+    "tts_duration": 3.34
+  },
+  {
+    "clip": 5,
+    "duration_12s": true,
+    "cta_fits": true,
+    "start": 9.0,
+    "tts_duration": 2.67
+  },
+  {
+    "clip": 6,
+    "duration_12s": true,
+    "cta_fits": true,
+    "start": 8.96,
+    "tts_duration": 2.89
+  }
+]
