@@ -1,0 +1,8 @@
+{
+  "pair_id": "cta-individual-04",
+  "screenshots": [],
+  "request_id_match": false,
+  "mode_text_hash_match": false,
+  "pair_verdict": "FAIL",
+  "reason": "No Browser UI evidence"
+}

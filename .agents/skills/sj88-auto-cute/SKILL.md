@@ -133,6 +133,13 @@ When the user requests image-based text during the video, create one fresh trans
 
 ## Mandatory Verification Checklist
 
+For every product-sales clip in this chat workflow, include a spoken basket CTA and matching
+subtitles unless the user explicitly requests otherwise. Generate a separate CTA take for each
+output. Before delivery, run `scripts/verify_cta_delivery.py` on a manifest binding each video,
+CTA WAV, subtitle SRT, text and start time. Fix every failed automated check and rerun it. Inspect
+the rendered subtitle frames and listen to the actual clips separately; SRT text and waveform
+correlation do not establish burned-in text, natural pronunciation, or human listening acceptance.
+
 1. Check `output/manifest.json` → `schema` is `sj88.autocute.manifest.v1`, `outputs[i].qa.passed == true`, `errors == []`, `qa.audio.integrated_lufs` in `-16.5..-13.0 LUFS` (even with BGM), `qa.visual_cover_diff.cover_visible_early == true`, `qa.audio.clipping_risk == false`.
 2. Inspect `output/<stem>_qa_sheet.jpg`, `output/<stem>_subtitles.srt`, and `output/report.html` visually to verify clean Thai clause-aware WordSub, keyword pop-highlights, and zero UI/face/logo occlusion.
 3. For restyle/patch, confirm `output/.cache/<stem>/state.json` exists with `schema: sj88.autocute.cache_state.v1`.

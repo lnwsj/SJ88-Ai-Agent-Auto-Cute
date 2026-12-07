@@ -1,0 +1,50 @@
+[
+  {
+    "clip": "clip_01",
+    "model": "gemini-3.8-flash-tts",
+    "tone": "tiktok",
+    "duration": 2.06,
+    "wav_sha256": "31494364ef017bb57c89b3be0b965d9de0136090e015745eea01e0534357d858",
+    "request_id_local": "2068ddfa-212f-41ae-b6af-6b48e494ac34"
+  },
+  {
+    "clip": "clip_02",
+    "model": "gemini-3.8-flash-tts",
+    "tone": "friendly",
+    "duration": 2.05,
+    "wav_sha256": "e5084fc0cf8589571acca3534fbe1979abfe3fe7747c4a09940b763c558cc520",
+    "request_id_local": "24f1eb67-ec4f-4be6-9e93-d37e623f4223"
+  },
+  {
+    "clip": "clip_03",
+    "model": "gemini-3.8-flash-tts",
+    "tone": "playful",
+    "duration": 2.58,
+    "wav_sha256": "38c4778a09b20916d84a8395df3e779409f07cc6fce1cd4bc2ae4729dd01e1fa",
+    "request_id_local": "7b6a3ab9-4c76-45fb-97b3-05972fe22647"
+  },
+  {
+    "clip": "clip_04",
+    "model": "gemini-3.8-flash-tts",
+    "tone": "warm",
+    "duration": 2.79,
+    "wav_sha256": "36dcd204b2cc692c8821dbb8ddd916de2e716fd20bc0c51bc0c6e1a4cedad13b",
+    "request_id_local": "e93a4cdc-06c0-45e3-a4d4-52e8305a0a4d"
+  },
+  {
+    "clip": "clip_05",
+    "model": "gemini-3.8-flash-tts",
+    "tone": "high_energy",
+    "duration": 2.09,
+    "wav_sha256": "fddcd692eb0f63bae1a2ce2ef5ac44931082868923e06c270efb57fa853cca50",
+    "request_id_local": "f7dd320d-d951-4a3e-a2ff-fa62a2b81915"
+  },
+  {
+    "clip": "clip_06",
+    "model": "gemini-3.8-flash-tts",
+    "tone": "confident_review",
+    "duration": 2.17,
+    "wav_sha256": "892e0f104c8110660fbead391928f770a97f6218fd367a0c45f79718369dbf12",
+    "request_id_local": "cbb8cde6-0ef1-45be-a67c-99ce174baad1"
+  }
+]

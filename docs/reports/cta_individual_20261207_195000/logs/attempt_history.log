@@ -1,0 +1,1 @@
+Generated six separate Google TTS requests with Kore and separate tone profiles. Each caption uses its own Whisper timings. Automated checks confirm six distinct WAV hashes and CTA audio and SRT timing in six clips; ZIP CRC and member SHA-256 verified. No browser UI paired evidence; human listening not performed.

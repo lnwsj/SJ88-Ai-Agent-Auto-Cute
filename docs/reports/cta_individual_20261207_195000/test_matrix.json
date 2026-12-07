@@ -1,0 +1,58 @@
+{
+  "testcases": [
+    {
+      "id": "clip_01",
+      "pair_id": "cta-individual-01",
+      "screenshots": [],
+      "request_file": "api/clip_01/request.json",
+      "response_file": "api/clip_01/response.json",
+      "timing_file": "api/clip_01/timing.json",
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "clip_02",
+      "pair_id": "cta-individual-02",
+      "screenshots": [],
+      "request_file": "api/clip_02/request.json",
+      "response_file": "api/clip_02/response.json",
+      "timing_file": "api/clip_02/timing.json",
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "clip_03",
+      "pair_id": "cta-individual-03",
+      "screenshots": [],
+      "request_file": "api/clip_03/request.json",
+      "response_file": "api/clip_03/response.json",
+      "timing_file": "api/clip_03/timing.json",
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "clip_04",
+      "pair_id": "cta-individual-04",
+      "screenshots": [],
+      "request_file": "api/clip_04/request.json",
+      "response_file": "api/clip_04/response.json",
+      "timing_file": "api/clip_04/timing.json",
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "clip_05",
+      "pair_id": "cta-individual-05",
+      "screenshots": [],
+      "request_file": "api/clip_05/request.json",
+      "response_file": "api/clip_05/response.json",
+      "timing_file": "api/clip_05/timing.json",
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "clip_06",
+      "pair_id": "cta-individual-06",
+      "screenshots": [],
+      "request_file": "api/clip_06/request.json",
+      "response_file": "api/clip_06/response.json",
+      "timing_file": "api/clip_06/timing.json",
+      "pair_verdict": "FAIL"
+    }
+  ]
+}

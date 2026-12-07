@@ -1,0 +1,40 @@
+{
+  "id": "24f1eb67-ec4f-4be6-9e93-d37e623f4223",
+  "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "body": {
+    "model": "gemini-3.8-flash-tts",
+    "store": false,
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "ใครสนใจ กดตะกร้าให้แล้วนะ",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "Natural contemporary Central Thai speech with clear Thai tones. Speak like a friendly creator chatting one-to-one. Use conversational rhythm and a soft smile."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio",
+      "mime_type": "audio/wav",
+      "sample_rate": 24000
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Kore"
+        }
+      ]
+    }
+  },
+  "headers": {
+    "x-goog-api-key": "[REDACTED]"
+  }
+}

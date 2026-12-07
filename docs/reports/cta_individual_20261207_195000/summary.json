@@ -1,0 +1,11 @@
+{
+  "status": "BLOCKED",
+  "tts_success": 6,
+  "unique_voice_sha256": 6,
+  "cta_checks": "6/6",
+  "pytest": "60 passed",
+  "archive_sha256": "bcdeef889cebbdd8b05e5f25df5fff3027cc41edac9e08d08a9323dde00781bd",
+  "pair_completeness": 0,
+  "pair_consistency": 0,
+  "human_listening": "not performed"
+}

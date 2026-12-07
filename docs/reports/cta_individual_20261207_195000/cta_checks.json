@@ -1,0 +1,88 @@
+{
+  "clips": [
+    {
+      "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\cta_individual_20261207\\clip_01_cta.mp4",
+      "cta_text": "ใครสนใจ กดตะกร้าให้แล้วนะ",
+      "audio_correlation": 0.99913,
+      "audio_offset_seconds": 9.0,
+      "checks": {
+        "cta_text_in_srt": true,
+        "cta_subtitle_timing_matches": true,
+        "cta_audio_present": true,
+        "cta_audio_offset_matches": true
+      },
+      "passed": true
+    },
+    {
+      "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\cta_individual_20261207\\clip_02_cta.mp4",
+      "cta_text": "ใครสนใจ กดตะกร้าให้แล้วนะ",
+      "audio_correlation": 0.99941,
+      "audio_offset_seconds": 9.0,
+      "checks": {
+        "cta_text_in_srt": true,
+        "cta_subtitle_timing_matches": true,
+        "cta_audio_present": true,
+        "cta_audio_offset_matches": true
+      },
+      "passed": true
+    },
+    {
+      "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\cta_individual_20261207\\clip_03_cta.mp4",
+      "cta_text": "ใครสนใจ กดตะกร้าให้แล้วนะ",
+      "audio_correlation": 0.9994,
+      "audio_offset_seconds": 9.0,
+      "checks": {
+        "cta_text_in_srt": true,
+        "cta_subtitle_timing_matches": true,
+        "cta_audio_present": true,
+        "cta_audio_offset_matches": true
+      },
+      "passed": true
+    },
+    {
+      "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\cta_individual_20261207\\clip_04_cta.mp4",
+      "cta_text": "ใครสนใจ กดตะกร้าให้แล้วนะ",
+      "audio_correlation": 0.99905,
+      "audio_offset_seconds": 9.0,
+      "checks": {
+        "cta_text_in_srt": true,
+        "cta_subtitle_timing_matches": true,
+        "cta_audio_present": true,
+        "cta_audio_offset_matches": true
+      },
+      "passed": true
+    },
+    {
+      "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\cta_individual_20261207\\clip_05_cta.mp4",
+      "cta_text": "ใครสนใจ กดตะกร้าให้แล้วนะ",
+      "audio_correlation": 0.99968,
+      "audio_offset_seconds": 9.0,
+      "checks": {
+        "cta_text_in_srt": true,
+        "cta_subtitle_timing_matches": true,
+        "cta_audio_present": true,
+        "cta_audio_offset_matches": true
+      },
+      "passed": true
+    },
+    {
+      "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\cta_individual_20261207\\clip_06_cta.mp4",
+      "cta_text": "ใครสนใจ กดตะกร้าให้แล้วนะ",
+      "audio_correlation": 0.99873,
+      "audio_offset_seconds": 9.0,
+      "checks": {
+        "cta_text_in_srt": true,
+        "cta_subtitle_timing_matches": true,
+        "cta_audio_present": true,
+        "cta_audio_offset_matches": true
+      },
+      "passed": true
+    }
+  ],
+  "distinct_cta_takes": true,
+  "passed": true,
+  "manual_checks_required": [
+    "inspect burned subtitles",
+    "listen for voice and timing"
+  ]
+}
