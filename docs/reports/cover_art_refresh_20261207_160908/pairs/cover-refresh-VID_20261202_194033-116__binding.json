@@ -1,0 +1,46 @@
+{
+  "pair_id": "cover-refresh-VID_20261202_194033-116",
+  "testcase_id": "VID_20261202_194033",
+  "source_video": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_194033.mp4",
+  "screenshots": [
+    "screenshots/VID_20261202_194033__01_open_page.png",
+    "screenshots/VID_20261202_194033__02_input_ready.png",
+    "screenshots/VID_20261202_194033__03_click_generate.png",
+    "screenshots/VID_20261202_194033__04_result_state.png",
+    "screenshots/VID_20261202_194033__05_audio_ready_or_error.png"
+  ],
+  "captured_screenshots": [],
+  "missing_screenshots": [
+    "screenshots/VID_20261202_194033__01_open_page.png",
+    "screenshots/VID_20261202_194033__02_input_ready.png",
+    "screenshots/VID_20261202_194033__03_click_generate.png",
+    "screenshots/VID_20261202_194033__04_result_state.png",
+    "screenshots/VID_20261202_194033__05_audio_ready_or_error.png"
+  ],
+  "api_request_file": "api/VID_20261202_194033/request.json",
+  "api_response_file": "api/VID_20261202_194033/response.json",
+  "api_timing_file": "api/VID_20261202_194033/timing.json",
+  "ui_request_id": null,
+  "api_request_id": 116,
+  "response_id": 116,
+  "request_id_match": false,
+  "api_request_response_id_match": true,
+  "ui_mode": null,
+  "api_mode": "top_overlay_image_art",
+  "ui_text_hash": null,
+  "api_text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+  "mode_text_hash_match": false,
+  "api_mode_text_hash_consistent": true,
+  "api_consistency_passed": true,
+  "media_output": {
+    "path": "output/VID_20261202_194033_cover_refresh.mp4",
+    "sha256": "febe19f81b58780d45893f1ff26efc86ec21a5cfd8e0ebaaf56f0f7790e001a5",
+    "width": 1080,
+    "height": 1920,
+    "duration_seconds": 16.633333,
+    "audio_codec": "aac"
+  },
+  "pair_verdict": "FAIL",
+  "verdict_reason": "Browser UI evidence is absent; the UI/API request ID, mode, and text hash cannot be paired. The five required screenshots are missing.",
+  "browser_blocker": "node_repl browser runtime returned Transport closed on two attempts. CUA then rejected opening the local report.html file URL: the browser URL policy allows only http: and https:, and explicitly prohibits reaching the same result through a workaround, indirect execution, raw CDP/browser commands, alternate browser surfaces, or policy circumvention. No browser screenshots were captured."
+}

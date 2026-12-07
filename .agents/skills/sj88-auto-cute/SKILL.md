@@ -119,6 +119,10 @@ py -3.11 scripts/autocute.py watch --inbox inbox --output outbox --once
 
 Full catalog: [references/catalog.md](./references/catalog.md).
 
+## Generated Image Covers
+
+When the user requests generated artwork on video covers, create one fresh transparent title badge per output and include the requested title text in the image. Keep it small near the top so the source video remains visible; do not add product photography unless requested. Use `scripts/generate_cover_art_prompts.py` for a prompt per clip, call chat `image_gen` with only the style reference and transparent background, inspect the text and transparency, then pass the image as `cover_art_path` to `autocute_render` or `autocute_patch`. Verify the rendered opening frame and thumbnail because an API receipt alone does not prove a readable top overlay. See [cover art generation](../../../docs/COVER_ART_GENERATION.md). Do not silently fall back to the text-only cover when the user requested generated art.
+
 ## Mandatory Verification Checklist
 
 1. Check `output/manifest.json` → `schema` is `sj88.autocute.manifest.v1`, `outputs[i].qa.passed == true`, `errors == []`, `qa.audio.integrated_lufs` in `-16.5..-13.0 LUFS` (even with BGM), `qa.visual_cover_diff.cover_visible_early == true`, `qa.audio.clipping_risk == false`.

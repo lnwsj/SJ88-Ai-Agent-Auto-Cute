@@ -1,0 +1,5 @@
+Browser UI evidence blocker (2026-12-07)
+node_repl: Transport closed on two attempts.
+cua_repl: local file:// URL refused by browser URL policy; allowed protocols are http: and https:. The refusal explicitly forbids workaround, indirect execution, raw CDP/browser commands, alternate browser surfaces, or policy circumvention.
+Result: no Browser UI screenshots captured; no placeholders created.
+Required: 5 screenshots x 6 testcases = 30 actual UI screenshots, then rebind and rerun.

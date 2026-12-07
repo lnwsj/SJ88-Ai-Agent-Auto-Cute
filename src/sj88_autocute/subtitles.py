@@ -19,7 +19,7 @@ from typing import Any
 
 from .config import detect_thai_font, find_tool, load_env_files
 from .contracts import SubtitleCue
-from .media import has_encoder, media_duration, run_subprocess
+from .media import has_encoder, media_duration, probe_video, run_subprocess
 
 MIN_CUE_SEC = 0.35
 MAX_WORDS_WORDSUB = 3
@@ -975,6 +975,13 @@ def burn_ass_to_mp4(
     out_mp4: Path,
     *,
     fonts_dir: Path,
+    cover_art_path: Path | None = None,
+    cover_duration_sec: float | None = None,
+    cover_art_width_percent: float = 82.0,
+    cover_art_height_percent: float = 22.0,
+    cover_art_top_percent: float = 3.5,
+    width: int | None = None,
+    height: int | None = None,
 ) -> str:
     """Burn ASS subtitles/cover/callouts into MP4 using h264_nvenc with libx264 fallback."""
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -991,11 +998,35 @@ def burn_ass_to_mp4(
                 if enc == "h264_nvenc"
                 else ["-c:v", "libx264", "-preset", "medium", "-crf", "18"]
             )
-            res = run_subprocess([
-                ffmpeg, "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
-                "-i", str(src_mp4), "-vf", vf, *enc_args,
-                "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(tmp),
-            ], timeout=900)
+            cmd = [ffmpeg, "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", str(src_mp4)]
+            if cover_art_path and cover_duration_sec is not None and cover_duration_sec > 0:
+                if not cover_art_path.is_file():
+                    raise FileNotFoundError(f"ไม่พบภาพปกที่ระบุ: {cover_art_path}")
+                display = probe_video(src_mp4)
+                display_width = int(display["width"])
+                display_height = int(display["height"])
+                if not display_width or not display_height:
+                    raise ValueError("ต้องระบุ width และ height เมื่อตั้ง cover_art_path")
+                art_max_width = max(2, int(round(display_width * cover_art_width_percent / 100.0)))
+                art_max_height = max(2, int(round(display_height * cover_art_height_percent / 100.0)))
+                art_top = max(0, int(round(display_height * cover_art_top_percent / 100.0)))
+                art_filter = (
+                    f"[0:v]ass='{_filter_path(ass_path)}':fontsdir='{_filter_path(fonts_dir)}'[base];"
+                    f"[1:v]format=rgba,scale={art_max_width}:{art_max_height}:"
+                    "force_original_aspect_ratio=decrease:force_divisible_by=2,setsar=1[art];"
+                    f"[base][art]overlay=x=(W-w)/2:y={art_top}:format=auto:shortest=1:"
+                    f"enable='lt(t,{cover_duration_sec:.3f})'[vout]"
+                )
+                cmd.extend([
+                    "-loop", "1", "-framerate", "30", "-i", str(cover_art_path),
+                    "-filter_complex", art_filter, "-map", "[vout]", "-map", "0:a?",
+                ])
+            else:
+                cmd.extend(["-vf", vf])
+            cmd.extend([
+                *enc_args, "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(tmp),
+            ])
+            res = run_subprocess(cmd, timeout=900)
             if res.returncode == 0 and tmp.is_file() and tmp.stat().st_size > 0:
                 os.replace(tmp, out_mp4)
                 return enc

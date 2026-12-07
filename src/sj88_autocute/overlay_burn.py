@@ -2,9 +2,13 @@
 from __future__ import annotations
 
 from pathlib import Path
+import hashlib
 import shutil
 from typing import Any
 
+from PIL import Image, ImageOps
+
+from .media import probe_video
 from .config import ApiKeyRing
 from .cover import (
     append_basket_cta_ass,
@@ -21,6 +25,24 @@ from .photo_reel import append_cta_end_card, overlay_brand_logo
 from .platform_safe import get_platform_profile
 from .subtitles import build_cues, burn_ass_to_mp4, write_ass, write_srt
 from .translator import translate_cues_bilingual
+
+
+def _trim_transparent_art(image: Image.Image) -> tuple[Image.Image, tuple[int, int, int, int]]:
+    """Trim empty alpha margins while retaining a small transparent safety border."""
+    art = image.convert("RGBA")
+    alpha_mask = art.getchannel("A").point(lambda value: 255 if value > 12 else 0)
+    bounds = alpha_mask.getbbox()
+    if bounds is None:
+        return art, (0, 0, art.width, art.height)
+    left, top, right, bottom = bounds
+    padding = max(2, int(round(max(right - left, bottom - top) * 0.015)))
+    padded_bounds = (
+        max(0, left - padding),
+        max(0, top - padding),
+        min(art.width, right + padding),
+        min(art.height, bottom + padding),
+    )
+    return art.crop(padded_bounds), padded_bounds
 
 
 def render_overlays_and_burn(
@@ -74,6 +96,8 @@ def render_overlays_and_burn(
     fonts_dir: Path,
     font_ttf: Path | None,
     thumbnail_path: Path | None = None,
+    cover_art_path: Path | None = None,
+    cover_text_hash: str = "",
 ) -> tuple[str, dict[str, Any], dict[str, Any], list[dict[str, Any]], list[dict[str, Any]], str | None, dict[str, Any]]:
     """Shared ASS + Bilingual + Keyword Highlight + Logo + CTA End-Card + Thumbnail + NVENC/x264 burn path."""
     cues: list[dict[str, Any]] = []
@@ -115,8 +139,37 @@ def render_overlays_and_burn(
     )
 
     eff_cover_dur = resolve_cover_duration(final_duration, duration_mode=cover_duration_mode, custom_sec=cover_duration)
+    cover_art = Path(cover_art_path) if cover_art_path else None
+    if enable_cover and cover_art and not cover_art.is_file():
+        raise FileNotFoundError(f"ไม่พบภาพปกที่ระบุ: {cover_art}")
     cover_receipt: dict[str, Any] = {"status": "disabled"}
-    if enable_cover and cover_lines:
+    if enable_cover and cover_art:
+        with cover_art.open("rb") as art_file:
+            art_sha256 = hashlib.sha256(art_file.read()).hexdigest()
+        with Image.open(cover_art) as art_image:
+            art_width, art_height = art_image.size
+            trimmed_art, alpha_bounds = _trim_transparent_art(art_image)
+        display_probe = probe_video(muxed_mp4)
+        cover_receipt = {
+            "status": "applied",
+            "mode": "top_overlay_image_art",
+            "art_path": str(cover_art.resolve()),
+            "art_sha256": art_sha256,
+            "art_width": art_width,
+            "art_height": art_height,
+            "duration_sec": round(eff_cover_dur, 3),
+            "display_width": int(display_probe["width"]),
+            "display_height": int(display_probe["height"]),
+            "overlay_max_width_percent": 82.0,
+            "overlay_max_height_percent": 22.0,
+            "overlay_top_margin_percent": 3.5,
+            "visible_art_width": trimmed_art.width,
+            "visible_art_height": trimmed_art.height,
+            "alpha_content_bounds": list(alpha_bounds),
+        }
+        if cover_text_hash:
+            cover_receipt["text_sha256"] = str(cover_text_hash)
+    elif enable_cover and cover_lines:
         cover_receipt = append_opening_cover_ass(
             ass_path,
             width=width,
@@ -184,9 +237,33 @@ def render_overlays_and_burn(
         )
 
     thumb_out: str | None = None
-    if thumbnail_path and opening_frames:
+    if thumbnail_path and cover_art and enable_cover:
+        thumbnail_path.parent.mkdir(parents=True, exist_ok=True)
+        display_width = int(cover_receipt.get("display_width") or width)
+        display_height = int(cover_receipt.get("display_height") or height)
+        if opening_frames:
+            with Image.open(opening_frames[min(1, len(opening_frames) - 1)]) as frame_image:
+                thumb = ImageOps.fit(
+                    frame_image.convert("RGBA"),
+                    (display_width, display_height),
+                    method=Image.Resampling.LANCZOS,
+                    centering=(0.5, 0.5),
+                )
+        else:
+            thumb = Image.new("RGBA", (display_width, display_height), (0, 0, 0, 255))
+        art_overlay = trimmed_art.copy()
+        art_overlay.thumbnail(
+            (max(2, int(display_width * 0.82)), max(2, int(display_height * 0.22))),
+            Image.Resampling.LANCZOS,
+        )
+        overlay_x = (display_width - art_overlay.width) // 2
+        overlay_y = int(round(display_height * 0.035))
+        thumb.alpha_composite(art_overlay, (overlay_x, overlay_y))
+        thumb.convert("RGB").save(thumbnail_path, format="JPEG", quality=94, optimize=True)
+        thumb_out = str(thumbnail_path)
+    elif thumbnail_path and opening_frames:
         frame_pick = opening_frames[min(1, len(opening_frames) - 1)]
-        if enable_cover and cover_lines:
+        if enable_cover and cover_lines and not cover_art:
             render_cover_preview_jpg(
                 frame_pick,
                 thumbnail_path,
@@ -207,7 +284,26 @@ def render_overlays_and_burn(
             shutil.copyfile(frame_pick, thumbnail_path)
             thumb_out = str(thumbnail_path)
 
-    burn_encoder = burn_ass_to_mp4(muxed_mp4, ass_path, final_mp4, fonts_dir=fonts_dir)
+    burn_art_path = cover_art if enable_cover else None
+    normalized_art_path: Path | None = None
+    if enable_cover and cover_art:
+        normalized_art_path = final_mp4.with_name(f".{final_mp4.stem}.cover-overlay.png")
+        trimmed_art.save(normalized_art_path, format="PNG", optimize=True)
+        burn_art_path = normalized_art_path
+    try:
+        burn_encoder = burn_ass_to_mp4(
+            muxed_mp4,
+            ass_path,
+            final_mp4,
+            fonts_dir=fonts_dir,
+            cover_art_path=burn_art_path,
+            cover_duration_sec=eff_cover_dur if enable_cover and cover_art else None,
+            width=width,
+            height=height,
+        )
+    finally:
+        if normalized_art_path:
+            normalized_art_path.unlink(missing_ok=True)
 
     # Optional v4/v6 Brand PNG Logo, Progress Bar, Floating Basket CTA & End-Card metadata
     branding_meta: dict[str, Any] = {

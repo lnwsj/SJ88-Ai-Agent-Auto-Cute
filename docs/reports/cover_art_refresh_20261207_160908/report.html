@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cover Art Refresh — BLOCKED</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.55 system-ui,Segoe UI,sans-serif}
+body{max-width:1100px;margin:2rem auto;padding:0 1rem;background:#111827;color:#eef2ff}
+h1,h2{line-height:1.2}.banner{padding:1rem 1.2rem;border:1px solid #ef4444;background:#451a1a;border-radius:10px}
+.card{padding:1rem;margin:1rem 0;background:#1f2937;border-radius:10px}
+table{width:100%;border-collapse:collapse}th,td{padding:.6rem;border-bottom:1px solid #475569;text-align:left}
+img{max-width:100%;height:auto;border-radius:8px}code{overflow-wrap:anywhere;color:#bfdbfe}
+a{color:#93c5fd}.muted{color:#cbd5e1}
+</style></head><body>
+<h1>รายงานป้ายข้อความด้านบนวิดีโอ</h1>
+<div class="banner"><strong>BLOCKED · Acceptance FAIL</strong><br>
+API และ media ผ่าน 6/6 แต่ยังไม่มีภาพ Browser UI ที่ต้องใช้จับคู่ 30 ภาพ จึงไม่มี testcase ใดผ่านเกณฑ์คู่ UI+API</div>
+<section class="card"><h2>ผลตามคำสั่งล่าสุด</h2>
+<p>ป้าย PNG โปร่งใสขนาดเล็กวางด้านบน ไม่เต็มเฟรม และไม่มีสินค้า; สร้างแยกทุกวิดีโอ จำนวน 6 คลิป</p>
+<p class="muted">ป้ายอยู่ช่วง 3 วินาทีแรกของวิดีโอแนวตั้ง 1080×1920. เฟรม render ที่แสดงด้านล่างไม่ใช่ Browser UI screenshots</p>
+</section>
+<section class="card"><h2>คู่ทดสอบ</h2><table><thead><tr><th>Testcase</th><th>Request/Response ID</th><th>API</th><th>Media</th><th>UI screenshots</th><th>Pair</th></tr></thead><tbody>
+<tr><td>VID_20261202_193846</td><td>112 = 112</td><td>PASS</td><td>PASS</td><td>0/5</td><td><strong>FAIL</strong></td></tr>
+<tr><td>VID_20261202_193941</td><td>113 = 113</td><td>PASS</td><td>PASS</td><td>0/5</td><td><strong>FAIL</strong></td></tr>
+<tr><td>VID_20261202_194000</td><td>114 = 114</td><td>PASS</td><td>PASS</td><td>0/5</td><td><strong>FAIL</strong></td></tr>
+<tr><td>VID_20261202_194016</td><td>115 = 115</td><td>PASS</td><td>PASS</td><td>0/5</td><td><strong>FAIL</strong></td></tr>
+<tr><td>VID_20261202_194033</td><td>116 = 116</td><td>PASS</td><td>PASS</td><td>0/5</td><td><strong>FAIL</strong></td></tr>
+<tr><td>VID_20261202_194051</td><td>117 = 117</td><td>PASS</td><td>PASS</td><td>0/5</td><td><strong>FAIL</strong></td></tr>
+</tbody></table><p>Pair completeness 0%; pair consistency (UI+API) 0%; API-internal binding consistency 100%; evidence validator 45/93; critical_errors 48; critical media errors 0.</p></section>
+<section class="card"><h2>Contact sheet ของกราฟิกปก</h2><img src="covers/contact_sheet.png" alt="ภาพป้ายข้อความทั้งหกแบบ">
+</section>
+<section class="card"><h2>เฟรมจากวิดีโอที่ render</h2><img src="output/rendered_overlay_contact_sheet.jpg" alt="เฟรมจากวิดีโอจริง ขณะป้ายแสดงและหลังป้ายหาย">
+<p class="muted">เป็นภาพจาก media output เท่านั้น ไม่ใช่ screenshot จากหน้าเว็บหรือ Browser UI</p></section>
+<section class="card"><h2>RCA / next step</h2>
+<p>node_repl browser runtime ตอบ Transport closed สองครั้ง; CUA ปฏิเสธ file:// และอนุญาตเฉพาะ http/https พร้อมห้าม workaround/alternate browser/CDP เพื่อได้ภาพ UI</p>
+<p>ผู้ใช้ต้องส่งภาพจริง 5 ขั้นของทั้ง 6 testcase (30 ภาพ) แล้วจึงผูกคู่และรัน acceptance gate ใหม่</p>
+<p>เสียง AAC มีอยู่ แต่ QA เตือน audio_too_quiet; ยังไม่ได้รับรองจากการฟังโดยมนุษย์</p>
+</section><section class="card"><h2>หลักฐาน</h2>
+<ul><li><a href="report.md">report.md</a></li><li><a href="summary.json">summary.json</a></li>
+<li><a href="test_matrix.json">test_matrix.json</a></li><li><a href="media_validation.json">media_validation.json</a></li>
+<li><a href="logs/browser_evidence_blocker.log">browser blocker log</a> · <a href="logs/evidence_bundle_validation_cli.json">evidence validator result</a></li></ul></section>
+</body></html>

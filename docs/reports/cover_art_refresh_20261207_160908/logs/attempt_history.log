@@ -1,0 +1,6 @@
+Attempt 1: FAIL — initial MCP patch rejected because fixture display_script was empty; retained in per-clip api/attempt_01 evidence.
+Attempt 2: FAIL — landscape full-frame artwork was clipped on portrait output; retained under covers/output attempt_01_landscape.
+Attempt 3: SUPERSEDED — portrait full-frame art replaced after user requested a small top badge with no product.
+Attempt 4: MEDIA_PASS_UI_BLOCKED — six top overlays rendered and media/API checks passed; Browser UI capture blocked by browser URL policy.
+Attempt 5: REPORT_SCHEMA_FAIL_CORRECTED — verifier needed pair-ID API filenames and matrix id/screenshots fields; normalized and reran.
+Attempt 6: FAIL_BLOCKED — verifier 45/93, critical_errors=48; 30 UI screenshots absent under the browser policy blocker.

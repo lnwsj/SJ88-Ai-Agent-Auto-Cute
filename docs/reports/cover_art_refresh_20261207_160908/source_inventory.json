@@ -1,0 +1,68 @@
+[
+  {
+    "filename": "VID_20261202_193846.mp4",
+    "sha256": "C6385601DA6EA3B6F07E8CDFCF9D60BA58245137265C48C383A871C5440C70EA",
+    "bytes": 25918582,
+    "duration_seconds": 12.5215,
+    "width": 1920,
+    "height": 1080,
+    "codec": "hevc",
+    "preview": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\source\\VID_20261202_193846_source.png",
+    "preview_at_seconds": 4.0
+  },
+  {
+    "filename": "VID_20261202_193941.mp4",
+    "sha256": "86609DB1C2D297C894B766FFF87018A732CD0BE4F842BDAE6B6B41399D3D939C",
+    "bytes": 41750929,
+    "duration_seconds": 15.235021,
+    "width": 1920,
+    "height": 1080,
+    "codec": "hevc",
+    "preview": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\source\\VID_20261202_193941_source.png",
+    "preview_at_seconds": 4.0
+  },
+  {
+    "filename": "VID_20261202_194000.mp4",
+    "sha256": "8D68A9C95095AABFDB468F4619CBA282D2642FE931463B26C8E78E7770B14AFD",
+    "bytes": 39534411,
+    "duration_seconds": 13.667146,
+    "width": 1920,
+    "height": 1080,
+    "codec": "hevc",
+    "preview": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\source\\VID_20261202_194000_source.png",
+    "preview_at_seconds": 4.0
+  },
+  {
+    "filename": "VID_20261202_194016.mp4",
+    "sha256": "6898977F9EF3526D4C9FD0CED8F0A92A153070AD851AB08552A633D155CBF5D4",
+    "bytes": 33636096,
+    "duration_seconds": 12.844041,
+    "width": 1920,
+    "height": 1080,
+    "codec": "hevc",
+    "preview": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\source\\VID_20261202_194016_source.png",
+    "preview_at_seconds": 4.0
+  },
+  {
+    "filename": "VID_20261202_194033.mp4",
+    "sha256": "B3336C31CC5F0B4D53FDA6A577E516F2B5306EFB6002252ADE6BDC3167CED66D",
+    "bytes": 39997096,
+    "duration_seconds": 16.632937,
+    "width": 1920,
+    "height": 1080,
+    "codec": "hevc",
+    "preview": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\source\\VID_20261202_194033_source.png",
+    "preview_at_seconds": 4.0
+  },
+  {
+    "filename": "VID_20261202_194051.mp4",
+    "sha256": "A4B6F74B98908DCF9AE167359173EA3D27BC8284F5857884266E61509F59B35C",
+    "bytes": 43901998,
+    "duration_seconds": 16.971521,
+    "width": 1920,
+    "height": 1080,
+    "codec": "hevc",
+    "preview": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\source\\VID_20261202_194051_source.png",
+    "preview_at_seconds": 4.0
+  }
+]

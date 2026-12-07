@@ -347,6 +347,8 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             text_anim=cfg.text_anim, sub_anim=cfg.sub_anim, anim_speed=cfg.anim_speed,
             progress_bar=cfg.progress_bar, basket_cta=cfg.basket_cta, reaction_icons=cfg.reaction_icons,
             font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf, thumbnail_path=thumb_path,
+            cover_art_path=cfg.cover_art_path,
+            cover_text_hash=cfg.cover_text_hash,
         )
         qa_rep = run_qa_audit(
             final_mp4=final_mp4, clean_mp4=muxed_mp4, srt_path=srt_path if cfg.enable_subtitles else None,
@@ -935,6 +937,8 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             text_anim=cfg.text_anim, sub_anim=cfg.sub_anim, anim_speed=cfg.anim_speed,
             progress_bar=cfg.progress_bar, basket_cta=cfg.basket_cta, reaction_icons=cfg.reaction_icons,
             font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf, thumbnail_path=thumb_path,
+            cover_art_path=cfg.cover_art_path,
+            cover_text_hash=cfg.cover_text_hash,
         )
         final_info = probe_video(final_mp4)
 
@@ -965,6 +969,8 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             "anchor_mode": anchor_mode,
             "product_boxes": product_boxes,
             "cover_lines": cover_lines,
+            "cover_art_path": str(cfg.cover_art_path) if cfg.cover_art_path else "",
+            "cover_text_hash": cfg.cover_text_hash,
             "cover_style": eff_cover_style,
             "cover_position": cfg.cover_position,
             "cover_duration": cfg.cover_duration,
@@ -1155,6 +1161,8 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
                     progress_bar=cfg.progress_bar, basket_cta=cfg.basket_cta, reaction_icons=cfg.reaction_icons,
                     font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf,
                     thumbnail_path=cfg.output_dir / f"{m_stem}_thumbnail.jpg",
+                    cover_art_path=cfg.cover_art_path,
+                    cover_text_hash=cfg.cover_text_hash,
                 )
                 m_qa = run_qa_audit(
                     final_mp4=m_mp4, clean_mp4=m_mux, srt_path=m_srt if cfg.enable_subtitles else None,

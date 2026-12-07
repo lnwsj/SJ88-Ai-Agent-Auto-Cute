@@ -1,0 +1,217 @@
+{
+  "schema": "sj88.autocute.cover_art_manifest.v2",
+  "title_lines": [
+    "ไฟประดับ",
+    "ตกแต่ง",
+    "คริสต์มาสปีใหม่"
+  ],
+  "cover_text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+  "usage": "transparent title badge overlay, no product art, top center",
+  "covers": [
+    {
+      "source_video": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_193846.mp4",
+      "source_sha256": "c6385601da6ea3b6f07e8cdfcf9d60ba58245137265c48c383a871c5440c70ea",
+      "source_unchanged": true,
+      "prompt_sha256": "4f7ee0ffb7e292160c9301095f21c49f2dde227efb3e0eb5a19af4f30bfbfad4",
+      "style_reference_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_18 PM-2.png",
+      "style_id": "style_01",
+      "visual_style": "premium metallic gold, evergreen and champagne accents, ornate holiday ribbons",
+      "generated_art_path": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-cdad205f-f839-49dd-ba85-283f7d7003ff.png",
+      "cover_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\covers\\VID_20261202_193846_cover.png",
+      "cover_sha256": "29fb5318dc0abe211b8c604dfb40fa5948a77d52dbcc972b7ec58b022949d74d",
+      "cover_width": 2172,
+      "cover_height": 724,
+      "cover_text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+      "title_lines": [
+        "ไฟประดับ",
+        "ตกแต่ง",
+        "คริสต์มาสปีใหม่"
+      ],
+      "alpha_content_bounds": [
+        163,
+        10,
+        2011,
+        712
+      ],
+      "transparent_background": true,
+      "overlay_layout": {
+        "max_width_percent": 82,
+        "max_height_percent": 22,
+        "top_margin_percent": 3.5,
+        "duration_seconds": 3.0
+      },
+      "visually_checked": true
+    },
+    {
+      "source_video": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_193941.mp4",
+      "source_sha256": "86609db1c2d297c894b766fff87018a732cd0be4f842bdae6b6b41399d3d939c",
+      "source_unchanged": true,
+      "prompt_sha256": "46a2586f99891a79e73a92ed150dd7ffeeea884af38e65e0a0d71cd07b55eaeb",
+      "style_reference_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_19 PM-3.png",
+      "style_id": "style_02",
+      "visual_style": "cute glossy pastel 3D, soft rounded ornaments, cheerful red, cream and mint",
+      "generated_art_path": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-84c6086a-8227-41a2-936a-b49351376b76.png",
+      "cover_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\covers\\VID_20261202_193941_cover.png",
+      "cover_sha256": "542af93c277c2695dcfb030811330abfdaea5c1970a83fc94867c8292b7ccccb",
+      "cover_width": 2172,
+      "cover_height": 724,
+      "cover_text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+      "title_lines": [
+        "ไฟประดับ",
+        "ตกแต่ง",
+        "คริสต์มาสปีใหม่"
+      ],
+      "alpha_content_bounds": [
+        399,
+        8,
+        1759,
+        710
+      ],
+      "transparent_background": true,
+      "overlay_layout": {
+        "max_width_percent": 82,
+        "max_height_percent": 22,
+        "top_margin_percent": 3.5,
+        "duration_seconds": 3.0
+      },
+      "visually_checked": true
+    },
+    {
+      "source_video": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_194000.mp4",
+      "source_sha256": "8d68a9c95095aabfdb468f4619cba282d2642fe931463b26c8e78e7770b14afd",
+      "source_unchanged": true,
+      "prompt_sha256": "7ed3cc1979ca084189d72d0c268a80d1f1a76b34d884b26fb4b5cd2cad28b403",
+      "style_reference_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_21 PM-6.png",
+      "style_id": "style_03",
+      "visual_style": "icy blue and silver winter glow, crystalline snowflakes and a deep navy accent",
+      "generated_art_path": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-475ce23b-ae23-499b-9c99-7e860b30b2cc.png",
+      "cover_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\covers\\VID_20261202_194000_cover.png",
+      "cover_sha256": "da7850e8137fb05aedbd7cdf709b508391723d83c46c364c314b567f2691c2e2",
+      "cover_width": 2172,
+      "cover_height": 724,
+      "cover_text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+      "title_lines": [
+        "ไฟประดับ",
+        "ตกแต่ง",
+        "คริสต์มาสปีใหม่"
+      ],
+      "alpha_content_bounds": [
+        376,
+        19,
+        1796,
+        711
+      ],
+      "transparent_background": true,
+      "overlay_layout": {
+        "max_width_percent": 82,
+        "max_height_percent": 22,
+        "top_margin_percent": 3.5,
+        "duration_seconds": 3.0
+      },
+      "visually_checked": true
+    },
+    {
+      "source_video": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_194016.mp4",
+      "source_sha256": "6898977f9ef3526d4c9fd0ced8f0a92a153070ad851ab08552a633d155cbf5d4",
+      "source_unchanged": true,
+      "prompt_sha256": "98ba6bcb40bfbd88ed745371368fe83cf021c956a8d7f04aa62e50451cdd0500",
+      "style_reference_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_18 PM-2.png",
+      "style_id": "style_04",
+      "visual_style": "rich red and forest green with polished gold trim and festive garland",
+      "generated_art_path": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-6a817dec-b96a-4813-9e56-14937599d5ce.png",
+      "cover_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\covers\\VID_20261202_194016_cover.png",
+      "cover_sha256": "42c65ec73d6a8cb166da79ebbba426dde6b20094eec5e23990343323ec9261a6",
+      "cover_width": 2172,
+      "cover_height": 724,
+      "cover_text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+      "title_lines": [
+        "ไฟประดับ",
+        "ตกแต่ง",
+        "คริสต์มาสปีใหม่"
+      ],
+      "alpha_content_bounds": [
+        367,
+        9,
+        1805,
+        716
+      ],
+      "transparent_background": true,
+      "overlay_layout": {
+        "max_width_percent": 82,
+        "max_height_percent": 22,
+        "top_margin_percent": 3.5,
+        "duration_seconds": 3.0
+      },
+      "visually_checked": true
+    },
+    {
+      "source_video": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_194033.mp4",
+      "source_sha256": "b3336c31cc5f0b4d53fda6a577e516f2b5306efb6002252ade6bdc3167ced66d",
+      "source_unchanged": true,
+      "prompt_sha256": "6eb236b246a2d61e6d11e47b8761243ac165e0840d9079fcef8e406a045f3f18",
+      "style_reference_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_19 PM-3.png",
+      "style_id": "style_05",
+      "visual_style": "warm ivory and champagne gold with delicate light trails and sparkling bokeh",
+      "generated_art_path": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-16ecc819-da9c-4e84-abff-f4ed666db946.png",
+      "cover_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\covers\\VID_20261202_194033_cover.png",
+      "cover_sha256": "fa94241b743c871d9f1935d091e43dac79ad6590469813ec1d0f555181566fc8",
+      "cover_width": 2172,
+      "cover_height": 724,
+      "cover_text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+      "title_lines": [
+        "ไฟประดับ",
+        "ตกแต่ง",
+        "คริสต์มาสปีใหม่"
+      ],
+      "alpha_content_bounds": [
+        266,
+        15,
+        1918,
+        705
+      ],
+      "transparent_background": true,
+      "overlay_layout": {
+        "max_width_percent": 82,
+        "max_height_percent": 22,
+        "top_margin_percent": 3.5,
+        "duration_seconds": 3.0
+      },
+      "visually_checked": true
+    },
+    {
+      "source_video": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_194051.mp4",
+      "source_sha256": "a4b6f74b98908dcf9ae167359173ea3d27bc8284f5857884266e61509f59b35c",
+      "source_unchanged": true,
+      "prompt_sha256": "54468f1ddf0bfa4a0bff20f60aead3921f67d66c7dd1da94dd5283055a073394",
+      "style_reference_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_21 PM-6.png",
+      "style_id": "style_06",
+      "visual_style": "bright teal, snow white and ruby accents with playful dimensional ornaments",
+      "generated_art_path": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-4305e0b2-5275-48a0-8adf-6c7be8642796.png",
+      "cover_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\covers\\VID_20261202_194051_cover.png",
+      "cover_sha256": "0631e66f7a37f12623bebe57f41acb6249e0481788f42d9f43737fd4a73c64d7",
+      "cover_width": 2172,
+      "cover_height": 724,
+      "cover_text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+      "title_lines": [
+        "ไฟประดับ",
+        "ตกแต่ง",
+        "คริสต์มาสปีใหม่"
+      ],
+      "alpha_content_bounds": [
+        228,
+        0,
+        1879,
+        724
+      ],
+      "transparent_background": true,
+      "overlay_layout": {
+        "max_width_percent": 82,
+        "max_height_percent": 22,
+        "top_margin_percent": 3.5,
+        "duration_seconds": 3.0
+      },
+      "visually_checked": true
+    }
+  ],
+  "visual_text_check": "Six transparent badges visually reviewed; all contain the three exact requested Thai lines and no product imagery."
+}

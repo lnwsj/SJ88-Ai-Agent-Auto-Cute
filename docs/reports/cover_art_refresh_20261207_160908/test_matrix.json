@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "run_id": "cover_art_refresh_20261207_160908",
+  "acceptance_status": "FAIL",
+  "testcases": [
+    {
+      "testcase_id": "VID_20261202_193846",
+      "pair_id": "cover-refresh-VID_20261202_193846-112",
+      "source_video": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_193846.mp4",
+      "cover_art": {
+        "path": "covers/VID_20261202_193846_cover.png",
+        "sha256": "29fb5318dc0abe211b8c604dfb40fa5948a77d52dbcc972b7ec58b022949d74d",
+        "transparent": true,
+        "contains_product": false,
+        "mode": "top_overlay_image_art"
+      },
+      "ui": {
+        "required_screenshots": [
+          {
+            "stage": "01_open_page",
+            "label": "เปิดหน้า",
+            "path": "screenshots/VID_20261202_193846__01_open_page.png",
+            "captured": false
+          },
+          {
+            "stage": "02_input_ready",
+            "label": "เตรียมข้อมูล",
+            "path": "screenshots/VID_20261202_193846__02_input_ready.png",
+            "captured": false
+          },
+          {
+            "stage": "03_click_generate",
+            "label": "ส่งคำสั่งสร้าง",
+            "path": "screenshots/VID_20261202_193846__03_click_generate.png",
+            "captured": false
+          },
+          {
+            "stage": "04_result_state",
+            "label": "ผลลัพธ์",
+            "path": "screenshots/VID_20261202_193846__04_result_state.png",
+            "captured": false
+          },
+          {
+            "stage": "05_audio_ready_or_error",
+            "label": "สถานะเสียง",
+            "path": "screenshots/VID_20261202_193846__05_audio_ready_or_error.png",
+            "captured": false
+          }
+        ],
+        "complete": false,
+        "verdict": "FAIL"
+      },
+      "api": {
+        "request": "api/VID_20261202_193846/request.json",
+        "response": "api/VID_20261202_193846/response.json",
+        "timing": "api/VID_20261202_193846/timing.json",
+        "request_id": 112,
+        "response_id": 112,
+        "request_response_id_match": true,
+        "mode": "top_overlay_image_art",
+        "text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+        "api_consistency_passed": true,
+        "elapsed_ms": 5458
+      },
+      "media": {
+        "output": "output/VID_20261202_193846_cover_refresh.mp4",
+        "output_sha256": "24217c0734c013f17e4a00f53be5be4aed279f974520661f0c632afd40cac87e",
+        "source_unchanged": true,
+        "resolution": "1080x1920",
+        "duration_difference_seconds": 0.0,
+        "audio_codec_preserved": true,
+        "qa_passed": true,
+        "warnings": [
+          "audio_too_quiet"
+        ],
+        "verdict": "PASS"
+      },
+      "pair_verdict": "FAIL",
+      "blocker": "Required Browser UI screenshots and UI-side identifiers are unavailable under the current browser URL policy.",
+      "id": "VID_20261202_193846",
+      "screenshots": [
+        "screenshots/VID_20261202_193846__01_open_page.png",
+        "screenshots/VID_20261202_193846__02_input_ready.png",
+        "screenshots/VID_20261202_193846__03_click_generate.png",
+        "screenshots/VID_20261202_193846__04_result_state.png",
+        "screenshots/VID_20261202_193846__05_audio_ready_or_error.png"
+      ],
+      "request_file": "api/cover-refresh-VID_20261202_193846-112__request.json",
+      "response_file": "api/cover-refresh-VID_20261202_193846-112__response.json",
+      "timing_file": "api/cover-refresh-VID_20261202_193846-112__timing.json"
+    },
+    {
+      "testcase_id": "VID_20261202_193941",
+      "pair_id": "cover-refresh-VID_20261202_193941-113",
+      "source_video": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_193941.mp4",
+      "cover_art": {
+        "path": "covers/VID_20261202_193941_cover.png",
+        "sha256": "542af93c277c2695dcfb030811330abfdaea5c1970a83fc94867c8292b7ccccb",
+        "transparent": true,
+        "contains_product": false,
+        "mode": "top_overlay_image_art"
+      },
+      "ui": {
+        "required_screenshots": [
+          {
+            "stage": "01_open_page",
+            "label": "เปิดหน้า",
+            "path": "screenshots/VID_20261202_193941__01_open_page.png",
+            "captured": false
+          },
+          {
+            "stage": "02_input_ready",
+            "label": "เตรียมข้อมูล",
+            "path": "screenshots/VID_20261202_193941__02_input_ready.png",
+            "captured": false
+          },
+          {
+            "stage": "03_click_generate",
+            "label": "ส่งคำสั่งสร้าง",
+            "path": "screenshots/VID_20261202_193941__03_click_generate.png",
+            "captured": false
+          },
+          {
+            "stage": "04_result_state",
+            "label": "ผลลัพธ์",
+            "path": "screenshots/VID_20261202_193941__04_result_state.png",
+            "captured": false
+          },
+          {
+            "stage": "05_audio_ready_or_error",
+            "label": "สถานะเสียง",
+            "path": "screenshots/VID_20261202_193941__05_audio_ready_or_error.png",
+            "captured": false
+          }
+        ],
+        "complete": false,
+        "verdict": "FAIL"
+      },
+      "api": {
+        "request": "api/VID_20261202_193941/request.json",
+        "response": "api/VID_20261202_193941/response.json",
+        "timing": "api/VID_20261202_193941/timing.json",
+        "request_id": 113,
+        "response_id": 113,
+        "request_response_id_match": true,
+        "mode": "top_overlay_image_art",
+        "text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+        "api_consistency_passed": true,
+        "elapsed_ms": 5956
+      },
+      "media": {
+        "output": "output/VID_20261202_193941_cover_refresh.mp4",
+        "output_sha256": "c8077146cf70de7ec739c72ed9ab4c4e27fcbdf067326614ac3b97fe575eee98",
+        "source_unchanged": true,
+        "resolution": "1080x1920",
+        "duration_difference_seconds": 0.008879000000000303,
+        "audio_codec_preserved": true,
+        "qa_passed": true,
+        "warnings": [
+          "audio_too_quiet"
+        ],
+        "verdict": "PASS"
+      },
+      "pair_verdict": "FAIL",
+      "blocker": "Required Browser UI screenshots and UI-side identifiers are unavailable under the current browser URL policy.",
+      "id": "VID_20261202_193941",
+      "screenshots": [
+        "screenshots/VID_20261202_193941__01_open_page.png",
+        "screenshots/VID_20261202_193941__02_input_ready.png",
+        "screenshots/VID_20261202_193941__03_click_generate.png",
+        "screenshots/VID_20261202_193941__04_result_state.png",
+        "screenshots/VID_20261202_193941__05_audio_ready_or_error.png"
+      ],
+      "request_file": "api/cover-refresh-VID_20261202_193941-113__request.json",
+      "response_file": "api/cover-refresh-VID_20261202_193941-113__response.json",
+      "timing_file": "api/cover-refresh-VID_20261202_193941-113__timing.json"
+    },
+    {
+      "testcase_id": "VID_20261202_194000",
+      "pair_id": "cover-refresh-VID_20261202_194000-114",
+      "source_video": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_194000.mp4",
+      "cover_art": {
+        "path": "covers/VID_20261202_194000_cover.png",
+        "sha256": "da7850e8137fb05aedbd7cdf709b508391723d83c46c364c314b567f2691c2e2",
+        "transparent": true,
+        "contains_product": false,
+        "mode": "top_overlay_image_art"
+      },
+      "ui": {
+        "required_screenshots": [
+          {
+            "stage": "01_open_page",
+            "label": "เปิดหน้า",
+            "path": "screenshots/VID_20261202_194000__01_open_page.png",
+            "captured": false
+          },
+          {
+            "stage": "02_input_ready",
+            "label": "เตรียมข้อมูล",
+            "path": "screenshots/VID_20261202_194000__02_input_ready.png",
+            "captured": false
+          },
+          {
+            "stage": "03_click_generate",
+            "label": "ส่งคำสั่งสร้าง",
+            "path": "screenshots/VID_20261202_194000__03_click_generate.png",
+            "captured": false
+          },
+          {
+            "stage": "04_result_state",
+            "label": "ผลลัพธ์",
+            "path": "screenshots/VID_20261202_194000__04_result_state.png",
+            "captured": false
+          },
+          {
+            "stage": "05_audio_ready_or_error",
+            "label": "สถานะเสียง",
+            "path": "screenshots/VID_20261202_194000__05_audio_ready_or_error.png",
+            "captured": false
+          }
+        ],
+        "complete": false,
+        "verdict": "FAIL"
+      },
+      "api": {
+        "request": "api/VID_20261202_194000/request.json",
+        "response": "api/VID_20261202_194000/response.json",
+        "timing": "api/VID_20261202_194000/timing.json",
+        "request_id": 114,
+        "response_id": 114,
+        "request_response_id_match": true,
+        "mode": "top_overlay_image_art",
+        "text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+        "api_consistency_passed": true,
+        "elapsed_ms": 5431
+      },
+      "media": {
+        "output": "output/VID_20261202_194000_cover_refresh.mp4",
+        "output_sha256": "de6b764eb00b8c7f82c6951493c1a47e6daa7e360c873e81b2d2dea510f3152d",
+        "source_unchanged": true,
+        "resolution": "1080x1920",
+        "duration_difference_seconds": 0.03285399999999861,
+        "audio_codec_preserved": true,
+        "qa_passed": true,
+        "warnings": [
+          "audio_too_quiet"
+        ],
+        "verdict": "PASS"
+      },
+      "pair_verdict": "FAIL",
+      "blocker": "Required Browser UI screenshots and UI-side identifiers are unavailable under the current browser URL policy.",
+      "id": "VID_20261202_194000",
+      "screenshots": [
+        "screenshots/VID_20261202_194000__01_open_page.png",
+        "screenshots/VID_20261202_194000__02_input_ready.png",
+        "screenshots/VID_20261202_194000__03_click_generate.png",
+        "screenshots/VID_20261202_194000__04_result_state.png",
+        "screenshots/VID_20261202_194000__05_audio_ready_or_error.png"
+      ],
+      "request_file": "api/cover-refresh-VID_20261202_194000-114__request.json",
+      "response_file": "api/cover-refresh-VID_20261202_194000-114__response.json",
+      "timing_file": "api/cover-refresh-VID_20261202_194000-114__timing.json"
+    },
+    {
+      "testcase_id": "VID_20261202_194016",
+      "pair_id": "cover-refresh-VID_20261202_194016-115",
+      "source_video": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_194016.mp4",
+      "cover_art": {
+        "path": "covers/VID_20261202_194016_cover.png",
+        "sha256": "42c65ec73d6a8cb166da79ebbba426dde6b20094eec5e23990343323ec9261a6",
+        "transparent": true,
+        "contains_product": false,
+        "mode": "top_overlay_image_art"
+      },
+      "ui": {
+        "required_screenshots": [
+          {
+            "stage": "01_open_page",
+            "label": "เปิดหน้า",
+            "path": "screenshots/VID_20261202_194016__01_open_page.png",
+            "captured": false
+          },
+          {
+            "stage": "02_input_ready",
+            "label": "เตรียมข้อมูล",
+            "path": "screenshots/VID_20261202_194016__02_input_ready.png",
+            "captured": false
+          },
+          {
+            "stage": "03_click_generate",
+            "label": "ส่งคำสั่งสร้าง",
+            "path": "screenshots/VID_20261202_194016__03_click_generate.png",
+            "captured": false
+          },
+          {
+            "stage": "04_result_state",
+            "label": "ผลลัพธ์",
+            "path": "screenshots/VID_20261202_194016__04_result_state.png",
+            "captured": false
+          },
+          {
+            "stage": "05_audio_ready_or_error",
+            "label": "สถานะเสียง",
+            "path": "screenshots/VID_20261202_194016__05_audio_ready_or_error.png",
+            "captured": false
+          }
+        ],
+        "complete": false,
+        "verdict": "FAIL"
+      },
+      "api": {
+        "request": "api/VID_20261202_194016/request.json",
+        "response": "api/VID_20261202_194016/response.json",
+        "timing": "api/VID_20261202_194016/timing.json",
+        "request_id": 115,
+        "response_id": 115,
+        "request_response_id_match": true,
+        "mode": "top_overlay_image_art",
+        "text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+        "api_consistency_passed": true,
+        "elapsed_ms": 5893
+      },
+      "media": {
+        "output": "output/VID_20261202_194016_cover_refresh.mp4",
+        "output_sha256": "ec3c0355830e7fb6910fd375168aadf8707881d224aff34d486e9aa511b5b5d0",
+        "source_unchanged": true,
+        "resolution": "1080x1920",
+        "duration_difference_seconds": 0.022625999999998925,
+        "audio_codec_preserved": true,
+        "qa_passed": true,
+        "warnings": [
+          "audio_too_quiet"
+        ],
+        "verdict": "PASS"
+      },
+      "pair_verdict": "FAIL",
+      "blocker": "Required Browser UI screenshots and UI-side identifiers are unavailable under the current browser URL policy.",
+      "id": "VID_20261202_194016",
+      "screenshots": [
+        "screenshots/VID_20261202_194016__01_open_page.png",
+        "screenshots/VID_20261202_194016__02_input_ready.png",
+        "screenshots/VID_20261202_194016__03_click_generate.png",
+        "screenshots/VID_20261202_194016__04_result_state.png",
+        "screenshots/VID_20261202_194016__05_audio_ready_or_error.png"
+      ],
+      "request_file": "api/cover-refresh-VID_20261202_194016-115__request.json",
+      "response_file": "api/cover-refresh-VID_20261202_194016-115__response.json",
+      "timing_file": "api/cover-refresh-VID_20261202_194016-115__timing.json"
+    },
+    {
+      "testcase_id": "VID_20261202_194033",
+      "pair_id": "cover-refresh-VID_20261202_194033-116",
+      "source_video": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_194033.mp4",
+      "cover_art": {
+        "path": "covers/VID_20261202_194033_cover.png",
+        "sha256": "fa94241b743c871d9f1935d091e43dac79ad6590469813ec1d0f555181566fc8",
+        "transparent": true,
+        "contains_product": false,
+        "mode": "top_overlay_image_art"
+      },
+      "ui": {
+        "required_screenshots": [
+          {
+            "stage": "01_open_page",
+            "label": "เปิดหน้า",
+            "path": "screenshots/VID_20261202_194033__01_open_page.png",
+            "captured": false
+          },
+          {
+            "stage": "02_input_ready",
+            "label": "เตรียมข้อมูล",
+            "path": "screenshots/VID_20261202_194033__02_input_ready.png",
+            "captured": false
+          },
+          {
+            "stage": "03_click_generate",
+            "label": "ส่งคำสั่งสร้าง",
+            "path": "screenshots/VID_20261202_194033__03_click_generate.png",
+            "captured": false
+          },
+          {
+            "stage": "04_result_state",
+            "label": "ผลลัพธ์",
+            "path": "screenshots/VID_20261202_194033__04_result_state.png",
+            "captured": false
+          },
+          {
+            "stage": "05_audio_ready_or_error",
+            "label": "สถานะเสียง",
+            "path": "screenshots/VID_20261202_194033__05_audio_ready_or_error.png",
+            "captured": false
+          }
+        ],
+        "complete": false,
+        "verdict": "FAIL"
+      },
+      "api": {
+        "request": "api/VID_20261202_194033/request.json",
+        "response": "api/VID_20261202_194033/response.json",
+        "timing": "api/VID_20261202_194033/timing.json",
+        "request_id": 116,
+        "response_id": 116,
+        "request_response_id_match": true,
+        "mode": "top_overlay_image_art",
+        "text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+        "api_consistency_passed": true,
+        "elapsed_ms": 6235
+      },
+      "media": {
+        "output": "output/VID_20261202_194033_cover_refresh.mp4",
+        "output_sha256": "febe19f81b58780d45893f1ff26efc86ec21a5cfd8e0ebaaf56f0f7790e001a5",
+        "source_unchanged": true,
+        "resolution": "1080x1920",
+        "duration_difference_seconds": 0.00039600000000206137,
+        "audio_codec_preserved": true,
+        "qa_passed": true,
+        "warnings": [
+          "audio_too_quiet"
+        ],
+        "verdict": "PASS"
+      },
+      "pair_verdict": "FAIL",
+      "blocker": "Required Browser UI screenshots and UI-side identifiers are unavailable under the current browser URL policy.",
+      "id": "VID_20261202_194033",
+      "screenshots": [
+        "screenshots/VID_20261202_194033__01_open_page.png",
+        "screenshots/VID_20261202_194033__02_input_ready.png",
+        "screenshots/VID_20261202_194033__03_click_generate.png",
+        "screenshots/VID_20261202_194033__04_result_state.png",
+        "screenshots/VID_20261202_194033__05_audio_ready_or_error.png"
+      ],
+      "request_file": "api/cover-refresh-VID_20261202_194033-116__request.json",
+      "response_file": "api/cover-refresh-VID_20261202_194033-116__response.json",
+      "timing_file": "api/cover-refresh-VID_20261202_194033-116__timing.json"
+    },
+    {
+      "testcase_id": "VID_20261202_194051",
+      "pair_id": "cover-refresh-VID_20261202_194051-117",
+      "source_video": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_194051.mp4",
+      "cover_art": {
+        "path": "covers/VID_20261202_194051_cover.png",
+        "sha256": "0631e66f7a37f12623bebe57f41acb6249e0481788f42d9f43737fd4a73c64d7",
+        "transparent": true,
+        "contains_product": false,
+        "mode": "top_overlay_image_art"
+      },
+      "ui": {
+        "required_screenshots": [
+          {
+            "stage": "01_open_page",
+            "label": "เปิดหน้า",
+            "path": "screenshots/VID_20261202_194051__01_open_page.png",
+            "captured": false
+          },
+          {
+            "stage": "02_input_ready",
+            "label": "เตรียมข้อมูล",
+            "path": "screenshots/VID_20261202_194051__02_input_ready.png",
+            "captured": false
+          },
+          {
+            "stage": "03_click_generate",
+            "label": "ส่งคำสั่งสร้าง",
+            "path": "screenshots/VID_20261202_194051__03_click_generate.png",
+            "captured": false
+          },
+          {
+            "stage": "04_result_state",
+            "label": "ผลลัพธ์",
+            "path": "screenshots/VID_20261202_194051__04_result_state.png",
+            "captured": false
+          },
+          {
+            "stage": "05_audio_ready_or_error",
+            "label": "สถานะเสียง",
+            "path": "screenshots/VID_20261202_194051__05_audio_ready_or_error.png",
+            "captured": false
+          }
+        ],
+        "complete": false,
+        "verdict": "FAIL"
+      },
+      "api": {
+        "request": "api/VID_20261202_194051/request.json",
+        "response": "api/VID_20261202_194051/response.json",
+        "timing": "api/VID_20261202_194051/timing.json",
+        "request_id": 117,
+        "response_id": 117,
+        "request_response_id_match": true,
+        "mode": "top_overlay_image_art",
+        "text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+        "api_consistency_passed": true,
+        "elapsed_ms": 6566
+      },
+      "media": {
+        "output": "output/VID_20261202_194051_cover_refresh.mp4",
+        "output_sha256": "07a46623a205512624331afa242a062c8f6b05b87b7f2c395d9405b9d3db10cc",
+        "source_unchanged": true,
+        "resolution": "1080x1920",
+        "duration_difference_seconds": 0.0,
+        "audio_codec_preserved": true,
+        "qa_passed": true,
+        "warnings": [
+          "audio_too_quiet"
+        ],
+        "verdict": "PASS"
+      },
+      "pair_verdict": "FAIL",
+      "blocker": "Required Browser UI screenshots and UI-side identifiers are unavailable under the current browser URL policy.",
+      "id": "VID_20261202_194051",
+      "screenshots": [
+        "screenshots/VID_20261202_194051__01_open_page.png",
+        "screenshots/VID_20261202_194051__02_input_ready.png",
+        "screenshots/VID_20261202_194051__03_click_generate.png",
+        "screenshots/VID_20261202_194051__04_result_state.png",
+        "screenshots/VID_20261202_194051__05_audio_ready_or_error.png"
+      ],
+      "request_file": "api/cover-refresh-VID_20261202_194051-117__request.json",
+      "response_file": "api/cover-refresh-VID_20261202_194051-117__response.json",
+      "timing_file": "api/cover-refresh-VID_20261202_194051-117__timing.json"
+    }
+  ],
+  "aggregate": {
+    "testcases": 6,
+    "api_records_consistent": 6,
+    "media_passed": 6,
+    "pairs_passed": 0,
+    "pairs_failed": 6,
+    "pair_completeness_percent": 0,
+    "pair_consistency_percent": 0,
+    "api_internal_consistency_percent": 100,
+    "required_ui_screenshots": 30,
+    "captured_ui_screenshots": 0,
+    "missing_ui_screenshots": 30,
+    "checks_passed": 45,
+    "checks_total": 93,
+    "checks_failed": 48,
+    "critical_errors": 48
+  },
+  "evidence_validator": {
+    "verdict": "FAIL",
+    "checks_passed": 45,
+    "checks_total": 93,
+    "critical_errors": 48,
+    "pair_completeness_percent": 0.0,
+    "pair_consistency_percent": 0.0,
+    "result_file": "logs/evidence_bundle_validation_cli.json",
+    "exit_code": 2
+  }
+}

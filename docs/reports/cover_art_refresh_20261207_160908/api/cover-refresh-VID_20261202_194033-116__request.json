@@ -1,0 +1,16 @@
+{
+  "jsonrpc": "2.0",
+  "id": 116,
+  "method": "tools/call",
+  "params": {
+    "name": "autocute_patch",
+    "arguments": {
+      "suffix": "cover_refresh",
+      "enable_subtitles": false,
+      "cover_text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+      "cover_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\covers\\VID_20261202_194033_cover.png",
+      "output_dir": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\output",
+      "cache_dir": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\mcp_cache\\VID_20261202_194033"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+evidence_verdict=FAIL
+checks_passed=45 checks_total=93
+critical_errors=48 pair_completeness=0 pair_consistency=0

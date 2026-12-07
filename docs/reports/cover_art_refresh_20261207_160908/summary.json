@@ -1,0 +1,126 @@
+{
+  "run_id": "cover_art_refresh_20261207_160908",
+  "task_slug": "cover_art_refresh",
+  "project_id": "SJ88-Ai-Agent-Auto-Cute",
+  "project_name": "SJ88-Ai-Agent-Auto-Cute",
+  "repo_root": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute",
+  "generated_at_utc": "2026-12-07T10:25:42.669207+00:00",
+  "overall_status": "BLOCKED",
+  "acceptance_status": "FAIL",
+  "cause_classification": "external_browser_tool_policy",
+  "root_cause": "node_repl browser runtime returned Transport closed on two attempts. CUA then rejected opening the local report.html file URL: the browser URL policy allows only http: and https:, and explicitly prohibits reaching the same result through a workaround, indirect execution, raw CDP/browser commands, alternate browser surfaces, or policy circumvention. No browser screenshots were captured.",
+  "corrective_plan": "The smallest safe next step is for the user to provide the five required screenshots per clip from an authorized Browser UI session. Do not route around the URL policy. Rebind those screenshots to these existing API records and rerun the pair gates.",
+  "counts": {
+    "testcases": 6,
+    "api_records_consistent": 6,
+    "media_passed": 6,
+    "pairs_passed": 0,
+    "pairs_failed": 6,
+    "pair_completeness_percent": 0,
+    "pair_consistency_percent": 0,
+    "api_internal_consistency_percent": 100,
+    "required_ui_screenshots": 30,
+    "captured_ui_screenshots": 0,
+    "missing_ui_screenshots": 30,
+    "checks_passed": 45,
+    "checks_total": 93,
+    "checks_failed": 48,
+    "critical_errors": 48
+  },
+  "gates": {
+    "pair_completeness_100_percent": false,
+    "pair_consistency_100_percent": false,
+    "checks_passed_equals_total": false,
+    "critical_errors_zero": false,
+    "all_required_artifacts_exist": false
+  },
+  "missing_artifacts": [
+    "screenshots/VID_20261202_193846__01_open_page.png",
+    "screenshots/VID_20261202_193846__02_input_ready.png",
+    "screenshots/VID_20261202_193846__03_click_generate.png",
+    "screenshots/VID_20261202_193846__04_result_state.png",
+    "screenshots/VID_20261202_193846__05_audio_ready_or_error.png",
+    "screenshots/VID_20261202_193941__01_open_page.png",
+    "screenshots/VID_20261202_193941__02_input_ready.png",
+    "screenshots/VID_20261202_193941__03_click_generate.png",
+    "screenshots/VID_20261202_193941__04_result_state.png",
+    "screenshots/VID_20261202_193941__05_audio_ready_or_error.png",
+    "screenshots/VID_20261202_194000__01_open_page.png",
+    "screenshots/VID_20261202_194000__02_input_ready.png",
+    "screenshots/VID_20261202_194000__03_click_generate.png",
+    "screenshots/VID_20261202_194000__04_result_state.png",
+    "screenshots/VID_20261202_194000__05_audio_ready_or_error.png",
+    "screenshots/VID_20261202_194016__01_open_page.png",
+    "screenshots/VID_20261202_194016__02_input_ready.png",
+    "screenshots/VID_20261202_194016__03_click_generate.png",
+    "screenshots/VID_20261202_194016__04_result_state.png",
+    "screenshots/VID_20261202_194016__05_audio_ready_or_error.png",
+    "screenshots/VID_20261202_194033__01_open_page.png",
+    "screenshots/VID_20261202_194033__02_input_ready.png",
+    "screenshots/VID_20261202_194033__03_click_generate.png",
+    "screenshots/VID_20261202_194033__04_result_state.png",
+    "screenshots/VID_20261202_194033__05_audio_ready_or_error.png",
+    "screenshots/VID_20261202_194051__01_open_page.png",
+    "screenshots/VID_20261202_194051__02_input_ready.png",
+    "screenshots/VID_20261202_194051__03_click_generate.png",
+    "screenshots/VID_20261202_194051__04_result_state.png",
+    "screenshots/VID_20261202_194051__05_audio_ready_or_error.png"
+  ],
+  "browser_blocker": {
+    "node_repl": "Transport closed on two attempts.",
+    "cua_repl": "Opening local file:// report.html was rejected; only http: and https: are allowed. The tool explicitly prohibits workaround, indirect execution, CDP/browser commands, alternate browser surfaces, or policy circumvention.",
+    "required_access": "Five actual Browser UI screenshots for each of the six testcases (30 total), captured from an authorized browser session.",
+    "next_step": "User supplies the screenshots; then update pair bindings and rerun the evidence gate."
+  },
+  "attempt_history": [
+    {
+      "attempt": 1,
+      "result": "FAIL",
+      "detail": "Initial MCP patch rejected because fixture display_script was empty; retained in per-clip api/attempt_01 evidence."
+    },
+    {
+      "attempt": 2,
+      "result": "FAIL",
+      "detail": "Landscape full-frame title art rendered but was visibly clipped on portrait output; superseded and retained under attempt_01_landscape."
+    },
+    {
+      "attempt": 3,
+      "result": "SUPERSEDED",
+      "detail": "Portrait full-frame title art rendered, then the user clarified the artwork must be a small top badge with no product; retained under attempt_02_portrait_full_frame."
+    },
+    {
+      "attempt": 4,
+      "result": "MEDIA_PASS_UI_BLOCKED",
+      "detail": "Six unique transparent text badges rendered as top overlays; API and media checks passed, but paired Browser UI screenshots could not be captured because of the browser policy blocker."
+    },
+    {
+      "attempt": 5,
+      "result": "REPORT_SCHEMA_FAIL_CORRECTED",
+      "detail": "First verifier run found missing pair-ID API aliases and matrix id/screenshots fields; added aliases and normalized matrix schema before rerun."
+    },
+    {
+      "attempt": 6,
+      "result": "FAIL_BLOCKED",
+      "detail": "Normalized evidence bundle verifier result: 45/93 checks, 48 failures; all remaining failures are the missing Browser UI screenshots and UI/API consistency gates."
+    }
+  ],
+  "limitations": [
+    "Rendered video frames and cover contact sheets are media evidence; they are not Browser UI screenshots.",
+    "AAC stream presence is verified, but source audio has an audio_too_quiet QA warning; no human listening acceptance is claimed.",
+    "Final MP4 outputs remain in the local report folder and are not embedded in this JSON report."
+  ],
+  "tracker": {
+    "ai_full_dev_activity_id": 20625,
+    "project": "SJ88-Ai-Agent-Auto-Cute"
+  },
+  "evidence_validator": {
+    "verdict": "FAIL",
+    "checks_passed": 45,
+    "checks_total": 93,
+    "critical_errors": 48,
+    "pair_completeness_percent": 0.0,
+    "pair_consistency_percent": 0.0,
+    "result_file": "logs/evidence_bundle_validation_cli.json",
+    "exit_code": 2
+  }
+}

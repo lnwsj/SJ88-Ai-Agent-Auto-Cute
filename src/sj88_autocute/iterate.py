@@ -31,6 +31,8 @@ def run_restyle(
     cover_duration_mode: str | None = None,
     cover_custom: list[dict[str, Any]] | None = None,
     cover_lines: list[str] | None = None,
+    cover_art_path: Path | None = None,
+    cover_text_hash: str | None = None,
     enable_cover: bool = True,
     callouts: list[dict[str, Any]] | None = None,
     callout_bg: str | None = None,
@@ -67,6 +69,8 @@ def run_restyle(
         raise FileNotFoundError(f"ไม่พบแคช state.json ใน {cache_dir} — รัน render ก่อนจึงจะใช้ restyle ได้")
 
     state = load_cache_state(state_path)
+    eff_cover_art = cover_art_path or (Path(state["cover_art_path"]) if state.get("cover_art_path") else None)
+    eff_cover_text_hash = cover_text_hash or str(state.get("cover_text_hash") or "")
     muxed_mp4 = Path(state["muxed_mp4"])
     if not muxed_mp4.is_file():
         raise FileNotFoundError(f"ไม่พบไฟล์แคช {muxed_mp4}")
@@ -135,6 +139,8 @@ def run_restyle(
         text_anim=eff_text_anim, sub_anim=eff_sub_anim, anim_speed=eff_anim_speed,
         progress_bar=eff_progress_bar, basket_cta=eff_basket_cta, reaction_icons=eff_reaction_icons,
         font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf, thumbnail_path=thumb_path,
+        cover_art_path=eff_cover_art,
+        cover_text_hash=eff_cover_text_hash,
     )
 
     qa_report: dict[str, Any] = {"skipped": True}
@@ -207,6 +213,8 @@ def run_patch(
     cover_duration_mode: str | None = None,
     cover_custom: list[dict[str, Any]] | None = None,
     cover_lines: list[str] | None = None,
+    cover_art_path: Path | None = None,
+    cover_text_hash: str | None = None,
     callouts: list[dict[str, Any]] | None = None,
     callout_bg: str | None = None,
     sub_style: str | None = None,
@@ -235,6 +243,8 @@ def run_patch(
     if not state_path.is_file():
         raise FileNotFoundError(f"ไม่พบแคช state.json ใน {cache_dir}")
     state = load_cache_state(state_path)
+    eff_cover_art = cover_art_path or (Path(state["cover_art_path"]) if state.get("cover_art_path") else None)
+    eff_cover_text_hash = cover_text_hash or str(state.get("cover_text_hash") or "")
 
     audio_changed = any(
         x is not None for x in (voice, voice_speed, voice_pitch, voice_gain_db, tone_profile, delivery_style, script, sfx, bgm_mood, bgm_path, target_lang)
@@ -245,6 +255,8 @@ def run_patch(
             cache_dir, output_dir,
             cover_style=cover_style, cover_position=cover_position, cover_duration=cover_duration,
             cover_duration_mode=cover_duration_mode, cover_custom=cover_custom, cover_lines=cover_lines,
+            cover_art_path=eff_cover_art,
+            cover_text_hash=eff_cover_text_hash,
             callouts=callouts, callout_bg=callout_bg, sub_style=sub_style,
             enable_subtitles=enable_subtitles, sub_position=sub_position,
             bilingual_sub=bilingual_sub, platform=platform,
@@ -350,6 +362,8 @@ def run_patch(
         reaction_icons=bool(reaction_icons if reaction_icons is not None else state.get("reaction_icons", False)),
         font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf,
         thumbnail_path=output_dir / f"{out_stem}_thumbnail.jpg",
+        cover_art_path=eff_cover_art,
+        cover_text_hash=eff_cover_text_hash,
     )
     qa_report = run_qa_audit(
         final_mp4=final_mp4, clean_mp4=patched_muxed, srt_path=srt_path if enable_subtitles else None,

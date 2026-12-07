@@ -1,0 +1,751 @@
+{
+  "schema_version": 1,
+  "report_dir": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908",
+  "verdict": "FAIL",
+  "checks_passed": 45,
+  "checks_total": 93,
+  "critical_errors": 48,
+  "pair_completeness": 0.0,
+  "pair_consistency": 0.0,
+  "pairs": [
+    {
+      "case_id": "VID_20261202_193846",
+      "pair_id": "cover-refresh-VID_20261202_193846-112",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "VID_20261202_193941",
+      "pair_id": "cover-refresh-VID_20261202_193941-113",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "VID_20261202_194000",
+      "pair_id": "cover-refresh-VID_20261202_194000-114",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "VID_20261202_194016",
+      "pair_id": "cover-refresh-VID_20261202_194016-115",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "VID_20261202_194033",
+      "pair_id": "cover-refresh-VID_20261202_194033-116",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "VID_20261202_194051",
+      "pair_id": "cover-refresh-VID_20261202_194051-117",
+      "verdict": "FAIL"
+    }
+  ],
+  "failures": [
+    {
+      "name": "case:VID_20261202_193846:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193846__01_open_page.png"
+    },
+    {
+      "name": "case:VID_20261202_193846:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193846__02_input_ready.png"
+    },
+    {
+      "name": "case:VID_20261202_193846:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193846__03_click_generate.png"
+    },
+    {
+      "name": "case:VID_20261202_193846:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193846__04_result_state.png"
+    },
+    {
+      "name": "case:VID_20261202_193846:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193846__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:VID_20261202_193846:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_193846:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_193846:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:VID_20261202_193941:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193941__01_open_page.png"
+    },
+    {
+      "name": "case:VID_20261202_193941:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193941__02_input_ready.png"
+    },
+    {
+      "name": "case:VID_20261202_193941:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193941__03_click_generate.png"
+    },
+    {
+      "name": "case:VID_20261202_193941:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193941__04_result_state.png"
+    },
+    {
+      "name": "case:VID_20261202_193941:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193941__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:VID_20261202_193941:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_193941:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_193941:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:VID_20261202_194000:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194000__01_open_page.png"
+    },
+    {
+      "name": "case:VID_20261202_194000:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194000__02_input_ready.png"
+    },
+    {
+      "name": "case:VID_20261202_194000:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194000__03_click_generate.png"
+    },
+    {
+      "name": "case:VID_20261202_194000:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194000__04_result_state.png"
+    },
+    {
+      "name": "case:VID_20261202_194000:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194000__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:VID_20261202_194000:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_194000:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_194000:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:VID_20261202_194016:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194016__01_open_page.png"
+    },
+    {
+      "name": "case:VID_20261202_194016:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194016__02_input_ready.png"
+    },
+    {
+      "name": "case:VID_20261202_194016:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194016__03_click_generate.png"
+    },
+    {
+      "name": "case:VID_20261202_194016:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194016__04_result_state.png"
+    },
+    {
+      "name": "case:VID_20261202_194016:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194016__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:VID_20261202_194016:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_194016:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_194016:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:VID_20261202_194033:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194033__01_open_page.png"
+    },
+    {
+      "name": "case:VID_20261202_194033:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194033__02_input_ready.png"
+    },
+    {
+      "name": "case:VID_20261202_194033:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194033__03_click_generate.png"
+    },
+    {
+      "name": "case:VID_20261202_194033:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194033__04_result_state.png"
+    },
+    {
+      "name": "case:VID_20261202_194033:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194033__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:VID_20261202_194033:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_194033:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_194033:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:VID_20261202_194051:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194051__01_open_page.png"
+    },
+    {
+      "name": "case:VID_20261202_194051:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194051__02_input_ready.png"
+    },
+    {
+      "name": "case:VID_20261202_194051:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194051__03_click_generate.png"
+    },
+    {
+      "name": "case:VID_20261202_194051:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194051__04_result_state.png"
+    },
+    {
+      "name": "case:VID_20261202_194051:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194051__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:VID_20261202_194051:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_194051:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_194051:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    }
+  ],
+  "checks": [
+    {
+      "name": "root_file:report.md",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\report.md"
+    },
+    {
+      "name": "root_file:report.html",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\report.html"
+    },
+    {
+      "name": "root_file:summary.json",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\summary.json"
+    },
+    {
+      "name": "root_file:test_matrix.json",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\test_matrix.json"
+    },
+    {
+      "name": "root_dir:screenshots",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\screenshots"
+    },
+    {
+      "name": "root_dir:api",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\api"
+    },
+    {
+      "name": "root_dir:pairs",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\pairs"
+    },
+    {
+      "name": "root_dir:logs",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\logs"
+    },
+    {
+      "name": "matrix_has_testcases",
+      "passed": true,
+      "evidence": "count=6"
+    },
+    {
+      "name": "case:VID_20261202_193846:pair_id",
+      "passed": true,
+      "evidence": "cover-refresh-VID_20261202_193846-112"
+    },
+    {
+      "name": "case:VID_20261202_193846:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193846__01_open_page.png"
+    },
+    {
+      "name": "case:VID_20261202_193846:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193846__02_input_ready.png"
+    },
+    {
+      "name": "case:VID_20261202_193846:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193846__03_click_generate.png"
+    },
+    {
+      "name": "case:VID_20261202_193846:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193846__04_result_state.png"
+    },
+    {
+      "name": "case:VID_20261202_193846:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193846__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:VID_20261202_193846:api:request",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_193846-112__request.json"
+    },
+    {
+      "name": "case:VID_20261202_193846:api:response",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_193846-112__response.json"
+    },
+    {
+      "name": "case:VID_20261202_193846:api:timing",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_193846-112__timing.json"
+    },
+    {
+      "name": "case:VID_20261202_193846:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\pairs\\cover-refresh-VID_20261202_193846-112__binding.json"
+    },
+    {
+      "name": "case:VID_20261202_193846:binding_pair_id",
+      "passed": true,
+      "evidence": "cover-refresh-VID_20261202_193846-112"
+    },
+    {
+      "name": "case:VID_20261202_193846:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_193846:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_193846:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:VID_20261202_193941:pair_id",
+      "passed": true,
+      "evidence": "cover-refresh-VID_20261202_193941-113"
+    },
+    {
+      "name": "case:VID_20261202_193941:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193941__01_open_page.png"
+    },
+    {
+      "name": "case:VID_20261202_193941:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193941__02_input_ready.png"
+    },
+    {
+      "name": "case:VID_20261202_193941:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193941__03_click_generate.png"
+    },
+    {
+      "name": "case:VID_20261202_193941:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193941__04_result_state.png"
+    },
+    {
+      "name": "case:VID_20261202_193941:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_193941__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:VID_20261202_193941:api:request",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_193941-113__request.json"
+    },
+    {
+      "name": "case:VID_20261202_193941:api:response",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_193941-113__response.json"
+    },
+    {
+      "name": "case:VID_20261202_193941:api:timing",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_193941-113__timing.json"
+    },
+    {
+      "name": "case:VID_20261202_193941:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\pairs\\cover-refresh-VID_20261202_193941-113__binding.json"
+    },
+    {
+      "name": "case:VID_20261202_193941:binding_pair_id",
+      "passed": true,
+      "evidence": "cover-refresh-VID_20261202_193941-113"
+    },
+    {
+      "name": "case:VID_20261202_193941:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_193941:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_193941:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:VID_20261202_194000:pair_id",
+      "passed": true,
+      "evidence": "cover-refresh-VID_20261202_194000-114"
+    },
+    {
+      "name": "case:VID_20261202_194000:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194000__01_open_page.png"
+    },
+    {
+      "name": "case:VID_20261202_194000:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194000__02_input_ready.png"
+    },
+    {
+      "name": "case:VID_20261202_194000:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194000__03_click_generate.png"
+    },
+    {
+      "name": "case:VID_20261202_194000:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194000__04_result_state.png"
+    },
+    {
+      "name": "case:VID_20261202_194000:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194000__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:VID_20261202_194000:api:request",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_194000-114__request.json"
+    },
+    {
+      "name": "case:VID_20261202_194000:api:response",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_194000-114__response.json"
+    },
+    {
+      "name": "case:VID_20261202_194000:api:timing",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_194000-114__timing.json"
+    },
+    {
+      "name": "case:VID_20261202_194000:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\pairs\\cover-refresh-VID_20261202_194000-114__binding.json"
+    },
+    {
+      "name": "case:VID_20261202_194000:binding_pair_id",
+      "passed": true,
+      "evidence": "cover-refresh-VID_20261202_194000-114"
+    },
+    {
+      "name": "case:VID_20261202_194000:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_194000:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_194000:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:VID_20261202_194016:pair_id",
+      "passed": true,
+      "evidence": "cover-refresh-VID_20261202_194016-115"
+    },
+    {
+      "name": "case:VID_20261202_194016:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194016__01_open_page.png"
+    },
+    {
+      "name": "case:VID_20261202_194016:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194016__02_input_ready.png"
+    },
+    {
+      "name": "case:VID_20261202_194016:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194016__03_click_generate.png"
+    },
+    {
+      "name": "case:VID_20261202_194016:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194016__04_result_state.png"
+    },
+    {
+      "name": "case:VID_20261202_194016:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194016__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:VID_20261202_194016:api:request",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_194016-115__request.json"
+    },
+    {
+      "name": "case:VID_20261202_194016:api:response",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_194016-115__response.json"
+    },
+    {
+      "name": "case:VID_20261202_194016:api:timing",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_194016-115__timing.json"
+    },
+    {
+      "name": "case:VID_20261202_194016:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\pairs\\cover-refresh-VID_20261202_194016-115__binding.json"
+    },
+    {
+      "name": "case:VID_20261202_194016:binding_pair_id",
+      "passed": true,
+      "evidence": "cover-refresh-VID_20261202_194016-115"
+    },
+    {
+      "name": "case:VID_20261202_194016:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_194016:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_194016:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:VID_20261202_194033:pair_id",
+      "passed": true,
+      "evidence": "cover-refresh-VID_20261202_194033-116"
+    },
+    {
+      "name": "case:VID_20261202_194033:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194033__01_open_page.png"
+    },
+    {
+      "name": "case:VID_20261202_194033:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194033__02_input_ready.png"
+    },
+    {
+      "name": "case:VID_20261202_194033:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194033__03_click_generate.png"
+    },
+    {
+      "name": "case:VID_20261202_194033:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194033__04_result_state.png"
+    },
+    {
+      "name": "case:VID_20261202_194033:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194033__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:VID_20261202_194033:api:request",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_194033-116__request.json"
+    },
+    {
+      "name": "case:VID_20261202_194033:api:response",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_194033-116__response.json"
+    },
+    {
+      "name": "case:VID_20261202_194033:api:timing",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_194033-116__timing.json"
+    },
+    {
+      "name": "case:VID_20261202_194033:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\pairs\\cover-refresh-VID_20261202_194033-116__binding.json"
+    },
+    {
+      "name": "case:VID_20261202_194033:binding_pair_id",
+      "passed": true,
+      "evidence": "cover-refresh-VID_20261202_194033-116"
+    },
+    {
+      "name": "case:VID_20261202_194033:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_194033:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_194033:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:VID_20261202_194051:pair_id",
+      "passed": true,
+      "evidence": "cover-refresh-VID_20261202_194051-117"
+    },
+    {
+      "name": "case:VID_20261202_194051:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194051__01_open_page.png"
+    },
+    {
+      "name": "case:VID_20261202_194051:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194051__02_input_ready.png"
+    },
+    {
+      "name": "case:VID_20261202_194051:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194051__03_click_generate.png"
+    },
+    {
+      "name": "case:VID_20261202_194051:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194051__04_result_state.png"
+    },
+    {
+      "name": "case:VID_20261202_194051:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/VID_20261202_194051__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:VID_20261202_194051:api:request",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_194051-117__request.json"
+    },
+    {
+      "name": "case:VID_20261202_194051:api:response",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_194051-117__response.json"
+    },
+    {
+      "name": "case:VID_20261202_194051:api:timing",
+      "passed": true,
+      "evidence": "api/cover-refresh-VID_20261202_194051-117__timing.json"
+    },
+    {
+      "name": "case:VID_20261202_194051:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cover_art_refresh_20261207_160908\\pairs\\cover-refresh-VID_20261202_194051-117__binding.json"
+    },
+    {
+      "name": "case:VID_20261202_194051:binding_pair_id",
+      "passed": true,
+      "evidence": "cover-refresh-VID_20261202_194051-117"
+    },
+    {
+      "name": "case:VID_20261202_194051:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_194051:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:VID_20261202_194051:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    }
+  ]
+}

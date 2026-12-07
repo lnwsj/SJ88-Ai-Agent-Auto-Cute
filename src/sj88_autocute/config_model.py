@@ -137,6 +137,8 @@ class AutoCuteConfig:
     cover_duration: float = 3.0
     cover_duration_mode: str = "intro_3s"
     cover_custom: list[dict[str, Any]] = field(default_factory=list)
+    cover_art_path: Path | None = None
+    cover_text_hash: str = ""
     cover_source: str = "vision"
     cover_lines_override: list[str] = field(default_factory=list)
 

@@ -161,6 +161,8 @@ class CacheStateV1(TypedDict, total=False):
     anchor_mode: str
     product_boxes: list[ProductBox]
     cover_lines: list[str]
+    cover_art_path: str
+    cover_text_hash: str
     cover_style: str
     cover_position: str
     cover_duration: float
