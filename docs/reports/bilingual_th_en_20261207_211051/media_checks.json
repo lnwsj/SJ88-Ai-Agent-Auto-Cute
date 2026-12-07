@@ -1,0 +1,56 @@
+[
+  {
+    "clip": 1,
+    "checks": {
+      "every_cue_bilingual": true,
+      "audio_unchanged": true,
+      "duration_12s": true,
+      "srt_contains_both_languages": true
+    }
+  },
+  {
+    "clip": 2,
+    "checks": {
+      "every_cue_bilingual": true,
+      "audio_unchanged": true,
+      "duration_12s": true,
+      "srt_contains_both_languages": true
+    }
+  },
+  {
+    "clip": 3,
+    "checks": {
+      "every_cue_bilingual": true,
+      "audio_unchanged": true,
+      "duration_12s": true,
+      "srt_contains_both_languages": true
+    }
+  },
+  {
+    "clip": 4,
+    "checks": {
+      "every_cue_bilingual": true,
+      "audio_unchanged": true,
+      "duration_12s": true,
+      "srt_contains_both_languages": true
+    }
+  },
+  {
+    "clip": 5,
+    "checks": {
+      "every_cue_bilingual": true,
+      "audio_unchanged": true,
+      "duration_12s": true,
+      "srt_contains_both_languages": true
+    }
+  },
+  {
+    "clip": 6,
+    "checks": {
+      "every_cue_bilingual": true,
+      "audio_unchanged": true,
+      "duration_12s": true,
+      "srt_contains_both_languages": true
+    }
+  }
+]

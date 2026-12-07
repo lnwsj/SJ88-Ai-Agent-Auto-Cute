@@ -1,0 +1,13 @@
+{
+  "status": "BLOCKED",
+  "bilingual_media_checks": "24/24",
+  "cta_verification": "6/6",
+  "pytest": "62 passed",
+  "archive_sha256": "cb99defd701df8b5cb8dfe7158470e2fb28b85a8eff957e2d933d1b631c4ceab",
+  "checks_passed": 27,
+  "checks_total": 93,
+  "critical_errors": 66,
+  "pair_completeness": 0.0,
+  "pair_consistency": 0.0,
+  "human_listening": "not performed"
+}

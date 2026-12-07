@@ -33,6 +33,9 @@ def test_verifier_requires_both_cta_audio_and_subtitle(tmp_path):
     item = {"video": str(video), "cta_wav": str(wav), "subtitle_srt": str(srt),
             "cta_text": "กดตะกร้าได้เลย", "start_seconds": 1.0}
     assert mod.check_clip(item)["passed"] is True
+    srt.write_text("1\n00:00:01,000 --> 00:00:01,250\nกดตะกร้า\nTap the basket\n\n"
+                   "2\n00:00:01,250 --> 00:00:01,500\nได้เลย\nright away\n", encoding="utf-8")
+    assert mod.check_clip(item)["passed"] is True
     srt.write_text("1\n00:00:00,000 --> 00:00:00,500\nกดตะกร้าได้เลย\n", encoding="utf-8")
     assert mod.check_clip(item)["checks"]["cta_subtitle_timing_matches"] is False
     srt.write_text("1\n00:00:01,000 --> 00:00:01,500\nข้อความอื่น\n", encoding="utf-8")

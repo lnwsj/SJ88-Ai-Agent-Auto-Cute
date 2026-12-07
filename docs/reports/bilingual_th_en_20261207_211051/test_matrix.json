@@ -1,0 +1,40 @@
+{
+  "testcases": [
+    {
+      "id": "clip_01",
+      "pair_id": "bilingual-01",
+      "screenshots": [],
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "clip_02",
+      "pair_id": "bilingual-02",
+      "screenshots": [],
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "clip_03",
+      "pair_id": "bilingual-03",
+      "screenshots": [],
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "clip_04",
+      "pair_id": "bilingual-04",
+      "screenshots": [],
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "clip_05",
+      "pair_id": "bilingual-05",
+      "screenshots": [],
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "clip_06",
+      "pair_id": "bilingual-06",
+      "screenshots": [],
+      "pair_verdict": "FAIL"
+    }
+  ]
+}

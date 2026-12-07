@@ -54,7 +54,10 @@ def check_clip(item: dict) -> dict:
         raise ValueError("CTA audio does not fit in video")
     offset = int(lags[possible[int(np.argmax(corr[possible]))]])
     similarity = float(np.corrcoef(ref, got[offset:offset + len(ref)])[0, 1])
-    cues = timed_srt(srt.read_text(encoding="utf-8-sig"))
+    # The first SRT text line is the primary/spoken language; an optional
+    # second line is a translation and must not split a multi-cue CTA match.
+    cues = [(a, b, caption.splitlines()[0] if caption.splitlines() else "")
+            for a, b, caption in timed_srt(srt.read_text(encoding="utf-8-sig"))]
     relevant = [(a, b, caption) for a, b, caption in cues if b >= start - .15 and a <= start + duration + .15]
     checks = {"cta_text_in_srt": normalize(text) in normalize("".join(c[2] for c in cues)),
               "cta_subtitle_timing_matches": bool(relevant and normalize(text) in normalize("".join(c[2] for c in relevant))

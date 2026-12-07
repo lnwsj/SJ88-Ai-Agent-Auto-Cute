@@ -1,0 +1,841 @@
+{
+  "schema_version": 1,
+  "report_dir": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\bilingual_th_en_20261207_211051",
+  "verdict": "FAIL",
+  "checks_passed": 27,
+  "checks_total": 93,
+  "critical_errors": 66,
+  "pair_completeness": 0.0,
+  "pair_consistency": 0.0,
+  "pairs": [
+    {
+      "case_id": "clip_01",
+      "pair_id": "bilingual-01",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "clip_02",
+      "pair_id": "bilingual-02",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "clip_03",
+      "pair_id": "bilingual-03",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "clip_04",
+      "pair_id": "bilingual-04",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "clip_05",
+      "pair_id": "bilingual-05",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "clip_06",
+      "pair_id": "bilingual-06",
+      "verdict": "FAIL"
+    }
+  ],
+  "failures": [
+    {
+      "name": "case:clip_01:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:api:request",
+      "passed": false,
+      "evidence": "api/bilingual-01__request.json"
+    },
+    {
+      "name": "case:clip_01:api:response",
+      "passed": false,
+      "evidence": "api/bilingual-01__response.json"
+    },
+    {
+      "name": "case:clip_01:api:timing",
+      "passed": false,
+      "evidence": "api/bilingual-01__timing.json"
+    },
+    {
+      "name": "case:clip_01:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_01:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_01:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_02:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:api:request",
+      "passed": false,
+      "evidence": "api/bilingual-02__request.json"
+    },
+    {
+      "name": "case:clip_02:api:response",
+      "passed": false,
+      "evidence": "api/bilingual-02__response.json"
+    },
+    {
+      "name": "case:clip_02:api:timing",
+      "passed": false,
+      "evidence": "api/bilingual-02__timing.json"
+    },
+    {
+      "name": "case:clip_02:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_02:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_02:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_03:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:api:request",
+      "passed": false,
+      "evidence": "api/bilingual-03__request.json"
+    },
+    {
+      "name": "case:clip_03:api:response",
+      "passed": false,
+      "evidence": "api/bilingual-03__response.json"
+    },
+    {
+      "name": "case:clip_03:api:timing",
+      "passed": false,
+      "evidence": "api/bilingual-03__timing.json"
+    },
+    {
+      "name": "case:clip_03:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_03:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_03:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_04:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:api:request",
+      "passed": false,
+      "evidence": "api/bilingual-04__request.json"
+    },
+    {
+      "name": "case:clip_04:api:response",
+      "passed": false,
+      "evidence": "api/bilingual-04__response.json"
+    },
+    {
+      "name": "case:clip_04:api:timing",
+      "passed": false,
+      "evidence": "api/bilingual-04__timing.json"
+    },
+    {
+      "name": "case:clip_04:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_04:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_04:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_05:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:api:request",
+      "passed": false,
+      "evidence": "api/bilingual-05__request.json"
+    },
+    {
+      "name": "case:clip_05:api:response",
+      "passed": false,
+      "evidence": "api/bilingual-05__response.json"
+    },
+    {
+      "name": "case:clip_05:api:timing",
+      "passed": false,
+      "evidence": "api/bilingual-05__timing.json"
+    },
+    {
+      "name": "case:clip_05:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_05:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_05:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_06:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:api:request",
+      "passed": false,
+      "evidence": "api/bilingual-06__request.json"
+    },
+    {
+      "name": "case:clip_06:api:response",
+      "passed": false,
+      "evidence": "api/bilingual-06__response.json"
+    },
+    {
+      "name": "case:clip_06:api:timing",
+      "passed": false,
+      "evidence": "api/bilingual-06__timing.json"
+    },
+    {
+      "name": "case:clip_06:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_06:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_06:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    }
+  ],
+  "checks": [
+    {
+      "name": "root_file:report.md",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\bilingual_th_en_20261207_211051\\report.md"
+    },
+    {
+      "name": "root_file:report.html",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\bilingual_th_en_20261207_211051\\report.html"
+    },
+    {
+      "name": "root_file:summary.json",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\bilingual_th_en_20261207_211051\\summary.json"
+    },
+    {
+      "name": "root_file:test_matrix.json",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\bilingual_th_en_20261207_211051\\test_matrix.json"
+    },
+    {
+      "name": "root_dir:screenshots",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\bilingual_th_en_20261207_211051\\screenshots"
+    },
+    {
+      "name": "root_dir:api",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\bilingual_th_en_20261207_211051\\api"
+    },
+    {
+      "name": "root_dir:pairs",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\bilingual_th_en_20261207_211051\\pairs"
+    },
+    {
+      "name": "root_dir:logs",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\bilingual_th_en_20261207_211051\\logs"
+    },
+    {
+      "name": "matrix_has_testcases",
+      "passed": true,
+      "evidence": "count=6"
+    },
+    {
+      "name": "case:clip_01:pair_id",
+      "passed": true,
+      "evidence": "bilingual-01"
+    },
+    {
+      "name": "case:clip_01:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:api:request",
+      "passed": false,
+      "evidence": "api/bilingual-01__request.json"
+    },
+    {
+      "name": "case:clip_01:api:response",
+      "passed": false,
+      "evidence": "api/bilingual-01__response.json"
+    },
+    {
+      "name": "case:clip_01:api:timing",
+      "passed": false,
+      "evidence": "api/bilingual-01__timing.json"
+    },
+    {
+      "name": "case:clip_01:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\bilingual_th_en_20261207_211051\\pairs\\bilingual-01__binding.json"
+    },
+    {
+      "name": "case:clip_01:binding_pair_id",
+      "passed": true,
+      "evidence": "bilingual-01"
+    },
+    {
+      "name": "case:clip_01:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_01:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_01:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_02:pair_id",
+      "passed": true,
+      "evidence": "bilingual-02"
+    },
+    {
+      "name": "case:clip_02:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:api:request",
+      "passed": false,
+      "evidence": "api/bilingual-02__request.json"
+    },
+    {
+      "name": "case:clip_02:api:response",
+      "passed": false,
+      "evidence": "api/bilingual-02__response.json"
+    },
+    {
+      "name": "case:clip_02:api:timing",
+      "passed": false,
+      "evidence": "api/bilingual-02__timing.json"
+    },
+    {
+      "name": "case:clip_02:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\bilingual_th_en_20261207_211051\\pairs\\bilingual-02__binding.json"
+    },
+    {
+      "name": "case:clip_02:binding_pair_id",
+      "passed": true,
+      "evidence": "bilingual-02"
+    },
+    {
+      "name": "case:clip_02:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_02:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_02:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_03:pair_id",
+      "passed": true,
+      "evidence": "bilingual-03"
+    },
+    {
+      "name": "case:clip_03:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:api:request",
+      "passed": false,
+      "evidence": "api/bilingual-03__request.json"
+    },
+    {
+      "name": "case:clip_03:api:response",
+      "passed": false,
+      "evidence": "api/bilingual-03__response.json"
+    },
+    {
+      "name": "case:clip_03:api:timing",
+      "passed": false,
+      "evidence": "api/bilingual-03__timing.json"
+    },
+    {
+      "name": "case:clip_03:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\bilingual_th_en_20261207_211051\\pairs\\bilingual-03__binding.json"
+    },
+    {
+      "name": "case:clip_03:binding_pair_id",
+      "passed": true,
+      "evidence": "bilingual-03"
+    },
+    {
+      "name": "case:clip_03:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_03:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_03:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_04:pair_id",
+      "passed": true,
+      "evidence": "bilingual-04"
+    },
+    {
+      "name": "case:clip_04:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:api:request",
+      "passed": false,
+      "evidence": "api/bilingual-04__request.json"
+    },
+    {
+      "name": "case:clip_04:api:response",
+      "passed": false,
+      "evidence": "api/bilingual-04__response.json"
+    },
+    {
+      "name": "case:clip_04:api:timing",
+      "passed": false,
+      "evidence": "api/bilingual-04__timing.json"
+    },
+    {
+      "name": "case:clip_04:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\bilingual_th_en_20261207_211051\\pairs\\bilingual-04__binding.json"
+    },
+    {
+      "name": "case:clip_04:binding_pair_id",
+      "passed": true,
+      "evidence": "bilingual-04"
+    },
+    {
+      "name": "case:clip_04:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_04:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_04:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_05:pair_id",
+      "passed": true,
+      "evidence": "bilingual-05"
+    },
+    {
+      "name": "case:clip_05:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:api:request",
+      "passed": false,
+      "evidence": "api/bilingual-05__request.json"
+    },
+    {
+      "name": "case:clip_05:api:response",
+      "passed": false,
+      "evidence": "api/bilingual-05__response.json"
+    },
+    {
+      "name": "case:clip_05:api:timing",
+      "passed": false,
+      "evidence": "api/bilingual-05__timing.json"
+    },
+    {
+      "name": "case:clip_05:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\bilingual_th_en_20261207_211051\\pairs\\bilingual-05__binding.json"
+    },
+    {
+      "name": "case:clip_05:binding_pair_id",
+      "passed": true,
+      "evidence": "bilingual-05"
+    },
+    {
+      "name": "case:clip_05:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_05:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_05:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_06:pair_id",
+      "passed": true,
+      "evidence": "bilingual-06"
+    },
+    {
+      "name": "case:clip_06:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:api:request",
+      "passed": false,
+      "evidence": "api/bilingual-06__request.json"
+    },
+    {
+      "name": "case:clip_06:api:response",
+      "passed": false,
+      "evidence": "api/bilingual-06__response.json"
+    },
+    {
+      "name": "case:clip_06:api:timing",
+      "passed": false,
+      "evidence": "api/bilingual-06__timing.json"
+    },
+    {
+      "name": "case:clip_06:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\bilingual_th_en_20261207_211051\\pairs\\bilingual-06__binding.json"
+    },
+    {
+      "name": "case:clip_06:binding_pair_id",
+      "passed": true,
+      "evidence": "bilingual-06"
+    },
+    {
+      "name": "case:clip_06:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_06:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_06:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    }
+  ]
+}

@@ -160,7 +160,7 @@ def translate_cues_bilingual(
     """Attach concise `secondary_text` translation lines to each subtitle cue in 1 fast Gemini JSON call."""
     if not cues or not target_lang.strip():
         return cues
-    ring = key_ring or ApiKeyRing()
+    ring = key_ring if key_ring is not None else ApiKeyRing()
     prof = get_language_profile(target_lang)
     numbered = [{"i": idx, "t": c["text"]} for idx, c in enumerate(cues)]
     prompt = (
@@ -183,6 +183,9 @@ def translate_cues_bilingual(
         raw_text, _, _ = _call_gemini_generate(vision_model(), payload, key_ring=ring, timeout=22.0)
         data = _parse_json(raw_text)
         tmap = {int(item["i"]): str(item.get("t") or "").strip() for item in (data.get("translations") or []) if isinstance(item, dict) and "i" in item}
+        missing = [idx for idx in range(len(cues)) if not tmap.get(idx)]
+        if missing:
+            raise ValueError(f"translation missing for subtitle indices {missing}")
         out = []
         for idx, cue in enumerate(cues):
             copy = dict(cue)
@@ -190,5 +193,5 @@ def translate_cues_bilingual(
                 copy["secondary_text"] = tmap[idx]
             out.append(copy)
         return out
-    except Exception:
-        return cues
+    except Exception as exc:
+        raise RuntimeError(f"ไม่สามารถสร้างซับภาษา {target_lang} ได้ครบ: {ring.redact(exc)}") from None

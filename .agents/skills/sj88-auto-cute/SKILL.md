@@ -133,6 +133,11 @@ When the user requests image-based text during the video, create one fresh trans
 
 ## Mandatory Verification Checklist
 
+For Thai voiceover clips in this chat workflow, deliver Thai/English bilingual subtitles by default
+unless the user specifies different languages or opts out. Check every cue has both lines and inspect
+the actual rendered frames, including the CTA. CLI/MCP bilingual translation must be explicitly
+requested (`--bilingual-sub en` or `bilingual_sub: "en"`); translation errors must stop rendering.
+
 For every product-sales clip in this chat workflow, include a spoken basket CTA and matching
 subtitles unless the user explicitly requests otherwise. Generate a separate CTA take for each
 output. Before delivery, run `scripts/verify_cta_delivery.py` on a manifest binding each video,

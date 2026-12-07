@@ -1,0 +1,88 @@
+{
+  "clips": [
+    {
+      "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\bilingual_th_en_20261207\\clip_01_th_en.mp4",
+      "cta_text": "ใครสนใจ กดตะกร้าด้านล่างได้เลยนะ",
+      "audio_correlation": 0.99927,
+      "audio_offset_seconds": 9.0,
+      "checks": {
+        "cta_text_in_srt": true,
+        "cta_subtitle_timing_matches": true,
+        "cta_audio_present": true,
+        "cta_audio_offset_matches": true
+      },
+      "passed": true
+    },
+    {
+      "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\bilingual_th_en_20261207\\clip_02_th_en.mp4",
+      "cta_text": "ใครสนใจ กดตะกร้าด้านล่างได้เลยนะ",
+      "audio_correlation": 0.99903,
+      "audio_offset_seconds": 9.0,
+      "checks": {
+        "cta_text_in_srt": true,
+        "cta_subtitle_timing_matches": true,
+        "cta_audio_present": true,
+        "cta_audio_offset_matches": true
+      },
+      "passed": true
+    },
+    {
+      "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\bilingual_th_en_20261207\\clip_03_th_en.mp4",
+      "cta_text": "ใครสนใจ กดตะกร้าด้านล่างได้เลยนะ",
+      "audio_correlation": 0.99938,
+      "audio_offset_seconds": 9.0,
+      "checks": {
+        "cta_text_in_srt": true,
+        "cta_subtitle_timing_matches": true,
+        "cta_audio_present": true,
+        "cta_audio_offset_matches": true
+      },
+      "passed": true
+    },
+    {
+      "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\bilingual_th_en_20261207\\clip_04_th_en.mp4",
+      "cta_text": "ใครสนใจ กดตะกร้าด้านล่างได้เลยนะ",
+      "audio_correlation": 0.99085,
+      "audio_offset_seconds": 8.51,
+      "checks": {
+        "cta_text_in_srt": true,
+        "cta_subtitle_timing_matches": true,
+        "cta_audio_present": true,
+        "cta_audio_offset_matches": true
+      },
+      "passed": true
+    },
+    {
+      "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\bilingual_th_en_20261207\\clip_05_th_en.mp4",
+      "cta_text": "ใครสนใจ กดตะกร้าด้านล่างได้เลยนะ",
+      "audio_correlation": 0.99959,
+      "audio_offset_seconds": 9.0,
+      "checks": {
+        "cta_text_in_srt": true,
+        "cta_subtitle_timing_matches": true,
+        "cta_audio_present": true,
+        "cta_audio_offset_matches": true
+      },
+      "passed": true
+    },
+    {
+      "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\bilingual_th_en_20261207\\clip_06_th_en.mp4",
+      "cta_text": "ใครสนใจ กดตะกร้าด้านล่างได้เลยนะ",
+      "audio_correlation": 0.9992,
+      "audio_offset_seconds": 8.96,
+      "checks": {
+        "cta_text_in_srt": true,
+        "cta_subtitle_timing_matches": true,
+        "cta_audio_present": true,
+        "cta_audio_offset_matches": true
+      },
+      "passed": true
+    }
+  ],
+  "distinct_cta_takes": true,
+  "passed": true,
+  "manual_checks_required": [
+    "inspect burned subtitles",
+    "listen for voice and timing"
+  ]
+}
