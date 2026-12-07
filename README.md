@@ -1,6 +1,6 @@
 # 🎬 SJ88 AI Agent Auto Cute (v6 Viral Edition + Kinetic Motion)
 
-คู่มือการทำคลิปผ่านแชท: [workflow ปก ซับ และเสียง](docs/CHAT_REELS_WORKFLOW.md) · [คู่มือ CTA เสียงและซับฉบับละเอียด](docs/CTA_AUDIO_SUBTITLE_PLAYBOOK.md)
+คู่มือการทำคลิปผ่านแชท: [workflow ปก ซับ และเสียง](docs/CHAT_REELS_WORKFLOW.md) · [คู่มือ CTA เสียงและซับฉบับละเอียด](docs/CTA_AUDIO_SUBTITLE_PLAYBOOK.md) · [ตัดสลับช็อตโดยไม่ใช้ช่วงต้นทางซ้ำในรอบเดียว](docs/NONREPEAT_WORKFLOW.md)
 
 **เอนจินและสกิลตัดต่อวิดีโอสั้นเชิงพาณิชย์ระดับสตูดิโอ (TikTok / Instagram Reels / YouTube Shorts / 1:1 / 4:5)** สำหรับทั้งผู้ใช้งานทั่วไปและ **AI Agent**
 ต่อยอดจากเวิร์กโฟลว์จริงของ **Voice8 (`voice8.cutdee.com`)** ผสานพลัง **Gemini 3.8 Vision/Script (`gemini-3.8-flash`)**, **Google TTS 3.8 (`gemini-3.8-flash-tts`)**, **Hormozi Active-Word Pop Pill**, **Viral Hook Frameworks**, **Faster-Whisper CUDA**, **FFmpeg NVENC** และ **Native Local MCP Server (JSON-RPC 2.0)** ในตัวเดียว
