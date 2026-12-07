@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "media_checks": "24/24",
+  "pytest": "58 passed",
+  "pair_completeness": 0,
+  "pair_consistency": 0,
+  "reason": "No paired Browser UI and API evidence; human listening not performed"
+}

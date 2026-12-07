@@ -153,7 +153,7 @@ py -3.11 scripts/autocute.py [command] [flags...]
 | `--no-subtitles` | `flag` | `False` | ปิดซับไตเติล |
 | `--sub-style` | `8 styles` | `karaoke` | รูปแบบซับ (`karaoke`, `yellow_pop`, `orange_sale`, `default`, `box`, `neon`, `comic_burst`, `white_shadow`) |
 | `--sub-position` | `int (5..95)` | `84` | ตำแหน่งแนวตั้งของซับเป็น % ของความสูงภาพ (ระบบปรับให้อัตโนมัติตาม `--platform` หากไม่ระบุเอง) |
-| `--font-size` | `int` | `0` | ขนาดฟอนต์ซับ (0 = คำนวณตามความละเอียดภาพอัตโนมัติ) |
+| `--font-size` | `int` | `140` | ขนาดฟอนต์ซับเริ่มต้น 140px (ระบุ 0 เพื่อคำนวณตามความละเอียดภาพอัตโนมัติ) |
 | `--phrase-sub` | `flag` | `False` | ปิด WordSub (แสดงเป็นวลียาวแทนคำสั้นกระชับ) |
 | `--highlight-keywords` | `auto \| off \| csv` | `auto` | ไฮไลท์คำขาย/ตัวเลข/ตัวคูณ (`X2`, `100%`, `ต้องลอง`) เป็นสีแดง/ทองอัตโนมัติ |
 | `--font` | `str` | `""` | บังคับชื่อฟอนต์ไทย (เช่น `Bai Jamjuree`, `Kanit`, `Prompt`) |

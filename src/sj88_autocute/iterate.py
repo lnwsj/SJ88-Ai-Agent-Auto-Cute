@@ -102,7 +102,7 @@ def run_restyle(
         eff_platform,
         explicit=(sub_position is not None),
     )
-    eff_font_size = int(font_size if font_size is not None else state.get("font_size", 0))
+    eff_font_size = int(font_size if font_size is not None else state.get("font_size", 140))
     eff_wordsub = bool(wordsub if wordsub is not None else state.get("wordsub", True))
     eff_bilingual = bilingual_sub if bilingual_sub is not None else state.get("bilingual_sub", "")
     eff_animate = bool(animate_overlays if animate_overlays is not None else state.get("animate_overlays", True))
@@ -220,6 +220,7 @@ def run_patch(
     sub_style: str | None = None,
     enable_subtitles: bool = True,
     sub_position: int | None = None,
+    font_size: int | None = None,
     bilingual_sub: str | None = None,
     platform: str | None = None,
     text_anim: str | None = None,
@@ -258,7 +259,7 @@ def run_patch(
             cover_art_path=eff_cover_art,
             cover_text_hash=eff_cover_text_hash,
             callouts=callouts, callout_bg=callout_bg, sub_style=sub_style,
-            enable_subtitles=enable_subtitles, sub_position=sub_position,
+            enable_subtitles=enable_subtitles, sub_position=sub_position, font_size=font_size,
             bilingual_sub=bilingual_sub, platform=platform,
             text_anim=text_anim, sub_anim=sub_anim, anim_speed=anim_speed,
             progress_bar=progress_bar, basket_cta=basket_cta, reaction_icons=reaction_icons, watermark=watermark,
@@ -339,7 +340,7 @@ def run_patch(
         cover_lines=cover_lines if cover_lines is not None else list(state.get("cover_lines") or []),
         raw_callouts=callouts if callouts is not None else list(state.get("visual_callouts") or []),
         enable_subtitles=enable_subtitles, sub_style=sub_style or state.get("sub_style", "karaoke"),
-        sub_position=eff_sub_pos, font_size=int(state.get("font_size", 0)), wordsub=bool(state.get("wordsub", True)),
+        sub_position=eff_sub_pos, font_size=int(font_size if font_size is not None else state.get("font_size", 140)), wordsub=bool(state.get("wordsub", True)),
         bilingual_sub=bilingual_sub if bilingual_sub is not None else state.get("bilingual_sub", ""), key_ring=key_ring,
         enable_cover=True, cover_style=cover_style or state.get("cover_style", "quality_red_ticket"),
         cover_position=cover_position or state.get("cover_position", "auto"),

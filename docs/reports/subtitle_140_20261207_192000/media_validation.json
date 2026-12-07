@@ -1,0 +1,44 @@
+[
+  {
+    "clip": "clip_01",
+    "audio_unchanged": true,
+    "font_size_140": true,
+    "duration_12s": true,
+    "script_matches": true
+  },
+  {
+    "clip": "clip_02",
+    "audio_unchanged": true,
+    "font_size_140": true,
+    "duration_12s": true,
+    "script_matches": true
+  },
+  {
+    "clip": "clip_03",
+    "audio_unchanged": true,
+    "font_size_140": true,
+    "duration_12s": true,
+    "script_matches": true
+  },
+  {
+    "clip": "clip_04",
+    "audio_unchanged": true,
+    "font_size_140": true,
+    "duration_12s": true,
+    "script_matches": true
+  },
+  {
+    "clip": "clip_05",
+    "audio_unchanged": true,
+    "font_size_140": true,
+    "duration_12s": true,
+    "script_matches": true
+  },
+  {
+    "clip": "clip_06",
+    "audio_unchanged": true,
+    "font_size_140": true,
+    "duration_12s": true,
+    "script_matches": true
+  }
+]

@@ -216,7 +216,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-subtitles", action="store_true")
     p.add_argument("--sub-style", default="karaoke", choices=sorted(SUBTITLE_STYLES.keys()))
     p.add_argument("--sub-position", type=int, default=84)
-    p.add_argument("--font-size", type=int, default=0)
+    p.add_argument("--font-size", type=int, default=140)
     p.add_argument("--phrase-sub", action="store_true")
     p.add_argument("--font", default="")
     p.add_argument("--no-verify", action="store_true")

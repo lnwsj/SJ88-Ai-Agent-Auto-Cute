@@ -690,7 +690,7 @@ def write_ass(
     height: int,
     style_id: str = "karaoke",
     position_percent: int = 82,
-    font_size: int = 0,
+    font_size: int = 140,
     font_family: str = "",
     font_ttf: Path | None = None,
     platform: str = "clean",

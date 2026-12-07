@@ -1,0 +1,1 @@
+Initial full test: 2 failed because MCP patch passed font_size before run_patch accepted it. Corrected Tier 0 and Tier 1 forwarding; rerun 57 passed; after adding MCP forwarding coverage the final suite passed 58 tests. Six 140px clips generated; audio unchanged and ZIP hashes verified. No paired browser UI/API evidence.

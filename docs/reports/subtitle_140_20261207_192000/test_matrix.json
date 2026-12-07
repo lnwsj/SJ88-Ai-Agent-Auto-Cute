@@ -1,0 +1,40 @@
+{
+  "testcases": [
+    {
+      "id": "clip_01",
+      "pair_id": "sub140-01",
+      "screenshots": [],
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "clip_02",
+      "pair_id": "sub140-02",
+      "screenshots": [],
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "clip_03",
+      "pair_id": "sub140-03",
+      "screenshots": [],
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "clip_04",
+      "pair_id": "sub140-04",
+      "screenshots": [],
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "clip_05",
+      "pair_id": "sub140-05",
+      "screenshots": [],
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "clip_06",
+      "pair_id": "sub140-06",
+      "screenshots": [],
+      "pair_verdict": "FAIL"
+    }
+  ]
+}

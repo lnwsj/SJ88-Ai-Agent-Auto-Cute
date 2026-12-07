@@ -159,7 +159,7 @@ class AutoCuteConfig:
     sub_style: str = "karaoke"
     sub_position: int = 84
     sub_position_explicit: bool = False
-    font_size: int = 0
+    font_size: int = 140
     wordsub: bool = True
     font_name: str = ""
 
