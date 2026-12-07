@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "report_dir": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cta_docs_20261207_195546",
+  "verdict": "FAIL",
+  "checks_passed": 12,
+  "checks_total": 23,
+  "critical_errors": 11,
+  "pair_completeness": 0.0,
+  "pair_consistency": 0.0,
+  "pairs": [
+    {
+      "case_id": "docs-validation",
+      "pair_id": "cta-doc-review",
+      "verdict": "FAIL"
+    }
+  ],
+  "failures": [
+    {
+      "name": "case:docs-validation:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:docs-validation:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:docs-validation:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:docs-validation:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:docs-validation:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:docs-validation:api:request",
+      "passed": false,
+      "evidence": "api/cta-doc-review__request.json"
+    },
+    {
+      "name": "case:docs-validation:api:response",
+      "passed": false,
+      "evidence": "api/cta-doc-review__response.json"
+    },
+    {
+      "name": "case:docs-validation:api:timing",
+      "passed": false,
+      "evidence": "api/cta-doc-review__timing.json"
+    },
+    {
+      "name": "case:docs-validation:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:docs-validation:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:docs-validation:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    }
+  ],
+  "checks": [
+    {
+      "name": "root_file:report.md",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cta_docs_20261207_195546\\report.md"
+    },
+    {
+      "name": "root_file:report.html",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cta_docs_20261207_195546\\report.html"
+    },
+    {
+      "name": "root_file:summary.json",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cta_docs_20261207_195546\\summary.json"
+    },
+    {
+      "name": "root_file:test_matrix.json",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cta_docs_20261207_195546\\test_matrix.json"
+    },
+    {
+      "name": "root_dir:screenshots",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cta_docs_20261207_195546\\screenshots"
+    },
+    {
+      "name": "root_dir:api",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cta_docs_20261207_195546\\api"
+    },
+    {
+      "name": "root_dir:pairs",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cta_docs_20261207_195546\\pairs"
+    },
+    {
+      "name": "root_dir:logs",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cta_docs_20261207_195546\\logs"
+    },
+    {
+      "name": "matrix_has_testcases",
+      "passed": true,
+      "evidence": "count=1"
+    },
+    {
+      "name": "case:docs-validation:pair_id",
+      "passed": true,
+      "evidence": "cta-doc-review"
+    },
+    {
+      "name": "case:docs-validation:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:docs-validation:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:docs-validation:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:docs-validation:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:docs-validation:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:docs-validation:api:request",
+      "passed": false,
+      "evidence": "api/cta-doc-review__request.json"
+    },
+    {
+      "name": "case:docs-validation:api:response",
+      "passed": false,
+      "evidence": "api/cta-doc-review__response.json"
+    },
+    {
+      "name": "case:docs-validation:api:timing",
+      "passed": false,
+      "evidence": "api/cta-doc-review__timing.json"
+    },
+    {
+      "name": "case:docs-validation:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\cta_docs_20261207_195546\\pairs\\cta-doc-review__binding.json"
+    },
+    {
+      "name": "case:docs-validation:binding_pair_id",
+      "passed": true,
+      "evidence": "cta-doc-review"
+    },
+    {
+      "name": "case:docs-validation:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:docs-validation:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:docs-validation:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    }
+  ]
+}

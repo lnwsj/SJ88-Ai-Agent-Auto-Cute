@@ -139,6 +139,8 @@ output. Before delivery, run `scripts/verify_cta_delivery.py` on a manifest bind
 CTA WAV, subtitle SRT, text and start time. Fix every failed automated check and rerun it. Inspect
 the rendered subtitle frames and listen to the actual clips separately; SRT text and waveform
 correlation do not establish burned-in text, natural pronunciation, or human listening acceptance.
+See [CTA audio and subtitle playbook](../../../docs/CTA_AUDIO_SUBTITLE_PLAYBOOK.md) for the
+manifest contract, validation limits, evidence requirements, and the six-clip example.
 
 1. Check `output/manifest.json` → `schema` is `sj88.autocute.manifest.v1`, `outputs[i].qa.passed == true`, `errors == []`, `qa.audio.integrated_lufs` in `-16.5..-13.0 LUFS` (even with BGM), `qa.visual_cover_diff.cover_visible_early == true`, `qa.audio.clipping_risk == false`.
 2. Inspect `output/<stem>_qa_sheet.jpg`, `output/<stem>_subtitles.srt`, and `output/report.html` visually to verify clean Thai clause-aware WordSub, keyword pop-highlights, and zero UI/face/logo occlusion.

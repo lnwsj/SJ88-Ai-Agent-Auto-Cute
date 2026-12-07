@@ -1,0 +1,10 @@
+{
+  "testcases": [
+    {
+      "id": "docs-validation",
+      "pair_id": "cta-doc-review",
+      "screenshots": [],
+      "pair_verdict": "FAIL"
+    }
+  ]
+}

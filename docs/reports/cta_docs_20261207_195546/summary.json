@@ -1,0 +1,13 @@
+{
+  "status": "BLOCKED",
+  "checks_passed": 12,
+  "checks_total": 23,
+  "critical_errors": 11,
+  "pair_completeness": 0.0,
+  "pair_consistency": 0.0,
+  "local_links": "41/41",
+  "json_examples": 1,
+  "cta_verification": "6/6",
+  "targeted_tests": "2 passed",
+  "reason": "No paired Browser UI/API evidence"
+}
