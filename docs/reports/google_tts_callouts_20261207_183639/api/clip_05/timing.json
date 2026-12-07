@@ -1,0 +1,10 @@
+{
+  "case_id": "clip_05",
+  "total_seconds": 3.764,
+  "attempts": [
+    {
+      "request_id": "4609c37a-f6ec-4562-ac67-f61241a212f3",
+      "duration_seconds": 3.61
+    }
+  ]
+}

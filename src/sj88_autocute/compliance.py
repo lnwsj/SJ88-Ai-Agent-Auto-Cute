@@ -169,7 +169,10 @@ def auto_rewrite_compliant(
     for idx, c in enumerate(callouts):
         copy = dict(c)
         if idx < len(new_ctexts) and str(new_ctexts[idx]).strip():
-            copy["text"] = str(new_ctexts[idx]).strip()[:36]
+            rewritten_text = str(new_ctexts[idx]).strip()[:36]
+            if copy.get("art_path") and rewritten_text != str(copy.get("text") or "").strip():
+                raise ValueError("ข้อความถูกแก้หลังสร้าง PNG แล้ว กรุณาเจนภาพข้อความใหม่ให้ตรงกับข้อความที่แก้")
+            copy["text"] = rewritten_text
         new_callouts.append(copy)
     new_end = str(data.get("end_card") if data.get("end_card") is not None else end_card).strip()
 

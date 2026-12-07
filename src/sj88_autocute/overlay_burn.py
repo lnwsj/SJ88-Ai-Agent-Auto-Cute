@@ -191,24 +191,32 @@ def render_overlays_and_burn(
         cover_receipt["placement"] = placement_info
 
     callouts_applied: list[dict[str, Any]] = []
+    png_callouts: list[dict[str, Any]] = []
+    if any(c.get("art_path") for c in raw_callouts) and (not enable_callouts or cover_duration_mode == "full"):
+        raise ValueError("ไม่สามารถแสดงภาพข้อความ PNG เมื่อปิด callouts หรือใช้ปกเต็มคลิป")
     if enable_callouts and raw_callouts and cover_duration_mode != "full":
         bounded = []
         for c in raw_callouts:
+            if "art_path" in c and not c.get("art_path"):
+                raise ValueError("เมื่อระบุ art_path ต้องเป็นพาธภาพ PNG ที่ไม่ว่าง")
             st = max(eff_cover_dur + 0.15, float(c.get("start", 0)))
             en = min(final_duration - 0.25, float(c.get("end", 0)))
             if en - st >= 0.85:
-                bounded.append({"start": st, "end": en, "text": c.get("text", "")})
+                bounded.append({"start": st, "end": en, "text": c.get("text", ""), "art_path": c.get("art_path")})
+            elif c.get("art_path"):
+                raise ValueError("ช่วงเวลาภาพข้อความต้องยาวอย่างน้อย 0.85 วินาทีหลังหักช่วงปกและท้ายคลิป")
         callout_top = choose_callout_top_percent(
             placement_info.get("protected_boxes"),
             subtitle_position=sub_position,
             default_top_percent=float(get_platform_profile(platform)["callout_default_percent"]),
             platform=platform,
         )
+        text_callouts = [c for c in bounded if not c.get("art_path")]
         callouts_applied = append_visual_callouts_ass(
             ass_path,
             width=width,
             height=height,
-            callouts=bounded,
+            callouts=text_callouts,
             font=font_family,
             top_percent=callout_top,
             accent_bg=callout_bg,
@@ -216,6 +224,34 @@ def render_overlays_and_burn(
             text_anim=text_anim,
             anim_speed=anim_speed,
         )
+        for item in bounded:
+            if not item.get("art_path"):
+                continue
+            art_path = Path(item["art_path"]).expanduser().resolve()
+            if not art_path.is_file():
+                raise FileNotFoundError(f"ไม่พบภาพข้อความ PNG: {art_path}")
+            with Image.open(art_path) as art_image:
+                if art_image.format != "PNG" or "A" not in art_image.getbands():
+                    raise ValueError(f"ภาพข้อความต้องเป็น PNG พื้นหลังโปร่งใส: {art_path}")
+                alpha = art_image.getchannel("A")
+                if alpha.getextrema()[0] != 0 or alpha.getbbox() is None:
+                    raise ValueError(f"ภาพข้อความต้องมีส่วนโปร่งใสและตัวอักษรที่มองเห็น: {art_path}")
+            art_hash = hashlib.sha256(art_path.read_bytes()).hexdigest()
+            text = str(item.get("text") or "").strip()
+            if not text:
+                raise ValueError("ภาพข้อความ PNG ต้องระบุ text เพื่อผูกกับคำที่ขอ")
+            receipt = {
+                "start": round(item["start"], 2), "end": round(item["end"], 2), "text": text,
+                "mode": "png_image_art", "art_path": str(art_path), "art_sha256": art_hash,
+                "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+                "max_width_percent": 90.0, "max_height_percent": 15.0, "top_percent": callout_top,
+            }
+            png_callouts.append(receipt)
+            callouts_applied.append(receipt)
+        callouts_applied.sort(key=lambda c: float(c.get("start", 0)))
+        if any(a["end"] > b["start"] and (a.get("mode") == "png_image_art" or b.get("mode") == "png_image_art")
+               for a, b in zip(callouts_applied, callouts_applied[1:])):
+            raise ValueError("ช่วงเวลาภาพข้อความ PNG ซ้อนกัน กรุณาแยกเวลาแต่ละภาพ")
 
     if watermark.strip():
         append_watermark_ass(
@@ -286,11 +322,24 @@ def render_overlays_and_burn(
 
     burn_art_path = cover_art if enable_cover else None
     normalized_art_path: Path | None = None
-    if enable_cover and cover_art:
-        normalized_art_path = final_mp4.with_name(f".{final_mp4.stem}.cover-overlay.png")
-        trimmed_art.save(normalized_art_path, format="PNG", optimize=True)
-        burn_art_path = normalized_art_path
+    normalized_callout_paths: list[Path] = []
     try:
+        if enable_cover and cover_art:
+            normalized_art_path = final_mp4.with_name(f".{final_mp4.stem}.cover-overlay.png")
+            trimmed_art.save(normalized_art_path, format="PNG", optimize=True)
+            burn_art_path = normalized_art_path
+        image_overlays: list[dict[str, Any]] = []
+        for index, item in enumerate(png_callouts):
+            normalized_path = final_mp4.with_name(f".{final_mp4.stem}.callout-{index:03d}.png")
+            normalized_callout_paths.append(normalized_path)
+            with Image.open(item["art_path"]) as art_image:
+                cropped_art, _ = _trim_transparent_art(art_image)
+                cropped_art.save(normalized_path, format="PNG", optimize=True)
+            image_overlays.append({
+                "path": normalized_path, "start": item["start"], "end": item["end"],
+                "max_width_percent": item["max_width_percent"], "max_height_percent": item["max_height_percent"],
+                "top_percent": item["top_percent"],
+            })
         burn_encoder = burn_ass_to_mp4(
             muxed_mp4,
             ass_path,
@@ -298,12 +347,15 @@ def render_overlays_and_burn(
             fonts_dir=fonts_dir,
             cover_art_path=burn_art_path,
             cover_duration_sec=eff_cover_dur if enable_cover and cover_art else None,
+            callout_art_overlays=image_overlays,
             width=width,
             height=height,
         )
     finally:
         if normalized_art_path:
             normalized_art_path.unlink(missing_ok=True)
+        for path in normalized_callout_paths:
+            path.unlink(missing_ok=True)
 
     # Optional v4/v6 Brand PNG Logo, Progress Bar, Floating Basket CTA & End-Card metadata
     branding_meta: dict[str, Any] = {

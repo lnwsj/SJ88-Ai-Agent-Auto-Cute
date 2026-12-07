@@ -1,0 +1,48 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'D:\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\png_callouts_20261207_181400\output\final\VID_20261202_193846_cut02_png_larger.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.101
+    location-eng    : +16.7577+100.1950/
+    location        : +16.7577+100.1950/
+  Duration: 00:00:12.00, start: 0.000000, bitrate: 16650 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 16449 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.101 h264_nvenc
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 191 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+[aist#1:0/pcm_s16le @ 00000170bba64580] Guessed Channel Layout: mono
+Input #1, wav, from 'D:\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\google_tts_callouts_20261207_183639\audio\mastered\clip_02.wav':
+  Metadata:
+    encoder         : Lavf63.1.101
+  Duration: 00:00:07.88, bitrate: 384 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+Stream mapping:
+  Stream #0:1 (aac) -> aformat:default
+  Stream #1:0 (pcm_s16le) -> aformat:default
+  Stream #0:0 -> #0:0 (copy)
+  alimiter:default -> Stream #0:1 (aac)
+Press [q] to stop, [?] for help
+[aac @ 00000170b9c77f80] Too many bits 8192.000000 > 6144 per frame requested, clamping to max
+Output #0, mp4, to 'D:\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\google_tts_callouts_20261207_183639\output\final\VID_20261202_193846_cut02_png_google_tts38.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    location        : +16.7577+100.1950/
+    location-eng    : +16.7577+100.1950/
+    encoder         : Lavf63.1.101
+  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 16449 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.101 h264_nvenc
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 24000 Hz, mono, fltp, 144 kb/s
+    Metadata:
+      encoder         : Lavc63.1.101 aac
+[mp4 @ 00000170b9c10240] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 00000170b9bae5c0] video:24095KiB audio:150KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.044923%
+frame=  360 fps=0.0 q=-1.0 Lsize=   24256KiB time=00:00:12.00 bitrate=16558.5kbits/s speed=98.3x elapsed=0:00:00.12    
+[aac @ 00000170b9c77f80] Qavg: 64799.262

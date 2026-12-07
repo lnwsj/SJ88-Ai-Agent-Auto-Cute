@@ -1,0 +1,50 @@
+[
+  {
+    "case_id": "clip_01",
+    "script": "ไฟเส้นนี้สีสวยมาก เอาไปพันกิ่งไม้ตอนกลางคืนแล้วดูน่ารักขึ้นเลย ใครอยากเพิ่มสีสันให้มุมสวน ลองดูแบบนี้นะ",
+    "transcript": "ไฟเส้นนี้สีสวยมากเอาไปพันกลิ่งไม้ตอนกันคืนแล้วดูน่ารักขึ้นเลยใครอยากเพิ่มสีสันให้มุมสวนลองดูแบบนี้นะ",
+    "normalized_similarity": 0.97,
+    "model": "openai/whisper-large-v3-turbo",
+    "interpretation": "machine recognition only, not human listening"
+  },
+  {
+    "case_id": "clip_02",
+    "script": "ใครอยากแต่งสวน ลองเอาไฟหลายสีแบบนี้พันต้นไม้ พอเปิดตอนค่ำ แสงแต่ละสีก็ช่วยให้มุมนี้ดูสดใสขึ้นเลย",
+    "transcript": "ใครอยากแต่งสวนลองเอาไฟหลายสีแบบนี้พันต้นไม้พอเปิดตอนคำแสงแต่ละสีก็ช่วยให้มุมดูสดใสขึ้นเลย",
+    "normalized_similarity": 0.978,
+    "model": "openai/whisper-large-v3-turbo",
+    "interpretation": "machine recognition only, not human listening"
+  },
+  {
+    "case_id": "clip_03",
+    "script": "ชอบความหลากสีของไฟเส้นนี้มาก เปิดตอนค่ำแล้วมุมต้นไม้ดูสดใสขึ้น ลองจัดตามกิ่งให้กระจายแบบนี้ก็น่ารักนะ",
+    "transcript": "เช่าความหลากสีของไฟเส้นนี้มากเปิดตอนข้ามแล้วมุมต้นไม้ดูสดใส่ขึ้นลองจัดตามกิ่งให้กระใจแบบนี้ก็น่ารักนะ",
+    "normalized_similarity": 0.92,
+    "model": "openai/whisper-large-v3-turbo",
+    "interpretation": "machine recognition only, not human listening"
+  },
+  {
+    "case_id": "clip_04",
+    "script": "ลองเอาไฟเส้นเล็ก ๆ ไปพันตามกิ่งไม้ พอเปิดตอนกลางคืนแล้ว แสงหลายสีก็ช่วยให้มุมสวนดูน่ามองขึ้นเลย",
+    "transcript": "ลองเอาไฟเส้นเล็กๆไปพันตามกิ่งหมายพอเปิดตอนกันคืนแล้วแสงหลายสีก็ช่วยให้มุมสวนดูหน้ามองขึ้นเลย",
+    "normalized_similarity": 0.929,
+    "model": "openai/whisper-large-v3-turbo",
+    "interpretation": "machine recognition only, not human listening"
+  },
+  {
+    "case_id": "clip_05",
+    "script": "ไฟหลายสีแบบนี้ เอามาตกแต่งต้นไม้ตอนค่ำแล้วดูเพลินมาก ใครชอบมุมสวนมีสีสัน ลองจัดไฟตามกิ่งแบบนี้ได้เลย",
+    "transcript": "ไฟไหลสีแบบนี้เอามาตกแต่งต้นไม้ตอนคำและดูเพลินมากใครชอบนุมสวนมีสีสันลองจัดไฟตำกิ่งแมปนี้ได้เลย",
+    "normalized_similarity": 0.9158,
+    "model": "openai/whisper-large-v3-turbo",
+    "interpretation": "machine recognition only, not human listening"
+  },
+  {
+    "case_id": "clip_06",
+    "script": "ดูไฟหลายสีใกล้ ๆ สิ พอเอาไปพันต้นไม้แล้วเปิดตอนกลางคืน บรรยากาศก็ดูสนุกขึ้น มุมนี้มีสีสันขึ้นเยอะเลย",
+    "transcript": "ดูไฟหลายสีใกล้ๆสิ เพราะเอาไปพันต้นไม้แล้วเปิดตั้งกันคืน บรรยากาศก็ดูสนุกขึ้น มุมนี้มีสีสันขึ้นเยอะเลย",
+    "normalized_similarity": 0.9223,
+    "model": "openai/whisper-large-v3-turbo",
+    "interpretation": "machine recognition only, not human listening"
+  }
+]

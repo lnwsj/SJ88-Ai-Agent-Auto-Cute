@@ -1,0 +1,42 @@
+{
+  "request_id": "49801f93-d916-4fde-bf2a-ea67a18c6509",
+  "method": "POST",
+  "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "headers": {
+    "x-goog-api-key": "[REDACTED]"
+  },
+  "body": {
+    "model": "gemini-3.8-flash-tts",
+    "store": false,
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "ไฟหลายสีแบบนี้ เอามาตกแต่งต้นไม้ตอนค่ำแล้วดูเพลินมาก ใครชอบมุมสวนมีสีสัน ลองจัดไฟตามกิ่งแบบนี้ได้เลย",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "Contemporary Central Thai TikTok product creator talking to camera. Start with an immediate, bright rising hook. Speak briskly in short conversational beats, emphasize the product name and its key benefit, then land the ending with a casual smile. Use clear Thai tones and natural pitch movement."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio",
+      "mime_type": "audio/wav",
+      "sample_rate": 24000
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Kore"
+        }
+      ]
+    }
+  },
+  "script_sha256": "5076add04e37ca766248e98ef969e795fdfeab06c9519e5e41fc67301a5fb565"
+}

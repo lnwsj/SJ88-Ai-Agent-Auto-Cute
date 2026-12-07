@@ -1,0 +1,44 @@
+{
+  "run_id": "png_callouts_20261207_181400",
+  "project": "SJ88-Ai-Agent-Auto-Cute",
+  "repo_root": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute",
+  "generated_at_utc": "2026-12-07T11:31:54.023807+00:00",
+  "overall_status": "BLOCKED",
+  "acceptance_status": "FAIL",
+  "outputs": 6,
+  "api_consistent": 6,
+  "media_passed": 6,
+  "png_count": 12,
+  "unique_png_sha256_count": 12,
+  "original_sources_unchanged": true,
+  "original_audio_streams_match": 6,
+  "required_ui_screenshots": 30,
+  "captured_ui_screenshots": 0,
+  "pair_completeness_percent": 0.0,
+  "pair_consistency_percent": 0.0,
+  "pytest_passed": 55,
+  "blocker": "No actual Browser UI generation flow and no UI-side IDs were captured. The previously rejected file:// route has an explicit no-workaround policy.",
+  "next_step": "Provide an authorized actual Browser UI flow with request-id binding or change the acceptance criteria.",
+  "audio_warning": "audio_too_quiet on all six source-preserving outputs; human listening not performed",
+  "delivery": {
+    "archive": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\output\\SJ88_PNG_Callouts_6videos.zip",
+    "sha256": "280a8a215230100f69cb523ba953ce3c953fe8acc4e822dfe07dcefb5f445685",
+    "videos_verified": 6,
+    "pngs_verified": 12
+  },
+  "checks_passed": 45,
+  "checks_total": 93,
+  "critical_errors": 48,
+  "evidence_validator": {
+    "verdict": "FAIL",
+    "exit_code": 2,
+    "result_file": "logs/evidence_validator.json"
+  },
+  "gates": {
+    "pair_completeness_100_percent": false,
+    "pair_consistency_100_percent": false,
+    "checks_passed_equals_total": false,
+    "critical_errors_zero": false,
+    "all_required_artifacts_exist": false
+  }
+}

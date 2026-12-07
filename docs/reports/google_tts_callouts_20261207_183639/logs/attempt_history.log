@@ -1,0 +1,8 @@
+Initial version preserved original source audio and contained no generated narration.
+TTS pilot: six genuine Google 3.8 responses; first drafts were 5-6 seconds, regenerated to 7-8 seconds.
+Final TTS: six successful responses; clip 06 first received HTTP 429 and succeeded after key rotation.
+Mux attempt 1: true peak was slightly above -1 dBTP; the verifier also assumed the first API attempt was the successful one.
+Mux attempt 2: lowering limiter threshold with default makeup gain increased loudness; disabled makeup on next attempt.
+Mux attempt 3: loudness/peaks passed, but same-graph loudnorm+delay+amix produced an unexpected voice offset.
+Mux attempt 4: pre-mastered the actual WAV before mixing, disabled limiter makeup, matched successful API response by audit ID; 78/78 media checks passed.
+Browser UI pair evidence unavailable; all six pair verdicts FAIL and overall acceptance is BLOCKED.

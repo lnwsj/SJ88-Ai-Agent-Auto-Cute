@@ -1,0 +1,62 @@
+[
+  {
+    "case_id": "clip_01",
+    "provider_model": "gemini-3.8-flash-tts",
+    "provider_status": "completed",
+    "http_status": 200,
+    "request_response_receipt_id_match": true,
+    "request_id_scope": "locally generated audit correlation ID",
+    "script_sha256": "cdab16ec8f07ab79e4521d0fa0abac05165c0533e2fe43510f8e67c957f0fa10",
+    "tts_audio_sha256": "4eb58b3e7135fcb8cbf6f3e038c7997e5211cd51bf965c0f95b00fe2d002d9ba"
+  },
+  {
+    "case_id": "clip_02",
+    "provider_model": "gemini-3.8-flash-tts",
+    "provider_status": "completed",
+    "http_status": 200,
+    "request_response_receipt_id_match": true,
+    "request_id_scope": "locally generated audit correlation ID",
+    "script_sha256": "280e65461bff1ef18fcf18d2278c8e11eb8fe207100e8178918e523d92231fcc",
+    "tts_audio_sha256": "72fb398e0b3a19448d51e5957328e0ae46f786e4a7f1e87183b0bb63028993ac"
+  },
+  {
+    "case_id": "clip_03",
+    "provider_model": "gemini-3.8-flash-tts",
+    "provider_status": "completed",
+    "http_status": 200,
+    "request_response_receipt_id_match": true,
+    "request_id_scope": "locally generated audit correlation ID",
+    "script_sha256": "0ab5d9233db7477ca76b1879ba47a019606c90f1706f26597ebe161f9a469b07",
+    "tts_audio_sha256": "8b24de5c0c6e48c44cfbaae8d01b7835188b725b34059dfb5529b9265723aabc"
+  },
+  {
+    "case_id": "clip_04",
+    "provider_model": "gemini-3.8-flash-tts",
+    "provider_status": "completed",
+    "http_status": 200,
+    "request_response_receipt_id_match": true,
+    "request_id_scope": "locally generated audit correlation ID",
+    "script_sha256": "daceff337994b9b9533977900cd130f5d6039d5fc69c03e140b37949907c6299",
+    "tts_audio_sha256": "061bb71f89fe041fb4f48290fb9c39f70697c72b2b376c28832c7fa0a67f8648"
+  },
+  {
+    "case_id": "clip_05",
+    "provider_model": "gemini-3.8-flash-tts",
+    "provider_status": "completed",
+    "http_status": 200,
+    "request_response_receipt_id_match": true,
+    "request_id_scope": "locally generated audit correlation ID",
+    "script_sha256": "5076add04e37ca766248e98ef969e795fdfeab06c9519e5e41fc67301a5fb565",
+    "tts_audio_sha256": "fe93e03b2f4b3013fc28ab284a7d490ac0d68b92f940be806f603d24a207fdd0"
+  },
+  {
+    "case_id": "clip_06",
+    "provider_model": "gemini-3.8-flash-tts",
+    "provider_status": "completed",
+    "http_status": 200,
+    "request_response_receipt_id_match": true,
+    "request_id_scope": "locally generated audit correlation ID",
+    "script_sha256": "a2188a8679fe2d3cadce2a53c5db4040020d123e16038bb1916c0ee3ea4b5256",
+    "tts_audio_sha256": "b056b1ede8e0f8022cb56e2571ce3b6476f25a8af82e19c8fd26fd44364d89de"
+  }
+]

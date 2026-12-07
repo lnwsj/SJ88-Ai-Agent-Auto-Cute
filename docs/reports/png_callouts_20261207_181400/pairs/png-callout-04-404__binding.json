@@ -1,0 +1,43 @@
+{
+  "pair_id": "png-callout-04-404",
+  "testcase_id": "clip_04",
+  "screenshots": [
+    "screenshots/png-callout-04-404__01_open_page.png",
+    "screenshots/png-callout-04-404__02_input_ready.png",
+    "screenshots/png-callout-04-404__03_click_generate.png",
+    "screenshots/png-callout-04-404__04_result_state.png",
+    "screenshots/png-callout-04-404__05_audio_ready_or_error.png"
+  ],
+  "captured_screenshots": [],
+  "missing_screenshots": [
+    "screenshots/png-callout-04-404__01_open_page.png",
+    "screenshots/png-callout-04-404__02_input_ready.png",
+    "screenshots/png-callout-04-404__03_click_generate.png",
+    "screenshots/png-callout-04-404__04_result_state.png",
+    "screenshots/png-callout-04-404__05_audio_ready_or_error.png"
+  ],
+  "api_request_file": "api/png-callout-04-404__request.json",
+  "api_response_file": "api/png-callout-04-404__response.json",
+  "api_timing_file": "api/png-callout-04-404__timing.json",
+  "ui_request_id": null,
+  "api_request_id": 404,
+  "response_id": 404,
+  "request_id_match": false,
+  "api_request_response_id_match": true,
+  "ui_mode": null,
+  "api_mode": "patch/png_image_art",
+  "ui_text_hash": null,
+  "api_text_hashes": [
+    "78207fd260dad5b07183ba44893f65dc949a473cf8ea03fd079909e7c53ff486",
+    "d7a4686e2158710e2355303e01d852517734e4843e4e95df2f0b41cea7124b03"
+  ],
+  "api_text_hashes_match": [
+    true,
+    true
+  ],
+  "mode_text_hash_match": false,
+  "api_consistent": true,
+  "output_sha256": "b4a2ee855a90d7c3ac30a9e03771b32fe35d3bd913bcc4322ae264a360ed32d8",
+  "pair_verdict": "FAIL",
+  "reason": "Browser UI evidence and UI-side binding do not exist."
+}

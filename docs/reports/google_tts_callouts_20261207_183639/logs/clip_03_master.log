@@ -1,0 +1,15 @@
+[aist#0:0/pcm_s16le @ 000001394d2f4840] Guessed Channel Layout: mono
+Input #0, wav, from 'D:\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\google_tts_callouts_20261207_183639\audio\final\clip_03.wav':
+  Duration: 00:00:07.62, bitrate: 392 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, wav, to 'D:\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\google_tts_callouts_20261207_183639\audio\mastered\clip_03.wav':
+  Metadata:
+    ISFT            : Lavf63.1.101
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+    Metadata:
+      encoder         : Lavc63.1.101 pcm_s16le
+[out#0/wav @ 000001394d2abb40] video:0KiB audio:357KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.021325%
+size=     357KiB time=00:00:07.70 bitrate= 380.1kbits/s speed=98.5x elapsed=0:00:00.07    

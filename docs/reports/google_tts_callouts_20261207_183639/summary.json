@@ -1,0 +1,21 @@
+{
+  "project": "SJ88-Ai-Agent-Auto-Cute",
+  "status": "BLOCKED",
+  "reason": "Required paired Browser UI screenshots and UI/API binding are unavailable.",
+  "provider": "Google Gemini Interactions",
+  "model": "gemini-3.8-flash-tts",
+  "provider_successes": 6,
+  "media_checks_passed": 78,
+  "media_checks_total": 78,
+  "pytest": "56 passed",
+  "archive_media_members_verified": 24,
+  "evidence_verdict": "FAIL",
+  "checks_passed": 45,
+  "checks_total": 93,
+  "critical_errors": 48,
+  "pair_completeness_percent": 0.0,
+  "pair_consistency_percent": 0.0,
+  "human_listening": "not performed",
+  "archive": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\SJ88_6clips_GoogleTTS38_PNG_20261207_183639.zip",
+  "archive_sha256": "f93c883f9272f4e50414e5884978570a9fdec87148ca16c6f924ad8ce74b6b16"
+}

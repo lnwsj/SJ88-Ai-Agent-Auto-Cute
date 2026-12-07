@@ -1,0 +1,11 @@
+{
+  "request_id": "5be4e511-fbdf-40e0-a9f6-af1f9888a234",
+  "http_status": 429,
+  "duration_seconds": 0.15,
+  "body": {
+    "error": {
+      "message": "Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 6s or upgrade your tier at https://ai.dev/rate-limit.",
+      "code": "too_many_requests"
+    }
+  }
+}

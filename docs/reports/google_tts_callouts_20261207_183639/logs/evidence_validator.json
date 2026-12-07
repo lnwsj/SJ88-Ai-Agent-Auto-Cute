@@ -1,0 +1,751 @@
+{
+  "schema_version": 1,
+  "report_dir": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639",
+  "verdict": "FAIL",
+  "checks_passed": 45,
+  "checks_total": 93,
+  "critical_errors": 48,
+  "pair_completeness": 0.0,
+  "pair_consistency": 0.0,
+  "pairs": [
+    {
+      "case_id": "clip_01",
+      "pair_id": "google-tts-clip_01",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "clip_02",
+      "pair_id": "google-tts-clip_02",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "clip_03",
+      "pair_id": "google-tts-clip_03",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "clip_04",
+      "pair_id": "google-tts-clip_04",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "clip_05",
+      "pair_id": "google-tts-clip_05",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "clip_06",
+      "pair_id": "google-tts-clip_06",
+      "verdict": "FAIL"
+    }
+  ],
+  "failures": [
+    {
+      "name": "case:clip_01:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_01:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_01:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_02:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_02:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_02:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_03:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_03:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_03:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_04:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_04:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_04:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_05:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_05:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_05:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_06:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_06:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_06:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    }
+  ],
+  "checks": [
+    {
+      "name": "root_file:report.md",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\report.md"
+    },
+    {
+      "name": "root_file:report.html",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\report.html"
+    },
+    {
+      "name": "root_file:summary.json",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\summary.json"
+    },
+    {
+      "name": "root_file:test_matrix.json",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\test_matrix.json"
+    },
+    {
+      "name": "root_dir:screenshots",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\screenshots"
+    },
+    {
+      "name": "root_dir:api",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\api"
+    },
+    {
+      "name": "root_dir:pairs",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\pairs"
+    },
+    {
+      "name": "root_dir:logs",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\logs"
+    },
+    {
+      "name": "matrix_has_testcases",
+      "passed": true,
+      "evidence": "count=6"
+    },
+    {
+      "name": "case:clip_01:pair_id",
+      "passed": true,
+      "evidence": "google-tts-clip_01"
+    },
+    {
+      "name": "case:clip_01:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_01:api:request",
+      "passed": true,
+      "evidence": "api/final/clip_01/attempt_01_request.json"
+    },
+    {
+      "name": "case:clip_01:api:response",
+      "passed": true,
+      "evidence": "api/final/clip_01/attempt_01_response.json"
+    },
+    {
+      "name": "case:clip_01:api:timing",
+      "passed": true,
+      "evidence": "api/final/clip_01/timing.json"
+    },
+    {
+      "name": "case:clip_01:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\pairs\\google-tts-clip_01__binding.json"
+    },
+    {
+      "name": "case:clip_01:binding_pair_id",
+      "passed": true,
+      "evidence": "google-tts-clip_01"
+    },
+    {
+      "name": "case:clip_01:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_01:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_01:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_02:pair_id",
+      "passed": true,
+      "evidence": "google-tts-clip_02"
+    },
+    {
+      "name": "case:clip_02:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_02:api:request",
+      "passed": true,
+      "evidence": "api/final/clip_02/attempt_01_request.json"
+    },
+    {
+      "name": "case:clip_02:api:response",
+      "passed": true,
+      "evidence": "api/final/clip_02/attempt_01_response.json"
+    },
+    {
+      "name": "case:clip_02:api:timing",
+      "passed": true,
+      "evidence": "api/final/clip_02/timing.json"
+    },
+    {
+      "name": "case:clip_02:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\pairs\\google-tts-clip_02__binding.json"
+    },
+    {
+      "name": "case:clip_02:binding_pair_id",
+      "passed": true,
+      "evidence": "google-tts-clip_02"
+    },
+    {
+      "name": "case:clip_02:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_02:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_02:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_03:pair_id",
+      "passed": true,
+      "evidence": "google-tts-clip_03"
+    },
+    {
+      "name": "case:clip_03:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_03:api:request",
+      "passed": true,
+      "evidence": "api/final/clip_03/attempt_01_request.json"
+    },
+    {
+      "name": "case:clip_03:api:response",
+      "passed": true,
+      "evidence": "api/final/clip_03/attempt_01_response.json"
+    },
+    {
+      "name": "case:clip_03:api:timing",
+      "passed": true,
+      "evidence": "api/final/clip_03/timing.json"
+    },
+    {
+      "name": "case:clip_03:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\pairs\\google-tts-clip_03__binding.json"
+    },
+    {
+      "name": "case:clip_03:binding_pair_id",
+      "passed": true,
+      "evidence": "google-tts-clip_03"
+    },
+    {
+      "name": "case:clip_03:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_03:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_03:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_04:pair_id",
+      "passed": true,
+      "evidence": "google-tts-clip_04"
+    },
+    {
+      "name": "case:clip_04:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_04:api:request",
+      "passed": true,
+      "evidence": "api/final/clip_04/attempt_01_request.json"
+    },
+    {
+      "name": "case:clip_04:api:response",
+      "passed": true,
+      "evidence": "api/final/clip_04/attempt_01_response.json"
+    },
+    {
+      "name": "case:clip_04:api:timing",
+      "passed": true,
+      "evidence": "api/final/clip_04/timing.json"
+    },
+    {
+      "name": "case:clip_04:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\pairs\\google-tts-clip_04__binding.json"
+    },
+    {
+      "name": "case:clip_04:binding_pair_id",
+      "passed": true,
+      "evidence": "google-tts-clip_04"
+    },
+    {
+      "name": "case:clip_04:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_04:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_04:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_05:pair_id",
+      "passed": true,
+      "evidence": "google-tts-clip_05"
+    },
+    {
+      "name": "case:clip_05:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_05:api:request",
+      "passed": true,
+      "evidence": "api/final/clip_05/attempt_01_request.json"
+    },
+    {
+      "name": "case:clip_05:api:response",
+      "passed": true,
+      "evidence": "api/final/clip_05/attempt_01_response.json"
+    },
+    {
+      "name": "case:clip_05:api:timing",
+      "passed": true,
+      "evidence": "api/final/clip_05/timing.json"
+    },
+    {
+      "name": "case:clip_05:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\pairs\\google-tts-clip_05__binding.json"
+    },
+    {
+      "name": "case:clip_05:binding_pair_id",
+      "passed": true,
+      "evidence": "google-tts-clip_05"
+    },
+    {
+      "name": "case:clip_05:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_05:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_05:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:clip_06:pair_id",
+      "passed": true,
+      "evidence": "google-tts-clip_06"
+    },
+    {
+      "name": "case:clip_06:screenshot:01_open_page",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:screenshot:04_result_state",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "name": "case:clip_06:api:request",
+      "passed": true,
+      "evidence": "api/final/clip_06/attempt_02_request.json"
+    },
+    {
+      "name": "case:clip_06:api:response",
+      "passed": true,
+      "evidence": "api/final/clip_06/attempt_02_response.json"
+    },
+    {
+      "name": "case:clip_06:api:timing",
+      "passed": true,
+      "evidence": "api/final/clip_06/timing.json"
+    },
+    {
+      "name": "case:clip_06:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\pairs\\google-tts-clip_06__binding.json"
+    },
+    {
+      "name": "case:clip_06:binding_pair_id",
+      "passed": true,
+      "evidence": "google-tts-clip_06"
+    },
+    {
+      "name": "case:clip_06:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_06:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:clip_06:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    }
+  ]
+}

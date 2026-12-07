@@ -1,0 +1,170 @@
+{
+  "archive": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\output\\SJ88_PNG_Callouts_6videos.zip",
+  "bytes": 164492508,
+  "sha256": "280a8a215230100f69cb523ba953ce3c953fe8acc4e822dfe07dcefb5f445685",
+  "crc_bad_member": null,
+  "verified": [
+    {
+      "path": "videos/VID_20261202_193846_cut01_png_larger.mp4",
+      "sha256": "42f8a33e3ef3e287007780e67b808b5531a9bdc2375c1c9a972fa46ffaa0dae9",
+      "kind": "video",
+      "archive_sha256": "42f8a33e3ef3e287007780e67b808b5531a9bdc2375c1c9a972fa46ffaa0dae9",
+      "match": true
+    },
+    {
+      "path": "png/clip_01_callout_1.png",
+      "sha256": "b22fc2eb8cd644a933d3517e26981cef56ef61d6444a8d51a508eec03bed2d33",
+      "kind": "png",
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "start": 3.15,
+      "end": 6.0,
+      "archive_sha256": "b22fc2eb8cd644a933d3517e26981cef56ef61d6444a8d51a508eec03bed2d33",
+      "match": true
+    },
+    {
+      "path": "png/clip_01_callout_2.png",
+      "sha256": "ba2835acfce01c747913a91d4a90aae2126e5aee6843663cec0eb7285656bfef",
+      "kind": "png",
+      "text": "ประดับตามกิ่งไม้",
+      "start": 9.1,
+      "end": 11.75,
+      "archive_sha256": "ba2835acfce01c747913a91d4a90aae2126e5aee6843663cec0eb7285656bfef",
+      "match": true
+    },
+    {
+      "path": "videos/VID_20261202_193846_cut02_png_larger.mp4",
+      "sha256": "47c37a6c3d5cad68c72300bab4927132230e28876cf04a98e6fb1c9e8e54d3d4",
+      "kind": "video",
+      "archive_sha256": "47c37a6c3d5cad68c72300bab4927132230e28876cf04a98e6fb1c9e8e54d3d4",
+      "match": true
+    },
+    {
+      "path": "png/clip_02_callout_1.png",
+      "sha256": "71c9bd312232f99054c000cad51ce900c6cc1c45cc7f250ab2cdac5a0bcd8890",
+      "kind": "png",
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "start": 3.15,
+      "end": 6.0,
+      "archive_sha256": "71c9bd312232f99054c000cad51ce900c6cc1c45cc7f250ab2cdac5a0bcd8890",
+      "match": true
+    },
+    {
+      "path": "png/clip_02_callout_2.png",
+      "sha256": "fc7c9e4d080dda237639d554b9390268087145d580a6260cab7c62b1ade465b3",
+      "kind": "png",
+      "text": "ประดับตามกิ่งไม้",
+      "start": 9.1,
+      "end": 11.75,
+      "archive_sha256": "fc7c9e4d080dda237639d554b9390268087145d580a6260cab7c62b1ade465b3",
+      "match": true
+    },
+    {
+      "path": "videos/VID_20261202_193846_cut03_png_larger.mp4",
+      "sha256": "caab26aa21fd3f7ef4957d8b8ae87e77adab16234c3bf002bf61ee64be845a71",
+      "kind": "video",
+      "archive_sha256": "caab26aa21fd3f7ef4957d8b8ae87e77adab16234c3bf002bf61ee64be845a71",
+      "match": true
+    },
+    {
+      "path": "png/clip_03_callout_1.png",
+      "sha256": "ea14f0345f8b152455f6c56a2692f18d999fb8e4fc193b01c94af57d7c7b05be",
+      "kind": "png",
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "start": 3.15,
+      "end": 6.0,
+      "archive_sha256": "ea14f0345f8b152455f6c56a2692f18d999fb8e4fc193b01c94af57d7c7b05be",
+      "match": true
+    },
+    {
+      "path": "png/clip_03_callout_2.png",
+      "sha256": "559b13778fc4e43060505a5613c75b252892d66632609f846ec59618ac4afb4b",
+      "kind": "png",
+      "text": "ประดับตามกิ่งไม้",
+      "start": 9.1,
+      "end": 11.75,
+      "archive_sha256": "559b13778fc4e43060505a5613c75b252892d66632609f846ec59618ac4afb4b",
+      "match": true
+    },
+    {
+      "path": "videos/VID_20261202_193846_cut04_png_larger.mp4",
+      "sha256": "b4a2ee855a90d7c3ac30a9e03771b32fe35d3bd913bcc4322ae264a360ed32d8",
+      "kind": "video",
+      "archive_sha256": "b4a2ee855a90d7c3ac30a9e03771b32fe35d3bd913bcc4322ae264a360ed32d8",
+      "match": true
+    },
+    {
+      "path": "png/clip_04_callout_1.png",
+      "sha256": "e8dae41c5104f93fbef047fe548663a4aa012736e06883683c96f2fdd94689f7",
+      "kind": "png",
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "start": 3.15,
+      "end": 6.0,
+      "archive_sha256": "e8dae41c5104f93fbef047fe548663a4aa012736e06883683c96f2fdd94689f7",
+      "match": true
+    },
+    {
+      "path": "png/clip_04_callout_2.png",
+      "sha256": "5a00ebbd5d440f5974a618f0a844be4fdbd61c2922be2596fab01e6f9ecbd6d0",
+      "kind": "png",
+      "text": "ประดับตามกิ่งไม้",
+      "start": 9.1,
+      "end": 11.75,
+      "archive_sha256": "5a00ebbd5d440f5974a618f0a844be4fdbd61c2922be2596fab01e6f9ecbd6d0",
+      "match": true
+    },
+    {
+      "path": "videos/VID_20261202_193846_cut05_png_larger.mp4",
+      "sha256": "d839c206edc27a1eb15d43b7ac96386e3f756a6928fbcf603b6e23bdf8442119",
+      "kind": "video",
+      "archive_sha256": "d839c206edc27a1eb15d43b7ac96386e3f756a6928fbcf603b6e23bdf8442119",
+      "match": true
+    },
+    {
+      "path": "png/clip_05_callout_1.png",
+      "sha256": "767595c146a50593f1cf4f9a7cf842562069217b372bbd858d75c9f4c6225e00",
+      "kind": "png",
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "start": 3.15,
+      "end": 6.0,
+      "archive_sha256": "767595c146a50593f1cf4f9a7cf842562069217b372bbd858d75c9f4c6225e00",
+      "match": true
+    },
+    {
+      "path": "png/clip_05_callout_2.png",
+      "sha256": "66f3fc349cb80f4f938a693154c3800042b219640b860a7dcb74e34e4d62e534",
+      "kind": "png",
+      "text": "ประดับตามกิ่งไม้",
+      "start": 9.1,
+      "end": 11.75,
+      "archive_sha256": "66f3fc349cb80f4f938a693154c3800042b219640b860a7dcb74e34e4d62e534",
+      "match": true
+    },
+    {
+      "path": "videos/VID_20261202_193846_cut06_png_larger.mp4",
+      "sha256": "592b3ce001b04a36cefd2e67211630d68119151b1fdb5a733b2bfa4f254ed003",
+      "kind": "video",
+      "archive_sha256": "592b3ce001b04a36cefd2e67211630d68119151b1fdb5a733b2bfa4f254ed003",
+      "match": true
+    },
+    {
+      "path": "png/clip_06_callout_1.png",
+      "sha256": "d707fbae8b56020d37a8f718219992580adca22ef3e2c8a8481a96abf6269b55",
+      "kind": "png",
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "start": 3.15,
+      "end": 6.0,
+      "archive_sha256": "d707fbae8b56020d37a8f718219992580adca22ef3e2c8a8481a96abf6269b55",
+      "match": true
+    },
+    {
+      "path": "png/clip_06_callout_2.png",
+      "sha256": "a4cd42303a6987ef8dfb1b4f9af5b30ddf0c21f6b6ac1876b51f4e15b0b00758",
+      "kind": "png",
+      "text": "ประดับตามกิ่งไม้",
+      "start": 9.1,
+      "end": 11.75,
+      "archive_sha256": "a4cd42303a6987ef8dfb1b4f9af5b30ddf0c21f6b6ac1876b51f4e15b0b00758",
+      "match": true
+    }
+  ]
+}

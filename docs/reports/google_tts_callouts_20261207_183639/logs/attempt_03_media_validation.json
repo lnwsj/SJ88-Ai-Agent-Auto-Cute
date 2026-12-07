@@ -1,0 +1,206 @@
+[
+  {
+    "case_id": "clip_01",
+    "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\output\\final\\VID_20261202_193846_cut01_png_google_tts38.mp4",
+    "output_sha256": "4884c9c0e31aebf41f5dc5e34a93b87e988c36ddbeb51cc846f2f76dbad2358d",
+    "previous_output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\output\\final\\VID_20261202_193846_cut01_png_larger.mp4",
+    "previous_output_sha256": "42f8a33e3ef3e287007780e67b808b5531a9bdc2375c1c9a972fa46ffaa0dae9",
+    "video_bitstream_sha256": "0d76cbd5c547f9818979ab7df1327ca6b317c478d67fc5b51a0c5fd51e5c05a0",
+    "audio_wav_sha256": "4eb58b3e7135fcb8cbf6f3e038c7997e5211cd51bf965c0f95b00fe2d002d9ba",
+    "script": "ไฟเส้นนี้สีสวยมาก เอาไปพันกิ่งไม้ตอนกลางคืนแล้วดูน่ารักขึ้นเลย ใครอยากเพิ่มสีสันให้มุมสวน ลองดูแบบนี้นะ",
+    "tts_duration_seconds": 8.2,
+    "speech_match": {
+      "correlation": 0.93982,
+      "offset_seconds": 0.0854
+    },
+    "audio": {
+      "integrated_lufs": -15.61,
+      "true_peak_db": -2.91
+    },
+    "checks": {
+      "tts_http_200": true,
+      "tts_model_matches": true,
+      "request_response_receipt_id_match": true,
+      "script_hash_matches": true,
+      "wav_hash_matches": true,
+      "speech_is_in_output": false,
+      "original_video_bitstream_unchanged": true,
+      "prior_png_and_montage_checks_pass": true,
+      "portrait_1080x1920": true,
+      "duration_12_seconds": true,
+      "audio_stream_present": true,
+      "loudness_in_target": true,
+      "true_peak_safe": true
+    }
+  },
+  {
+    "case_id": "clip_02",
+    "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\output\\final\\VID_20261202_193846_cut02_png_google_tts38.mp4",
+    "output_sha256": "612331ee8f5d693f7660205674a655e232768112de99c27836e85ca261e5410e",
+    "previous_output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\output\\final\\VID_20261202_193846_cut02_png_larger.mp4",
+    "previous_output_sha256": "47c37a6c3d5cad68c72300bab4927132230e28876cf04a98e6fb1c9e8e54d3d4",
+    "video_bitstream_sha256": "7fbc03be97c0eb5e89b27cf017d32c6a3c62af06fd8b0da77d547e033b1a3533",
+    "audio_wav_sha256": "72fb398e0b3a19448d51e5957328e0ae46f786e4a7f1e87183b0bb63028993ac",
+    "script": "ใครอยากแต่งสวน ลองเอาไฟหลายสีแบบนี้พันต้นไม้ พอเปิดตอนค่ำ แสงแต่ละสีก็ช่วยให้มุมนี้ดูสดใสขึ้นเลย",
+    "tts_duration_seconds": 7.88,
+    "speech_match": {
+      "correlation": 0.9586,
+      "offset_seconds": 0.0854
+    },
+    "audio": {
+      "integrated_lufs": -15.21,
+      "true_peak_db": -2.88
+    },
+    "checks": {
+      "tts_http_200": true,
+      "tts_model_matches": true,
+      "request_response_receipt_id_match": true,
+      "script_hash_matches": true,
+      "wav_hash_matches": true,
+      "speech_is_in_output": false,
+      "original_video_bitstream_unchanged": true,
+      "prior_png_and_montage_checks_pass": true,
+      "portrait_1080x1920": true,
+      "duration_12_seconds": true,
+      "audio_stream_present": true,
+      "loudness_in_target": true,
+      "true_peak_safe": true
+    }
+  },
+  {
+    "case_id": "clip_03",
+    "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\output\\final\\VID_20261202_193846_cut03_png_google_tts38.mp4",
+    "output_sha256": "b55dc85250bdd7164768e9cc9fb1d53c511b360c2f5d01a0de796693d98a0218",
+    "previous_output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\output\\final\\VID_20261202_193846_cut03_png_larger.mp4",
+    "previous_output_sha256": "caab26aa21fd3f7ef4957d8b8ae87e77adab16234c3bf002bf61ee64be845a71",
+    "video_bitstream_sha256": "09ecf19c55cbcd4be2f3100bee1de91703e692cd34fc0d2965132a369922103f",
+    "audio_wav_sha256": "8b24de5c0c6e48c44cfbaae8d01b7835188b725b34059dfb5529b9265723aabc",
+    "script": "ชอบความหลากสีของไฟเส้นนี้มาก เปิดตอนค่ำแล้วมุมต้นไม้ดูสดใสขึ้น ลองจัดตามกิ่งให้กระจายแบบนี้ก็น่ารักนะ",
+    "tts_duration_seconds": 7.62,
+    "speech_match": {
+      "correlation": 0.95524,
+      "offset_seconds": 0.0854
+    },
+    "audio": {
+      "integrated_lufs": -15.8,
+      "true_peak_db": -2.21
+    },
+    "checks": {
+      "tts_http_200": true,
+      "tts_model_matches": true,
+      "request_response_receipt_id_match": true,
+      "script_hash_matches": true,
+      "wav_hash_matches": true,
+      "speech_is_in_output": false,
+      "original_video_bitstream_unchanged": true,
+      "prior_png_and_montage_checks_pass": true,
+      "portrait_1080x1920": true,
+      "duration_12_seconds": true,
+      "audio_stream_present": true,
+      "loudness_in_target": true,
+      "true_peak_safe": true
+    }
+  },
+  {
+    "case_id": "clip_04",
+    "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\output\\final\\VID_20261202_193846_cut04_png_google_tts38.mp4",
+    "output_sha256": "744b625df2c37ddc6e3c94ed7741a4c82dd1bad5c8274017603211cd32e70d3f",
+    "previous_output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\output\\final\\VID_20261202_193846_cut04_png_larger.mp4",
+    "previous_output_sha256": "b4a2ee855a90d7c3ac30a9e03771b32fe35d3bd913bcc4322ae264a360ed32d8",
+    "video_bitstream_sha256": "661049e65f36751d328847b089bf9a2c27a2c3594242d0734f6b82e7d9976204",
+    "audio_wav_sha256": "061bb71f89fe041fb4f48290fb9c39f70697c72b2b376c28832c7fa0a67f8648",
+    "script": "ลองเอาไฟเส้นเล็ก ๆ ไปพันตามกิ่งไม้ พอเปิดตอนกลางคืนแล้ว แสงหลายสีก็ช่วยให้มุมสวนดูน่ามองขึ้นเลย",
+    "tts_duration_seconds": 7.37,
+    "speech_match": {
+      "correlation": 0.97191,
+      "offset_seconds": 0.0854
+    },
+    "audio": {
+      "integrated_lufs": -15.28,
+      "true_peak_db": -3.01
+    },
+    "checks": {
+      "tts_http_200": true,
+      "tts_model_matches": true,
+      "request_response_receipt_id_match": true,
+      "script_hash_matches": true,
+      "wav_hash_matches": true,
+      "speech_is_in_output": false,
+      "original_video_bitstream_unchanged": true,
+      "prior_png_and_montage_checks_pass": true,
+      "portrait_1080x1920": true,
+      "duration_12_seconds": true,
+      "audio_stream_present": true,
+      "loudness_in_target": true,
+      "true_peak_safe": true
+    }
+  },
+  {
+    "case_id": "clip_05",
+    "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\output\\final\\VID_20261202_193846_cut05_png_google_tts38.mp4",
+    "output_sha256": "9754f03623b50c5153200c45c83e23cef65ed1ff00bb33b4375d9965be53dcbb",
+    "previous_output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\output\\final\\VID_20261202_193846_cut05_png_larger.mp4",
+    "previous_output_sha256": "d839c206edc27a1eb15d43b7ac96386e3f756a6928fbcf603b6e23bdf8442119",
+    "video_bitstream_sha256": "c5b1103d6db176c7ae861ad8dd24cdb21d8a09ada09f42a3ae9021fb08b0d9f4",
+    "audio_wav_sha256": "fe93e03b2f4b3013fc28ab284a7d490ac0d68b92f940be806f603d24a207fdd0",
+    "script": "ไฟหลายสีแบบนี้ เอามาตกแต่งต้นไม้ตอนค่ำแล้วดูเพลินมาก ใครชอบมุมสวนมีสีสัน ลองจัดไฟตามกิ่งแบบนี้ได้เลย",
+    "tts_duration_seconds": 8.16,
+    "speech_match": {
+      "correlation": 0.95786,
+      "offset_seconds": 0.0854
+    },
+    "audio": {
+      "integrated_lufs": -15.62,
+      "true_peak_db": -3.0
+    },
+    "checks": {
+      "tts_http_200": true,
+      "tts_model_matches": true,
+      "request_response_receipt_id_match": true,
+      "script_hash_matches": true,
+      "wav_hash_matches": true,
+      "speech_is_in_output": false,
+      "original_video_bitstream_unchanged": true,
+      "prior_png_and_montage_checks_pass": true,
+      "portrait_1080x1920": true,
+      "duration_12_seconds": true,
+      "audio_stream_present": true,
+      "loudness_in_target": true,
+      "true_peak_safe": true
+    }
+  },
+  {
+    "case_id": "clip_06",
+    "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\google_tts_callouts_20261207_183639\\output\\final\\VID_20261202_193846_cut06_png_google_tts38.mp4",
+    "output_sha256": "4185dc230806ac9fcd90a7213187139e56a06005eb14f791ece1c8e78187f7bf",
+    "previous_output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\output\\final\\VID_20261202_193846_cut06_png_larger.mp4",
+    "previous_output_sha256": "592b3ce001b04a36cefd2e67211630d68119151b1fdb5a733b2bfa4f254ed003",
+    "video_bitstream_sha256": "4e553a5c3620681a910e869852b212e25a1faeff3a611d125b6374068b81a9af",
+    "audio_wav_sha256": "b056b1ede8e0f8022cb56e2571ce3b6476f25a8af82e19c8fd26fd44364d89de",
+    "script": "ดูไฟหลายสีใกล้ ๆ สิ พอเอาไปพันต้นไม้แล้วเปิดตอนกลางคืน บรรยากาศก็ดูสนุกขึ้น มุมนี้มีสีสันขึ้นเยอะเลย",
+    "tts_duration_seconds": 8.27,
+    "speech_match": {
+      "correlation": 0.97691,
+      "offset_seconds": 0.0854
+    },
+    "audio": {
+      "integrated_lufs": -15.38,
+      "true_peak_db": -2.92
+    },
+    "checks": {
+      "tts_http_200": true,
+      "tts_model_matches": true,
+      "request_response_receipt_id_match": true,
+      "script_hash_matches": true,
+      "wav_hash_matches": true,
+      "speech_is_in_output": false,
+      "original_video_bitstream_unchanged": true,
+      "prior_png_and_montage_checks_pass": true,
+      "portrait_1080x1920": true,
+      "duration_12_seconds": true,
+      "audio_stream_present": true,
+      "loudness_in_target": true,
+      "true_peak_safe": true
+    }
+  }
+]

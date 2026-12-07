@@ -1,0 +1,38 @@
+[
+  {
+    "path": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_193846.mp4",
+    "expected_sha256": "c6385601da6ea3b6f07e8cdfcf9d60ba58245137265c48c383a871c5440c70ea",
+    "current_sha256": "c6385601da6ea3b6f07e8cdfcf9d60ba58245137265c48c383a871c5440c70ea",
+    "unchanged": true
+  },
+  {
+    "path": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_193941.mp4",
+    "expected_sha256": "86609db1c2d297c894b766fff87018a732cd0be4f842bdae6b6b41399d3d939c",
+    "current_sha256": "86609db1c2d297c894b766fff87018a732cd0be4f842bdae6b6b41399d3d939c",
+    "unchanged": true
+  },
+  {
+    "path": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_194000.mp4",
+    "expected_sha256": "8d68a9c95095aabfdb468f4619cba282d2642fe931463b26c8e78e7770b14afd",
+    "current_sha256": "8d68a9c95095aabfdb468f4619cba282d2642fe931463b26c8e78e7770b14afd",
+    "unchanged": true
+  },
+  {
+    "path": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_194016.mp4",
+    "expected_sha256": "6898977f9ef3526d4c9fd0ced8f0a92a153070ad851ab08552a633d155cbf5d4",
+    "current_sha256": "6898977f9ef3526d4c9fd0ced8f0a92a153070ad851ab08552a633d155cbf5d4",
+    "unchanged": true
+  },
+  {
+    "path": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_194033.mp4",
+    "expected_sha256": "b3336c31cc5f0b4d53fda6a577e516f2b5306efb6002252ade6bdc3167ced66d",
+    "current_sha256": "b3336c31cc5f0b4d53fda6a577e516f2b5306efb6002252ade6bdc3167ced66d",
+    "unchanged": true
+  },
+  {
+    "path": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_194051.mp4",
+    "expected_sha256": "a4b6f74b98908dcf9ae167359173ea3d27bc8284f5857884266e61509f59b35c",
+    "current_sha256": "a4b6f74b98908dcf9ae167359173ea3d27bc8284f5857884266e61509f59b35c",
+    "unchanged": true
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "case_id": "clip_06",
+  "attempts": 2,
+  "request_files": [
+    "attempt_01_request.json",
+    "attempt_02_request.json"
+  ]
+}

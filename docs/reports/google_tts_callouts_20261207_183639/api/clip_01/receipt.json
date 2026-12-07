@@ -1,0 +1,16 @@
+{
+  "provider": "gemini_38",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Kore",
+  "voice_label": "Kore · เสียงผู้หญิง · ชัดเจน",
+  "tone_profile": "tiktok",
+  "style": "Contemporary Central Thai TikTok product creator talking to camera. Start with an immediate, bright rising hook. Speak briskly in short conversational beats, emphasize the product name and its key benefit, then land the ending with a casual smile. Use clear Thai tones and natural pitch movement.",
+  "api_key_slot": 1,
+  "duration_seconds": 5.15,
+  "bytes": 254960,
+  "script_sha256": "e6b0ad601e1aacc01cf29b63a01e28706fbbb0e38e806000761f7a73a0cd8885",
+  "audio_sha256": "fcc0c16c358cc158565af47337949ef99111e633152572b0e729474cb4916e3d",
+  "http": 200,
+  "request_id": "8a869508-9391-44f4-b72a-d1cb9a706f31",
+  "script": "ไฟเส้นนี้สีสวยมาก เอาไปพันกิ่งไม้ตอนกลางคืนแล้ว ดูน่ารักขึ้นเลย"
+}

@@ -1,0 +1,4 @@
+This task uses chat and MCP; no Browser UI Generate action or UI-side request ID was captured.
+In the prior run node_repl Browser returned Transport closed twice and CUA rejected file:// with an explicit no-workaround policy.
+That rejected route was not retried or bypassed in this run. The attached user image and extracted video frames are not UI screenshots.
+Required: an authorized real UI flow with visible request ID and five screenshots per case, or a change in acceptance criteria.

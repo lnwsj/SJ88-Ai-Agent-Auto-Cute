@@ -19,6 +19,13 @@ class VisualCallout(TypedDict):
     start: float
     end: float
     text: str
+    art_path: NotRequired[str]
+    mode: NotRequired[str]
+    art_sha256: NotRequired[str]
+    text_sha256: NotRequired[str]
+    max_width_percent: NotRequired[float]
+    max_height_percent: NotRequired[float]
+    top_percent: NotRequired[float]
 
 
 class ProductBox(TypedDict):

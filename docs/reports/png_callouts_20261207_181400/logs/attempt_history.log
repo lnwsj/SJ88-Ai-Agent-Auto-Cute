@@ -1,0 +1,6 @@
+RCA: the old ASS callout used font size 56 on 1080x1920; the user requested larger image-based text.
+Generated: 12 transparent PNGs, one per callout per output; words inspected visually.
+Pilot: MCP 400 rendered the two PNG callouts on the first 10-shot montage.
+Final: MCP 401-406 rendered six outputs; real frame timing, audio stream hash and source hashes checked.
+Verification pilot: MCP 400 rerun after validation changes; output and two PNG receipts succeeded.
+Acceptance remains blocked by absent Browser UI screenshots and UI/API binding.

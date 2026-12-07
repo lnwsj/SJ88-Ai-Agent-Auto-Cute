@@ -980,6 +980,7 @@ def burn_ass_to_mp4(
     cover_art_width_percent: float = 82.0,
     cover_art_height_percent: float = 22.0,
     cover_art_top_percent: float = 3.5,
+    callout_art_overlays: list[dict[str, Any]] | None = None,
     width: int | None = None,
     height: int | None = None,
 ) -> str:
@@ -999,28 +1000,42 @@ def burn_ass_to_mp4(
                 else ["-c:v", "libx264", "-preset", "medium", "-crf", "18"]
             )
             cmd = [ffmpeg, "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", str(src_mp4)]
+            image_overlays: list[dict[str, Any]] = []
             if cover_art_path and cover_duration_sec is not None and cover_duration_sec > 0:
-                if not cover_art_path.is_file():
-                    raise FileNotFoundError(f"ไม่พบภาพปกที่ระบุ: {cover_art_path}")
+                image_overlays.append({
+                    "path": cover_art_path, "start": 0.0, "end": float(cover_duration_sec),
+                    "max_width_percent": cover_art_width_percent, "max_height_percent": cover_art_height_percent,
+                    "top_percent": cover_art_top_percent,
+                })
+            image_overlays.extend(callout_art_overlays or [])
+            if image_overlays:
                 display = probe_video(src_mp4)
                 display_width = int(display["width"])
                 display_height = int(display["height"])
                 if not display_width or not display_height:
-                    raise ValueError("ต้องระบุ width และ height เมื่อตั้ง cover_art_path")
-                art_max_width = max(2, int(round(display_width * cover_art_width_percent / 100.0)))
-                art_max_height = max(2, int(round(display_height * cover_art_height_percent / 100.0)))
-                art_top = max(0, int(round(display_height * cover_art_top_percent / 100.0)))
-                art_filter = (
-                    f"[0:v]ass='{_filter_path(ass_path)}':fontsdir='{_filter_path(fonts_dir)}'[base];"
-                    f"[1:v]format=rgba,scale={art_max_width}:{art_max_height}:"
-                    "force_original_aspect_ratio=decrease:force_divisible_by=2,setsar=1[art];"
-                    f"[base][art]overlay=x=(W-w)/2:y={art_top}:format=auto:shortest=1:"
-                    f"enable='lt(t,{cover_duration_sec:.3f})'[vout]"
-                )
-                cmd.extend([
-                    "-loop", "1", "-framerate", "30", "-i", str(cover_art_path),
-                    "-filter_complex", art_filter, "-map", "[vout]", "-map", "0:a?",
-                ])
+                    raise ValueError("อ่านขนาดวิดีโอสำหรับวางภาพ PNG ไม่ได้")
+                filters = [f"[0:v]ass='{_filter_path(ass_path)}':fontsdir='{_filter_path(fonts_dir)}'[base0]"]
+                for index, overlay in enumerate(image_overlays, 1):
+                    path = Path(overlay["path"])
+                    if not path.is_file():
+                        raise FileNotFoundError(f"ไม่พบภาพ PNG ที่ระบุ: {path}")
+                    start, end = float(overlay["start"]), float(overlay["end"])
+                    if start < 0 or end <= start:
+                        raise ValueError("เวลาเริ่ม/จบของภาพ PNG ไม่ถูกต้อง")
+                    art_max_width = max(2, int(round(display_width * float(overlay["max_width_percent"]) / 100.0)))
+                    art_max_height = max(2, int(round(display_height * float(overlay["max_height_percent"]) / 100.0)))
+                    art_top = max(0, int(round(display_height * float(overlay["top_percent"]) / 100.0)))
+                    cmd.extend(["-loop", "1", "-framerate", "30", "-i", str(path)])
+                    filters.append(
+                        f"[{index}:v]format=rgba,scale={art_max_width}:{art_max_height}:"
+                        f"force_original_aspect_ratio=decrease:force_divisible_by=2,setsar=1[art{index}]"
+                    )
+                    filters.append(
+                        f"[base{index-1}][art{index}]overlay=x=(W-w)/2:y={art_top}:format=auto:shortest=1:"
+                        f"enable='gte(t,{start:.3f})*lt(t,{end:.3f})'[base{index}]"
+                    )
+                cmd.extend(["-filter_complex_threads", "1", "-filter_complex", ";".join(filters),
+                            "-map", f"[base{len(image_overlays)}]", "-map", "0:a?"])
             else:
                 cmd.extend(["-vf", vf])
             cmd.extend([

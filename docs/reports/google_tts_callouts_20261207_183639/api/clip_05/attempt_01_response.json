@@ -1,0 +1,50 @@
+{
+  "request_id": "4609c37a-f6ec-4562-ac67-f61241a212f3",
+  "http_status": 200,
+  "duration_seconds": 3.61,
+  "body": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 185,
+      "total_input_tokens": 27,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 27
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 158,
+      "output_tokens_by_modality": [
+        {
+          "modality": "audio",
+          "tokens": 158
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 0,
+      "initial_input_tokens": 27
+    },
+    "created": "2026-12-07T11:37:51Z",
+    "updated": "2026-12-07T11:37:51Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "content": [
+          {
+            "data": {
+              "omitted": "audio binary",
+              "bytes": 310640,
+              "sha256": "0f49fc44cf18de71d77b1cb4cc97a45b6e191289102eb14f0a73710b2e6556cf"
+            },
+            "mime_type": "audio/wav",
+            "type": "audio"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

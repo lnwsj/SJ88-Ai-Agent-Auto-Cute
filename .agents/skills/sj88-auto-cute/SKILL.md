@@ -127,6 +127,10 @@ When the user requests generated artwork on video covers, create one fresh trans
 
 For a folder of related videos, use `autocute_render` with `cut_mode=autocute`, select short shots from as many sources as fit each output, and inspect the actual rendered cuts. The default shot range is 1.2–1.8 seconds; set `target_sec` for the desired duration. The normal multi-output planner avoids overlapping source windows within an output and may reuse footage between outputs. `--outputs max` retains its separate cross-batch non-reuse policy. For original audio, the shot's own source audio follows each cut; silence trimming is skipped for the montage to preserve the planned shots. Supply one freshly generated `cover_art_paths` entry per output when using image covers. See [varied montage guide](../../../docs/VARIED_MONTAGE.md).
 
+## Readable PNG Callouts
+
+When the user requests image-based text during the video, create one fresh transparent PNG per message per output, with the exact Thai text rendered by image generation. Use `scripts/generate_callout_art_prompts.py`, generate each image in chat, visually verify spelling and alpha, and pass its `art_path`, text and time interval through MCP `callouts` or `callouts_by_output`. The renderer shows the PNG near the top up to 90% video width and 15% height. Inspect actual video frames at both callout times and outside the intervals. A missing or invalid PNG must fail; do not silently replace the requested image with plain text. See [PNG callout guide](../../../docs/CALLOUT_PNG_GENERATION.md).
+
 ## Mandatory Verification Checklist
 
 1. Check `output/manifest.json` → `schema` is `sj88.autocute.manifest.v1`, `outputs[i].qa.passed == true`, `errors == []`, `qa.audio.integrated_lufs` in `-16.5..-13.0 LUFS` (even with BGM), `qa.visual_cover_diff.cover_visible_early == true`, `qa.audio.clipping_risk == false`.

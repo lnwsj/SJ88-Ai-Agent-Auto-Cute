@@ -147,6 +147,7 @@ class AutoCuteConfig:
     callout_count: int = 3
     callout_bg: str = "#C81D25"
     callouts_override: list[dict[str, Any]] = field(default_factory=list)
+    callouts_by_output: list[list[dict[str, Any]]] = field(default_factory=list)
     animate_overlays: bool = True
     text_anim: str = "slide_alt"    # slide_alt | slide_lr | slide_rl | whip_pan | slide_up | drop_in | zoom_pop | pop | none
     sub_anim: str = ""              # "" (inherit text_anim) or explicit subtitle animation preset

@@ -1,0 +1,28 @@
+{
+  "jsonrpc": "2.0",
+  "id": 406,
+  "method": "tools/call",
+  "params": {
+    "name": "autocute_patch",
+    "arguments": {
+      "cache_dir": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\.cache\\VID_20261202_193846_cut06",
+      "output_dir": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\output\\final",
+      "callouts": [
+        {
+          "start": 3.15,
+          "end": 6.0,
+          "text": "ไฟหลายสีใกล้ ๆ",
+          "art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_06_callout_1.png"
+        },
+        {
+          "start": 9.1,
+          "end": 11.75,
+          "text": "ประดับตามกิ่งไม้",
+          "art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_06_callout_2.png"
+        }
+      ],
+      "enable_subtitles": false,
+      "suffix": "png_larger"
+    }
+  }
+}

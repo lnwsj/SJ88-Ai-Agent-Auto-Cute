@@ -308,7 +308,9 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             fit_mode=cfg.fit_mode,
         )
         cover_lines = resolve_cover_lines(cfg, display_script, vision_data)
-        raw_callouts = cfg.callouts_override or vision_data.get("visual_callouts") or []
+        if cfg.callouts_by_output and len(cfg.callouts_by_output) != 1:
+            raise ValueError("โหมดภาพนิ่งหนึ่ง output ต้องมี callouts_by_output หนึ่งรายการ")
+        raw_callouts = (cfg.callouts_by_output[0] if cfg.callouts_by_output else cfg.callouts_override) or vision_data.get("visual_callouts") or []
         sfx_meta: dict[str, Any] = {"sfx_used": False, "event_count": 0}
         if cfg.sfx:
             evs = [(0.08, "pop")] + [(s["start"], "whoosh") for s in segs[1:]] + [(float(c["start"]), "pop") for c in raw_callouts if float(c.get("start", 0)) >= 2.5]
@@ -551,12 +553,15 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             raise FileNotFoundError("ไม่พบภาพปก: " + ", ".join(missing_covers))
     elif cfg.cover_art_path and n_outputs > 1:
         raise ValueError("หลายเอาต์พุตต้องระบุ cover_art_paths แยกตามแต่ละคลิป")
+    if cfg.callouts_by_output and len(cfg.callouts_by_output) != n_outputs:
+        raise ValueError(f"ต้องระบุ callouts_by_output ให้ครบ {n_outputs} รายการ ตามจำนวนเอาต์พุต")
 
     outputs_summary: list[dict[str, Any]] = []
 
     for out_idx in range(1, n_outputs + 1):
         clip_started = time.time()
         output_cover_art = Path(cfg.cover_art_paths[out_idx - 1]) if cfg.cover_art_paths else cfg.cover_art_path
+        output_callouts = cfg.callouts_by_output[out_idx - 1] if cfg.callouts_by_output else cfg.callouts_override
         v_spec = variant_specs[out_idx - 1]
         if cfg.sku.strip():
             stem = allocate_sku_stem(cfg.output_dir, cfg.sku)
@@ -653,7 +658,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             voice_wav = cfg.output_dir / f"{stem}_voice.wav"
             shutil.copyfile(orig_wav, voice_wav)
             opening_frames = extract_frames(muxed_mp4, cache_dir / "opening_frames", count=4, opening_seconds=3.0)
-            raw_callouts = list(cfg.callouts_override)
+            raw_callouts = list(output_callouts)
             cover_lines = resolve_cover_lines(cfg, display_script, vision_data)
             final_duration = float(mux_info["duration"])
             asr_observed = whisper_meta.get("asr_text", "")
@@ -710,7 +715,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             mux_info = mux_video_and_audio(cut_mp4, voice_wav, muxed_mp4, mode=cfg.mix_mode, original_volume=cfg.original_volume)
             final_duration = float(mux_info["duration"] or dsp_meta["duration_seconds"])
             opening_frames = extract_frames(muxed_mp4, cache_dir / "opening_frames", count=4, opening_seconds=3.0)
-            raw_callouts = list(cfg.callouts_override)
+            raw_callouts = list(output_callouts)
             hooks = choose_spoken_hooks(display_script, max_lines=3)
             cover_lines = clean_cover_lines(
                 cfg.cover_lines_override or ((hooks.get("selected_hook") or {}).get("lines") or []), 3
@@ -764,7 +769,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
                 need_vision = (
                     not cfg.script_override.strip()
                     or (cfg.enable_cover and cfg.cover_source == "vision" and not cfg.cover_lines_override)
-                    or (cfg.enable_callouts and not cfg.callouts_override)
+                    or (cfg.enable_callouts and not output_callouts)
                     or audio_first
                 )
                 if need_vision:
@@ -793,7 +798,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
                     eff_end_card = tl_end
 
             raw_script = cfg.script_override.strip() or (v_spec["script"] if v_spec else vision_data.get("script", ""))
-            raw_callouts = cfg.callouts_override or (v_spec["visual_callouts"] if v_spec else (vision_data.get("visual_callouts") or []))
+            raw_callouts = output_callouts or (v_spec["visual_callouts"] if v_spec else (vision_data.get("visual_callouts") or []))
             cover_lines = resolve_cover_lines(cfg, strip_dialogue_markers(raw_script), vision_data, variant_cover=(v_spec["cover_lines"] if v_spec else None))
 
             # v5 Pre-TTS E-Commerce Compliance Guard (TikTok Shop / Shopee / Thai FDA)

@@ -1,0 +1,56 @@
+[
+  {
+    "case_id": "clip_01",
+    "script": "ไฟเส้นนี้สีสวยมาก เอาไปพันกิ่งไม้ตอนกลางคืนแล้วดูน่ารักขึ้นเลย ใครอยากเพิ่มสีสันให้มุมสวน ลองดูแบบนี้นะ",
+    "transcript": "ไฟเซ็นนี้สีสวยมาก เอาไปพันกินมายตอนกันคืนแล้วดูน่ารักคืนเลย ใครอยากเพิ่มสิสันให้มุ่มส่วน ลองดูแบบนี้นะ",
+    "normalized_similarity": 0.8744,
+    "model": "faster-whisper-small",
+    "language": "th",
+    "interpretation": "machine recognition only, not human listening"
+  },
+  {
+    "case_id": "clip_02",
+    "script": "ใครอยากแต่งสวน ลองเอาไฟหลายสีแบบนี้พันต้นไม้ พอเปิดตอนค่ำ แสงแต่ละสีก็ช่วยให้มุมนี้ดูสดใสขึ้นเลย",
+    "transcript": "ใครอยากแต่งส่วนลองเอาไฟหลายสีแบบนี้ พันต้นไม้ พบเปิดตอนคำ แสงแต่ละสีก็ช่วยให้มุมนี้ดูสดใส",
+    "normalized_similarity": 0.9385,
+    "model": "faster-whisper-small",
+    "language": "th",
+    "interpretation": "machine recognition only, not human listening"
+  },
+  {
+    "case_id": "clip_03",
+    "script": "ชอบความหลากสีของไฟเส้นนี้มาก เปิดตอนค่ำแล้วมุมต้นไม้ดูสดใสขึ้น ลองจัดตามกิ่งให้กระจายแบบนี้ก็น่ารักนะ",
+    "transcript": "ชอบความหลากสีของไฟแซนนี้มาก เปิดตอนข้ามล้มมต้นมายดูสดใสขึ้น ลองจัดตามกินให้กระใจแบบนี้ ก็น่ารักนะ",
+    "normalized_similarity": 0.8705,
+    "model": "faster-whisper-small",
+    "language": "th",
+    "interpretation": "machine recognition only, not human listening"
+  },
+  {
+    "case_id": "clip_04",
+    "script": "ลองเอาไฟเส้นเล็ก ๆ ไปพันตามกิ่งไม้ พอเปิดตอนกลางคืนแล้ว แสงหลายสีก็ช่วยให้มุมสวนดูน่ามองขึ้นเลย",
+    "transcript": "ลองเอาไฟเซ็ดเล็กๆ ไปพันตามกินหมาย เพราะเปิดตอนกันคือแล้ว แสงลาย 4 ก็ช่วยให้มุมส่วนดูหน้ามองคือเลย",
+    "normalized_similarity": 0.776,
+    "model": "faster-whisper-small",
+    "language": "th",
+    "interpretation": "machine recognition only, not human listening"
+  },
+  {
+    "case_id": "clip_05",
+    "script": "ไฟหลายสีแบบนี้ เอามาตกแต่งต้นไม้ตอนค่ำแล้วดูเพลินมาก ใครชอบมุมสวนมีสีสัน ลองจัดไฟตามกิ่งแบบนี้ได้เลย",
+    "transcript": "ไฟหลายสีแบบนี้ เอามาตกแต่งต้นมายตอนคำ แล้วดูเพิ่นมาก ใครชอบมุมส่วนมีสีสัน ลองจัดไฟตามกิ่งแมบนี้ได้เลย",
+    "normalized_similarity": 0.9485,
+    "model": "faster-whisper-small",
+    "language": "th",
+    "interpretation": "machine recognition only, not human listening"
+  },
+  {
+    "case_id": "clip_06",
+    "script": "ดูไฟหลายสีใกล้ ๆ สิ พอเอาไปพันต้นไม้แล้วเปิดตอนกลางคืน บรรยากาศก็ดูสนุกขึ้น มุมนี้มีสีสันขึ้นเยอะเลย",
+    "transcript": "ดูไฟหลายสีเก็บไกล พอเอาไปพันต้นไม้แล้วเปิดตั้งคืน บัญญากาศก็ดูสนุกขึ้น มุมนี้มีสีสันขึ้นเยอะเลย",
+    "normalized_similarity": 0.877,
+    "model": "faster-whisper-small",
+    "language": "th",
+    "interpretation": "machine recognition only, not human listening"
+  }
+]

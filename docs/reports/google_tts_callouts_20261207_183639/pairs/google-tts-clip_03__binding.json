@@ -1,0 +1,15 @@
+{
+  "pair_id": "google-tts-clip_03",
+  "screenshots": [],
+  "request_file": "api/final/clip_03/attempt_01_request.json",
+  "response_file": "api/final/clip_03/attempt_01_response.json",
+  "timing_file": "api/final/clip_03/timing.json",
+  "request_id": "013206e7-8520-457f-94ab-e9dd15bdc5f1",
+  "request_id_scope": "local audit ID",
+  "api_request_response_id_match": true,
+  "api_model_and_text_hash_match": true,
+  "request_id_match": false,
+  "mode_text_hash_match": false,
+  "reason": "No Browser UI state or screenshots exist to bind to this API request.",
+  "pair_verdict": "FAIL"
+}

@@ -1,0 +1,16 @@
+{
+  "provider": "gemini_38",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Kore",
+  "voice_label": "Kore · เสียงผู้หญิง · ชัดเจน",
+  "tone_profile": "tiktok",
+  "style": "Contemporary Central Thai TikTok product creator talking to camera. Start with an immediate, bright rising hook. Speak briskly in short conversational beats, emphasize the product name and its key benefit, then land the ending with a casual smile. Use clear Thai tones and natural pitch movement.",
+  "api_key_slot": 1,
+  "duration_seconds": 8.16,
+  "bytes": 399440,
+  "script_sha256": "5076add04e37ca766248e98ef969e795fdfeab06c9519e5e41fc67301a5fb565",
+  "audio_sha256": "fe93e03b2f4b3013fc28ab284a7d490ac0d68b92f940be806f603d24a207fdd0",
+  "http": 200,
+  "request_id": "49801f93-d916-4fde-bf2a-ea67a18c6509",
+  "script": "ไฟหลายสีแบบนี้ เอามาตกแต่งต้นไม้ตอนค่ำแล้วดูเพลินมาก ใครชอบมุมสวนมีสีสัน ลองจัดไฟตามกิ่งแบบนี้ได้เลย"
+}

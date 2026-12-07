@@ -1,0 +1,488 @@
+[
+  {
+    "index": 1,
+    "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\output\\final\\VID_20261202_193846_cut01_png_larger.mp4",
+    "source_video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut01_edited.mp4",
+    "output_sha256": "42f8a33e3ef3e287007780e67b808b5531a9bdc2375c1c9a972fa46ffaa0dae9",
+    "baseline_sha256": "0d7446c074cd0f05b51f9a8845bbcdb8de51a35b524c18295c9bf17d49a9e0e6",
+    "checks": {
+      "request_response_id_match": true,
+      "api_ok": true,
+      "output_sha256_matches": true,
+      "portrait_1080x1920": true,
+      "duration_12_seconds": true,
+      "audio_stream_copied": true,
+      "baseline_matches_previous_manifest": true,
+      "baseline_has_10_shots_from_6_sources": true,
+      "two_png_callouts": true,
+      "art_sha256_matches": true,
+      "qa_passed": true,
+      "visible_during_first": true,
+      "visible_during_second": true,
+      "absent_between": true,
+      "absent_after": true
+    },
+    "differences": [
+      {
+        "time_seconds": 3.05,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      },
+      {
+        "time_seconds": 4.5,
+        "should_show_callout": true,
+        "top_region_changed_ratio": 0.2511
+      },
+      {
+        "time_seconds": 7.0,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      },
+      {
+        "time_seconds": 10.4,
+        "should_show_callout": true,
+        "top_region_changed_ratio": 0.2495
+      },
+      {
+        "time_seconds": 11.9,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      }
+    ],
+    "callouts": [
+      {
+        "start": 3.15,
+        "end": 6.0,
+        "text": "ไฟหลายสีใกล้ ๆ",
+        "mode": "png_image_art",
+        "art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_01_callout_1.png",
+        "art_sha256": "b22fc2eb8cd644a933d3517e26981cef56ef61d6444a8d51a508eec03bed2d33",
+        "text_sha256": "78207fd260dad5b07183ba44893f65dc949a473cf8ea03fd079909e7c53ff486",
+        "max_width_percent": 90.0,
+        "max_height_percent": 15.0,
+        "top_percent": 6.2
+      },
+      {
+        "start": 9.1,
+        "end": 11.75,
+        "text": "ประดับตามกิ่งไม้",
+        "mode": "png_image_art",
+        "art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_01_callout_2.png",
+        "art_sha256": "ba2835acfce01c747913a91d4a90aae2126e5aee6843663cec0eb7285656bfef",
+        "text_sha256": "d7a4686e2158710e2355303e01d852517734e4843e4e95df2f0b41cea7124b03",
+        "max_width_percent": 90.0,
+        "max_height_percent": 15.0,
+        "top_percent": 6.2
+      }
+    ],
+    "frame_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\frames\\clip_01_timing.jpg",
+    "warnings": [
+      "audio_too_quiet"
+    ]
+  },
+  {
+    "index": 2,
+    "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\output\\final\\VID_20261202_193846_cut02_png_larger.mp4",
+    "source_video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut02_edited.mp4",
+    "output_sha256": "47c37a6c3d5cad68c72300bab4927132230e28876cf04a98e6fb1c9e8e54d3d4",
+    "baseline_sha256": "b6c735b93f3ca708c5fea43280ce28f70db21caba7cb697ba2631fef5a4d5530",
+    "checks": {
+      "request_response_id_match": true,
+      "api_ok": true,
+      "output_sha256_matches": true,
+      "portrait_1080x1920": true,
+      "duration_12_seconds": true,
+      "audio_stream_copied": true,
+      "baseline_matches_previous_manifest": true,
+      "baseline_has_10_shots_from_6_sources": true,
+      "two_png_callouts": true,
+      "art_sha256_matches": true,
+      "qa_passed": true,
+      "visible_during_first": true,
+      "visible_during_second": true,
+      "absent_between": true,
+      "absent_after": true
+    },
+    "differences": [
+      {
+        "time_seconds": 3.05,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      },
+      {
+        "time_seconds": 4.5,
+        "should_show_callout": true,
+        "top_region_changed_ratio": 0.2863
+      },
+      {
+        "time_seconds": 7.0,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      },
+      {
+        "time_seconds": 10.4,
+        "should_show_callout": true,
+        "top_region_changed_ratio": 0.2811
+      },
+      {
+        "time_seconds": 11.9,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      }
+    ],
+    "callouts": [
+      {
+        "start": 3.15,
+        "end": 6.0,
+        "text": "ไฟหลายสีใกล้ ๆ",
+        "mode": "png_image_art",
+        "art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_02_callout_1.png",
+        "art_sha256": "71c9bd312232f99054c000cad51ce900c6cc1c45cc7f250ab2cdac5a0bcd8890",
+        "text_sha256": "78207fd260dad5b07183ba44893f65dc949a473cf8ea03fd079909e7c53ff486",
+        "max_width_percent": 90.0,
+        "max_height_percent": 15.0,
+        "top_percent": 6.2
+      },
+      {
+        "start": 9.1,
+        "end": 11.75,
+        "text": "ประดับตามกิ่งไม้",
+        "mode": "png_image_art",
+        "art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_02_callout_2.png",
+        "art_sha256": "fc7c9e4d080dda237639d554b9390268087145d580a6260cab7c62b1ade465b3",
+        "text_sha256": "d7a4686e2158710e2355303e01d852517734e4843e4e95df2f0b41cea7124b03",
+        "max_width_percent": 90.0,
+        "max_height_percent": 15.0,
+        "top_percent": 6.2
+      }
+    ],
+    "frame_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\frames\\clip_02_timing.jpg",
+    "warnings": [
+      "audio_too_quiet"
+    ]
+  },
+  {
+    "index": 3,
+    "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\output\\final\\VID_20261202_193846_cut03_png_larger.mp4",
+    "source_video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut03_edited.mp4",
+    "output_sha256": "caab26aa21fd3f7ef4957d8b8ae87e77adab16234c3bf002bf61ee64be845a71",
+    "baseline_sha256": "914c121ac8b07153ec76554c33358d1bdb0f6e239f80c9af894e24e29c9b09fe",
+    "checks": {
+      "request_response_id_match": true,
+      "api_ok": true,
+      "output_sha256_matches": true,
+      "portrait_1080x1920": true,
+      "duration_12_seconds": true,
+      "audio_stream_copied": true,
+      "baseline_matches_previous_manifest": true,
+      "baseline_has_10_shots_from_6_sources": true,
+      "two_png_callouts": true,
+      "art_sha256_matches": true,
+      "qa_passed": true,
+      "visible_during_first": true,
+      "visible_during_second": true,
+      "absent_between": true,
+      "absent_after": true
+    },
+    "differences": [
+      {
+        "time_seconds": 3.05,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      },
+      {
+        "time_seconds": 4.5,
+        "should_show_callout": true,
+        "top_region_changed_ratio": 0.2935
+      },
+      {
+        "time_seconds": 7.0,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      },
+      {
+        "time_seconds": 10.4,
+        "should_show_callout": true,
+        "top_region_changed_ratio": 0.3018
+      },
+      {
+        "time_seconds": 11.9,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      }
+    ],
+    "callouts": [
+      {
+        "start": 3.15,
+        "end": 6.0,
+        "text": "ไฟหลายสีใกล้ ๆ",
+        "mode": "png_image_art",
+        "art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_03_callout_1.png",
+        "art_sha256": "ea14f0345f8b152455f6c56a2692f18d999fb8e4fc193b01c94af57d7c7b05be",
+        "text_sha256": "78207fd260dad5b07183ba44893f65dc949a473cf8ea03fd079909e7c53ff486",
+        "max_width_percent": 90.0,
+        "max_height_percent": 15.0,
+        "top_percent": 6.2
+      },
+      {
+        "start": 9.1,
+        "end": 11.75,
+        "text": "ประดับตามกิ่งไม้",
+        "mode": "png_image_art",
+        "art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_03_callout_2.png",
+        "art_sha256": "559b13778fc4e43060505a5613c75b252892d66632609f846ec59618ac4afb4b",
+        "text_sha256": "d7a4686e2158710e2355303e01d852517734e4843e4e95df2f0b41cea7124b03",
+        "max_width_percent": 90.0,
+        "max_height_percent": 15.0,
+        "top_percent": 6.2
+      }
+    ],
+    "frame_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\frames\\clip_03_timing.jpg",
+    "warnings": [
+      "audio_too_quiet"
+    ]
+  },
+  {
+    "index": 4,
+    "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\output\\final\\VID_20261202_193846_cut04_png_larger.mp4",
+    "source_video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut04_edited.mp4",
+    "output_sha256": "b4a2ee855a90d7c3ac30a9e03771b32fe35d3bd913bcc4322ae264a360ed32d8",
+    "baseline_sha256": "35329a05da8d1a982280bc1085a225110e9ad69df0dbd232e9a68af1ab7b0d60",
+    "checks": {
+      "request_response_id_match": true,
+      "api_ok": true,
+      "output_sha256_matches": true,
+      "portrait_1080x1920": true,
+      "duration_12_seconds": true,
+      "audio_stream_copied": true,
+      "baseline_matches_previous_manifest": true,
+      "baseline_has_10_shots_from_6_sources": true,
+      "two_png_callouts": true,
+      "art_sha256_matches": true,
+      "qa_passed": true,
+      "visible_during_first": true,
+      "visible_during_second": true,
+      "absent_between": true,
+      "absent_after": true
+    },
+    "differences": [
+      {
+        "time_seconds": 3.05,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      },
+      {
+        "time_seconds": 4.5,
+        "should_show_callout": true,
+        "top_region_changed_ratio": 0.2386
+      },
+      {
+        "time_seconds": 7.0,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      },
+      {
+        "time_seconds": 10.4,
+        "should_show_callout": true,
+        "top_region_changed_ratio": 0.2573
+      },
+      {
+        "time_seconds": 11.9,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      }
+    ],
+    "callouts": [
+      {
+        "start": 3.15,
+        "end": 6.0,
+        "text": "ไฟหลายสีใกล้ ๆ",
+        "mode": "png_image_art",
+        "art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_04_callout_1.png",
+        "art_sha256": "e8dae41c5104f93fbef047fe548663a4aa012736e06883683c96f2fdd94689f7",
+        "text_sha256": "78207fd260dad5b07183ba44893f65dc949a473cf8ea03fd079909e7c53ff486",
+        "max_width_percent": 90.0,
+        "max_height_percent": 15.0,
+        "top_percent": 6.2
+      },
+      {
+        "start": 9.1,
+        "end": 11.75,
+        "text": "ประดับตามกิ่งไม้",
+        "mode": "png_image_art",
+        "art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_04_callout_2.png",
+        "art_sha256": "5a00ebbd5d440f5974a618f0a844be4fdbd61c2922be2596fab01e6f9ecbd6d0",
+        "text_sha256": "d7a4686e2158710e2355303e01d852517734e4843e4e95df2f0b41cea7124b03",
+        "max_width_percent": 90.0,
+        "max_height_percent": 15.0,
+        "top_percent": 6.2
+      }
+    ],
+    "frame_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\frames\\clip_04_timing.jpg",
+    "warnings": [
+      "audio_too_quiet"
+    ]
+  },
+  {
+    "index": 5,
+    "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\output\\final\\VID_20261202_193846_cut05_png_larger.mp4",
+    "source_video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut05_edited.mp4",
+    "output_sha256": "d839c206edc27a1eb15d43b7ac96386e3f756a6928fbcf603b6e23bdf8442119",
+    "baseline_sha256": "f98d0a0afab1ccbeb2f732860bc76765858502b85218dfae7e4fef1f52c9541a",
+    "checks": {
+      "request_response_id_match": true,
+      "api_ok": true,
+      "output_sha256_matches": true,
+      "portrait_1080x1920": true,
+      "duration_12_seconds": true,
+      "audio_stream_copied": true,
+      "baseline_matches_previous_manifest": true,
+      "baseline_has_10_shots_from_6_sources": true,
+      "two_png_callouts": true,
+      "art_sha256_matches": true,
+      "qa_passed": true,
+      "visible_during_first": true,
+      "visible_during_second": true,
+      "absent_between": true,
+      "absent_after": true
+    },
+    "differences": [
+      {
+        "time_seconds": 3.05,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      },
+      {
+        "time_seconds": 4.5,
+        "should_show_callout": true,
+        "top_region_changed_ratio": 0.2936
+      },
+      {
+        "time_seconds": 7.0,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      },
+      {
+        "time_seconds": 10.4,
+        "should_show_callout": true,
+        "top_region_changed_ratio": 0.2868
+      },
+      {
+        "time_seconds": 11.9,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      }
+    ],
+    "callouts": [
+      {
+        "start": 3.15,
+        "end": 6.0,
+        "text": "ไฟหลายสีใกล้ ๆ",
+        "mode": "png_image_art",
+        "art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_05_callout_1.png",
+        "art_sha256": "767595c146a50593f1cf4f9a7cf842562069217b372bbd858d75c9f4c6225e00",
+        "text_sha256": "78207fd260dad5b07183ba44893f65dc949a473cf8ea03fd079909e7c53ff486",
+        "max_width_percent": 90.0,
+        "max_height_percent": 15.0,
+        "top_percent": 6.2
+      },
+      {
+        "start": 9.1,
+        "end": 11.75,
+        "text": "ประดับตามกิ่งไม้",
+        "mode": "png_image_art",
+        "art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_05_callout_2.png",
+        "art_sha256": "66f3fc349cb80f4f938a693154c3800042b219640b860a7dcb74e34e4d62e534",
+        "text_sha256": "d7a4686e2158710e2355303e01d852517734e4843e4e95df2f0b41cea7124b03",
+        "max_width_percent": 90.0,
+        "max_height_percent": 15.0,
+        "top_percent": 6.2
+      }
+    ],
+    "frame_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\frames\\clip_05_timing.jpg",
+    "warnings": [
+      "audio_too_quiet"
+    ]
+  },
+  {
+    "index": 6,
+    "video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\output\\final\\VID_20261202_193846_cut06_png_larger.mp4",
+    "source_video": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut06_edited.mp4",
+    "output_sha256": "592b3ce001b04a36cefd2e67211630d68119151b1fdb5a733b2bfa4f254ed003",
+    "baseline_sha256": "f3293d9cb7d380ea06cc60a7199cb6dd138d56fd6b3f326afc30c336715b6876",
+    "checks": {
+      "request_response_id_match": true,
+      "api_ok": true,
+      "output_sha256_matches": true,
+      "portrait_1080x1920": true,
+      "duration_12_seconds": true,
+      "audio_stream_copied": true,
+      "baseline_matches_previous_manifest": true,
+      "baseline_has_10_shots_from_6_sources": true,
+      "two_png_callouts": true,
+      "art_sha256_matches": true,
+      "qa_passed": true,
+      "visible_during_first": true,
+      "visible_during_second": true,
+      "absent_between": true,
+      "absent_after": true
+    },
+    "differences": [
+      {
+        "time_seconds": 3.05,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      },
+      {
+        "time_seconds": 4.5,
+        "should_show_callout": true,
+        "top_region_changed_ratio": 0.3182
+      },
+      {
+        "time_seconds": 7.0,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      },
+      {
+        "time_seconds": 10.4,
+        "should_show_callout": true,
+        "top_region_changed_ratio": 0.2836
+      },
+      {
+        "time_seconds": 11.9,
+        "should_show_callout": false,
+        "top_region_changed_ratio": 0.0
+      }
+    ],
+    "callouts": [
+      {
+        "start": 3.15,
+        "end": 6.0,
+        "text": "ไฟหลายสีใกล้ ๆ",
+        "mode": "png_image_art",
+        "art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_06_callout_1.png",
+        "art_sha256": "d707fbae8b56020d37a8f718219992580adca22ef3e2c8a8481a96abf6269b55",
+        "text_sha256": "78207fd260dad5b07183ba44893f65dc949a473cf8ea03fd079909e7c53ff486",
+        "max_width_percent": 90.0,
+        "max_height_percent": 15.0,
+        "top_percent": 6.2
+      },
+      {
+        "start": 9.1,
+        "end": 11.75,
+        "text": "ประดับตามกิ่งไม้",
+        "mode": "png_image_art",
+        "art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_06_callout_2.png",
+        "art_sha256": "a4cd42303a6987ef8dfb1b4f9af5b30ddf0c21f6b6ac1876b51f4e15b0b00758",
+        "text_sha256": "d7a4686e2158710e2355303e01d852517734e4843e4e95df2f0b41cea7124b03",
+        "max_width_percent": 90.0,
+        "max_height_percent": 15.0,
+        "top_percent": 6.2
+      }
+    ],
+    "frame_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\frames\\clip_06_timing.jpg",
+    "warnings": [
+      "audio_too_quiet"
+    ]
+  }
+]

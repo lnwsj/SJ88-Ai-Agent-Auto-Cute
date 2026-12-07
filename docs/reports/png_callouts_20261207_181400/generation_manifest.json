@@ -1,0 +1,126 @@
+{
+  "schema": "sj88.autocute.callout_generation_receipt.v1",
+  "method": "ChatGPT built-in image_gen",
+  "items": [
+    {
+      "output": 1,
+      "message": 1,
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "prompt": "Use case: ads-marketing. Produce a NEW standalone transparent PNG Thai-lettering overlay for a vertical short video, for output 1, message 1. Render EXACTLY this text, verbatim, with accurate Thai spelling and every vowel/tone mark: “ไฟหลายสีใกล้ ๆ”. One big horizontal line only; the lettering should fill most of a wide 3:1 composition and be easy to read at small phone size. Festive dimensional lettering style: premium embossed gold lettering with deep green outline and ivory highlights. Bold heavy Thai type, contrasting rim and subtle shadow, only a few tiny Christmas sparkles around the letters. Transparent outside the lettering, no rectangular background, no full scene, no product, no people, no logo, no numbers, no additional words, no watermark. The input image is for festive lettering style only; do not copy its words or composition.",
+      "reference": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_18 PM-2.png",
+      "original_generated_file": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-641660ce-14b4-499e-b7cb-f38038212297.png",
+      "project_file": "art/clip_01_callout_1.png",
+      "transparent_background": true
+    },
+    {
+      "output": 1,
+      "message": 2,
+      "text": "ประดับตามกิ่งไม้",
+      "prompt": "Use case: ads-marketing. Produce a NEW standalone transparent PNG Thai-lettering overlay for a vertical short video, for output 1, message 2. Render EXACTLY this text, verbatim, with accurate Thai spelling and every vowel/tone mark: “ประดับตามกิ่งไม้”. One big horizontal line only; the lettering should fill most of a wide 3:1 composition and be easy to read at small phone size. Festive dimensional lettering style: premium embossed gold lettering with deep green outline and ivory highlights. Bold heavy Thai type, contrasting rim and subtle shadow, only a few tiny Christmas sparkles around the letters. Transparent outside the lettering, no rectangular background, no full scene, no product, no people, no logo, no numbers, no additional words, no watermark. The input image is for festive lettering style only; do not copy its words or composition.",
+      "reference": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_18 PM-2.png",
+      "original_generated_file": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-5ce51908-9123-4e0e-8d39-3305964cb14f.png",
+      "project_file": "art/clip_01_callout_2.png",
+      "transparent_background": true
+    },
+    {
+      "output": 2,
+      "message": 1,
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "prompt": "Use case: ads-marketing. Produce a NEW standalone transparent PNG Thai-lettering overlay for a vertical short video, for output 2, message 1. Render EXACTLY this text, verbatim, with accurate Thai spelling and every vowel/tone mark: “ไฟหลายสีใกล้ ๆ”. One big horizontal line only; the lettering should fill most of a wide 3:1 composition and be easy to read at small phone size. Festive dimensional lettering style: bright warm yellow lettering with ruby-red border and cheerful mint highlights. Bold heavy Thai type, contrasting rim and subtle shadow, only a few tiny Christmas sparkles around the letters. Transparent outside the lettering, no rectangular background, no full scene, no product, no people, no logo, no numbers, no additional words, no watermark. The input image is for festive lettering style only; do not copy its words or composition.",
+      "reference": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_19 PM-3.png",
+      "original_generated_file": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-afc8c5c7-04f0-4ac7-85d6-bc89e8b7630a.png",
+      "project_file": "art/clip_02_callout_1.png",
+      "transparent_background": true
+    },
+    {
+      "output": 2,
+      "message": 2,
+      "text": "ประดับตามกิ่งไม้",
+      "prompt": "Use case: ads-marketing. Produce a NEW standalone transparent PNG Thai-lettering overlay for a vertical short video, for output 2, message 2. Render EXACTLY this text, verbatim, with accurate Thai spelling and every vowel/tone mark: “ประดับตามกิ่งไม้”. One big horizontal line only; the lettering should fill most of a wide 3:1 composition and be easy to read at small phone size. Festive dimensional lettering style: bright warm yellow lettering with ruby-red border and cheerful mint highlights. Bold heavy Thai type, contrasting rim and subtle shadow, only a few tiny Christmas sparkles around the letters. Transparent outside the lettering, no rectangular background, no full scene, no product, no people, no logo, no numbers, no additional words, no watermark. The input image is for festive lettering style only; do not copy its words or composition.",
+      "reference": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_19 PM-3.png",
+      "original_generated_file": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-2502be25-ce49-45d6-ae28-1ae442161a31.png",
+      "project_file": "art/clip_02_callout_2.png",
+      "transparent_background": true
+    },
+    {
+      "output": 3,
+      "message": 1,
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "prompt": "Use case: ads-marketing. Produce a NEW standalone transparent PNG Thai-lettering overlay for a vertical short video, for output 3, message 1. Render EXACTLY this text, verbatim, with accurate Thai spelling and every vowel/tone mark: “ไฟหลายสีใกล้ ๆ”. One big horizontal line only; the lettering should fill most of a wide 3:1 composition and be easy to read at small phone size. Festive dimensional lettering style: icy white lettering with royal-blue edge and silver snow-crystal accents. Bold heavy Thai type, contrasting rim and subtle shadow, only a few tiny Christmas sparkles around the letters. Transparent outside the lettering, no rectangular background, no full scene, no product, no people, no logo, no numbers, no additional words, no watermark. The input image is for festive lettering style only; do not copy its words or composition.",
+      "reference": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_21 PM-6.png",
+      "original_generated_file": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-333ed16a-acfb-49ff-a0cb-d8e149f11135.png",
+      "project_file": "art/clip_03_callout_1.png",
+      "transparent_background": true
+    },
+    {
+      "output": 3,
+      "message": 2,
+      "text": "ประดับตามกิ่งไม้",
+      "prompt": "Use case: ads-marketing. Produce a NEW standalone transparent PNG Thai-lettering overlay for a vertical short video, for output 3, message 2. Render EXACTLY this text, verbatim, with accurate Thai spelling and every vowel/tone mark: “ประดับตามกิ่งไม้”. One big horizontal line only; the lettering should fill most of a wide 3:1 composition and be easy to read at small phone size. Festive dimensional lettering style: icy white lettering with royal-blue edge and silver snow-crystal accents. Bold heavy Thai type, contrasting rim and subtle shadow, only a few tiny Christmas sparkles around the letters. Transparent outside the lettering, no rectangular background, no full scene, no product, no people, no logo, no numbers, no additional words, no watermark. The input image is for festive lettering style only; do not copy its words or composition.",
+      "reference": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_21 PM-6.png",
+      "original_generated_file": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-753337f2-d7f1-4883-b7fa-5c97b83617b0.png",
+      "project_file": "art/clip_03_callout_2.png",
+      "transparent_background": true
+    },
+    {
+      "output": 4,
+      "message": 1,
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "prompt": "Use case: ads-marketing. Produce a NEW standalone transparent PNG Thai-lettering overlay for a vertical short video, for output 4, message 1. Render EXACTLY this text, verbatim, with accurate Thai spelling and every vowel/tone mark: “ไฟหลายสีใกล้ ๆ”. One big horizontal line only; the lettering should fill most of a wide 3:1 composition and be easy to read at small phone size. Festive dimensional lettering style: ivory and gold lettering with festive red and forest-green outline. Bold heavy Thai type, contrasting rim and subtle shadow, only a few tiny Christmas sparkles around the letters. Transparent outside the lettering, no rectangular background, no full scene, no product, no people, no logo, no numbers, no additional words, no watermark. The input image is for festive lettering style only; do not copy its words or composition.",
+      "reference": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_18 PM-2.png",
+      "original_generated_file": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-cde0ef44-8352-4dba-9ea0-634a29162350.png",
+      "project_file": "art/clip_04_callout_1.png",
+      "transparent_background": true
+    },
+    {
+      "output": 4,
+      "message": 2,
+      "text": "ประดับตามกิ่งไม้",
+      "prompt": "Use case: ads-marketing. Produce a NEW standalone transparent PNG Thai-lettering overlay for a vertical short video, for output 4, message 2. Render EXACTLY this text, verbatim, with accurate Thai spelling and every vowel/tone mark: “ประดับตามกิ่งไม้”. One big horizontal line only; the lettering should fill most of a wide 3:1 composition and be easy to read at small phone size. Festive dimensional lettering style: ivory and gold lettering with festive red and forest-green outline. Bold heavy Thai type, contrasting rim and subtle shadow, only a few tiny Christmas sparkles around the letters. Transparent outside the lettering, no rectangular background, no full scene, no product, no people, no logo, no numbers, no additional words, no watermark. The input image is for festive lettering style only; do not copy its words or composition.",
+      "reference": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_18 PM-2.png",
+      "original_generated_file": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-cb6099f0-4c79-41c4-99e9-b955247d1634.png",
+      "project_file": "art/clip_04_callout_2.png",
+      "transparent_background": true
+    },
+    {
+      "output": 5,
+      "message": 1,
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "prompt": "Use case: ads-marketing. Produce a NEW standalone transparent PNG Thai-lettering overlay for a vertical short video, for output 5, message 1. Render EXACTLY this text, verbatim, with accurate Thai spelling and every vowel/tone mark: “ไฟหลายสีใกล้ ๆ”. One big horizontal line only; the lettering should fill most of a wide 3:1 composition and be easy to read at small phone size. Festive dimensional lettering style: pale-gold lettering with purple and rose-gold outline and subtle stars. Bold heavy Thai type, contrasting rim and subtle shadow, only a few tiny Christmas sparkles around the letters. Transparent outside the lettering, no rectangular background, no full scene, no product, no people, no logo, no numbers, no additional words, no watermark. The input image is for festive lettering style only; do not copy its words or composition.",
+      "reference": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_19 PM-3.png",
+      "original_generated_file": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-a7a86f16-6d8d-41d0-b2dc-4cbea51a37d8.png",
+      "project_file": "art/clip_05_callout_1.png",
+      "transparent_background": true
+    },
+    {
+      "output": 5,
+      "message": 2,
+      "text": "ประดับตามกิ่งไม้",
+      "prompt": "Use case: ads-marketing. Produce a NEW standalone transparent PNG Thai-lettering overlay for a vertical short video, for output 5, message 2. Render EXACTLY this text, verbatim, with accurate Thai spelling and every vowel/tone mark: “ประดับตามกิ่งไม้”. One big horizontal line only; the lettering should fill most of a wide 3:1 composition and be easy to read at small phone size. Festive dimensional lettering style: pale-gold lettering with purple and rose-gold outline and subtle stars. Bold heavy Thai type, contrasting rim and subtle shadow, only a few tiny Christmas sparkles around the letters. Transparent outside the lettering, no rectangular background, no full scene, no product, no people, no logo, no numbers, no additional words, no watermark. The input image is for festive lettering style only; do not copy its words or composition.",
+      "reference": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_19 PM-3.png",
+      "original_generated_file": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-663ae96f-b390-45f9-8e2f-3b20e9988a95.png",
+      "project_file": "art/clip_05_callout_2.png",
+      "transparent_background": true
+    },
+    {
+      "output": 6,
+      "message": 1,
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "prompt": "Use case: ads-marketing. Produce a NEW standalone transparent PNG Thai-lettering overlay for a vertical short video, for output 6, message 1. Render EXACTLY this text, verbatim, with accurate Thai spelling and every vowel/tone mark: “ไฟหลายสีใกล้ ๆ”. One big horizontal line only; the lettering should fill most of a wide 3:1 composition and be easy to read at small phone size. Festive dimensional lettering style: white and aqua lettering with deep teal outline and small red-gold sparkle accents. Bold heavy Thai type, contrasting rim and subtle shadow, only a few tiny Christmas sparkles around the letters. Transparent outside the lettering, no rectangular background, no full scene, no product, no people, no logo, no numbers, no additional words, no watermark. The input image is for festive lettering style only; do not copy its words or composition.",
+      "reference": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_21 PM-6.png",
+      "original_generated_file": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-d4f4e0fd-41f2-4ff2-ad42-c3380c40cda4.png",
+      "project_file": "art/clip_06_callout_1.png",
+      "transparent_background": true
+    },
+    {
+      "output": 6,
+      "message": 2,
+      "text": "ประดับตามกิ่งไม้",
+      "prompt": "Use case: ads-marketing. Produce a NEW standalone transparent PNG Thai-lettering overlay for a vertical short video, for output 6, message 2. Render EXACTLY this text, verbatim, with accurate Thai spelling and every vowel/tone mark: “ประดับตามกิ่งไม้”. One big horizontal line only; the lettering should fill most of a wide 3:1 composition and be easy to read at small phone size. Festive dimensional lettering style: white and aqua lettering with deep teal outline and small red-gold sparkle accents. Bold heavy Thai type, contrasting rim and subtle shadow, only a few tiny Christmas sparkles around the letters. Transparent outside the lettering, no rectangular background, no full scene, no product, no people, no logo, no numbers, no additional words, no watermark. The input image is for festive lettering style only; do not copy its words or composition.",
+      "reference": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\input\\ChatGPT Image Dec 6, 2026, 08_13_21 PM-6.png",
+      "original_generated_file": "C:\\Users\\sj88888888\\.codex\\generated_images\\01a24f3c-1a6e-78e3-9a7c-4e45d94f4f8a\\exec-0b07caac-d3b8-4edc-95d0-a93c4701598b.png",
+      "project_file": "art/clip_06_callout_2.png",
+      "transparent_background": true
+    }
+  ]
+}

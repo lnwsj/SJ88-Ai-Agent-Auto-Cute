@@ -1,0 +1,139 @@
+{
+  "schema": "sj88.autocute.callout_art_prompts.v1",
+  "outputs": 6,
+  "generation": "Generate each item with ChatGPT image_gen and transparent_background=true; inspect Thai text and alpha before use.",
+  "items": [
+    {
+      "output_index": 1,
+      "callout_index": 1,
+      "start": 3.15,
+      "end": 6.0,
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "text_sha256": "78207fd260dad5b07183ba44893f65dc949a473cf8ea03fd079909e7c53ff486",
+      "visual_style": "embossed gold with a dark green edge and ivory highlights",
+      "expected_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_01_callout_1.png",
+      "prompt": "Create one new transparent PNG Thai-lettering overlay for video 1, message 1. Render exactly this text with correct Thai spelling and all vowel/tone marks: ‘ไฟหลายสีใกล้ ๆ’. Use one big horizontal line; make the letters fill most of a wide 3:1 composition and remain readable on a phone. Festive bold dimensional lettering: embossed gold with a dark green edge and ivory highlights. Add a contrasting rim and subtle shadow, with only a few tiny sparkles. Fully transparent outside the lettering. No rectangular background, scene, product, people, logo, numbers, watermark or extra words. If a reference image is attached, use it only for lettering style."
+    },
+    {
+      "output_index": 1,
+      "callout_index": 2,
+      "start": 9.1,
+      "end": 11.75,
+      "text": "ประดับตามกิ่งไม้",
+      "text_sha256": "d7a4686e2158710e2355303e01d852517734e4843e4e95df2f0b41cea7124b03",
+      "visual_style": "embossed gold with a dark green edge and ivory highlights",
+      "expected_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_01_callout_2.png",
+      "prompt": "Create one new transparent PNG Thai-lettering overlay for video 1, message 2. Render exactly this text with correct Thai spelling and all vowel/tone marks: ‘ประดับตามกิ่งไม้’. Use one big horizontal line; make the letters fill most of a wide 3:1 composition and remain readable on a phone. Festive bold dimensional lettering: embossed gold with a dark green edge and ivory highlights. Add a contrasting rim and subtle shadow, with only a few tiny sparkles. Fully transparent outside the lettering. No rectangular background, scene, product, people, logo, numbers, watermark or extra words. If a reference image is attached, use it only for lettering style."
+    },
+    {
+      "output_index": 2,
+      "callout_index": 1,
+      "start": 3.15,
+      "end": 6.0,
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "text_sha256": "78207fd260dad5b07183ba44893f65dc949a473cf8ea03fd079909e7c53ff486",
+      "visual_style": "warm yellow with a ruby-red edge and mint highlights",
+      "expected_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_02_callout_1.png",
+      "prompt": "Create one new transparent PNG Thai-lettering overlay for video 2, message 1. Render exactly this text with correct Thai spelling and all vowel/tone marks: ‘ไฟหลายสีใกล้ ๆ’. Use one big horizontal line; make the letters fill most of a wide 3:1 composition and remain readable on a phone. Festive bold dimensional lettering: warm yellow with a ruby-red edge and mint highlights. Add a contrasting rim and subtle shadow, with only a few tiny sparkles. Fully transparent outside the lettering. No rectangular background, scene, product, people, logo, numbers, watermark or extra words. If a reference image is attached, use it only for lettering style."
+    },
+    {
+      "output_index": 2,
+      "callout_index": 2,
+      "start": 9.1,
+      "end": 11.75,
+      "text": "ประดับตามกิ่งไม้",
+      "text_sha256": "d7a4686e2158710e2355303e01d852517734e4843e4e95df2f0b41cea7124b03",
+      "visual_style": "warm yellow with a ruby-red edge and mint highlights",
+      "expected_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_02_callout_2.png",
+      "prompt": "Create one new transparent PNG Thai-lettering overlay for video 2, message 2. Render exactly this text with correct Thai spelling and all vowel/tone marks: ‘ประดับตามกิ่งไม้’. Use one big horizontal line; make the letters fill most of a wide 3:1 composition and remain readable on a phone. Festive bold dimensional lettering: warm yellow with a ruby-red edge and mint highlights. Add a contrasting rim and subtle shadow, with only a few tiny sparkles. Fully transparent outside the lettering. No rectangular background, scene, product, people, logo, numbers, watermark or extra words. If a reference image is attached, use it only for lettering style."
+    },
+    {
+      "output_index": 3,
+      "callout_index": 1,
+      "start": 3.15,
+      "end": 6.0,
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "text_sha256": "78207fd260dad5b07183ba44893f65dc949a473cf8ea03fd079909e7c53ff486",
+      "visual_style": "icy white with a royal-blue edge and silver accents",
+      "expected_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_03_callout_1.png",
+      "prompt": "Create one new transparent PNG Thai-lettering overlay for video 3, message 1. Render exactly this text with correct Thai spelling and all vowel/tone marks: ‘ไฟหลายสีใกล้ ๆ’. Use one big horizontal line; make the letters fill most of a wide 3:1 composition and remain readable on a phone. Festive bold dimensional lettering: icy white with a royal-blue edge and silver accents. Add a contrasting rim and subtle shadow, with only a few tiny sparkles. Fully transparent outside the lettering. No rectangular background, scene, product, people, logo, numbers, watermark or extra words. If a reference image is attached, use it only for lettering style."
+    },
+    {
+      "output_index": 3,
+      "callout_index": 2,
+      "start": 9.1,
+      "end": 11.75,
+      "text": "ประดับตามกิ่งไม้",
+      "text_sha256": "d7a4686e2158710e2355303e01d852517734e4843e4e95df2f0b41cea7124b03",
+      "visual_style": "icy white with a royal-blue edge and silver accents",
+      "expected_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_03_callout_2.png",
+      "prompt": "Create one new transparent PNG Thai-lettering overlay for video 3, message 2. Render exactly this text with correct Thai spelling and all vowel/tone marks: ‘ประดับตามกิ่งไม้’. Use one big horizontal line; make the letters fill most of a wide 3:1 composition and remain readable on a phone. Festive bold dimensional lettering: icy white with a royal-blue edge and silver accents. Add a contrasting rim and subtle shadow, with only a few tiny sparkles. Fully transparent outside the lettering. No rectangular background, scene, product, people, logo, numbers, watermark or extra words. If a reference image is attached, use it only for lettering style."
+    },
+    {
+      "output_index": 4,
+      "callout_index": 1,
+      "start": 3.15,
+      "end": 6.0,
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "text_sha256": "78207fd260dad5b07183ba44893f65dc949a473cf8ea03fd079909e7c53ff486",
+      "visual_style": "ivory and gold with a red and forest-green outline",
+      "expected_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_04_callout_1.png",
+      "prompt": "Create one new transparent PNG Thai-lettering overlay for video 4, message 1. Render exactly this text with correct Thai spelling and all vowel/tone marks: ‘ไฟหลายสีใกล้ ๆ’. Use one big horizontal line; make the letters fill most of a wide 3:1 composition and remain readable on a phone. Festive bold dimensional lettering: ivory and gold with a red and forest-green outline. Add a contrasting rim and subtle shadow, with only a few tiny sparkles. Fully transparent outside the lettering. No rectangular background, scene, product, people, logo, numbers, watermark or extra words. If a reference image is attached, use it only for lettering style."
+    },
+    {
+      "output_index": 4,
+      "callout_index": 2,
+      "start": 9.1,
+      "end": 11.75,
+      "text": "ประดับตามกิ่งไม้",
+      "text_sha256": "d7a4686e2158710e2355303e01d852517734e4843e4e95df2f0b41cea7124b03",
+      "visual_style": "ivory and gold with a red and forest-green outline",
+      "expected_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_04_callout_2.png",
+      "prompt": "Create one new transparent PNG Thai-lettering overlay for video 4, message 2. Render exactly this text with correct Thai spelling and all vowel/tone marks: ‘ประดับตามกิ่งไม้’. Use one big horizontal line; make the letters fill most of a wide 3:1 composition and remain readable on a phone. Festive bold dimensional lettering: ivory and gold with a red and forest-green outline. Add a contrasting rim and subtle shadow, with only a few tiny sparkles. Fully transparent outside the lettering. No rectangular background, scene, product, people, logo, numbers, watermark or extra words. If a reference image is attached, use it only for lettering style."
+    },
+    {
+      "output_index": 5,
+      "callout_index": 1,
+      "start": 3.15,
+      "end": 6.0,
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "text_sha256": "78207fd260dad5b07183ba44893f65dc949a473cf8ea03fd079909e7c53ff486",
+      "visual_style": "pale gold with a purple and rose-gold edge",
+      "expected_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_05_callout_1.png",
+      "prompt": "Create one new transparent PNG Thai-lettering overlay for video 5, message 1. Render exactly this text with correct Thai spelling and all vowel/tone marks: ‘ไฟหลายสีใกล้ ๆ’. Use one big horizontal line; make the letters fill most of a wide 3:1 composition and remain readable on a phone. Festive bold dimensional lettering: pale gold with a purple and rose-gold edge. Add a contrasting rim and subtle shadow, with only a few tiny sparkles. Fully transparent outside the lettering. No rectangular background, scene, product, people, logo, numbers, watermark or extra words. If a reference image is attached, use it only for lettering style."
+    },
+    {
+      "output_index": 5,
+      "callout_index": 2,
+      "start": 9.1,
+      "end": 11.75,
+      "text": "ประดับตามกิ่งไม้",
+      "text_sha256": "d7a4686e2158710e2355303e01d852517734e4843e4e95df2f0b41cea7124b03",
+      "visual_style": "pale gold with a purple and rose-gold edge",
+      "expected_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_05_callout_2.png",
+      "prompt": "Create one new transparent PNG Thai-lettering overlay for video 5, message 2. Render exactly this text with correct Thai spelling and all vowel/tone marks: ‘ประดับตามกิ่งไม้’. Use one big horizontal line; make the letters fill most of a wide 3:1 composition and remain readable on a phone. Festive bold dimensional lettering: pale gold with a purple and rose-gold edge. Add a contrasting rim and subtle shadow, with only a few tiny sparkles. Fully transparent outside the lettering. No rectangular background, scene, product, people, logo, numbers, watermark or extra words. If a reference image is attached, use it only for lettering style."
+    },
+    {
+      "output_index": 6,
+      "callout_index": 1,
+      "start": 3.15,
+      "end": 6.0,
+      "text": "ไฟหลายสีใกล้ ๆ",
+      "text_sha256": "78207fd260dad5b07183ba44893f65dc949a473cf8ea03fd079909e7c53ff486",
+      "visual_style": "white and aqua with a deep teal outline and red-gold accents",
+      "expected_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_06_callout_1.png",
+      "prompt": "Create one new transparent PNG Thai-lettering overlay for video 6, message 1. Render exactly this text with correct Thai spelling and all vowel/tone marks: ‘ไฟหลายสีใกล้ ๆ’. Use one big horizontal line; make the letters fill most of a wide 3:1 composition and remain readable on a phone. Festive bold dimensional lettering: white and aqua with a deep teal outline and red-gold accents. Add a contrasting rim and subtle shadow, with only a few tiny sparkles. Fully transparent outside the lettering. No rectangular background, scene, product, people, logo, numbers, watermark or extra words. If a reference image is attached, use it only for lettering style."
+    },
+    {
+      "output_index": 6,
+      "callout_index": 2,
+      "start": 9.1,
+      "end": 11.75,
+      "text": "ประดับตามกิ่งไม้",
+      "text_sha256": "d7a4686e2158710e2355303e01d852517734e4843e4e95df2f0b41cea7124b03",
+      "visual_style": "white and aqua with a deep teal outline and red-gold accents",
+      "expected_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\png_callouts_20261207_181400\\art\\clip_06_callout_2.png",
+      "prompt": "Create one new transparent PNG Thai-lettering overlay for video 6, message 2. Render exactly this text with correct Thai spelling and all vowel/tone marks: ‘ประดับตามกิ่งไม้’. Use one big horizontal line; make the letters fill most of a wide 3:1 composition and remain readable on a phone. Festive bold dimensional lettering: white and aqua with a deep teal outline and red-gold accents. Add a contrasting rim and subtle shadow, with only a few tiny sparkles. Fully transparent outside the lettering. No rectangular background, scene, product, people, logo, numbers, watermark or extra words. If a reference image is attached, use it only for lettering style."
+    }
+  ]
+}
