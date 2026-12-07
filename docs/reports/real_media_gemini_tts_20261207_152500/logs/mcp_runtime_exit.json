@@ -1,0 +1,10 @@
+{
+  "exit_code_decimal": 3221226505,
+  "exit_code_hex": "0xC0000409",
+  "class": "runtime/integration",
+  "exact_native_cause": "unknown",
+  "stderr_log": "logs/mcp_patch_stderr.log",
+  "usage_log": "output/.usage_log.jsonl",
+  "http_status_observed": 500,
+  "jsonrpc_response_captured": false
+}

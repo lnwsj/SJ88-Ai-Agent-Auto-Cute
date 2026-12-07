@@ -1,0 +1,36 @@
+{
+  "schema": "sj88.paired_evidence.binding.v1",
+  "testcase_id": "real_video_overlay_patch",
+  "pair_id": "real_media_patch_final_v3_20261207",
+  "screenshots": [
+    "screenshots/01_open_page.png",
+    "screenshots/02_input_ready.png",
+    "screenshots/03_click_generate.png",
+    "screenshots/04_result_state.png",
+    "screenshots/05_audio_ready_or_error.png"
+  ],
+  "api_files": {
+    "request": "api/request.json",
+    "response": "api/response.json",
+    "timing": "api/timing.json",
+    "browser_request_log": "logs/browser_request_73_final.log",
+    "browser_request_body_log": "logs/browser_request_body_73_final.log",
+    "browser_response_body_log": "logs/browser_response_body_73_final.log"
+  },
+  "request_id": "real_media_patch_final_v3_20261207",
+  "request_id_match": true,
+  "mode": "autocute_patch",
+  "mode_match": true,
+  "subject_sha256": "07679a7bb42b006d76ba96bee2888e7baee75708d72fc9d8b60753a76078be7d",
+  "recomputed_subject_sha256": "07679a7bb42b006d76ba96bee2888e7baee75708d72fc9d8b60753a76078be7d",
+  "mode_text_hash_match": true,
+  "source_sha256": "b3336c31cc5f0b4d53fda6a577e516f2b5306efb6002252ade6bdc3167ced66d",
+  "source_hash_match": true,
+  "output_sha256": "b4ccb0ccabb7bf68984c630640954bafa74bf905c70dccc8a1466a9e773ffed4",
+  "output_hash_match": true,
+  "browser_request_match": true,
+  "pair_completeness_percent": 100,
+  "pair_consistency_percent": 100,
+  "pair_verdict": "PASS",
+  "native_product_ui": "NOT_EVALUATED: main branch exposes CLI/MCP; screenshots are from a local QA harness"
+}

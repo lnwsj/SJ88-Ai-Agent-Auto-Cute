@@ -1,0 +1,62 @@
+{
+  "pair_id": "real_media_patch_final_v3_20261207",
+  "request_id": "real_media_patch_final_v3_20261207",
+  "mode": "autocute_patch",
+  "subject_sha256": "07679a7bb42b006d76ba96bee2888e7baee75708d72fc9d8b60753a76078be7d",
+  "source_file": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_194033.mp4",
+  "source_sha256": "b3336c31cc5f0b4d53fda6a577e516f2b5306efb6002252ade6bdc3167ced66d",
+  "arguments": {
+    "cache_dir": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\real_media_trial_20261207_141610\\render_final_loudness\\.cache\\a_roll_with_lofi_target11",
+    "output_dir": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\real_media_trial_20261207_141610\\api_patch_final",
+    "cover_style": "yellow_flash",
+    "cover_lines": [
+      "ไฟประดับสวน",
+      "หลากสีตอนกลางคืน"
+    ],
+    "platform": "tiktok",
+    "text_anim": "slide_up",
+    "anim_speed": "smooth",
+    "end_card": "ไฟประดับสวน",
+    "enable_subtitles": false,
+    "suffix": "browser_patch_final_v3"
+  },
+  "mcp_request": {
+    "jsonrpc": "2.0",
+    "id": "real_media_patch_final_v3_20261207",
+    "method": "tools/call",
+    "params": {
+      "name": "autocute_patch",
+      "arguments": {
+        "cache_dir": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\real_media_trial_20261207_141610\\render_final_loudness\\.cache\\a_roll_with_lofi_target11",
+        "output_dir": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\real_media_trial_20261207_141610\\api_patch_final",
+        "cover_style": "yellow_flash",
+        "cover_lines": [
+          "ไฟประดับสวน",
+          "หลากสีตอนกลางคืน"
+        ],
+        "platform": "tiktok",
+        "text_anim": "slide_up",
+        "anim_speed": "smooth",
+        "end_card": "ไฟประดับสวน",
+        "enable_subtitles": false,
+        "suffix": "browser_patch_final_v3"
+      }
+    }
+  },
+  "browser_request": {
+    "pair_id": "real_media_patch_final_v3_20261207",
+    "mode": "autocute_patch",
+    "source_file": "VID_20261202_194033.mp4",
+    "source_sha256": "b3336c31cc5f0b4d53fda6a577e516f2b5306efb6002252ade6bdc3167ced66d",
+    "cover_style": "yellow_flash",
+    "cover_lines": [
+      "ไฟประดับสวน",
+      "หลากสีตอนกลางคืน"
+    ],
+    "platform": "tiktok",
+    "text_anim": "slide_up",
+    "anim_speed": "smooth",
+    "end_card": "ไฟประดับสวน",
+    "enable_subtitles": false
+  }
+}

@@ -1,0 +1,16 @@
+Attempt 0 — Playwright screenshot:
+- Direct run-code screenshot syntax failed with CLI SyntaxError; switched to screenshot command and captured required states.
+
+Attempt 1 — real-media Gemini TTS:
+- Source VID_20261202_194033.mp4 SHA matched inventory. Browser request pair_id/request_id real_media_gemini_tts_20261207 called MCP autocute_patch with Thai script and Zephyr voice.
+- Browser bridge logged HTTP 500; browser console shows the failed fetch.
+- MCP subprocess exited 3221226505. Stderr logged Tier-1 re-voicing; usage log records tts_calls=1, api_key_slot=1, qa_passed=true, warnings=[].
+- Output MP4/WAV/QA sheet exist; ffprobe confirms H.264 1080x1920 with AAC 48 kHz stereo. MCP JSON-RPC response/output hash were not captured; paired case is FAIL.
+- RCA class: runtime/integration. The bridge treats abnormal child-process exit as fatal before saving a matching JSON-RPC response. Exact native cause of exit 3221226505 is unknown.
+- Corrective plan: capture and validate MCP stdout before child shutdown, investigate the Windows exit, then rerun with a fresh pair.
+- Rerun status: blocked after the user requested deleting the QA Web App and committing/pushing. No PASS is claimed.
+
+Cleanup after user steering:
+- Removed local QA harness files (qa_harness.py and ui_harness.html) from the prior and current report folders. No product Web App exists in this repository checkout; only the local harness was present. Static report.html files remain as requested evidence artifacts.
+- Temporary .playwright-cli files were removed after the five required screenshots and console evidence were copied into the report.
+- Playwright CLI network subcommand was unsupported; the local HTTP server access log records GETs and POST HTTP 500.

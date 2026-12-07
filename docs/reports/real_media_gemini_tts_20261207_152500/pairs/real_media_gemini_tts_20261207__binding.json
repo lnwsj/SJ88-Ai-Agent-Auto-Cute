@@ -1,0 +1,29 @@
+{
+  "pair_id": "real_media_gemini_tts_20261207",
+  "request_id": "real_media_gemini_tts_20261207",
+  "mode": "autocute_patch",
+  "screenshot_list": [
+    "screenshots/01_open_page.png",
+    "screenshots/02_input_ready.png",
+    "screenshots/03_click_generate.png",
+    "screenshots/04_result_state.png",
+    "screenshots/05_audio_ready_or_error.png"
+  ],
+  "request_file": "api/request.json",
+  "response_file": "api/response.json",
+  "timing_file": "api/timing.json",
+  "request_id_match": false,
+  "pair_id_match": true,
+  "source_sha256_expected": "b3336c31cc5f0b4d53fda6a577e516f2b5306efb6002252ade6bdc3167ced66d",
+  "source_sha256_request": "b3336c31cc5f0b4d53fda6a577e516f2b5306efb6002252ade6bdc3167ced66d",
+  "source_hash_match": true,
+  "script_sha256_recomputed": "26b6417b8226777814212cec671aae5f74126a955e1af967fd9c896bf323bcd6",
+  "script_sha256_response": null,
+  "mode_text_hash_match": false,
+  "http_status_observed": 500,
+  "jsonrpc_success_response_captured": false,
+  "output_video": "docs/reports/real_media_gemini_tts_20261207_152500/output/a_roll_with_lofi_target11_gemini_tts_20261207.mp4",
+  "output_video_sha256": "75bacdfaa1a9863b0153e064c46d07f5ad062a185c414c7c9df36a0b90bd1e4a",
+  "output_sha256_match": false,
+  "pair_verdict": "FAIL"
+}

@@ -1,0 +1,13 @@
+Task: static deep study of lnwsj/SJ88-Ai-Agent-Auto-Cute
+Snapshot: 2026-12-07 Asia/Bangkok
+Clone: D:\codex\SJ88-Ai-Agent-Auto-Cute
+Working branch: main
+Local HEAD: 7679c91567c1c1b04783666d25a42e956d86ffa8
+origin/main: 7679c91567c1c1b04783666d25a42e956d86ffa8
+Compared branch: origin/refactor/max-400-lines-per-file 8448d042b45ea52c9b65e33738ba0b81e9464927
+main tree: 62 tracked paths; 40 Python files all-tree; 29 runtime Python modules; 5 test files; 41 test_ function definitions
+compared branch tree: 4301 tracked paths; 171 Python files all-tree; 18 test files; 122 test_ function definitions
+three-dot diff: A=4262 D=7 M=17 R=0; main ahead=12 commits; compared branch ahead=13 commits
+Changed path groups: docs=4105 src=84 .agents=25 app2=24 tests=19 distribution=12 WebApp=9 scripts=4 root=4
+No pytest, render, server start, deployment, or live Gemini/TTS request was performed.
+Fresh clone source files were not changed; only docs/reports/repo_deep_study_20261207_135515 artifacts were added.

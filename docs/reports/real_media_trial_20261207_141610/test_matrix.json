@@ -1,0 +1,74 @@
+{
+  "schema": "sj88.real_media.test_matrix.v1",
+  "task": "ทดลองตัดต่อไฟล์จริงจาก C:\\Users\\sj88888888\\Videos\\000000 และตรวจผล",
+  "testcases": [
+    {
+      "testcase_id": "real_video_overlay_patch",
+      "pair_id": "real_media_patch_final_v3_20261207",
+      "purpose": "ตัดต่อคลิปจริงผ่าน browser QA harness ที่เรียก MCP autocute_patch",
+      "input": {
+        "file": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_194033.mp4",
+        "sha256": "b3336c31cc5f0b4d53fda6a577e516f2b5306efb6002252ade6bdc3167ced66d"
+      },
+      "browser_ui": {
+        "surface": "local QA harness (ไม่ใช่ native product UI)",
+        "url": "http://127.0.0.1:8765/?pair_id=real_media_patch_final_v3_20261207",
+        "screenshots": [
+          "screenshots/01_open_page.png",
+          "screenshots/02_input_ready.png",
+          "screenshots/03_click_generate.png",
+          "screenshots/04_result_state.png",
+          "screenshots/05_audio_ready_or_error.png"
+        ],
+        "input_ready_state": 4,
+        "result_ready_state": 4,
+        "audio_ready_state": 4,
+        "browser_console_errors": 0,
+        "verdict": "PASS"
+      },
+      "api": {
+        "surface": "MCP JSON-RPC tools/call autocute_patch ผ่าน localhost bridge",
+        "request_id": "real_media_patch_final_v3_20261207",
+        "status_code": 200,
+        "elapsed_seconds": 7.674,
+        "files": {
+          "request": "api/request.json",
+          "response": "api/response.json",
+          "timing": "api/timing.json"
+        },
+        "qa_passed": true,
+        "subtitle_cues": 0,
+        "verdict": "PASS"
+      },
+      "pair_binding": "pairs/real_media_patch_final_v3_20261207__binding.json",
+      "checks": {
+        "five_required_browser_screenshots_exist": true,
+        "unique_pair_id_bound_in_browser_url_and_page": true,
+        "browser_request_fields_match_mcp_arguments": true,
+        "browser_post_and_mcp_api_returned_http_200": true,
+        "request_id_matches_across_pair_request_response_timing_and_mcp": true,
+        "mode_matches_browser_api_and_mcp_tool": true,
+        "mode_and_text_hash_recomputed_and_matches": true,
+        "all_six_original_input_hashes_unchanged": true,
+        "api_output_hash_matches_saved_mp4_and_tool_result": true,
+        "output_streams_and_dimensions_match_tiktok_9_16": true,
+        "mcp_qa_passed_with_zero_warnings_and_audio_in_range": true,
+        "subtitles_disabled_and_zero_cues": true,
+        "location_metadata_removed_from_final_output": true,
+        "browser_input_output_audio_and_qa_sheet_ready": true,
+        "browser_console_has_zero_errors": true,
+        "all_required_artifacts_exist": true
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "acceptance_gates": {
+    "pair_completeness_percent": 100,
+    "pair_consistency_percent": 100,
+    "checks_passed": 16,
+    "checks_total": 16,
+    "critical_errors": 0,
+    "all_required_artifacts_exist": true
+  },
+  "failed_and_corrected_attempts": "logs/attempt_history.log"
+}

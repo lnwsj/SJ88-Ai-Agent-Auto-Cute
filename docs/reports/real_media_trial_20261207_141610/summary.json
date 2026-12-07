@@ -1,0 +1,104 @@
+{
+  "schema": "sj88.real_media.summary.v1",
+  "task_slug": "real_media_trial",
+  "report_folder": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\real_media_trial_20261207_141610",
+  "generated_at_utc": "2026-12-07T08:17:34.721299+00:00",
+  "overall_status": "PASS_WITH_LIMITATIONS",
+  "testcase_verdict": "PASS",
+  "pair_id": "real_media_patch_final_v3_20261207",
+  "pair_completeness_percent": 100,
+  "pair_consistency_percent": 100,
+  "checks_passed": 16,
+  "checks_total": 16,
+  "failed_checks": [],
+  "critical_errors": 0,
+  "all_required_artifacts_exist": true,
+  "checks": {
+    "five_required_browser_screenshots_exist": true,
+    "unique_pair_id_bound_in_browser_url_and_page": true,
+    "browser_request_fields_match_mcp_arguments": true,
+    "browser_post_and_mcp_api_returned_http_200": true,
+    "request_id_matches_across_pair_request_response_timing_and_mcp": true,
+    "mode_matches_browser_api_and_mcp_tool": true,
+    "mode_and_text_hash_recomputed_and_matches": true,
+    "all_six_original_input_hashes_unchanged": true,
+    "api_output_hash_matches_saved_mp4_and_tool_result": true,
+    "output_streams_and_dimensions_match_tiktok_9_16": true,
+    "mcp_qa_passed_with_zero_warnings_and_audio_in_range": true,
+    "subtitles_disabled_and_zero_cues": true,
+    "location_metadata_removed_from_final_output": true,
+    "browser_input_output_audio_and_qa_sheet_ready": true,
+    "browser_console_has_zero_errors": true,
+    "all_required_artifacts_exist": true
+  },
+  "input_files": [
+    {
+      "name": "VID_20261202_193846.mp4",
+      "expected_sha256": "c6385601da6ea3b6f07e8cdfcf9d60ba58245137265c48c383a871c5440c70ea",
+      "actual_sha256": "c6385601da6ea3b6f07e8cdfcf9d60ba58245137265c48c383a871c5440c70ea",
+      "match": true
+    },
+    {
+      "name": "VID_20261202_193941.mp4",
+      "expected_sha256": "86609db1c2d297c894b766fff87018a732cd0be4f842bdae6b6b41399d3d939c",
+      "actual_sha256": "86609db1c2d297c894b766fff87018a732cd0be4f842bdae6b6b41399d3d939c",
+      "match": true
+    },
+    {
+      "name": "VID_20261202_194000.mp4",
+      "expected_sha256": "8d68a9c95095aabfdb468f4619cba282d2642fe931463b26c8e78e7770b14afd",
+      "actual_sha256": "8d68a9c95095aabfdb468f4619cba282d2642fe931463b26c8e78e7770b14afd",
+      "match": true
+    },
+    {
+      "name": "VID_20261202_194016.mp4",
+      "expected_sha256": "6898977f9ef3526d4c9fd0ced8f0a92a153070ad851ab08552a633d155cbf5d4",
+      "actual_sha256": "6898977f9ef3526d4c9fd0ced8f0a92a153070ad851ab08552a633d155cbf5d4",
+      "match": true
+    },
+    {
+      "name": "VID_20261202_194033.mp4",
+      "expected_sha256": "b3336c31cc5f0b4d53fda6a577e516f2b5306efb6002252ade6bdc3167ced66d",
+      "actual_sha256": "b3336c31cc5f0b4d53fda6a577e516f2b5306efb6002252ade6bdc3167ced66d",
+      "match": true
+    },
+    {
+      "name": "VID_20261202_194051.mp4",
+      "expected_sha256": "a4b6f74b98908dcf9ae167359173ea3d27bc8284f5857884266e61509f59b35c",
+      "actual_sha256": "a4b6f74b98908dcf9ae167359173ea3d27bc8284f5857884266e61509f59b35c",
+      "match": true
+    }
+  ],
+  "output": {
+    "path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\real_media_trial_20261207_141610\\api_patch_final\\a_roll_with_lofi_target11_browser_patch_final_v3.mp4",
+    "sha256": "b4ccb0ccabb7bf68984c630640954bafa74bf905c70dccc8a1466a9e773ffed4",
+    "bytes": 34041914,
+    "duration_seconds": 18.433333,
+    "video": {
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "fps": "30/1"
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "integrated_lufs": -16.5,
+      "true_peak_dbfs": -5.3
+    },
+    "subtitle_cues": 0,
+    "location_metadata_present": false
+  },
+  "limitations": [
+    "branch main has CLI/MCP and no native browser Generate page; browser evidence is from local QA harness",
+    "Google API key is absent, so Gemini Vision and AI TTS were not exercised",
+    "human listening acceptance was not performed"
+  ],
+  "artifacts": {
+    "report_markdown": "report.md",
+    "report_html": "report.html",
+    "test_matrix": "test_matrix.json",
+    "binding": "pairs/real_media_patch_final_v3_20261207__binding.json"
+  }
+}

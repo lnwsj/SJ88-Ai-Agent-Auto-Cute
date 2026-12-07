@@ -1,0 +1,33 @@
+{
+  "run_id": "real_media_gemini_tts_20261207_152500",
+  "status": "FAIL",
+  "pair_completeness_percent": 100,
+  "pair_consistency_percent": 40.0,
+  "checks_passed": 21,
+  "checks_total": 28,
+  "critical_errors": 1,
+  "cases": [
+    {
+      "case_id": "real_video_gemini_tts_patch",
+      "pair_id": "real_media_gemini_tts_20261207",
+      "status": "FAIL",
+      "pair_verdict": "FAIL",
+      "ui_screenshots": [
+        "screenshots/01_open_page.png",
+        "screenshots/02_input_ready.png",
+        "screenshots/03_click_generate.png",
+        "screenshots/04_result_state.png",
+        "screenshots/05_audio_ready_or_error.png"
+      ],
+      "api_artifacts": [
+        "api/request.json",
+        "api/response.json",
+        "api/timing.json"
+      ],
+      "mcp_exit_code": 3221226505,
+      "http_status_observed": 500,
+      "internal_qa_passed": true,
+      "limitation": "MCP JSON-RPC response was not captured; browser audio did not become ready."
+    }
+  ]
+}

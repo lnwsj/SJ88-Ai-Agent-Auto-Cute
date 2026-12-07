@@ -1,0 +1,16 @@
+
+audit_pass                   : True
+missing_artifacts            : 
+checks_passed                : 16
+checks_total                 : 16
+critical_errors              : 0
+all_required_artifacts_exist : True
+pair_id                      : real_media_patch_final_v3_20261207
+pair_verdict                 : PASS
+request_id_match             : True
+mode_text_hash_match         : True
+source_hash_verified         : True
+output_hash_match            : True
+screenshot_count             : 5
+
+

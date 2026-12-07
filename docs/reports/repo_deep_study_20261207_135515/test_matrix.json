@@ -1,0 +1,39 @@
+{
+  "run_id": "repo_deep_study_20261207_135515",
+  "scope": "static repository study; no product feature runtime testing",
+  "testcases": [],
+  "provenance_checks": [
+    {
+      "check_id": "source_identity",
+      "pair_id": "source_identity",
+      "description": "ยืนยัน repo/default branch/main commit ให้ตรงกันระหว่าง GitHub UI, GitHub REST API และ local clone",
+      "ui_artifacts": [
+        "screenshots/01_github_repository.png",
+        "screenshots/01_github_main_commit.png"
+      ],
+      "api_artifacts": [
+        "api/request.json",
+        "api/response.json",
+        "api/timing.json"
+      ],
+      "request_id": "24EA:30B637:8AFD4E9:CFEB439:6B165914",
+      "mode": "repo_identity",
+      "subject_sha256": "bf6c0532789726067aa52632609fbbe35f6837d970fdf64cb852c2536adb2470",
+      "ui_commit_short_sha": "7679c91",
+      "api_commit_sha": "7679c91567c1c1b04783666d25a42e956d86ffa8",
+      "local_clone_sha": "7679c91567c1c1b04783666d25a42e956d86ffa8",
+      "verdict": "PASS"
+    }
+  ],
+  "feature_test_status": "NOT_RUN",
+  "feature_test_reason": "คำขอเป็นการ clone และศึกษา source; ไม่ได้เปิด application runtime หรือทำ render/API operation กับผลิตภัณฑ์",
+  "five_step_feature_screenshots": "NOT_APPLICABLE; ไม่มี feature testcase และไม่มี generation/audio UI flow ใน GitHub identity provenance check",
+  "gates": {
+    "provenance_pair_completeness_pct": 100,
+    "provenance_pair_consistency_pct": 100,
+    "checks_passed": 1,
+    "checks_total": 1,
+    "critical_errors": 0,
+    "functional_acceptance": "NOT_EVALUATED"
+  }
+}

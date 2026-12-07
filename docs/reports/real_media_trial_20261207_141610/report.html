@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รายงานทดลองตัดต่อไฟล์จริง</title>
+<style>
+body{font:16px/1.55 system-ui,"Segoe UI",sans-serif;max-width:1120px;margin:24px auto;padding:0 18px;color:#172033;background:#f4f7fb}
+h1,h2{line-height:1.2}.card{background:#fff;border:1px solid #d4dfeb;border-radius:12px;padding:18px;margin:16px 0}
+.badge{display:inline-block;padding:5px 12px;border-radius:999px;background:#dff5e9;color:#075b38;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}figure{margin:0}figure img{width:100%;border:1px solid #ccd8e6;border-radius:8px}figcaption{font:13px ui-monospace,monospace;margin:5px 0 12px}
+video{display:block;width:min(100%,420px);max-height:760px;background:#111;border-radius:8px;margin:10px auto}
+table{border-collapse:collapse;width:100%}th,td{padding:8px;border-bottom:1px solid #dce5ee;text-align:left}.pass{color:#087443;font-weight:700}.fail{color:#b42318;font-weight:700}.muted{color:#53657a}code{overflow-wrap:anywhere}
+</style></head><body>
+<h1>รายงานทดลองตัดต่อไฟล์จริง</h1><p><span class="badge">PASS_WITH_LIMITATIONS · pair PASS</span></p>
+<p>Pair ID: <code>real_media_patch_final_v3_20261207</code> · Repository: <a href="https://github.com/lnwsj/SJ88-Ai-Agent-Auto-Cute">SJ88-Ai-Agent-Auto-Cute</a></p>
+<section class="card"><h2>ดูผลตัดต่อ</h2><video controls preload="metadata" src="api_patch_final/a_roll_with_lofi_target11_browser_patch_final_v3.mp4"></video>
+<p><a href="api_patch_final/a_roll_with_lofi_target11_browser_patch_final_v3.mp4">ดาวน์โหลด MP4</a> · SHA-256 <code>b4ccb0ccabb7bf68984c630640954bafa74bf905c70dccc8a1466a9e773ffed4</code></p>
+<p>18.433s · H.264 1080×1920/30fps · AAC 48k stereo · -16.5 LUFS · true peak -5.3 dBFS · subtitle cues 0 · location metadata absent</p>
+<img src="api_patch_final/a_roll_with_lofi_target11_browser_patch_final_v3_qa_sheet.jpg" alt="MCP QA contact sheet" style="width:100%;border-radius:8px"></section>
+<section class="card"><h2>คู่หลักฐาน browser + MCP</h2><p>Browser POST HTTP 200; MCP exit 0; request_id ตรงกัน; subject hash ตรงกัน; pair completeness 100%; consistency 100%.</p>
+<p><a href="api/request.json">API request</a> · <a href="api/response.json">API response</a> · <a href="api/timing.json">timing</a> · <a href="pairs/real_media_patch_final_v3_20261207__binding.json">pair binding</a></p>
+<p>Code checks: <a href="logs/compile_check.log">compile</a> · <a href="logs/render_help.log">CLI help</a> · <a href="logs/source_diff_check.log">diff check</a> · <a href="logs/final_audit.log">final audit</a></p>
+<p>หน้า UI ที่ตรวจเป็น local QA harness เรียก MCP จริง ไม่ใช่ native product UI บน branch main.</p></section>
+<section class="card"><h2>ภาพหน้าจอ 5 ขั้น</h2><div class="grid"><figure><img src="screenshots/01_open_page.png" alt="01_open_page.png"><figcaption>01_open_page.png</figcaption></figure>
+<figure><img src="screenshots/02_input_ready.png" alt="02_input_ready.png"><figcaption>02_input_ready.png</figcaption></figure>
+<figure><img src="screenshots/03_click_generate.png" alt="03_click_generate.png"><figcaption>03_click_generate.png</figcaption></figure>
+<figure><img src="screenshots/04_result_state.png" alt="04_result_state.png"><figcaption>04_result_state.png</figcaption></figure>
+<figure><img src="screenshots/05_audio_ready_or_error.png" alt="05_audio_ready_or_error.png"><figcaption>05_audio_ready_or_error.png</figcaption></figure></div></section>
+<section class="card"><h2>Acceptance checks (16/16)</h2><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>five_required_browser_screenshots_exist</td><td class=pass>PASS</td></tr>
+<tr><td>unique_pair_id_bound_in_browser_url_and_page</td><td class=pass>PASS</td></tr>
+<tr><td>browser_request_fields_match_mcp_arguments</td><td class=pass>PASS</td></tr>
+<tr><td>browser_post_and_mcp_api_returned_http_200</td><td class=pass>PASS</td></tr>
+<tr><td>request_id_matches_across_pair_request_response_timing_and_mcp</td><td class=pass>PASS</td></tr>
+<tr><td>mode_matches_browser_api_and_mcp_tool</td><td class=pass>PASS</td></tr>
+<tr><td>mode_and_text_hash_recomputed_and_matches</td><td class=pass>PASS</td></tr>
+<tr><td>all_six_original_input_hashes_unchanged</td><td class=pass>PASS</td></tr>
+<tr><td>api_output_hash_matches_saved_mp4_and_tool_result</td><td class=pass>PASS</td></tr>
+<tr><td>output_streams_and_dimensions_match_tiktok_9_16</td><td class=pass>PASS</td></tr>
+<tr><td>mcp_qa_passed_with_zero_warnings_and_audio_in_range</td><td class=pass>PASS</td></tr>
+<tr><td>subtitles_disabled_and_zero_cues</td><td class=pass>PASS</td></tr>
+<tr><td>location_metadata_removed_from_final_output</td><td class=pass>PASS</td></tr>
+<tr><td>browser_input_output_audio_and_qa_sheet_ready</td><td class=pass>PASS</td></tr>
+<tr><td>browser_console_has_zero_errors</td><td class=pass>PASS</td></tr>
+<tr><td>all_required_artifacts_exist</td><td class=pass>PASS</td></tr></tbody></table>
+<p>Critical errors: 0 · all required artifacts: ครบ</p></section>
+<section class="card"><h2>ข้อจำกัด</h2><ul><li>ไม่มี Google API key จึงไม่ได้ใช้ Gemini Vision/TTS; ใช้ original ambience กับ local lo-fi BGM</li><li>ยังไม่มี human listening acceptance</li><li>main branch ไม่มีหน้า Generate native; UI evidence มาจาก browser QA harness ที่เรียก MCP</li><li>มี RCA และ attempt history ใน <a href="logs/attempt_history.log">logs/attempt_history.log</a></li></ul></section>
+<p class="muted">อ่านฉบับ Markdown: <a href="report.md">report.md</a> · Matrix: <a href="test_matrix.json">test_matrix.json</a> · Summary: <a href="summary.json">summary.json</a></p>
+</body></html>

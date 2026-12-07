@@ -1,0 +1,151 @@
+{
+  "ok": true,
+  "mode": "patch",
+  "tier": 0,
+  "stages_skipped": [
+    "vision",
+    "video_cut",
+    "tts",
+    "whisper"
+  ],
+  "reused_cache": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\real_media_trial_20261207_141610\\render_final_loudness\\.cache\\a_roll_with_lofi_target11",
+  "api_calls_spent": 0,
+  "platform": "tiktok",
+  "final_mp4": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\real_media_trial_20261207_141610\\api_patch_final\\a_roll_with_lofi_target11_browser_patch_final.mp4",
+  "final_sha256": "af62fbe854406d551360c0632b0f0a48ccd3861fdd361462b7d94568770e245e",
+  "final_probe": {
+    "duration": 18.43,
+    "size": 34066385,
+    "width": 1080,
+    "height": 1920,
+    "rotation": 0,
+    "codec": "h264",
+    "fps": 30.0,
+    "has_audio": true,
+    "audio_codec": "aac",
+    "portrait": true
+  },
+  "thumbnail_jpg": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\real_media_trial_20261207_141610\\api_patch_final\\a_roll_with_lofi_target11_browser_patch_final_thumbnail.jpg",
+  "branding": {
+    "logo_applied": false,
+    "progress_bar": {
+      "applied": false
+    },
+    "basket_cta": {
+      "applied": false
+    },
+    "end_card": {
+      "applied": true,
+      "cta_text": "ไฟประดับสวน",
+      "sub_text": "",
+      "duration_seconds": 1.8,
+      "total_duration": 18.43
+    }
+  },
+  "burn_encoder": "h264_nvenc",
+  "cover": {
+    "status": "applied",
+    "style": "yellow_flash",
+    "style_name": "เหลืองแฟลช · สายโปร",
+    "position": "top",
+    "scale_factor": 1.0,
+    "duration_mode": "intro_3s",
+    "duration_seconds": 3.0,
+    "animated": true,
+    "text_anim": "slide_up",
+    "anim_speed": "smooth",
+    "custom": null,
+    "lines": [
+      "ไฟประดับสวน",
+      "หลากสีตอนกลางคืน"
+    ],
+    "placement": {
+      "stage": "manual",
+      "strategy": "manual",
+      "platform": "tiktok",
+      "position": "top",
+      "top_percent": 7.2,
+      "scale_factor": 1.0,
+      "selected_rect": [
+        0.05,
+        0.072,
+        0.95,
+        0.3029
+      ],
+      "selected_face_overlap": 0.0,
+      "selected_product_overlap": 0.1489,
+      "selected_sub_overlap": 0.0,
+      "face_count": 0,
+      "single_frame_faces": 0,
+      "protected_boxes": [
+        {
+          "kind": "product",
+          "label": "salient_subject",
+          "box": [
+            0.4208,
+            0.2512,
+            0.8042,
+            0.5986
+          ]
+        }
+      ]
+    }
+  },
+  "visual_callouts": [
+    {
+      "start": 3.15,
+      "end": 6.0,
+      "text": "ไฟหลายสีใกล้ ๆ"
+    },
+    {
+      "start": 9.1,
+      "end": 12.2,
+      "text": "ประดับตามกิ่งไม้"
+    }
+  ],
+  "subtitles": {
+    "font": "Bai Jamjuree",
+    "font_size": 106,
+    "style": "karaoke",
+    "platform": "tiktok",
+    "position_percent": 74,
+    "bilingual": false,
+    "highlighted_keywords": 0,
+    "reaction_icons": 0,
+    "text_anim": "slide_up",
+    "anim_speed": "smooth",
+    "cues": 1
+  },
+  "qa": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "audio": {
+      "integrated_lufs": -16.5,
+      "true_peak_dbfs": -5.3,
+      "max_volume_db": -5.3,
+      "mean_volume_db": -18.4,
+      "clipping_risk": false,
+      "too_quiet": false
+    },
+    "copy": {
+      "cue_count": 1,
+      "dangling_punctuation_cues": [],
+      "ungrounded_price_promo_tokens": []
+    },
+    "pronunciation_similarity": null,
+    "visual_cover_diff": {
+      "checked": true,
+      "early_second": 1.0,
+      "early_cover_changed_ratio": 0.7264,
+      "cover_visible_early": true,
+      "late_second": 3.55,
+      "late_zone_changed_ratio": 0.0941,
+      "cover_cleared_after_intro": true
+    },
+    "qa_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\real_media_trial_20261207_141610\\api_patch_final\\a_roll_with_lofi_target11_browser_patch_final_qa_sheet.jpg"
+  },
+  "elapsed_seconds": 8.16,
+  "schema": "sj88.autocute.manifest.v1",
+  "errors": []
+}

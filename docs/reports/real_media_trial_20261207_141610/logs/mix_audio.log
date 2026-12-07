@@ -1,0 +1,64 @@
+[in#0 @ 000002c068ae3fc0] Skipping unhandled metadata com.video.file.type of type 67
+[in#0 @ 000002c068ae3fc0] Skipping unhandled metadata com.xiaomi.camera.videoDebugInfo.firstFrameTimestamp of type 65
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:\Users\sj88888888\Videos\000000\VID_20261202_194033.mp4':
+  Metadata:
+    major_brand     : mp42
+    minor_version   : 0
+    compatible_brands: isommp42
+    creation_time   : 2026-12-02T12:40:51.000000Z
+    location        : +16.7577+100.1950/
+    location-eng    : +16.7577+100.1950/
+    com.android.version: 16
+    com.android.manufacturer: Xiaomi
+    com.android.model: 2506BPN68G
+    com.xiaomi.product.marketname: Xiaomi 15T Pro
+    com.xiaomi.normal_video: 30
+    com.xiaomi.ai_audio: 1
+  Duration: 00:00:16.63, start: 0.000000, bitrate: 19237 kb/s
+  Stream #0:0[0x1](eng): Video: hevc (Main) (hvc1 / 0x31637668), yuv420p(tv, bt709), 1920x1080, 18564 kb/s, 30.04 fps, 30 tbr, 90k tbn (default)
+    Metadata:
+      creation_time   : 2026-12-02T12:40:51.000000Z
+      handler_name    : VideoHandle
+    Side data:
+      Display Matrix: rotation of -90.00 degrees
+  Stream #0:1[0x2](eng): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 319 kb/s, start 0.012208 (default)
+    Metadata:
+      creation_time   : 2026-12-02T12:40:51.000000Z
+      handler_name    : SoundHandle
+[aist#1:0/pcm_s16le @ 000002c068b53840] Guessed Channel Layout: stereo
+Input #1, wav, from 'docs\reports\real_media_trial_20261207_141610\media\lofi_bgm.wav':
+  Duration: 00:00:19.44, bitrate: 1536 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s
+Stream mapping:
+  Stream #0:1 (aac) -> volume:default
+  Stream #1:0 (pcm_s16le) -> atrim:default
+  Stream #0:0 -> #0:0 (copy)
+  loudnorm:default -> Stream #0:1 (aac)
+Press [q] to stop, [?] for help
+Output #0, mp4, to 'docs\reports\real_media_trial_20261207_141610\media\a_roll_with_lofi.mp4':
+  Metadata:
+    major_brand     : mp42
+    minor_version   : 0
+    compatible_brands: isommp42
+    com.xiaomi.ai_audio: 1
+    location        : +16.7577+100.1950/
+    location-eng    : +16.7577+100.1950/
+    com.android.version: 16
+    com.android.manufacturer: Xiaomi
+    com.android.model: 2506BPN68G
+    com.xiaomi.product.marketname: Xiaomi 15T Pro
+    com.xiaomi.normal_video: 30
+    encoder         : Lavf63.1.101
+  Stream #0:0(eng): Video: hevc (Main) (hvc1 / 0x31637668), yuv420p(tv, bt709), 1920x1080, q=2-31, 18564 kb/s, 30.04 fps, 30 tbr, 90k tbn (default)
+    Metadata:
+      creation_time   : 2026-12-02T12:40:51.000000Z
+      handler_name    : VideoHandle
+    Side data:
+      Display Matrix: rotation of -90.00 degrees
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 96000 Hz, stereo, fltp, 192 kb/s
+    Metadata:
+      encoder         : Lavc63.1.101 aac
+frame=  410 fps=0.0 q=-1.0 size=   32256KiB time=00:00:13.65 bitrate=19348.5kbits/s speed=26.2x elapsed=0:00:00.52    
+[out#0/mp4 @ 000002c06a7824c0] video:37640KiB audio:388KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.040379%
+frame=  499 fps=0.0 q=-1.0 Lsize=   38043KiB time=00:00:16.61 bitrate=18751.8kbits/s speed=27.7x elapsed=0:00:00.60    
+[aac @ 000002c068b0a180] Qavg: 350.242

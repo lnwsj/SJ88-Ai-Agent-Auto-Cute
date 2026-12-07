@@ -1,0 +1,11 @@
+{
+  "temporary_qa_web_app_files_removed": [
+    "docs/reports/real_media_trial_20261207_141610/qa_harness.py",
+    "docs/reports/real_media_trial_20261207_141610/ui_harness.html",
+    "docs/reports/real_media_gemini_tts_20261207_152500/qa_harness.py",
+    "docs/reports/real_media_gemini_tts_20261207_152500/ui_harness.html"
+  ],
+  "static_report_html_retained": true,
+  "temporary_playwright_data_removed": true,
+  "product_web_app_found": false
+}

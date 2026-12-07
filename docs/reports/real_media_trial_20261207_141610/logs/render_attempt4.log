@@ -1,0 +1,349 @@
+[cv] Scoring video timeline (sharpness, exposure, scene cuts, best hook)...
+[1/1] Original-audio mode: silence trim + denoise + ASR...
+[1/1] Burning adaptive overlays (platform=tiktok)...
+[1/1] Running automated QA Gate & Contact Sheet...
+14:37:34 INFO [sj88_autocute.agent_ops] usage cmd=render stem=a_roll_with_lofi_target11 usd≈0.000272 qa=True
+{
+  "ok": true,
+  "inputs": [
+    {
+      "index": 0,
+      "name": "a_roll_with_lofi_target11.mp4",
+      "path": "docs\\reports\\real_media_trial_20261207_141610\\media\\a_roll_with_lofi_target11.mp4",
+      "seconds": 16.61,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30.0,
+      "has_audio": true
+    }
+  ],
+  "b_roll": [
+    {
+      "index": 1,
+      "name": "VID_20261202_194051.mp4",
+      "path": "C:\\Users\\sj88888888\\Videos\\000000\\VID_20261202_194051.mp4",
+      "seconds": 16.97,
+      "width": 1080,
+      "height": 1920
+    }
+  ],
+  "cut_stats": {
+    "mode": "abroll",
+    "a_seconds": 16.61,
+    "b_clips": 1
+  },
+  "font": {
+    "family": "Bai Jamjuree",
+    "dir": "C:\\Users\\sj88888888\\AppData\\Local\\Microsoft\\Windows\\Fonts"
+  },
+  "outputs": [
+    {
+      "index": 1,
+      "variant_label": null,
+      "variant_angle": null,
+      "sku": null,
+      "final_mp4": "docs\\reports\\real_media_trial_20261207_141610\\render_final_loudness\\a_roll_with_lofi_target11_edited.mp4",
+      "final_sha256": "0eb8522ce4b5a62993cef01b9043fa777af019390f23e5d35219f3e8f5ccd6ff",
+      "final_probe": {
+        "duration": 18.43,
+        "size": 34039599,
+        "width": 1080,
+        "height": 1920,
+        "rotation": 0,
+        "codec": "h264",
+        "fps": 30.0,
+        "has_audio": true,
+        "audio_codec": "aac",
+        "portrait": true
+      },
+      "thumbnail_jpg": "docs\\reports\\real_media_trial_20261207_141610\\render_final_loudness\\a_roll_with_lofi_target11_thumbnail.jpg",
+      "timeline_json": "docs\\reports\\real_media_trial_20261207_141610\\render_final_loudness\\a_roll_with_lofi_target11_timeline.json",
+      "voice_wav": "docs\\reports\\real_media_trial_20261207_141610\\render_final_loudness\\a_roll_with_lofi_target11_voice.wav",
+      "script_txt": "docs\\reports\\real_media_trial_20261207_141610\\render_final_loudness\\a_roll_with_lofi_target11_script.txt",
+      "subtitles_srt": null,
+      "subtitles_ass": "docs\\reports\\real_media_trial_20261207_141610\\render_final_loudness\\a_roll_with_lofi_target11_subtitles.ass",
+      "cache_dir": "docs\\reports\\real_media_trial_20261207_141610\\render_final_loudness\\.cache\\a_roll_with_lofi_target11",
+      "product_name": "",
+      "display_script": "ไฟประดับสวนหลายสี",
+      "tts_script": "ไฟประดับสวนหลายสี",
+      "script": "ไฟประดับสวนหลายสี",
+      "social_pack": {},
+      "social_files": null,
+      "compliance": null,
+      "audio_mode": "original",
+      "audio_master": "tiktok_punch",
+      "target_lang": "th",
+      "bilingual_sub": null,
+      "cut_mode": "abroll",
+      "cut_segments": [
+        {
+          "src": 0,
+          "start": 0.0,
+          "len": 2.4,
+          "shot": "a_roll"
+        },
+        {
+          "src": 1,
+          "start": 0.0,
+          "len": 2.6,
+          "shot": "b_roll"
+        },
+        {
+          "src": 0,
+          "start": 5.0,
+          "len": 2.4,
+          "shot": "a_roll"
+        },
+        {
+          "src": 1,
+          "start": 2.6,
+          "len": 2.6,
+          "shot": "b_roll"
+        },
+        {
+          "src": 0,
+          "start": 10.0,
+          "len": 2.4,
+          "shot": "a_roll"
+        },
+        {
+          "src": 1,
+          "start": 5.2,
+          "len": 2.6,
+          "shot": "b_roll"
+        },
+        {
+          "src": 0,
+          "start": 15.0,
+          "len": 1.63,
+          "shot": "a_roll"
+        }
+      ],
+      "cut_encoder": "h264_nvenc",
+      "burn_encoder": "h264_nvenc",
+      "platform": "tiktok",
+      "aspect": "9:16",
+      "reframe": {
+        "fit_mode": "smart_crop",
+        "cx": 0.5,
+        "cy": 0.5,
+        "strategy": "center"
+      },
+      "shot_quality": {
+        "available": true,
+        "duration": 16.61,
+        "sample_count": 34,
+        "mean_brightness": 56.6,
+        "mean_contrast": 32.1,
+        "mean_quality": 0.759,
+        "junk_frames": 1,
+        "usable_start": 0.0,
+        "usable_end": 16.61,
+        "trimmed_junk_seconds": 0.0,
+        "scene_cuts": [
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          3.99,
+          4.49,
+          4.99,
+          5.49,
+          5.99,
+          6.49,
+          6.99,
+          7.49,
+          8.49,
+          9.49,
+          10.49,
+          10.98,
+          11.98,
+          13.48,
+          14.48
+        ],
+        "best_hook": {
+          "start": 3.99,
+          "len": 2.2,
+          "score": 0.816
+        },
+        "needs_exposure_rescue": true,
+        "rescue_filter": "eq=brightness=0.136:gamma=1.196:contrast=1.08:saturation=1.10"
+      },
+      "branding": {
+        "logo_applied": false,
+        "progress_bar": {
+          "applied": false
+        },
+        "basket_cta": {
+          "applied": false
+        },
+        "end_card": {
+          "applied": true,
+          "cta_text": "ไฟประดับสวน",
+          "sub_text": "",
+          "duration_seconds": 1.8,
+          "total_duration": 18.43
+        }
+      },
+      "motion": "none",
+      "transition": "fade",
+      "pacing": {
+        "strategy": "natural",
+        "effective_voice_speed": 1.0,
+        "video_tempo": 1.0
+      },
+      "sfx": {
+        "sfx_used": false,
+        "event_count": 0
+      },
+      "chroma": {
+        "enabled": false
+      },
+      "tts": {
+        "provider": "original_audio",
+        "tts_used": false,
+        "audio_cleanup": {
+          "trim_silence": false,
+          "reduce_noise": false,
+          "silence_cut_applied": false,
+          "source_duration": 16.61,
+          "processed_duration": 16.63,
+          "trimmed_seconds": 0.0,
+          "kept_sections": []
+        }
+      },
+      "mux": {
+        "mode": "replace",
+        "fit": "exact",
+        "voice_seconds": 16.51,
+        "source_seconds": 16.63,
+        "duration": 16.63,
+        "width": 1080,
+        "height": 1920,
+        "size": 34038476
+      },
+      "cover": {
+        "status": "applied",
+        "style": "yellow_flash",
+        "style_name": "เหลืองแฟลช · สายโปร",
+        "position": "top",
+        "scale_factor": 1.0,
+        "duration_mode": "intro_3s",
+        "duration_seconds": 3.0,
+        "animated": true,
+        "text_anim": "slide_up",
+        "anim_speed": "smooth",
+        "custom": null,
+        "lines": [
+          "ไฟประดับสวน",
+          "หลายสีในยามค่ำ"
+        ],
+        "placement": {
+          "stage": "manual",
+          "strategy": "manual",
+          "platform": "tiktok",
+          "position": "top",
+          "top_percent": 7.2,
+          "scale_factor": 1.0,
+          "selected_rect": [
+            0.05,
+            0.072,
+            0.95,
+            0.3029
+          ],
+          "selected_face_overlap": 0.0,
+          "selected_product_overlap": 0.1489,
+          "selected_sub_overlap": 0.0,
+          "face_count": 0,
+          "single_frame_faces": 0,
+          "protected_boxes": [
+            {
+              "kind": "product",
+              "label": "salient_subject",
+              "box": [
+                0.4208,
+                0.2512,
+                0.8042,
+                0.5986
+              ]
+            }
+          ]
+        }
+      },
+      "visual_callouts": [
+        {
+          "start": 3.15,
+          "end": 6.0,
+          "text": "ไฟหลายสีใกล้ ๆ"
+        },
+        {
+          "start": 9.1,
+          "end": 12.2,
+          "text": "ประดับตามกิ่งไม้"
+        }
+      ],
+      "product_boxes": [],
+      "subtitles": {
+        "enabled": false,
+        "wordsub": true,
+        "anchor_mode": "proportional_fallback",
+        "whisper": {
+          "fallback_reason": "no_whisper_segments"
+        },
+        "font": "Bai Jamjuree",
+        "font_size": 106,
+        "style": "karaoke",
+        "platform": "tiktok",
+        "position_percent": 74,
+        "bilingual": false,
+        "highlighted_keywords": 0,
+        "reaction_icons": 0,
+        "text_anim": "slide_up",
+        "anim_speed": "smooth",
+        "cues": 0
+      },
+      "qa": {
+        "passed": true,
+        "errors": [],
+        "warnings": [],
+        "audio": {
+          "integrated_lufs": -16.5,
+          "true_peak_dbfs": -5.3,
+          "max_volume_db": -5.3,
+          "mean_volume_db": -18.4,
+          "clipping_risk": false,
+          "too_quiet": false
+        },
+        "copy": {
+          "cue_count": 0,
+          "dangling_punctuation_cues": [],
+          "ungrounded_price_promo_tokens": []
+        },
+        "pronunciation_similarity": null,
+        "visual_cover_diff": {
+          "checked": true,
+          "early_second": 1.0,
+          "early_cover_changed_ratio": 0.7257,
+          "cover_visible_early": true,
+          "late_second": 3.55,
+          "late_zone_changed_ratio": 0.094,
+          "cover_cleared_after_intro": true
+        },
+        "qa_sheet": "docs\\reports\\real_media_trial_20261207_141610\\render_final_loudness\\a_roll_with_lofi_target11_qa_sheet.jpg"
+      },
+      "elapsed_seconds": 14.25
+    }
+  ],
+  "total_elapsed_seconds": 15.33,
+  "manifest_path": "docs\\reports\\real_media_trial_20261207_141610\\render_final_loudness\\manifest.json",
+  "html_report": "docs\\reports\\real_media_trial_20261207_141610\\render_final_loudness\\report.html",
+  "schema": "sj88.autocute.manifest.v1",
+  "errors": [],
+  "zip_export": {
+    "zip_path": "docs\\reports\\real_media_trial_20261207_141610\\render_final_loudness\\a_roll_with_lofi_target11_deliverables.zip",
+    "zip_sha256": "3d6afd0a673a60d3296ddf6b9b035f68b5fdba59d895d66fe117bb22dc2f2800",
+    "files_packed": 8,
+    "bytes": 34364235
+  }
+}

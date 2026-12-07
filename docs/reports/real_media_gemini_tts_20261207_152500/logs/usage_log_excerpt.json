@@ -1,0 +1,15 @@
+{
+  "ts": "2026-12-07T15:34:49+07:00",
+  "cmd": "patch_tier1",
+  "stem": "a_roll_with_lofi_target11_gemini_tts_20261207",
+  "voice": "Zephyr",
+  "elapsed_seconds": 13.09,
+  "qa_passed": true,
+  "vision_calls": 0,
+  "tts_chars": 139,
+  "tts_calls": 1,
+  "api_key_slot": 1,
+  "whisper_sec": 0.0,
+  "warnings": [],
+  "estimated_usd": 0.002224
+}

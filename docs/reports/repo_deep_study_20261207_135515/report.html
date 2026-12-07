@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ศึกษาเชิงลึก SJ88-Ai-Agent-Auto-Cute</title>
+<style>
+body{font:16px/1.65 system-ui,"Segoe UI",sans-serif;max-width:1120px;margin:2rem auto;padding:0 1.25rem;color:#172033;background:#f7f9fc}
+h1,h2,h3{line-height:1.25;color:#102542} h1{font-size:2rem} h2{margin-top:2.2rem;border-bottom:1px solid #d7e0ea;padding-bottom:.35rem}
+table{border-collapse:collapse;width:100%;background:#fff;margin:1rem 0}th,td{border:1px solid #ccd7e2;padding:.55rem .7rem;text-align:left;vertical-align:top}th{background:#eaf1f8}
+code{overflow-wrap:anywhere} .callout{background:#fff6db;border-left:5px solid #e5a800;padding:.8rem 1rem}
+.ok{color:#087443;font-weight:700}.notrun{color:#815800;font-weight:700}img{max-width:100%;border:1px solid #ccd7e2;border-radius:8px}
+figure{margin:1.25rem 0}figcaption{color:#4b5b70;font-size:.92rem}
+</style>
+</head>
+<body>
+<h1>ศึกษาเชิงลึก: SJ88-Ai-Agent-Auto-Cute</h1>
+<p><strong>Snapshot:</strong> 2026-12-07 Asia/Bangkok<br>
+<strong>Clone:</strong> D:\codex\SJ88-Ai-Agent-Auto-Cute<br>
+<strong>main:</strong> <code>7679c91567c1c1b04783666d25a42e956d86ffa8</code><br>
+<strong>branch ที่เทียบ:</strong> refactor/max-400-lines-per-file @ <code>8448d042b45ea52c9b65e33738ba0b81e9464927</code></p>
+<p>รูปแบบบันทึกอ้างอิง <a href="https://www.notion.so/3435a17a475f818bae05c4dca1bb6aba">Second Brain Operating Rules</a> และใช้ Notion knowledge-capture skill; ไม่ได้แก้หน้า Notion.</p>
+<p class="callout">รายงานนี้เป็น static study. ไม่มีการแก้ source, รัน pytest, เปิด server หรือทดสอบ render/API ของตัวผลิตภัณฑ์. ผล paired check ด้านล่างรับรองเฉพาะ repo identity.</p>
+
+<h2>ข้อค้นพบหลัก</h2>
+<ol>
+<li>main เป็น CLI/MCP studio มี Python runtime 29 โมดูล, 12 CLI commands และ MCP stdio 9 tools ตาม README/เอกสาร.</li>
+<li>refactor branch มี WebApp, app2, Chat Reels skill และ test/docs เพิ่ม แต่ diverge จาก main 12 commits ต่อ 13 commits.</li>
+<li>WebApp Auto-Pilot เรียก post-render verifier แต่ไม่ตรวจ return code ก่อน copy MP4 และกำหนด job completed/exit_code 0 (static finding; ยังไม่ reproduction runtime).</li>
+<li>main batch resume สร้าง SHA-256 fingerprint จากชื่อ/ขนาด/mtime และ config ไม่ได้อ่าน hash ของ media bytes; อาจ reuse checkpoint เก่าเมื่อ metadata คงเดิม.</li>
+</ol>
+
+<h2>Branch inventory</h2>
+<table><thead><tr><th>ตัวชี้วัด</th><th>main</th><th>refactor/max-400-lines-per-file</th></tr></thead><tbody>
+<tr><td>Tracked paths</td><td>62</td><td>4,301</td></tr><tr><td>Python files ทั้ง tree</td><td>40</td><td>171</td></tr>
+<tr><td>Test files</td><td>5</td><td>18</td></tr><tr><td>test_ function definitions</td><td>41</td><td>122</td></tr>
+<tr><td>Features ที่เพิ่ม</td><td>CLI/MCP</td><td>WebApp, app2, Chat Reels workflow, TTS-only scripts, 4K/denoise tooling</td></tr>
+</tbody></table>
+<p>Three-dot diff: เพิ่ม 4,262 paths, ลบ 7, แก้ 17; common history diverge 12/13 commits. WebApp และ app2 เป็นคนละ application/workflow และไม่มีอยู่ใน main snapshot.</p>
+
+<h2>สถาปัตยกรรม main</h2>
+<p>Pipeline ตาม docs/source: รับวิดีโอ/ภาพ/batch → preflight และ frame/shot analysis → Vision/OCR และบท → compliance/Thai normalization → Gemini TTS และ audio/subtitle → FFmpeg overlays/reframe/encode → QA manifest/timeline/contact sheet/gallery/ZIP.</p>
+<p>โมดูลหลักแบ่งเป็น orchestration (pipeline, iterate, factory), config/contracts, vision/text, media/graphics, audio/speech และ QA/agent operations. ระบบพึ่ง Python 3.11+, FFmpeg/FFprobe, ฟอนต์ไทย และ Google API keys ใน local .env; CUDA/NVENC เป็นทางเลือกตามเอกสาร.</p>
+<p>Reliability docs ระบุ path sanitization, API key cooldown/failover, Retry-After, parallel frame/TTS work, Whisper warmup control, preset validation, TypedDict schema contracts, usage ledger และ batch/cache checkpoints. รอบนี้ไม่ได้พิสูจน์ runtime ของข้อกล่าวอ้างเหล่านี้.</p>
+
+<h2>RCA และ corrective plan</h2>
+<h3>R1 — verifier ไม่กั้น delivery ใน WebApp branch</h3>
+<p><strong>หลักฐาน:</strong> <a href="https://github.com/lnwsj/SJ88-Ai-Agent-Auto-Cute/blob/8448d042b45ea52c9b65e33738ba0b81e9464927/WebApp/app.py#L1346-L1454">WebApp/app.py lines 1346–1454</a> แสดงว่า lines 1403–1418 เรียก verifier โดยทิ้ง return value; lines 1420–1447 ส่งไฟล์; lines 1449–1454 ปิด job เป็น completed/0. ความเสี่ยงนี้ยืนยันจาก source แต่ยังไม่ได้รัน verifier ให้ fail.</p>
+<p><strong>Root cause:</strong> ไม่ตรวจผล Step 3 และไม่มี QA manifest gate ก่อน Step 4. <strong>แผนแก้:</strong> ตรวจ return code, บังคับ manifest QA passed/errors ว่าง, เพิ่ม regression test ที่ยืนยันว่า verifier fail แล้วไม่มีไฟล์ใน output/Real; จากนั้นทดสอบ UI/API คู่ด้วย job id เดียวกัน.</p>
+<h3>R2 — batch fingerprint ใช้ metadata</h3>
+<p><strong>หลักฐาน:</strong> main <a href="https://github.com/lnwsj/SJ88-Ai-Agent-Auto-Cute/blob/7679c91567c1c1b04783666d25a42e956d86ffa8/src/sj88_autocute/factory.py#L25-L37">factory.py lines 25–37</a> ใช้ filename, size และ integer mtime ก่อน hash JSON; <a href="https://github.com/lnwsj/SJ88-Ai-Agent-Auto-Cute/blob/7679c91567c1c1b04783666d25a42e956d86ffa8/README.md#L153">README line 153</a> อธิบาย SHA256 resume. <strong>แผนแก้:</strong> hash input bytes หรือแก้คำอธิบายให้ระบุ metadata fingerprint และเพิ่มกรณีทดสอบเปลี่ยน bytes โดยคง metadata.</p>
+
+<h2>Paired evidence</h2>
+<p class="ok">PASS — repo identity provenance: UI short SHA 7679c91 ตรงกับ GitHub API และ clone SHA เต็ม 7679c91567c1c1b04783666d25a42e956d86ffa8. API status 200; request_id <code>24EA:30B637:8AFD4E9:CFEB439:6B165914</code>; mode/hash binding ตรงกัน.</p>
+<figure><img src="screenshots/01_github_repository.png" alt="GitHub repository page showing SJ88-Ai-Agent-Auto-Cute"><figcaption>หน้า GitHub repo ที่ใช้เปิด commit ผ่านลิงก์ใน UI</figcaption></figure>
+<figure><img src="screenshots/01_github_main_commit.png" alt="GitHub main commit 7679c91"><figcaption>หน้า commit บน main; SHA สั้นตรงกับ GitHub API</figcaption></figure>
+<p>การเปิด commit URL โดยตรงครั้งแรกได้ 404; เปิด repo root แล้วคลิกลิงก์ commit ซ้ำได้ผลสำเร็จ. ประวัติและข้อจำกัดอยู่ใน logs/attempt_history.log.</p>
+
+<h2>สถานะ gates</h2>
+<table><tbody>
+<tr><th>Identity pair completeness / consistency</th><td>100% / 100% (1 provenance pair)</td></tr>
+<tr><th>Checks passed / total</th><td>1 / 1 (repo identity เท่านั้น)</td></tr>
+<tr><th>Critical errors</th><td>0 ใน identity check</td></tr>
+<tr><th>Product feature testcases</th><td class="notrun">0 — NOT RUN</td></tr>
+<tr><th>Functional acceptance</th><td class="notrun">NOT EVALUATED</td></tr>
+<tr><th>Runtime / pytest</th><td class="notrun">NOT RUN</td></tr>
+<tr><th>Required report artifacts</th><td>มีครบตาม summary.json หลังตรวจไฟล์</td></tr>
+</tbody></table>
+<p>ไม่มี feature testcase จึงไม่มีภาพขั้น input/generate/audio ที่จะสร้างอย่างถูกต้อง; ภาพใน report เป็นหลักฐาน repo identity เท่านั้น.</p>
+
+<h2>Artifacts</h2>
+<ul>
+<li>summary.json — gate summary และ source findings</li><li>test_matrix.json — provenance check และข้อจำกัด runtime</li>
+<li>api/request.json, response.json, timing.json — API evidence</li><li>pairs/source_identity__binding.json — binding pair</li>
+<li>logs/source_inventory.log และ logs/attempt_history.log — inventory/attempt log</li>
+</ul>
+<footer><p>การศึกษา static source เสร็จแล้ว; source fix และ runtime acceptance ไม่ได้อยู่ใน scope รอบนี้.</p></footer>
+</body></html>

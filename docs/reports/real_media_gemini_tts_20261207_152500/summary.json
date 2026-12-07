@@ -1,0 +1,186 @@
+{
+  "run_id": "real_media_gemini_tts_20261207_152500",
+  "created_at": "2026-12-07T15:46:55.379894+07:00",
+  "timezone": "Asia/Bangkok",
+  "status": "FAIL",
+  "testcase_verdict": "FAIL",
+  "rerun_status": "BLOCKED_BY_USER_STEERING",
+  "blocked_reason": "ผู้ใช้สั่งลบ QA Web App และ commit/push; ไม่มี rerun ผ่าน browser หลังคำสั่ง",
+  "critical_errors": 1,
+  "checks_passed": 21,
+  "checks_total": 28,
+  "pair_completeness_percent": 100,
+  "pair_consistency_percent": 40.0,
+  "acceptance_gates": {
+    "pair_completeness_100_percent": true,
+    "pair_consistency_100_percent": false,
+    "checks_passed_equals_total": false,
+    "critical_errors_zero": false,
+    "required_artifacts_exist": true
+  },
+  "source_sha256": "b3336c31cc5f0b4d53fda6a577e516f2b5306efb6002252ade6bdc3167ced66d",
+  "pair_id": "real_media_gemini_tts_20261207",
+  "request_id": "real_media_gemini_tts_20261207",
+  "http_status_observed": 500,
+  "mcp_exit_code": 3221226505,
+  "mcp_internal_elapsed_seconds": 13.09,
+  "tts_calls": 1,
+  "tts_key_slot_logged": 1,
+  "internal_qa_passed": true,
+  "internal_qa_warnings": [],
+  "video": {
+    "path": "docs/reports/real_media_gemini_tts_20261207_152500/output/a_roll_with_lofi_target11_gemini_tts_20261207.mp4",
+    "sha256": "75bacdfaa1a9863b0153e064c46d07f5ad062a185c414c7c9df36a0b90bd1e4a",
+    "bytes": 20720779,
+    "media_probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "11.900000",
+        "size": "20720779"
+      }
+    }
+  },
+  "audio": {
+    "path": "docs/reports/real_media_gemini_tts_20261207_152500/output/a_roll_with_lofi_target11_gemini_tts_20261207_voice.wav",
+    "sha256": "b7ff2a9aead2ed8a293b352584bc590a271146cbfb8cb46e08b1e11523a9adf3",
+    "bytes": 1897038,
+    "browser_ready": false
+  },
+  "secret_scan": {
+    "passed": true,
+    "matching_text_files": []
+  },
+  "checks": [
+    {
+      "name": "source input exists",
+      "passed": true
+    },
+    {
+      "name": "source hash matches inventory",
+      "passed": true
+    },
+    {
+      "name": "copied cache state exists",
+      "passed": true
+    },
+    {
+      "name": "01 open-page screenshot exists",
+      "passed": true
+    },
+    {
+      "name": "02 input-ready screenshot exists",
+      "passed": true
+    },
+    {
+      "name": "03 generate-click screenshot exists",
+      "passed": true
+    },
+    {
+      "name": "04 result-state screenshot exists",
+      "passed": true
+    },
+    {
+      "name": "05 audio-state screenshot exists",
+      "passed": true
+    },
+    {
+      "name": "API request exists",
+      "passed": true
+    },
+    {
+      "name": "API response exists",
+      "passed": true
+    },
+    {
+      "name": "API timing exists",
+      "passed": true
+    },
+    {
+      "name": "pair binding exists",
+      "passed": true
+    },
+    {
+      "name": "request ID matches",
+      "passed": false
+    },
+    {
+      "name": "pair ID matches",
+      "passed": true
+    },
+    {
+      "name": "source SHA matches original",
+      "passed": true
+    },
+    {
+      "name": "request subject hash exists",
+      "passed": true
+    },
+    {
+      "name": "browser API returned HTTP 200",
+      "passed": false
+    },
+    {
+      "name": "MCP JSON-RPC response captured",
+      "passed": false
+    },
+    {
+      "name": "response mode and script hash match",
+      "passed": false
+    },
+    {
+      "name": "response output SHA matches",
+      "passed": false
+    },
+    {
+      "name": "MP4 output exists",
+      "passed": true
+    },
+    {
+      "name": "WAV output exists",
+      "passed": true
+    },
+    {
+      "name": "MP4 codec and dimensions valid",
+      "passed": true
+    },
+    {
+      "name": "AAC stream valid",
+      "passed": true
+    },
+    {
+      "name": "internal usage log QA passed",
+      "passed": true
+    },
+    {
+      "name": "browser console has no errors",
+      "passed": false
+    },
+    {
+      "name": "browser audio metadata ready",
+      "passed": false
+    },
+    {
+      "name": "no key-like strings in text artifacts",
+      "passed": true
+    }
+  ],
+  "product_web_app_found": false,
+  "temporary_qa_harness_removed": true,
+  "static_report_html_retained": true,
+  "usage_log_evidence": "logs/usage_log_excerpt.json"
+}

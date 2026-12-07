@@ -1,0 +1,263 @@
+usage: autocute [-h] [--input INPUT] [--output OUTPUT] [--outputs OUTPUTS]
+                [--variants VARIANTS] [--sku SKU] [--preset PRESET]
+                [--save-preset SAVE_PRESET] [--from-draft FROM_DRAFT]
+                [--from-timeline FROM_TIMELINE]
+                [--export-matrix EXPORT_MATRIX] [--highlights HIGHLIGHTS]
+                [--hl-min HL_MIN] [--hl-max HL_MAX]
+                [--compliance {none,tiktok_shop,shopee,fda_th,all}]
+                [--auto-safe-rewrite]
+                [--audio-master {asmr_soft,broadcast,podcast_warm,tiktok_punch}]
+                [--highlight-keywords HIGHLIGHT_KEYWORDS] [--cache CACHE]
+                [--suffix SUFFIX] [--no-cache] [--resume] [--zip] [--no-html]
+                [--ping-api] [--inbox INBOX] [--interval INTERVAL] [--once]
+                [--platform {clean,reels,shorts,tiktok}]
+                [--aspect {source,9:16,4:5,1:1,16:9}]
+                [--fit {smart_crop,blur_pad,center}]
+                [--motion {none,kenburns,dynamic}] [--punch-zoom]
+                [--look {appetizing_warm,clean_beauty,film_moody,standard,tech_punch,viral_vivid}]
+                [--hook-framework {auto,challenge,curiosity_gap,pain_to_payoff,pov_story,secret_hack}]
+                [--loop-ending] [--progress-bar] [--basket-cta BASKET_CTA]
+                [--reaction-icons] [--transition {cut,fade,whip,zoom}]
+                [--transition-sec TRANSITION_SEC] [--fit-pace {auto,off}]
+                [--auto-trim-junk] [--hook-best-shot] [--auto-rescue]
+                [--logo LOGO]
+                [--logo-pos {top_right,top_left,bottom_right,bottom_left}]
+                [--logo-scale LOGO_SCALE] [--end-card END_CARD]
+                [--end-card-sub END_CARD_SUB] [--end-card-sec END_CARD_SEC]
+                [--cut-mode {auto,beat,smart,autocute,abroll,keep}]
+                [--b-roll B_ROLL] [--ab-a-sec AB_A_SEC] [--ab-b-sec AB_B_SEC]
+                [--chroma-bg CHROMA_BG] [--chroma-key CHROMA_KEY]
+                [--chroma-similarity CHROMA_SIMILARITY]
+                [--chroma-blend CHROMA_BLEND]
+                [--chroma-despill CHROMA_DESPILL] [--target-sec TARGET_SEC]
+                [--seg-min SEG_MIN] [--seg-max SEG_MAX] [--seed SEED]
+                [--no-color-grade] [--audio-mode {ai,original}]
+                [--voice-file VOICE_FILE] [--dialogue] [--voice-b VOICE_B]
+                [--source-lang SOURCE_LANG]
+                [--target-lang {en,id,ja,ko,th,vi,zh}]
+                [--bilingual-sub {,en,id,ja,ko,th,vi,zh}] [--text TEXT]
+                [--no-trim-silence] [--no-denoise] [--voice VOICE]
+                [--voices VOICES] [--tone TONE]
+                [--tone-profile {confident_review,documentary,explainer,friendly,high_energy,playful,premium,storytelling,tiktok,urgent,warm}]
+                [--delivery-style DELIVERY_STYLE] [--note NOTE]
+                [--length-scale LENGTH_SCALE]
+                [--pronunciation-file PRONUNCIATION_FILE]
+                [--voice-speed VOICE_SPEED] [--voice-pitch VOICE_PITCH]
+                [--voice-gain-db VOICE_GAIN_DB] [--bgm BGM]
+                [--bgm-mood {,cooking,lofi,luxury,upbeat}]
+                [--bgm-volume BGM_VOLUME] [--no-bgm-ducking] [--sfx]
+                [--sfx-volume SFX_VOLUME] [--mix {replace,mix}]
+                [--original-volume ORIGINAL_VOLUME] [--no-cover]
+                [--cover-style COVER_STYLE]
+                [--cover-position {auto,top,center,bottom}]
+                [--cover-duration COVER_DURATION]
+                [--cover-duration-mode {intro_3s,intro_5s,full,custom}]
+                [--cover-custom COVER_CUSTOM]
+                [--cover-source {vision,spoken_hook,manual}]
+                [--cover-lines COVER_LINES] [--no-callouts]
+                [--callout-count CALLOUT_COUNT] [--callout-bg CALLOUT_BG]
+                [--callouts CALLOUTS] [--callouts-json CALLOUTS_JSON]
+                [--no-animate]
+                [--text-anim {drop_in,none,pop,slide_alt,slide_lr,slide_rl,slide_up,whip_pan,zoom_pop}]
+                [--sub-anim {,drop_in,none,pop,slide_alt,slide_lr,slide_rl,slide_up,whip_pan,zoom_pop}]
+                [--anim-speed {fast,normal,smooth}] [--watermark WATERMARK]
+                [--no-subtitles]
+                [--sub-style {box,comic_burst,default,hormozi_pill,karaoke,neon,orange_sale,white_shadow,word_bounce,yellow_pop}]
+                [--sub-position SUB_POSITION] [--font-size FONT_SIZE]
+                [--phrase-sub] [--font FONT] [--no-verify] [--no-self-retry]
+                [--video VIDEO] [--srt SRT] [--script SCRIPT]
+                [--script-file SCRIPT_FILE] [--whisper-model WHISPER_MODEL]
+                [--whisper-device WHISPER_DEVICE] [--api-keys API_KEYS]
+                [--list-voices] [--list-covers] [--list-styles] [--json]
+                [{audition,batch,clip-highlights,compliance,doctor,draft,patch,render,restyle,translate,verify,watch}]
+
+SJ88 AutoCute v5: Kinetic Text Enter/Exit + Vocal Mastering + Clause-Aware
+WordSub + Compliance Guard + Highlight Clipper + Export Matrix + Timeline JSON
++ MCP Server
+
+positional arguments:
+  {audition,batch,clip-highlights,compliance,doctor,draft,patch,render,restyle,translate,verify,watch}
+                        คำสั่ง: render, draft, restyle, patch, audition,
+                        translate, clip-highlights, compliance, batch, watch,
+                        doctor, verify
+
+options:
+  -h, --help            show this help message and exit
+  --input INPUT         ไฟล์วิดีโอ/รูปภาพ โฟลเดอร์ หรือไฟล์ CSV/JSON สำหรับ
+                        batch
+  --output OUTPUT       โฟลเดอร์ปลายทาง
+  --outputs OUTPUTS     จำนวนคลิปผลลัพธ์ (ตัวเลข หรือ `max`)
+  --variants VARIANTS   จำนวนเวอร์ชัน Hook A/B/C จากคลิปเดียวกัน (1–3)
+  --sku SKU             รหัส SKU ตั้งชื่อไฟล์อัตโนมัติแบบ
+                        {sku}_{YYYYMMDDHHMM}_v{n} กันทับกัน
+  --preset PRESET       โหลด Brand Preset JSON
+  --save-preset SAVE_PRESET
+                        บันทึกการตั้งค่าปัจจุบันเป็น Brand Preset JSON
+  --from-draft FROM_DRAFT
+                        ใช้ไฟล์ *_draft.json สำหรับขั้น render
+  --from-timeline FROM_TIMELINE
+                        ใช้ไฟล์ *_timeline.json ที่แก้ไขแล้วสำหรับขั้น render
+  --export-matrix EXPORT_MATRIX
+                        แตกหลายแพลตฟอร์ม/อัตราส่วนในรอบเดียว เช่น
+                        tiktok,reels,shorts หรือ
+                        tiktok:9:16,reels:4:5,clean:1:1
+  --highlights HIGHLIGHTS
+                        จำนวนคลิปไฮไลท์สำหรับคำสั่ง clip-highlights (1–6)
+  --hl-min HL_MIN       ความยาวต่ำสุดต่อคลิปไฮไลท์ (วินาที)
+  --hl-max HL_MAX       ความยาวสูงสุดต่อคลิปไฮไลท์ (วินาที)
+  --compliance {none,tiktok_shop,shopee,fda_th,all}
+                        ตรวจกฎโฆษณา: none, tiktok_shop, shopee, fda_th, all
+  --auto-safe-rewrite   แก้ข้อความต้องห้ามให้ผ่านกฎโฆษณาอัตโนมัติก่อนพากย์
+  --audio-master {asmr_soft,broadcast,podcast_warm,tiktok_punch}
+                        พรีเซ็ตมาสเตอร์เสียงพูด: tiktok_punch, broadcast,
+                        podcast_warm, asmr_soft
+  --highlight-keywords HIGHLIGHT_KEYWORDS
+                        ไฮไลท์คำสำคัญบนซับ: auto, off, หรือรายการคำคั่นจุลภาค
+  --cache CACHE         โฟลเดอร์แคชสำหรับคำสั่ง restyle / patch
+  --suffix SUFFIX       คำต่อท้ายชื่อไฟล์ผลลัพธ์ของ restyle / patch
+  --no-cache            ลบแคช .cache หลังเรนเดอร์เสร็จ
+  --resume              ข้ามงานที่เสร็จแล้วใน batch ด้วย SHA256 checkpoint
+  --zip                 แพ็กไฟล์ส่งมอบพร้อม SHA256SUMS เป็น ZIP
+  --no-html             ปิดการสร้างหน้า HTML QA Gallery
+  --ping-api            ทดสอบยิงเช็กสถานะคีย์ API จริงในคำสั่ง doctor
+  --inbox INBOX         โฟลเดอร์เฝ้าดูไฟล์เข้าสำหรับคำสั่ง watch
+  --interval INTERVAL   ช่วงเวลาเช็กไฟล์ใหม่ของ watch (วินาที)
+  --once                รัน watch รอบเดียวแล้วจบ (สำหรับสคริปต์/CI)
+  --platform {clean,reels,shorts,tiktok}
+                        โปรไฟล์ Safe-Zone: clean, tiktok, reels, shorts
+  --aspect {source,9:16,4:5,1:1,16:9}
+                        อัตราส่วนปลายทาง: source, 9:16, 4:5, 1:1, 16:9
+  --fit {smart_crop,blur_pad,center}
+                        การจัดกรอบภาพเมื่อแปลงอัตราส่วน
+  --motion {none,kenburns,dynamic}
+                        การขยับกล้อง: none, kenburns, หรือ dynamic (Ken Burns
+                        + Impact Punch-Zoom + ตัดไวขึ้น)
+  --punch-zoom          เปิด Impact Punch-Zoom กระแทกจังหวะตอนสลับช็อต
+  --look {appetizing_warm,clean_beauty,film_moody,standard,tech_punch,viral_vivid}
+                        โทนสีเกรดภาพ: standard, appetizing_warm, viral_vivid,
+                        clean_beauty, tech_punch, film_moody
+  --hook-framework {auto,challenge,curiosity_gap,pain_to_payoff,pov_story,secret_hack}
+                        สูตรเปิดคลิปหยุดนิ้ว: auto, pain_to_payoff,
+                        curiosity_gap, challenge, secret_hack, pov_story
+  --loop-ending         เขียนบทท้ายคลิปเชื่อมวนกลับประโยคเปิดแบบ Infinite Loop
+  --progress-bar        เพิ่มแถบ Progress Bar วิ่ง 0->100% ดึงคนดูจนจบคลิป
+  --basket-cta BASKET_CTA
+                        ป้ายชี้ตะกร้าเหลืองมุมซ้ายล่างพร้อมลูกศรเด้งช่วง 3
+                        วิท้าย (เช่น กดตะกร้าเหลือง!)
+  --reaction-icons      เพิ่มไอคอนเวกเตอร์ (ไฟ/ดาว/สายฟ้า) เด้งข้างคำขายบนซับ
+  --transition {cut,fade,whip,zoom}
+                        ทรานซิชันระหว่างช็อต
+  --transition-sec TRANSITION_SEC
+                        ความยาวทรานซิชัน (0.12–0.45 วิ)
+  --fit-pace {auto,off}
+                        ปรับจังหวะเสียง/ภาพอัตโนมัติไม่ให้วนลูป
+  --auto-trim-junk      ตัดช่วงหัว/ท้ายที่เบลอหรือมืดสนิทอัตโนมัติด้วย CV
+  --hook-best-shot      ดึงช็อตที่คมชัด/สีสวยที่สุดมาเปิดหัวคลิป 2 วินาทีแรก
+  --auto-rescue         ตรวจคลิปมืด/คอนทราสต์ต่ำและปรับแสงอัตโนมัติ
+  --logo LOGO           ไฟล์โลโก้แบรนด์ PNG/WebP พื้นใสสำหรับซ้อนมุมปลอดภัย
+  --logo-pos {top_right,top_left,bottom_right,bottom_left}
+                        ตำแหน่งโลโก้แบรนด์
+  --logo-scale LOGO_SCALE
+                        ขนาดโลโก้เทียบความกว้างเฟรม (0.06–0.28)
+  --end-card END_CARD   ข้อความ CTA End-Card ปิดท้ายคลิป (เช่น กดตะกร้าเลย!)
+  --end-card-sub END_CARD_SUB
+                        ข้อความบรรทัดรองใต้ปุ่ม CTA End-Card
+  --end-card-sec END_CARD_SEC
+                        ความยาว CTA End-Card ท้ายคลิป (0.8–4.0 วิ)
+  --cut-mode {auto,beat,smart,autocute,abroll,keep}
+  --b-roll B_ROLL       ไฟล์หรือโฟลเดอร์ฟุตเทจ B-Roll
+  --ab-a-sec AB_A_SEC
+  --ab-b-sec AB_B_SEC
+  --chroma-bg CHROMA_BG
+                        พื้นหลังสำหรับตัดฉากเขียว
+  --chroma-key CHROMA_KEY
+  --chroma-similarity CHROMA_SIMILARITY
+  --chroma-blend CHROMA_BLEND
+  --chroma-despill CHROMA_DESPILL
+  --target-sec TARGET_SEC
+  --seg-min SEG_MIN
+  --seg-max SEG_MAX
+  --seed SEED
+  --no-color-grade
+  --audio-mode {ai,original}
+  --voice-file VOICE_FILE
+                        ไฟล์เสียงพากย์ที่เตรียมมาเอง (โหมด AutoClip 0 TTS)
+  --dialogue            โหมดบทสนทนาถาม-ตอบ 2 เสียง (A/B)
+  --voice-b VOICE_B     เสียง Google TTS 3.8 สำหรับผู้พูดคนที่ 2
+  --source-lang SOURCE_LANG
+                        ภาษาต้นฉบับสำหรับคำสั่ง translate
+                        (ว่าง=ตรวจจับอัตโนมัติ)
+  --target-lang {en,id,ja,ko,th,vi,zh}
+                        ภาษาพากย์ปลายทาง (th, en, zh, ja, ko, vi, id)
+  --bilingual-sub {,en,id,ja,ko,th,vi,zh}
+                        เพิ่มซับแปลบรรทัดที่ 2 (เช่น en, zh, th)
+  --text TEXT           ประโยคตัวอย่างสำหรับคำสั่ง audition
+  --no-trim-silence
+  --no-denoise
+  --voice VOICE         รหัสเสียง Google TTS 3.8 (30 เสียง)
+  --voices VOICES       รายการเสียงคั่นด้วยจุลภาค (สำหรับหลายคลิปหรือ
+                        audition)
+  --tone TONE
+  --tone-profile {confident_review,documentary,explainer,friendly,high_energy,playful,premium,storytelling,tiktok,urgent,warm}
+  --delivery-style DELIVERY_STYLE
+                        คำสั่งสไตล์การพากย์ (พิมพ์ไทยหรืออังกฤษก็ได้
+                        แปลอัตโนมัติ)
+  --note NOTE
+  --length-scale LENGTH_SCALE
+  --pronunciation-file PRONUNCIATION_FILE
+  --voice-speed VOICE_SPEED
+  --voice-pitch VOICE_PITCH
+  --voice-gain-db VOICE_GAIN_DB
+  --bgm BGM             ไฟล์เพลงประกอบ MP3/WAV
+  --bgm-mood {,cooking,lofi,luxury,upbeat}
+                        สร้าง BGM สังเคราะห์ปลอดลิขสิทธิ์ตามอารมณ์ (upbeat,
+                        lofi, cooking, luxury)
+  --bgm-volume BGM_VOLUME
+  --no-bgm-ducking
+  --sfx                 เปิดเสียง SFX pop/whoosh
+  --sfx-volume SFX_VOLUME
+  --mix {replace,mix}
+  --original-volume ORIGINAL_VOLUME
+  --no-cover
+  --cover-style COVER_STYLE
+  --cover-position {auto,top,center,bottom}
+  --cover-duration COVER_DURATION
+  --cover-duration-mode {intro_3s,intro_5s,full,custom}
+  --cover-custom COVER_CUSTOM
+  --cover-source {vision,spoken_hook,manual}
+  --cover-lines COVER_LINES
+  --no-callouts
+  --callout-count CALLOUT_COUNT
+  --callout-bg CALLOUT_BG
+  --callouts CALLOUTS
+  --callouts-json CALLOUTS_JSON
+  --no-animate
+  --text-anim {drop_in,none,pop,slide_alt,slide_lr,slide_rl,slide_up,whip_pan,zoom_pop}
+                        อนิเมชั่นตัวหนังสือวิ่งเข้าออก (slide_alt, slide_lr,
+                        slide_rl, whip_pan, slide_up, drop_in, zoom_pop, pop,
+                        none)
+  --sub-anim {,drop_in,none,pop,slide_alt,slide_lr,slide_rl,slide_up,whip_pan,zoom_pop}
+                        อนิเมชั่นแยกเฉพาะซับไตเติล (ว่าง=ใช้ตาม --text-anim)
+  --anim-speed {fast,normal,smooth}
+                        ความเร็วอนิเมชั่นตัวหนังสือ (fast, normal, smooth)
+  --watermark WATERMARK
+  --no-subtitles
+  --sub-style {box,comic_burst,default,hormozi_pill,karaoke,neon,orange_sale,white_shadow,word_bounce,yellow_pop}
+  --sub-position SUB_POSITION
+  --font-size FONT_SIZE
+  --phrase-sub
+  --font FONT
+  --no-verify
+  --no-self-retry
+  --video VIDEO
+  --srt SRT
+  --script SCRIPT
+  --script-file SCRIPT_FILE
+  --whisper-model WHISPER_MODEL
+  --whisper-device WHISPER_DEVICE
+  --api-keys API_KEYS
+  --list-voices
+  --list-covers
+  --list-styles
+  --json
+exit_code=0

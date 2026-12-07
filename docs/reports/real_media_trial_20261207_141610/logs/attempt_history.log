@@ -1,0 +1,57 @@
+Attempt 0 - preflight doctor:
+Result: BLOCKED for full Google Vision/TTS workflow; 0 Google API key slots configured. Local GPU, FFmpeg/NVENC, Whisper and font checks were available.
+Action: Use local original-audio pipeline; do not make Google API requests.
+
+Attempt 0b - render --help:
+Result: FAIL, argparse ValueError on literal percent in scripts/autocute.py:130.
+RCA: unescaped percent in help text is interpreted as a formatting directive.
+Correction: escaped percent as %% in argparse help.
+Rerun: render --help exited 0.
+
+Attempt 1 - real video render:
+Input A: VID_20261202_194033.mp4
+Input B: VID_20261202_194051.mp4
+Result: FAIL after MP4/thumbnail/timeline creation, before manifest and QA.
+RCA: Original-audio clip had no ASR transcript; with no script override, display_script was empty. contracts.py validate_cache_state requires a nonempty display_script and rejected cache state.
+Preserved partial output under render_stage; no PASS claimed for it.
+Corrective plan: rerun to a fresh directory with a factual visual description in --script for metadata/cache only, keep --no-subtitles, retain original audio, and rerun QA/manifest. This does not synthesize narration.
+
+Pair/UI boundary:
+The main branch is CLI/MCP and has no native browser generation page. A browser QA harness will invoke the real MCP patch tool after the CLI render. Harness screenshots will be labeled as test-harness evidence, not native product UI acceptance.
+
+Attempt 2 - render completed with QA warning:
+Result: MP4/manifest/ZIP created; QA passed with warning audio_too_quiet, integrated loudness -43.4 LUFS, no ASR segments.
+RCA: selected source has low-level ambience and no speech; original-audio mode preserves that level.
+Corrective plan: generate local procedural lofi BGM using repo voice_lab.synthesize_mood_bgm, mix it with the original ambient track at a bounded level, normalize to -16 LUFS / -1.5 dBTP, and rerender to a fresh output directory. Keep the original recording intact and do not claim narration.
+
+Attempt 2a - local BGM helper:
+Result: FAIL before creating audio; report-local script could not import sj88_autocute because the repository src directory was not on sys.path.
+RCA: helper script lives below docs/reports and was run as a standalone file.
+Correction: derive repo root from the helper path and prepend its src directory.
+Rerun: PASS; generated media/lofi_bgm.wav using only NumPy, no network request.
+
+Attempt 3 - BGM-assisted original-audio render:
+Result: manifest/ZIP/QA succeeded without warnings; integrated loudness was -21.0 LUFS, true peak -7.6 dBTP.
+RCA: FFmpeg preparation/mux path reduced the pre-mix loudness by about 5 dB; the output remained below the repo production target (-16.5 to -13.0 LUFS).
+Corrective plan: normalize a new derived input to -11.5 LUFS before the same pipeline path, which should compensate for the measured attenuation while keeping true peak limited to -1.5 dBTP. Rerender to a separate output directory and check measured final loudness.
+
+Attempt 4a - first browser/MCP evidence capture:
+Result: MCP patch returned HTTP 200 and QA passed, but the screenshot named 03_click_generate was captured after the asynchronous request had completed. A retry also reused the same request_id, so the browser log contains two successful POSTs with that pair_id and cannot uniquely bind the screenshot sequence to one request.
+RCA: The screenshot capture was not synchronized to the in-flight UI state, and the test pair identifier was reused for the retry.
+Corrective plan: Preserve the duplicate-pair network trace as history, assign a fresh unique pair_id for the final testcase, include mode in the browser request/response, capture 03 during the in-flight state, then capture result and audio states after the unique request completes.
+
+Attempt 4b - final media review found scope mismatch:
+Result: API-level QA passed, but visual review of the patched MP4 showed the cache display_script burned as a subtitle for 16.3 seconds although the source has no speech and the plan disables subtitles.
+RCA: autocute_patch Tier 0 delegated to run_restyle with enable_subtitles=True by default, and the MCP schema did not expose the switch.
+Correction: Add optional enable_subtitles (default true for backward compatibility) to the patch MCP schema and run_patch; pass the requested flag through restyle, subtitle burn, and QA. The browser request now binds source SHA, mode, cover text/style, animation, end card, and subtitle setting.
+Corrective plan: rerun through the browser with enable_subtitles=false and a fresh pair_id; accept only if the final cue count is 0, source/output hashes match, and the paired UI/API gates pass.
+
+Attempt 4c - metadata privacy review:
+Result: FAIL for delivery metadata. ffprobe showed a location metadata tag inherited by the API patch output.
+RCA: The render cache muxed MP4 retained container location metadata from the source.
+Correction: Stream-copy remuxed only the derived cache muxed.mp4 with map_metadata=-1. Metadata tag present before=true and after=false; H.264/AAC codecs and 16.63-second cache duration were preserved. Original inputs were not modified.
+
+Attempt 5 - final paired browser/MCP run:
+Pair ID: real_media_patch_final_v3_20261207
+Result: PASS for the local browser-harness + MCP autocute_patch testcase. Browser POST #73 returned HTTP 200; request_id, mode, source hash, settings hash and API response match. API QA passed with 0 warnings, subtitle cues=0, integrated loudness -16.5 LUFS, true peak -5.3 dBFS. Output SHA-256 b4ccb0ccabb7bf68984c630640954bafa74bf905c70dccc8a1466a9e773ffed4; ffprobe confirms 18.433333 seconds, H.264 1080x1920 at 30 fps and AAC 48 kHz stereo. Final output location metadata absent. All six original input hashes match the inventory. Browser result and audio players loaded, QA sheet loaded, browser console errors=0. Five required screenshots captured for this unique pair.
+Scope: Main branch has no native browser Generate UI. The browser screenshots exercise the local QA harness calling the real MCP tool. Gemini/TTS is unavailable because no Google API key is configured; output uses original ambience plus locally generated lo-fi BGM, no narration, and no subtitle cues. Human listening acceptance was not performed.

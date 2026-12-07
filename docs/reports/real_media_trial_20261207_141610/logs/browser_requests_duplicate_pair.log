@@ -1,0 +1,23 @@
+### Result
+2. [GET] http://127.0.0.1:8765/input.mp4 => [206] Partial Content
+3. [GET] http://127.0.0.1:8765/audio.wav => [404] route or artifact not ready
+4. [GET] http://127.0.0.1:8765/input.mp4 => [206] Partial Content
+6. [GET] http://127.0.0.1:8765/input.mp4 => [206] Partial Content
+7. [GET] http://127.0.0.1:8765/input.mp4 => [206] Partial Content
+9. [GET] http://127.0.0.1:8765/input.mp4 => [206] Partial Content
+10. [GET] http://127.0.0.1:8765/input.mp4 => [206] Partial Content
+12. [GET] http://127.0.0.1:8765/input.mp4 => [206] Partial Content
+13. [POST] http://127.0.0.1:8765/api/patch => [200] OK
+15. [GET] http://127.0.0.1:8765/result.mp4?pair_id=real_media_patch_20261207_141610 => [206] Partial Content
+16. [GET] http://127.0.0.1:8765/audio.wav?pair_id=real_media_patch_20261207_141610 => [206] Partial Content
+18. [GET] http://127.0.0.1:8765/input.mp4 => [206] Partial Content
+19. [GET] http://127.0.0.1:8765/input.mp4 => [206] Partial Content
+21. [GET] http://127.0.0.1:8765/input.mp4 => [206] Partial Content
+22. [GET] http://127.0.0.1:8765/input.mp4 => [206] Partial Content
+23. [GET] http://127.0.0.1:8765/input.mp4 => [206] Partial Content
+24. [GET] http://127.0.0.1:8765/input.mp4 => [206] Partial Content
+25. [POST] http://127.0.0.1:8765/api/patch => [200] OK
+27. [GET] http://127.0.0.1:8765/result.mp4?pair_id=real_media_patch_20261207_141610 => [206] Partial Content
+28. [GET] http://127.0.0.1:8765/audio.wav?pair_id=real_media_patch_20261207_141610 => [206] Partial Content
+
+Note: 8 static requests not shown, run with --static option to see them.

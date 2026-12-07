@@ -1,0 +1,13 @@
+{
+  "pair_id": "source_identity",
+  "method": "GET",
+  "url": "https://api.github.com/repos/lnwsj/SJ88-Ai-Agent-Auto-Cute/commits/main",
+  "mode": "repo_identity",
+  "subject": "repo=lnwsj/SJ88-Ai-Agent-Auto-Cute|ref=main|mode=repo_identity",
+  "subject_sha256": "bf6c0532789726067aa52632609fbbe35f6837d970fdf64cb852c2536adb2470",
+  "request_id": "24EA:30B637:8AFD4E9:CFEB439:6B165914",
+  "headers": {
+    "User-Agent": "Codex-Repo-Study",
+    "Accept": "application/vnd.github+json"
+  }
+}

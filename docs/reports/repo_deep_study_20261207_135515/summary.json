@@ -1,0 +1,109 @@
+{
+  "run_id": "repo_deep_study_20261207_135515",
+  "task": "ศึกษารายละเอียด repo SJ88-Ai-Agent-Auto-Cute",
+  "status": "COMPLETE_STATIC_STUDY",
+  "snapshot_date": "2026-12-07",
+  "timezone": "Asia/Bangkok",
+  "repo": {
+    "name": "SJ88-Ai-Agent-Auto-Cute",
+    "url": "https://github.com/lnwsj/SJ88-Ai-Agent-Auto-Cute",
+    "local_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute",
+    "project_id": null,
+    "project_id_note": "ไม่ได้ยืนยัน project ID ใน Notion; ไม่ได้เดา",
+    "default_branch": "main",
+    "main_sha": "7679c91567c1c1b04783666d25a42e956d86ffa8",
+    "compared_branch": "refactor/max-400-lines-per-file",
+    "compared_sha": "8448d042b45ea52c9b65e33738ba0b81e9464927"
+  },
+  "checks_passed": 1,
+  "checks_total": 1,
+  "critical_errors": 0,
+  "pair_completeness_pct": 100,
+  "pair_consistency_pct": 100,
+  "functional_testcases_total": 0,
+  "functional_tests_status": "NOT_RUN",
+  "functional_acceptance": "NOT_EVALUATED",
+  "pytest_status": "NOT_RUN",
+  "source_code_changed": false,
+  "all_required_artifacts_exist": true,
+  "pair_ids": [
+    "source_identity"
+  ],
+  "branch_inventory": {
+    "main": {
+      "tracked_paths": 62,
+      "python_files_all_tree": 40,
+      "runtime_python_modules": 29,
+      "test_files": 5,
+      "test_function_definitions": 41
+    },
+    "refactor/max-400-lines-per-file": {
+      "tracked_paths": 4301,
+      "python_files_all_tree": 171,
+      "test_files": 18,
+      "test_function_definitions": 122
+    },
+    "three_dot_diff": {
+      "added": 4262,
+      "deleted": 7,
+      "modified": 17,
+      "renamed": 0,
+      "main_ahead_commits": 12,
+      "compared_branch_ahead_commits": 13
+    }
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "classification": "code",
+      "severity": "high",
+      "confidence": "static source confirmed; runtime not reproduced",
+      "file": "WebApp/app.py",
+      "lines": "1403-1454",
+      "root_cause": "Verifier return code is ignored and QA output is not gated before delivery.",
+      "impact": "A failed verifier may be followed by MP4 copy and job completion.",
+      "corrective_plan": "Check verifier return code and QA manifest before delivery; add failed-verifier regression coverage and paired UI/API validation.",
+      "implemented": false
+    },
+    {
+      "id": "R2",
+      "classification": "code_and_documentation",
+      "severity": "medium",
+      "confidence": "static source confirmed; runtime not reproduced",
+      "file": "src/sj88_autocute/factory.py",
+      "lines": "25-37",
+      "root_cause": "The checkpoint digest hashes file metadata and config, not input media bytes.",
+      "impact": "Changed content with preserved name, size, and integer mtime may reuse an earlier checkpoint.",
+      "corrective_plan": "Hash input bytes or document metadata fingerprint semantics and add a same-metadata changed-content regression case.",
+      "implemented": false
+    },
+    {
+      "id": "R3",
+      "classification": "scope_integration",
+      "severity": "medium",
+      "confidence": "Git tree comparison",
+      "file": "branch comparison",
+      "lines": null,
+      "root_cause": "WebApp/app2 workflows exist on a diverged branch and are absent from main.",
+      "impact": "Users may inspect or deploy a branch that does not correspond to the default/source-of-truth branch.",
+      "corrective_plan": "Establish deployment branch identity and run branch-specific route/config/data parity checks before deployment.",
+      "implemented": false
+    }
+  ],
+  "artifact_paths": [
+    "report.md",
+    "report.html",
+    "summary.json",
+    "test_matrix.json",
+    "screenshots/01_github_repository.png",
+    "screenshots/01_github_main_commit.png",
+    "api/request.json",
+    "api/response.json",
+    "api/timing.json",
+    "pairs/source_identity__binding.json",
+    "logs/source_identity_api.log",
+    "logs/source_inventory.log",
+    "logs/attempt_history.log"
+  ],
+  "scope_note": "One paired repo-identity provenance check passed. No product UI/API testcase, rendering, pytest, server run, or live Gemini/TTS operation was performed."
+}

@@ -1,0 +1,45 @@
+{
+  "task": "ทดลองตัดต่อคลิปจริงและตรวจผล",
+  "project": "SJ88-Ai-Agent-Auto-Cute",
+  "repo_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute",
+  "branch": "main",
+  "commit": "7679c91567c1c1b04783666d25a42e956d86ffa8",
+  "source_folder": "C:\\Users\\sj88888888\\Videos\\000000",
+  "test_case": "real_video_abroll_original_audio",
+  "selected_a_roll": "VID_20261202_194033.mp4",
+  "selected_b_roll": "VID_20261202_194051.mp4",
+  "selection_reason": "ภาพ A-roll เห็นมือและไฟหลายสีชัด; B-roll เห็นไฟประดับอยู่บนต้นไม้ ให้ภาพสาธิตต่อเนื่องตามภาพจริง",
+  "output_dir": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\real_media_trial_20261207_141610\\render_stage",
+  "settings": {
+    "audio_mode": "original",
+    "google_vision_or_tts": false,
+    "cut_mode": "abroll",
+    "ab_a_sec": 2.4,
+    "ab_b_sec": 2.6,
+    "aspect": "9:16",
+    "platform": "tiktok",
+    "look": "viral_vivid",
+    "auto_rescue": true,
+    "trim_silence": false,
+    "denoise": false,
+    "cover_lines": ["ไฟประดับสวน", "หลายสีในยามค่ำ"],
+    "callouts_file": "callouts.json",
+    "subtitles": false,
+    "export_zip": true
+  },
+  "sequence": [
+    "รักษา input ต้นฉบับและ hash เดิม",
+    "ตัดสลับ A/B ทุกประมาณ 2.4–2.6 วินาที โดยใช้เสียงต้นฉบับของ A-roll",
+    "จัดภาพเป็น 9:16 สำหรับ TikTok, ปรับภาพมืดด้วย auto-rescue และใช้สี viral_vivid",
+    "เพิ่มข้อความปกและ callout ตามสิ่งที่เห็นในเฟรม; ไม่กล่าวอ้างว่าเป็น solar หรือเรื่องแบตเตอรี่",
+    "สร้าง QA sheet, manifest, HTML gallery และ ZIP",
+    "เปิดผลจริงใน browser และตรวจ media streams, duration, output SHA-256",
+    "ใช้ MCP autocute_patch เป็น API request ผูกกับ browser QA harness เพื่อสร้างเวอร์ชันสุดท้าย"
+  ],
+  "scope_limits": [
+    "ไม่มี Google API key ใน checkout จึงไม่สร้างเสียง AI/TTS หรือใช้ Gemini Vision",
+    "main มี CLI/MCP แต่ไม่มี native generate web UI; browser view เป็น QA harness ที่เรียก MCP patch จริง ไม่ใช่หน้า product UI",
+    "human listening acceptance ยังต้องแยกจาก ASR และ technical audio checks"
+  ],
+  "rollback": "ลบเฉพาะ report folder นี้; ไม่เปลี่ยน input originals"
+}

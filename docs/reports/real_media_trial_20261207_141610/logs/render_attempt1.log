@@ -1,0 +1,18 @@
+[cv] Scoring video timeline (sharpness, exposure, scene cuts, best hook)...
+[1/1] Original-audio mode: silence trim + denoise + ASR...
+[1/1] Burning adaptive overlays (platform=tiktok)...
+Traceback (most recent call last):
+  File "D:\codex\SJ88-Ai-Agent-Auto-Cute\scripts\autocute.py", line 671, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "D:\codex\SJ88-Ai-Agent-Auto-Cute\scripts\autocute.py", line 640, in main
+    manifest = run_translate(cfg, source_lang=args.source_lang) if args.command == "translate" else run_autocute(cfg)
+                                                                                                    ^^^^^^^^^^^^^^^^^
+  File "D:\codex\SJ88-Ai-Agent-Auto-Cute\src\sj88_autocute\pipeline.py", line 1014, in run_autocute
+    dump_cache_state(cache_state, cache_dir / "state.json")
+  File "D:\codex\SJ88-Ai-Agent-Auto-Cute\src\sj88_autocute\contracts.py", line 390, in dump_cache_state
+    validated = validate_cache_state(payload, source=Path(path).name)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\codex\SJ88-Ai-Agent-Auto-Cute\src\sj88_autocute\contracts.py", line 346, in validate_cache_state
+    raise ValueError(f"Invalid {source}: missing required fields {missing}")
+ValueError: Invalid state.json: missing required fields ['display_script']

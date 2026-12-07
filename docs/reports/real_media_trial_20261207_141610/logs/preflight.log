@@ -1,0 +1,19 @@
+Task: real-media editing trial
+Project: SJ88-Ai-Agent-Auto-Cute
+Repo: D:\codex\SJ88-Ai-Agent-Auto-Cute
+Input directory: C:\Users\sj88888888\Videos\000000
+Input inventory: 6 MP4 files; original SHA-256 values saved in media/input_inventory.json.
+
+Preflight command: py -3.11 scripts/autocute.py doctor
+Observed exit: 1 (not ready)
+Evidence: Python 3.11.9; httpx/cv2/numpy/Pillow/pythainlp/faster-whisper/torch present; FFmpeg NVENC present; CUDA available on NVIDIA GeForce RTX 4060; Whisper models cached; Bai Jamjuree font present; disk free 1354.3 GB.
+Blocker: no_google_api_keys_configured; API key slots 0. No key values were present or written to this report.
+Decision: run one local original-audio A/B-roll edit; no Gemini or Google TTS request.
+
+Initial CLI help probe: py -3.11 scripts/autocute.py render --help
+Observed exit: 1; argparse raised ValueError: unsupported format character '?' (0xe14) at index 35.
+RCA: scripts/autocute.py:130 placed an unescaped percent sign in an argparse help string.
+Corrective action: changed 100% to 100%% in the help string. This is argparse's escape for a literal percent.
+Rerun: py -3.11 scripts/autocute.py render --help exited 0 and printed render flags.
+
+Browser/API limitation: main has no native browser generate UI. The paired workflow will use a clearly labeled local QA harness and an actual MCP autocute_patch call; this does not claim native product UI acceptance.

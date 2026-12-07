@@ -1,0 +1,9 @@
+preflight=PASS
+npx_version=10.9.4
+python_version=3.11.9
+source_hash_match=b3336c31cc5f0b4d53fda6a577e516f2b5306efb6002252ade6bdc3167ced66d
+cache_state_copied_to_new_run=true
+source_originals_modified=false
+api_key_values_logged=false
+planned_deduplicated_key_slots=9
+native_browser_ui=false

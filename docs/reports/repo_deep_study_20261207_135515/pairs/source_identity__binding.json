@@ -1,0 +1,42 @@
+{
+  "pair_id": "source_identity",
+  "check_kind": "repository_identity_provenance",
+  "screenshot_list": [
+    "screenshots/01_github_repository.png",
+    "screenshots/01_github_main_commit.png"
+  ],
+  "artifact_sha256": {
+    "screenshots/01_github_repository.png": "c2ade6455242852e0220fc7a5752245cf5d7c2df9acdaffacaa62cbf9037df3b",
+    "screenshots/01_github_main_commit.png": "a5167c7d65ec92dac4263242bd41b882fc4c8bc434836ba7ed1fe778cfc69817",
+    "api/request.json": "fbf8107a39484f8addb82f267cecb93fbbceb4762fefdc9860f7ee41a295ffdf",
+    "api/response.json": "f974ba790e39d67a9a00e71a5ee4dee34259b35fa1d8ecb975f4542c50a4ec3c"
+  },
+  "request_file": "api/request.json",
+  "response_file": "api/response.json",
+  "timing_file": "api/timing.json",
+  "request_id": "24EA:30B637:8AFD4E9:CFEB439:6B165914",
+  "response_request_id": "24EA:30B637:8AFD4E9:CFEB439:6B165914",
+  "request_id_match": true,
+  "mode": "repo_identity",
+  "mode_match": true,
+  "subject_sha256": "bf6c0532789726067aa52632609fbbe35f6837d970fdf64cb852c2536adb2470",
+  "request_response_text_hash_match": true,
+  "ui_commit_short_sha": "7679c91",
+  "api_commit_full_sha": "7679c91567c1c1b04783666d25a42e956d86ffa8",
+  "local_clone_full_sha": "7679c91567c1c1b04783666d25a42e956d86ffa8",
+  "commit_consistency": true,
+  "pair_verdict": "PASS",
+  "attempt_history": [
+    {
+      "attempt": 1,
+      "result": "FAIL",
+      "detail": "Direct browser navigation to the commit URL returned GitHub UI 404; root cause not confirmed."
+    },
+    {
+      "attempt": 2,
+      "result": "PASS",
+      "detail": "Opened repository root, followed its commit link, then matched UI short SHA to API and local clone full SHA."
+    }
+  ],
+  "scope_limit": "This pair validates GitHub source identity only, not application feature behavior."
+}

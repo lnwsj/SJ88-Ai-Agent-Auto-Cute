@@ -1,0 +1,6 @@
+### Result
+{"url":"http://127.0.0.1:8765/?pair_id=real_media_patch_final_v3_20261207","pair_text":"pair_id: real_media_patch_final_v3_20261207","input_ready_state":4,"result_status":"MCP patch สำเร็จ; QA=true, warnings=0, subtitle cues=0","result_ready_state":4,"result_duration":18.433333,"audio_status":"เสียงพร้อมใน browser player","audio_ready_state":4,"audio_duration":18.433333,"qa_image_loaded":true}
+### Ran Playwright code
+```js
+await (async (page) => ({url: page.url(), pair_text: await page.locator('#pair').innerText(), input_ready_state: await page.locator('#source').evaluate(e => e.readyState), result_status: await page.locator('#resultStatus').innerText(), result_ready_state: await page.locator('#result').evaluate(e => e.readyState), result_duration: await page.locator('#result').evaluate(e => e.duration), audio_status: await page.locator('#audioStatus').innerText(), audio_ready_state: await page.locator('#audio').evaluate(e => e.readyState), audio_duration: await page.locator('#audio').evaluate(e => e.duration), qa_image_loaded: await page.locator('#qaSheet').evaluate(e => e.complete && e.naturalWidth > 0)}))(page);
+```
