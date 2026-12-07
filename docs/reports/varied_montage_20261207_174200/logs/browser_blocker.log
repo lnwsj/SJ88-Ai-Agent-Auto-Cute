@@ -1,0 +1,4 @@
+This task runs through chat and MCP, with no product web Generate button. No Browser UI screenshots were captured.
+Previously, node_repl browser returned Transport closed twice; CUA rejected a file:// evidence page and explicitly prohibited workaround, indirect execution, alternate surfaces or CDP.
+The same rejected browser route was not retried or bypassed in this run. Media frame sheets are not UI screenshots.
+Unblock: provide an authorized actual UI flow that shows the real generation action and request ID for each output, or change the acceptance contract.

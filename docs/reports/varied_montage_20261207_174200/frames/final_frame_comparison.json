@@ -1,0 +1,578 @@
+[
+  {
+    "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut01_edited.mp4",
+    "contact_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\frames\\final_01_shots.jpg",
+    "shots": [
+      {
+        "shot": 1,
+        "source_index": 0,
+        "source_name": "VID_20261202_193846.mp4",
+        "source_time": 0.933,
+        "output_time": 0.6,
+        "mean_absolute_difference": 14.39,
+        "pixel_correlation": 0.9099
+      },
+      {
+        "shot": 2,
+        "source_index": 2,
+        "source_name": "VID_20261202_194000.mp4",
+        "source_time": 0.877,
+        "output_time": 1.8,
+        "mean_absolute_difference": 11.89,
+        "pixel_correlation": 0.9125
+      },
+      {
+        "shot": 3,
+        "source_index": 3,
+        "source_name": "VID_20261202_194016.mp4",
+        "source_time": 6.919,
+        "output_time": 3.0,
+        "mean_absolute_difference": 8.22,
+        "pixel_correlation": 0.9405
+      },
+      {
+        "shot": 4,
+        "source_index": 5,
+        "source_name": "VID_20261202_194051.mp4",
+        "source_time": 7.947,
+        "output_time": 4.2,
+        "mean_absolute_difference": 6.95,
+        "pixel_correlation": 0.9979
+      },
+      {
+        "shot": 5,
+        "source_index": 1,
+        "source_name": "VID_20261202_193941.mp4",
+        "source_time": 1.827,
+        "output_time": 5.4,
+        "mean_absolute_difference": 4.76,
+        "pixel_correlation": 0.9985
+      },
+      {
+        "shot": 6,
+        "source_index": 4,
+        "source_name": "VID_20261202_194033.mp4",
+        "source_time": 13.169,
+        "output_time": 6.6,
+        "mean_absolute_difference": 17.15,
+        "pixel_correlation": 0.7149
+      },
+      {
+        "shot": 7,
+        "source_index": 0,
+        "source_name": "VID_20261202_193846.mp4",
+        "source_time": 5.733,
+        "output_time": 7.8,
+        "mean_absolute_difference": 8.31,
+        "pixel_correlation": 0.9557
+      },
+      {
+        "shot": 8,
+        "source_index": 2,
+        "source_name": "VID_20261202_194000.mp4",
+        "source_time": 3.277,
+        "output_time": 9.0,
+        "mean_absolute_difference": 6.11,
+        "pixel_correlation": 0.999
+      },
+      {
+        "shot": 9,
+        "source_index": 3,
+        "source_name": "VID_20261202_194016.mp4",
+        "source_time": 11.719,
+        "output_time": 10.2,
+        "mean_absolute_difference": 11.38,
+        "pixel_correlation": 0.8695
+      },
+      {
+        "shot": 10,
+        "source_index": 5,
+        "source_name": "VID_20261202_194051.mp4",
+        "source_time": 5.547,
+        "output_time": 11.4,
+        "mean_absolute_difference": 10.78,
+        "pixel_correlation": 0.8731
+      }
+    ]
+  },
+  {
+    "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut02_edited.mp4",
+    "contact_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\frames\\final_02_shots.jpg",
+    "shots": [
+      {
+        "shot": 1,
+        "source_index": 4,
+        "source_name": "VID_20261202_194033.mp4",
+        "source_time": 3.497,
+        "output_time": 0.6,
+        "mean_absolute_difference": 14.04,
+        "pixel_correlation": 0.8136
+      },
+      {
+        "shot": 2,
+        "source_index": 2,
+        "source_name": "VID_20261202_194000.mp4",
+        "source_time": 12.843,
+        "output_time": 1.8,
+        "mean_absolute_difference": 13.74,
+        "pixel_correlation": 0.8778
+      },
+      {
+        "shot": 3,
+        "source_index": 3,
+        "source_name": "VID_20261202_194016.mp4",
+        "source_time": 7.413,
+        "output_time": 3.0,
+        "mean_absolute_difference": 9.41,
+        "pixel_correlation": 0.8678
+      },
+      {
+        "shot": 4,
+        "source_index": 5,
+        "source_name": "VID_20261202_194051.mp4",
+        "source_time": 13.863,
+        "output_time": 4.2,
+        "mean_absolute_difference": 5.68,
+        "pixel_correlation": 0.9992
+      },
+      {
+        "shot": 5,
+        "source_index": 1,
+        "source_name": "VID_20261202_193941.mp4",
+        "source_time": 10.65,
+        "output_time": 5.4,
+        "mean_absolute_difference": 15.94,
+        "pixel_correlation": 0.8082
+      },
+      {
+        "shot": 6,
+        "source_index": 0,
+        "source_name": "VID_20261202_193846.mp4",
+        "source_time": 5.694,
+        "output_time": 6.6,
+        "mean_absolute_difference": 9.33,
+        "pixel_correlation": 0.9241
+      },
+      {
+        "shot": 7,
+        "source_index": 4,
+        "source_name": "VID_20261202_194033.mp4",
+        "source_time": 10.697,
+        "output_time": 7.8,
+        "mean_absolute_difference": 16.66,
+        "pixel_correlation": 0.8359
+      },
+      {
+        "shot": 8,
+        "source_index": 2,
+        "source_name": "VID_20261202_194000.mp4",
+        "source_time": 3.243,
+        "output_time": 9.0,
+        "mean_absolute_difference": 6.21,
+        "pixel_correlation": 0.9988
+      },
+      {
+        "shot": 9,
+        "source_index": 3,
+        "source_name": "VID_20261202_194016.mp4",
+        "source_time": 2.613,
+        "output_time": 10.2,
+        "mean_absolute_difference": 5.58,
+        "pixel_correlation": 0.9986
+      },
+      {
+        "shot": 10,
+        "source_index": 5,
+        "source_name": "VID_20261202_194051.mp4",
+        "source_time": 6.663,
+        "output_time": 11.4,
+        "mean_absolute_difference": 6.94,
+        "pixel_correlation": 0.9983
+      }
+    ]
+  },
+  {
+    "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut03_edited.mp4",
+    "contact_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\frames\\final_03_shots.jpg",
+    "shots": [
+      {
+        "shot": 1,
+        "source_index": 5,
+        "source_name": "VID_20261202_194051.mp4",
+        "source_time": 6.631,
+        "output_time": 0.6,
+        "mean_absolute_difference": 6.92,
+        "pixel_correlation": 0.9984
+      },
+      {
+        "shot": 2,
+        "source_index": 0,
+        "source_name": "VID_20261202_193846.mp4",
+        "source_time": 11.884,
+        "output_time": 1.8,
+        "mean_absolute_difference": 4.8,
+        "pixel_correlation": 0.9853
+      },
+      {
+        "shot": 3,
+        "source_index": 1,
+        "source_name": "VID_20261202_193941.mp4",
+        "source_time": 10.353,
+        "output_time": 3.0,
+        "mean_absolute_difference": 14.32,
+        "pixel_correlation": 0.7871
+      },
+      {
+        "shot": 4,
+        "source_index": 3,
+        "source_name": "VID_20261202_194016.mp4",
+        "source_time": 7.892,
+        "output_time": 4.2,
+        "mean_absolute_difference": 7.34,
+        "pixel_correlation": 0.9959
+      },
+      {
+        "shot": 5,
+        "source_index": 4,
+        "source_name": "VID_20261202_194033.mp4",
+        "source_time": 14.29,
+        "output_time": 5.4,
+        "mean_absolute_difference": 11.42,
+        "pixel_correlation": 0.89
+      },
+      {
+        "shot": 6,
+        "source_index": 2,
+        "source_name": "VID_20261202_194000.mp4",
+        "source_time": 0.73,
+        "output_time": 6.6,
+        "mean_absolute_difference": 6.27,
+        "pixel_correlation": 0.9982
+      },
+      {
+        "shot": 7,
+        "source_index": 5,
+        "source_name": "VID_20261202_194051.mp4",
+        "source_time": 11.431,
+        "output_time": 7.8,
+        "mean_absolute_difference": 6.04,
+        "pixel_correlation": 0.9987
+      },
+      {
+        "shot": 8,
+        "source_index": 0,
+        "source_name": "VID_20261202_193846.mp4",
+        "source_time": 3.484,
+        "output_time": 9.0,
+        "mean_absolute_difference": 6.92,
+        "pixel_correlation": 0.9978
+      },
+      {
+        "shot": 9,
+        "source_index": 1,
+        "source_name": "VID_20261202_193941.mp4",
+        "source_time": 5.553,
+        "output_time": 10.2,
+        "mean_absolute_difference": 23.08,
+        "pixel_correlation": 0.7935
+      },
+      {
+        "shot": 10,
+        "source_index": 3,
+        "source_name": "VID_20261202_194016.mp4",
+        "source_time": 4.292,
+        "output_time": 11.4,
+        "mean_absolute_difference": 11.78,
+        "pixel_correlation": 0.9042
+      }
+    ]
+  },
+  {
+    "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut04_edited.mp4",
+    "contact_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\frames\\final_04_shots.jpg",
+    "shots": [
+      {
+        "shot": 1,
+        "source_index": 3,
+        "source_name": "VID_20261202_194016.mp4",
+        "source_time": 3.625,
+        "output_time": 0.6,
+        "mean_absolute_difference": 6.28,
+        "pixel_correlation": 0.9981
+      },
+      {
+        "shot": 2,
+        "source_index": 1,
+        "source_name": "VID_20261202_193941.mp4",
+        "source_time": 6.825,
+        "output_time": 1.8,
+        "mean_absolute_difference": 13.15,
+        "pixel_correlation": 0.8235
+      },
+      {
+        "shot": 3,
+        "source_index": 5,
+        "source_name": "VID_20261202_194051.mp4",
+        "source_time": 10.224,
+        "output_time": 3.0,
+        "mean_absolute_difference": 6.92,
+        "pixel_correlation": 0.9983
+      },
+      {
+        "shot": 4,
+        "source_index": 0,
+        "source_name": "VID_20261202_193846.mp4",
+        "source_time": 5.72,
+        "output_time": 4.2,
+        "mean_absolute_difference": 8.29,
+        "pixel_correlation": 0.9559
+      },
+      {
+        "shot": 5,
+        "source_index": 2,
+        "source_name": "VID_20261202_194000.mp4",
+        "source_time": 4.41,
+        "output_time": 5.4,
+        "mean_absolute_difference": 6.2,
+        "pixel_correlation": 0.9983
+      },
+      {
+        "shot": 6,
+        "source_index": 4,
+        "source_name": "VID_20261202_194033.mp4",
+        "source_time": 4.32,
+        "output_time": 6.6,
+        "mean_absolute_difference": 7.16,
+        "pixel_correlation": 0.9984
+      },
+      {
+        "shot": 7,
+        "source_index": 3,
+        "source_name": "VID_20261202_194016.mp4",
+        "source_time": 1.225,
+        "output_time": 7.8,
+        "mean_absolute_difference": 6.45,
+        "pixel_correlation": 0.9964
+      },
+      {
+        "shot": 8,
+        "source_index": 1,
+        "source_name": "VID_20261202_193941.mp4",
+        "source_time": 0.825,
+        "output_time": 9.0,
+        "mean_absolute_difference": 4.26,
+        "pixel_correlation": 0.9986
+      },
+      {
+        "shot": 9,
+        "source_index": 5,
+        "source_name": "VID_20261202_194051.mp4",
+        "source_time": 3.024,
+        "output_time": 10.2,
+        "mean_absolute_difference": 6.45,
+        "pixel_correlation": 0.9985
+      },
+      {
+        "shot": 10,
+        "source_index": 0,
+        "source_name": "VID_20261202_193846.mp4",
+        "source_time": 6.92,
+        "output_time": 11.4,
+        "mean_absolute_difference": 10.46,
+        "pixel_correlation": 0.8816
+      }
+    ]
+  },
+  {
+    "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut05_edited.mp4",
+    "contact_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\frames\\final_05_shots.jpg",
+    "shots": [
+      {
+        "shot": 1,
+        "source_index": 0,
+        "source_name": "VID_20261202_193846.mp4",
+        "source_time": 7.96,
+        "output_time": 0.6,
+        "mean_absolute_difference": 15.12,
+        "pixel_correlation": 0.9126
+      },
+      {
+        "shot": 2,
+        "source_index": 3,
+        "source_name": "VID_20261202_194016.mp4",
+        "source_time": 1.032,
+        "output_time": 1.8,
+        "mean_absolute_difference": 6.14,
+        "pixel_correlation": 0.9964
+      },
+      {
+        "shot": 3,
+        "source_index": 5,
+        "source_name": "VID_20261202_194051.mp4",
+        "source_time": 7.807,
+        "output_time": 3.0,
+        "mean_absolute_difference": 5.52,
+        "pixel_correlation": 0.9988
+      },
+      {
+        "shot": 4,
+        "source_index": 2,
+        "source_name": "VID_20261202_194000.mp4",
+        "source_time": 7.005,
+        "output_time": 4.2,
+        "mean_absolute_difference": 5.94,
+        "pixel_correlation": 0.9977
+      },
+      {
+        "shot": 5,
+        "source_index": 1,
+        "source_name": "VID_20261202_193941.mp4",
+        "source_time": 9.531,
+        "output_time": 5.4,
+        "mean_absolute_difference": 15.78,
+        "pixel_correlation": 0.8969
+      },
+      {
+        "shot": 6,
+        "source_index": 4,
+        "source_name": "VID_20261202_194033.mp4",
+        "source_time": 7.443,
+        "output_time": 6.6,
+        "mean_absolute_difference": 5.68,
+        "pixel_correlation": 0.9988
+      },
+      {
+        "shot": 7,
+        "source_index": 0,
+        "source_name": "VID_20261202_193846.mp4",
+        "source_time": 0.76,
+        "output_time": 7.8,
+        "mean_absolute_difference": 5.58,
+        "pixel_correlation": 0.9985
+      },
+      {
+        "shot": 8,
+        "source_index": 3,
+        "source_name": "VID_20261202_194016.mp4",
+        "source_time": 5.832,
+        "output_time": 9.0,
+        "mean_absolute_difference": 20.2,
+        "pixel_correlation": 0.7835
+      },
+      {
+        "shot": 9,
+        "source_index": 5,
+        "source_name": "VID_20261202_194051.mp4",
+        "source_time": 6.607,
+        "output_time": 10.2,
+        "mean_absolute_difference": 6.83,
+        "pixel_correlation": 0.9988
+      },
+      {
+        "shot": 10,
+        "source_index": 2,
+        "source_name": "VID_20261202_194000.mp4",
+        "source_time": 11.805,
+        "output_time": 11.4,
+        "mean_absolute_difference": 17.21,
+        "pixel_correlation": 0.8001
+      }
+    ]
+  },
+  {
+    "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut06_edited.mp4",
+    "contact_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\frames\\final_06_shots.jpg",
+    "shots": [
+      {
+        "shot": 1,
+        "source_index": 4,
+        "source_name": "VID_20261202_194033.mp4",
+        "source_time": 12.406,
+        "output_time": 0.6,
+        "mean_absolute_difference": 6.83,
+        "pixel_correlation": 0.9977
+      },
+      {
+        "shot": 2,
+        "source_index": 5,
+        "source_name": "VID_20261202_194051.mp4",
+        "source_time": 12.632,
+        "output_time": 1.8,
+        "mean_absolute_difference": 5.4,
+        "pixel_correlation": 0.9987
+      },
+      {
+        "shot": 3,
+        "source_index": 1,
+        "source_name": "VID_20261202_193941.mp4",
+        "source_time": 14.174,
+        "output_time": 3.0,
+        "mean_absolute_difference": 18.66,
+        "pixel_correlation": 0.8554
+      },
+      {
+        "shot": 4,
+        "source_index": 0,
+        "source_name": "VID_20261202_193846.mp4",
+        "source_time": 8.218,
+        "output_time": 4.2,
+        "mean_absolute_difference": 6.67,
+        "pixel_correlation": 0.9811
+      },
+      {
+        "shot": 5,
+        "source_index": 3,
+        "source_name": "VID_20261202_194016.mp4",
+        "source_time": 10.755,
+        "output_time": 5.4,
+        "mean_absolute_difference": 8.66,
+        "pixel_correlation": 0.9497
+      },
+      {
+        "shot": 6,
+        "source_index": 2,
+        "source_name": "VID_20261202_194000.mp4",
+        "source_time": 10.337,
+        "output_time": 6.6,
+        "mean_absolute_difference": 6.45,
+        "pixel_correlation": 0.9974
+      },
+      {
+        "shot": 7,
+        "source_index": 4,
+        "source_name": "VID_20261202_194033.mp4",
+        "source_time": 16.006,
+        "output_time": 7.8,
+        "mean_absolute_difference": 7.36,
+        "pixel_correlation": 0.997
+      },
+      {
+        "shot": 8,
+        "source_index": 5,
+        "source_name": "VID_20261202_194051.mp4",
+        "source_time": 6.632,
+        "output_time": 9.0,
+        "mean_absolute_difference": 6.93,
+        "pixel_correlation": 0.9987
+      },
+      {
+        "shot": 9,
+        "source_index": 1,
+        "source_name": "VID_20261202_193941.mp4",
+        "source_time": 0.974,
+        "output_time": 10.2,
+        "mean_absolute_difference": 11.1,
+        "pixel_correlation": 0.9018
+      },
+      {
+        "shot": 10,
+        "source_index": 0,
+        "source_name": "VID_20261202_193846.mp4",
+        "source_time": 7.018,
+        "output_time": 11.4,
+        "mean_absolute_difference": 8.8,
+        "pixel_correlation": 0.9487
+      }
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+Baseline: prior cover-only patch retained a single source video per output.
+Pilot 1: 10 planned shots; output was 12.30s rather than 12.00s. Cause: fps conversion added a frame at shot boundaries. Evidence: api/pilot_attempt_01.
+Pilot 2: added per-shot frame trim; output 12.00s, 10 shots from six sources. Evidence: api/pilot.
+Final: MCP id 302 rendered six outputs, each 10 shots from six sources. Evidence: api/final and frames/final_*_shots.jpg.
+Verification: after the voice-file and ASR changes, MCP id 303 re-rendered one real case with current code: 12.00s, 10 shots, six sources, QA passed. Evidence: api/verify.
+Acceptance remains blocked: 30 required Browser UI screenshots and UI/API bindings are absent.

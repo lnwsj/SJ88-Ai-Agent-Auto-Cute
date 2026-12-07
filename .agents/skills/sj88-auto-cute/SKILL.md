@@ -123,6 +123,10 @@ Full catalog: [references/catalog.md](./references/catalog.md).
 
 When the user requests generated artwork on video covers, create one fresh transparent title badge per output and include the requested title text in the image. Keep it small near the top so the source video remains visible; do not add product photography unless requested. Use `scripts/generate_cover_art_prompts.py` for a prompt per clip, call chat `image_gen` with only the style reference and transparent background, inspect the text and transparency, then pass the image as `cover_art_path` to `autocute_render` or `autocute_patch`. Verify the rendered opening frame and thumbnail because an API receipt alone does not prove a readable top overlay. See [cover art generation](../../../docs/COVER_ART_GENERATION.md). Do not silently fall back to the text-only cover when the user requested generated art.
 
+## Varied Multi-Source Outputs
+
+For a folder of related videos, use `autocute_render` with `cut_mode=autocute`, select short shots from as many sources as fit each output, and inspect the actual rendered cuts. The default shot range is 1.2–1.8 seconds; set `target_sec` for the desired duration. The normal multi-output planner avoids overlapping source windows within an output and may reuse footage between outputs. `--outputs max` retains its separate cross-batch non-reuse policy. For original audio, the shot's own source audio follows each cut; silence trimming is skipped for the montage to preserve the planned shots. Supply one freshly generated `cover_art_paths` entry per output when using image covers. See [varied montage guide](../../../docs/VARIED_MONTAGE.md).
+
 ## Mandatory Verification Checklist
 
 1. Check `output/manifest.json` → `schema` is `sj88.autocute.manifest.v1`, `outputs[i].qa.passed == true`, `errors == []`, `qa.audio.integrated_lufs` in `-16.5..-13.0 LUFS` (even with BGM), `qa.visual_cover_diff.cover_visible_early == true`, `qa.audio.clipping_risk == false`.

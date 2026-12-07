@@ -34,7 +34,6 @@ from .factory import run_batch, run_watch
 from .iterate import run_patch, run_restyle
 from .logging_util import get_logger
 from .media import (
-    CUT_OVERSHOOT,
     composite_green,
     compute_autofit_pacing,
     discover_input_videos,
@@ -43,7 +42,7 @@ from .media import (
     mux_video_and_audio,
     plan_abroll_segments,
     plan_autocute_maximum,
-    plan_autocute_outputs,
+    plan_varied_autocute_outputs,
     plan_beat_synced_cuts,
     plan_smart_beats,
     probe_video,
@@ -509,9 +508,11 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
                     + (f" — ลองปรับ --target-sec {sug}" if sug else "")
                 )
         else:
-            pre_plans, cut_stats = plan_autocute_outputs(
-                sources, cfg.outputs, target_sec * CUT_OVERSHOOT, cfg.seg_min, cfg.seg_max, cfg.seed
+            pre_plans, cut_stats = plan_varied_autocute_outputs(
+                sources, cfg.outputs, target_sec, cfg.seg_min, cfg.seg_max, cfg.seed
             )
+            if any(p.get("short") for p in pre_plans):
+                raise ValueError("ฟุตเทจไม่พอสร้างช็อตที่ไม่ซ้ำภายในคลิปตามความยาวที่กำหนด")
     elif cut_mode == "abroll":
         if not b_sources:
             raise ValueError("โหมด --cut-mode abroll ต้องระบุคลิป B-Roll ผ่าน --b-roll")
@@ -540,10 +541,22 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
         n_outputs = len(pre_plans) if pre_plans is not None else max(1, cfg.outputs)
         variant_specs = [None] * n_outputs
 
+    if cfg.cover_art_paths:
+        if len(cfg.cover_art_paths) != n_outputs:
+            raise ValueError(f"ต้องระบุ cover_art_paths ให้ครบ {n_outputs} ภาพ ตามจำนวนเอาต์พุต")
+        if len({str(Path(p).resolve()) for p in cfg.cover_art_paths}) != n_outputs:
+            raise ValueError("ภาพปกของแต่ละเอาต์พุตต้องเป็นไฟล์แยกกัน")
+        missing_covers = [str(p) for p in cfg.cover_art_paths if not Path(p).is_file()]
+        if missing_covers:
+            raise FileNotFoundError("ไม่พบภาพปก: " + ", ".join(missing_covers))
+    elif cfg.cover_art_path and n_outputs > 1:
+        raise ValueError("หลายเอาต์พุตต้องระบุ cover_art_paths แยกตามแต่ละคลิป")
+
     outputs_summary: list[dict[str, Any]] = []
 
     for out_idx in range(1, n_outputs + 1):
         clip_started = time.time()
+        output_cover_art = Path(cfg.cover_art_paths[out_idx - 1]) if cfg.cover_art_paths else cfg.cover_art_path
         v_spec = variant_specs[out_idx - 1]
         if cfg.sku.strip():
             stem = allocate_sku_stem(cfg.output_dir, cfg.sku)
@@ -577,13 +590,31 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
 
         # Branch A: Original Audio Mode
         if cfg.audio_mode == "original":
-            print(f"[{out_idx}/{n_outputs}] Original-audio mode: silence trim + denoise + ASR...", file=sys.stderr, flush=True)
+            print(f"[{out_idx}/{n_outputs}] Original-audio mode: prepare sound and video...", file=sys.stderr, flush=True)
             prep_mp4 = cache_dir / "orig_prepared.mp4"
             orig_wav = cache_dir / "orig_16k.wav"
-            prep_meta = prepare_original_media(
-                input_videos[0], prep_mp4, orig_wav,
-                trim_silence=cfg.trim_silence, reduce_noise=cfg.reduce_noise,
-            )
+            if cut_mode == "autocute" and pre_plans is not None:
+                plan = pre_plans[out_idx - 1]
+                if not plan.get("segments"):
+                    raise ValueError("ไม่มีช็อตสำหรับเอาต์พุตนี้")
+                cut_mp4 = cache_dir / "cut_base.mp4"
+                cut_encoder = render_cut(
+                    paths_by_idx, plan, cut_mp4, width, height, fps=30, color_grade=cfg.color_grade,
+                    fit_mode=cfg.fit_mode, motion=cfg.motion, transition=cfg.transition,
+                    transition_sec=cfg.transition_sec, extra_vf=rescue_vf, include_original_audio=True,
+                )
+                cut_base_saved = cut_mp4
+                # Silence trimming after montage would remove arbitrary planned shots.
+                prep_meta = prepare_original_media(cut_mp4, prep_mp4, orig_wav, trim_silence=False, reduce_noise=cfg.reduce_noise)
+                prep_meta["trim_silence_requested"] = bool(cfg.trim_silence)
+                prep_meta["trim_silence_skipped_reason"] = "preserve_montage_shots" if cfg.trim_silence else ""
+                muxed_mp4 = prep_mp4
+                mux_info = {"mode": "original_per_segment", "fit": "exact", "duration": prep_meta["processed_duration"]}
+            else:
+                prep_meta = prepare_original_media(
+                    input_videos[0], prep_mp4, orig_wav,
+                    trim_silence=cfg.trim_silence, reduce_noise=cfg.reduce_noise,
+                )
             if cut_mode == "abroll" and b_sources:
                 plan = plan_abroll_segments(prep_meta["processed_duration"], b_sources, a_sec=cfg.ab_a_sec, b_sec=cfg.ab_b_sec, seed=cfg.seed)
                 ab_paths = {**paths_by_idx, 0: prep_mp4}
@@ -595,7 +626,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
                 cut_base_saved = cut_mp4
                 muxed_mp4 = cache_dir / "muxed.mp4"
                 mux_info = mux_video_and_audio(cut_mp4, orig_wav, muxed_mp4, mode="replace")
-            else:
+            elif cut_mode != "autocute" or pre_plans is None:
                 plan = {"segments": [], "seconds": prep_meta["processed_duration"]}
                 cut_encoder = "copy"
                 cut_base_saved = prep_mp4
@@ -605,10 +636,18 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
                     "source_seconds": prep_meta["source_duration"], "voice_seconds": prep_meta["processed_duration"],
                 }
 
-            anchors, anchor_mode, whisper_meta = anchors_from_audio(
-                orig_wav, "", whisper_model=cfg.whisper_model, whisper_device=cfg.whisper_device, language=whisper_lang,
+            # A text-only generated cover still needs a transcript even when
+            # subtitles are disabled. An image cover does not need ASR.
+            needs_transcript = cfg.enable_subtitles or (
+                cfg.enable_cover and not output_cover_art and not cfg.cover_lines_override
             )
-            display_script = cfg.script_override.strip() or whisper_meta.get("asr_text", "")
+            if needs_transcript:
+                anchors, anchor_mode, whisper_meta = anchors_from_audio(
+                    orig_wav, "", whisper_model=cfg.whisper_model, whisper_device=cfg.whisper_device, language=whisper_lang,
+                )
+            else:
+                anchors, anchor_mode, whisper_meta = [], "skipped", {"asr_text": "", "reason": "subtitles_disabled"}
+            display_script = cfg.script_override.strip() or whisper_meta.get("asr_text", "") or "(original audio; no transcript)"
             tts_script = display_script
             tts_receipt: dict[str, Any] = {"provider": "original_audio", "tts_used": False, "audio_cleanup": prep_meta}
             voice_wav = cfg.output_dir / f"{stem}_voice.wav"
@@ -642,12 +681,24 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             frames = extract_frames(input_videos[0], cache_dir / "frames", count=6)
             rcx, rcy, rstrat = compute_smart_reframe_center(frames, [])
             reframe_meta = {"fit_mode": cfg.fit_mode, "cx": rcx, "cy": rcy, "strategy": rstrat}
-            plan = plan_beat_synced_cuts(
-                sources[0]["seconds"], dsp_meta["duration_seconds"], anchors,
-                usable_start=shot_quality.get("usable_start", 0.0) if cfg.auto_trim_junk else 0.0,
-                usable_end=shot_quality.get("usable_end") if cfg.auto_trim_junk else None,
-                best_hook_window=shot_quality.get("best_hook") if cfg.hook_best_shot else None,
-            )
+            if cut_mode == "autocute" and pre_plans is not None:
+                if cfg.outputs_max:
+                    plan = pre_plans[out_idx - 1]
+                else:
+                    voice_plans, _ = plan_varied_autocute_outputs(
+                        sources, 1, float(dsp_meta["duration_seconds"]), cfg.seg_min, cfg.seg_max,
+                        cfg.seed + (out_idx - 1) * 104729,
+                    )
+                    plan = voice_plans[0]
+                    if plan.get("short"):
+                        raise ValueError("ฟุตเทจไม่พอสำหรับความยาวไฟล์เสียงโดยไม่ซ้ำภายในคลิป")
+            else:
+                plan = plan_beat_synced_cuts(
+                    sources[0]["seconds"], dsp_meta["duration_seconds"], anchors,
+                    usable_start=shot_quality.get("usable_start", 0.0) if cfg.auto_trim_junk else 0.0,
+                    usable_end=shot_quality.get("usable_end") if cfg.auto_trim_junk else None,
+                    best_hook_window=shot_quality.get("best_hook") if cfg.hook_best_shot else None,
+                )
             cut_mp4 = cache_dir / "cut_base.mp4"
             cut_encoder = render_cut(
                 paths_by_idx, plan, cut_mp4, width, height, fps=30, color_grade=cfg.color_grade,
@@ -937,7 +988,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             text_anim=cfg.text_anim, sub_anim=cfg.sub_anim, anim_speed=cfg.anim_speed,
             progress_bar=cfg.progress_bar, basket_cta=cfg.basket_cta, reaction_icons=cfg.reaction_icons,
             font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf, thumbnail_path=thumb_path,
-            cover_art_path=cfg.cover_art_path,
+            cover_art_path=output_cover_art,
             cover_text_hash=cfg.cover_text_hash,
         )
         final_info = probe_video(final_mp4)
@@ -969,7 +1020,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             "anchor_mode": anchor_mode,
             "product_boxes": product_boxes,
             "cover_lines": cover_lines,
-            "cover_art_path": str(cfg.cover_art_path) if cfg.cover_art_path else "",
+            "cover_art_path": str(output_cover_art) if output_cover_art else "",
             "cover_text_hash": cfg.cover_text_hash,
             "cover_style": eff_cover_style,
             "cover_position": cfg.cover_position,
@@ -1161,7 +1212,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
                     progress_bar=cfg.progress_bar, basket_cta=cfg.basket_cta, reaction_icons=cfg.reaction_icons,
                     font_family=font_family, fonts_dir=fonts_dir, font_ttf=font_ttf,
                     thumbnail_path=cfg.output_dir / f"{m_stem}_thumbnail.jpg",
-                    cover_art_path=cfg.cover_art_path,
+                    cover_art_path=output_cover_art,
                     cover_text_hash=cfg.cover_text_hash,
                 )
                 m_qa = run_qa_audit(

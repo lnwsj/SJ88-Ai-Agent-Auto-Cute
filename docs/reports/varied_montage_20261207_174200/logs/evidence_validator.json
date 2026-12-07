@@ -1,0 +1,751 @@
+{
+  "schema_version": 1,
+  "report_dir": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200",
+  "verdict": "FAIL",
+  "checks_passed": 45,
+  "checks_total": 93,
+  "critical_errors": 48,
+  "pair_completeness": 0.0,
+  "pair_consistency": 0.0,
+  "pairs": [
+    {
+      "case_id": "output_01",
+      "pair_id": "varied-montage-01-302",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "output_02",
+      "pair_id": "varied-montage-02-302",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "output_03",
+      "pair_id": "varied-montage-03-302",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "output_04",
+      "pair_id": "varied-montage-04-302",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "output_05",
+      "pair_id": "varied-montage-05-302",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "output_06",
+      "pair_id": "varied-montage-06-302",
+      "verdict": "FAIL"
+    }
+  ],
+  "failures": [
+    {
+      "name": "case:output_01:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-01-302__01_open_page.png"
+    },
+    {
+      "name": "case:output_01:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-01-302__02_input_ready.png"
+    },
+    {
+      "name": "case:output_01:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-01-302__03_click_generate.png"
+    },
+    {
+      "name": "case:output_01:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-01-302__04_result_state.png"
+    },
+    {
+      "name": "case:output_01:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-01-302__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:output_01:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_01:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_01:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:output_02:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-02-302__01_open_page.png"
+    },
+    {
+      "name": "case:output_02:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-02-302__02_input_ready.png"
+    },
+    {
+      "name": "case:output_02:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-02-302__03_click_generate.png"
+    },
+    {
+      "name": "case:output_02:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-02-302__04_result_state.png"
+    },
+    {
+      "name": "case:output_02:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-02-302__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:output_02:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_02:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_02:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:output_03:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-03-302__01_open_page.png"
+    },
+    {
+      "name": "case:output_03:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-03-302__02_input_ready.png"
+    },
+    {
+      "name": "case:output_03:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-03-302__03_click_generate.png"
+    },
+    {
+      "name": "case:output_03:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-03-302__04_result_state.png"
+    },
+    {
+      "name": "case:output_03:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-03-302__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:output_03:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_03:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_03:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:output_04:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-04-302__01_open_page.png"
+    },
+    {
+      "name": "case:output_04:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-04-302__02_input_ready.png"
+    },
+    {
+      "name": "case:output_04:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-04-302__03_click_generate.png"
+    },
+    {
+      "name": "case:output_04:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-04-302__04_result_state.png"
+    },
+    {
+      "name": "case:output_04:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-04-302__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:output_04:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_04:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_04:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:output_05:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-05-302__01_open_page.png"
+    },
+    {
+      "name": "case:output_05:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-05-302__02_input_ready.png"
+    },
+    {
+      "name": "case:output_05:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-05-302__03_click_generate.png"
+    },
+    {
+      "name": "case:output_05:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-05-302__04_result_state.png"
+    },
+    {
+      "name": "case:output_05:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-05-302__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:output_05:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_05:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_05:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:output_06:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-06-302__01_open_page.png"
+    },
+    {
+      "name": "case:output_06:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-06-302__02_input_ready.png"
+    },
+    {
+      "name": "case:output_06:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-06-302__03_click_generate.png"
+    },
+    {
+      "name": "case:output_06:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-06-302__04_result_state.png"
+    },
+    {
+      "name": "case:output_06:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-06-302__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:output_06:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_06:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_06:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    }
+  ],
+  "checks": [
+    {
+      "name": "root_file:report.md",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\report.md"
+    },
+    {
+      "name": "root_file:report.html",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\report.html"
+    },
+    {
+      "name": "root_file:summary.json",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\summary.json"
+    },
+    {
+      "name": "root_file:test_matrix.json",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\test_matrix.json"
+    },
+    {
+      "name": "root_dir:screenshots",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\screenshots"
+    },
+    {
+      "name": "root_dir:api",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\api"
+    },
+    {
+      "name": "root_dir:pairs",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\pairs"
+    },
+    {
+      "name": "root_dir:logs",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\logs"
+    },
+    {
+      "name": "matrix_has_testcases",
+      "passed": true,
+      "evidence": "count=6"
+    },
+    {
+      "name": "case:output_01:pair_id",
+      "passed": true,
+      "evidence": "varied-montage-01-302"
+    },
+    {
+      "name": "case:output_01:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-01-302__01_open_page.png"
+    },
+    {
+      "name": "case:output_01:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-01-302__02_input_ready.png"
+    },
+    {
+      "name": "case:output_01:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-01-302__03_click_generate.png"
+    },
+    {
+      "name": "case:output_01:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-01-302__04_result_state.png"
+    },
+    {
+      "name": "case:output_01:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-01-302__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:output_01:api:request",
+      "passed": true,
+      "evidence": "api/varied-montage-01-302__request.json"
+    },
+    {
+      "name": "case:output_01:api:response",
+      "passed": true,
+      "evidence": "api/varied-montage-01-302__response.json"
+    },
+    {
+      "name": "case:output_01:api:timing",
+      "passed": true,
+      "evidence": "api/varied-montage-01-302__timing.json"
+    },
+    {
+      "name": "case:output_01:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\pairs\\varied-montage-01-302__binding.json"
+    },
+    {
+      "name": "case:output_01:binding_pair_id",
+      "passed": true,
+      "evidence": "varied-montage-01-302"
+    },
+    {
+      "name": "case:output_01:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_01:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_01:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:output_02:pair_id",
+      "passed": true,
+      "evidence": "varied-montage-02-302"
+    },
+    {
+      "name": "case:output_02:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-02-302__01_open_page.png"
+    },
+    {
+      "name": "case:output_02:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-02-302__02_input_ready.png"
+    },
+    {
+      "name": "case:output_02:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-02-302__03_click_generate.png"
+    },
+    {
+      "name": "case:output_02:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-02-302__04_result_state.png"
+    },
+    {
+      "name": "case:output_02:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-02-302__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:output_02:api:request",
+      "passed": true,
+      "evidence": "api/varied-montage-02-302__request.json"
+    },
+    {
+      "name": "case:output_02:api:response",
+      "passed": true,
+      "evidence": "api/varied-montage-02-302__response.json"
+    },
+    {
+      "name": "case:output_02:api:timing",
+      "passed": true,
+      "evidence": "api/varied-montage-02-302__timing.json"
+    },
+    {
+      "name": "case:output_02:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\pairs\\varied-montage-02-302__binding.json"
+    },
+    {
+      "name": "case:output_02:binding_pair_id",
+      "passed": true,
+      "evidence": "varied-montage-02-302"
+    },
+    {
+      "name": "case:output_02:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_02:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_02:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:output_03:pair_id",
+      "passed": true,
+      "evidence": "varied-montage-03-302"
+    },
+    {
+      "name": "case:output_03:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-03-302__01_open_page.png"
+    },
+    {
+      "name": "case:output_03:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-03-302__02_input_ready.png"
+    },
+    {
+      "name": "case:output_03:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-03-302__03_click_generate.png"
+    },
+    {
+      "name": "case:output_03:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-03-302__04_result_state.png"
+    },
+    {
+      "name": "case:output_03:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-03-302__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:output_03:api:request",
+      "passed": true,
+      "evidence": "api/varied-montage-03-302__request.json"
+    },
+    {
+      "name": "case:output_03:api:response",
+      "passed": true,
+      "evidence": "api/varied-montage-03-302__response.json"
+    },
+    {
+      "name": "case:output_03:api:timing",
+      "passed": true,
+      "evidence": "api/varied-montage-03-302__timing.json"
+    },
+    {
+      "name": "case:output_03:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\pairs\\varied-montage-03-302__binding.json"
+    },
+    {
+      "name": "case:output_03:binding_pair_id",
+      "passed": true,
+      "evidence": "varied-montage-03-302"
+    },
+    {
+      "name": "case:output_03:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_03:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_03:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:output_04:pair_id",
+      "passed": true,
+      "evidence": "varied-montage-04-302"
+    },
+    {
+      "name": "case:output_04:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-04-302__01_open_page.png"
+    },
+    {
+      "name": "case:output_04:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-04-302__02_input_ready.png"
+    },
+    {
+      "name": "case:output_04:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-04-302__03_click_generate.png"
+    },
+    {
+      "name": "case:output_04:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-04-302__04_result_state.png"
+    },
+    {
+      "name": "case:output_04:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-04-302__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:output_04:api:request",
+      "passed": true,
+      "evidence": "api/varied-montage-04-302__request.json"
+    },
+    {
+      "name": "case:output_04:api:response",
+      "passed": true,
+      "evidence": "api/varied-montage-04-302__response.json"
+    },
+    {
+      "name": "case:output_04:api:timing",
+      "passed": true,
+      "evidence": "api/varied-montage-04-302__timing.json"
+    },
+    {
+      "name": "case:output_04:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\pairs\\varied-montage-04-302__binding.json"
+    },
+    {
+      "name": "case:output_04:binding_pair_id",
+      "passed": true,
+      "evidence": "varied-montage-04-302"
+    },
+    {
+      "name": "case:output_04:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_04:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_04:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:output_05:pair_id",
+      "passed": true,
+      "evidence": "varied-montage-05-302"
+    },
+    {
+      "name": "case:output_05:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-05-302__01_open_page.png"
+    },
+    {
+      "name": "case:output_05:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-05-302__02_input_ready.png"
+    },
+    {
+      "name": "case:output_05:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-05-302__03_click_generate.png"
+    },
+    {
+      "name": "case:output_05:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-05-302__04_result_state.png"
+    },
+    {
+      "name": "case:output_05:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-05-302__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:output_05:api:request",
+      "passed": true,
+      "evidence": "api/varied-montage-05-302__request.json"
+    },
+    {
+      "name": "case:output_05:api:response",
+      "passed": true,
+      "evidence": "api/varied-montage-05-302__response.json"
+    },
+    {
+      "name": "case:output_05:api:timing",
+      "passed": true,
+      "evidence": "api/varied-montage-05-302__timing.json"
+    },
+    {
+      "name": "case:output_05:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\pairs\\varied-montage-05-302__binding.json"
+    },
+    {
+      "name": "case:output_05:binding_pair_id",
+      "passed": true,
+      "evidence": "varied-montage-05-302"
+    },
+    {
+      "name": "case:output_05:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_05:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_05:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    },
+    {
+      "name": "case:output_06:pair_id",
+      "passed": true,
+      "evidence": "varied-montage-06-302"
+    },
+    {
+      "name": "case:output_06:screenshot:01_open_page",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-06-302__01_open_page.png"
+    },
+    {
+      "name": "case:output_06:screenshot:02_input_ready",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-06-302__02_input_ready.png"
+    },
+    {
+      "name": "case:output_06:screenshot:03_click_generate",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-06-302__03_click_generate.png"
+    },
+    {
+      "name": "case:output_06:screenshot:04_result_state",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-06-302__04_result_state.png"
+    },
+    {
+      "name": "case:output_06:screenshot:05_audio_ready_or_error",
+      "passed": false,
+      "evidence": "screenshots/varied-montage-06-302__05_audio_ready_or_error.png"
+    },
+    {
+      "name": "case:output_06:api:request",
+      "passed": true,
+      "evidence": "api/varied-montage-06-302__request.json"
+    },
+    {
+      "name": "case:output_06:api:response",
+      "passed": true,
+      "evidence": "api/varied-montage-06-302__response.json"
+    },
+    {
+      "name": "case:output_06:api:timing",
+      "passed": true,
+      "evidence": "api/varied-montage-06-302__timing.json"
+    },
+    {
+      "name": "case:output_06:binding",
+      "passed": true,
+      "evidence": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\pairs\\varied-montage-06-302__binding.json"
+    },
+    {
+      "name": "case:output_06:binding_pair_id",
+      "passed": true,
+      "evidence": "varied-montage-06-302"
+    },
+    {
+      "name": "case:output_06:request_id_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_06:mode_text_hash_match",
+      "passed": false,
+      "evidence": "False"
+    },
+    {
+      "name": "case:output_06:pair_verdict",
+      "passed": false,
+      "evidence": "FAIL"
+    }
+  ]
+}

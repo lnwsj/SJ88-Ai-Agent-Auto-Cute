@@ -265,7 +265,7 @@ def _windows(duration: float, seg_min: float, seg_max: float, rng: random.Random
         length = rng.uniform(seg_min, seg_max)
         if t + length > duration:
             length = duration - t
-        if length < 2.0:
+        if length < seg_min:
             break
         out.append((round(t, 3), round(length, 3)))
         t += length
@@ -321,6 +321,82 @@ def plan_autocute_outputs(
     }
 
 
+def plan_varied_autocute_outputs(
+    sources: list[dict[str, Any]],
+    n_outputs: int,
+    target_sec: float,
+    seg_min: float = 1.2,
+    seg_max: float = 1.8,
+    seed: int = 42,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Prioritize many short shots and different sources within each output.
+
+    Windows do not overlap within an output. Different outputs may reuse footage,
+    but get separate seeded orders and windows. Use AutoCute maximum instead when
+    footage must remain unique across the entire batch.
+    """
+    if not sources or n_outputs < 1 or not math.isfinite(target_sec) or target_sec <= 0:
+        raise ValueError("ต้องมีวิดีโอ จำนวนเอาต์พุต และความยาวเป้าหมายที่ถูกต้อง")
+    if not (math.isfinite(seg_min) and math.isfinite(seg_max) and 0.4 <= seg_min <= seg_max):
+        raise ValueError("ความยาวช็อตต้องเป็น 0.4 <= seg_min <= seg_max")
+    ids = [int(source["index"]) for source in sources]
+    if len(ids) != len(set(ids)):
+        raise ValueError("source index ต้องไม่ซ้ำกัน")
+    durations = {int(source["index"]): float(source["seconds"]) for source in sources}
+    if any(not math.isfinite(d) or d <= 0 for d in durations.values()):
+        raise ValueError("ความยาววิดีโอต้นฉบับต้องเป็นจำนวนบวก")
+
+    # The minimum comfortable shot length sets the highest practical shot count.
+    desired_count = max(1, int(math.floor((target_sec + 1e-8) / seg_min)))
+    shot_len = target_sec / desired_count
+    if shot_len > seg_max:
+        desired_count = max(1, int(math.ceil(target_sec / seg_max)))
+        shot_len = target_sec / desired_count
+
+    plans: list[dict[str, Any]] = []
+    for output_index in range(n_outputs):
+        rng = random.Random(seed + output_index * 104729)
+        pools: dict[int, list[float]] = {}
+        for source_id in ids:
+            duration = durations[source_id]
+            slot_count = int(math.floor((duration + 1e-8) / shot_len))
+            free = max(0.0, duration - slot_count * shot_len)
+            offset = rng.uniform(0.0, free) if slot_count else 0.0
+            starts = [offset + i * shot_len for i in range(slot_count)]
+            rng.shuffle(starts)
+            pools[source_id] = starts
+        order = ids[:]
+        rng.shuffle(order)
+        chosen: list[dict[str, Any]] = []
+        while len(chosen) < desired_count and any(pools.values()):
+            for source_id in order:
+                if not pools[source_id]:
+                    continue
+                if chosen and source_id == chosen[-1]["src"] and any(
+                    pools[other] for other in order if other != source_id
+                ):
+                    continue
+                chosen.append({"src": source_id, "start": round(pools[source_id].pop(), 3), "len": round(shot_len, 3)})
+                if len(chosen) == desired_count:
+                    break
+        seconds = round(sum(s["len"] for s in chosen), 3)
+        plans.append({
+            "segments": chosen,
+            "seconds": seconds,
+            "short": len(chosen) < desired_count,
+            "distinct_source_count": len({s["src"] for s in chosen}),
+        })
+    return plans, {
+        "strategy": "varied_per_output",
+        "source_count": len(sources),
+        "target_seconds": target_sec,
+        "requested_shots_per_output": desired_count,
+        "nominal_shot_seconds": round(shot_len, 3),
+        "reuse_between_outputs_allowed": n_outputs > 1,
+        "repeats_footage_within_output": False,
+    }
+
+
 def plan_autocute_maximum(
     durations: list[float],
     target_sec: float,
@@ -331,7 +407,7 @@ def plan_autocute_maximum(
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Compute maximum complete non-repeating AutoCute outputs (ported from Voice8 `app/tt_autocute_plan.py`)."""
     if (not durations or any(not math.isfinite(x) or x <= 0 for x in durations)
-            or not 6 <= target_sec <= 90 or not 2 <= seg_min <= 8 or not seg_min <= seg_max <= 10):
+            or not 6 <= target_sec <= 90 or not 0.4 <= seg_min <= 8 or not seg_min <= seg_max <= 10):
         raise ValueError("ค่าตั้งวางแผน AutoCute maximum ไม่ถูกต้อง")
     sources = [{"index": i, "seconds": float(sec)} for i, sec in enumerate(durations)]
     total = sum(durations)
@@ -699,6 +775,7 @@ def render_cut(
     transition_sec: float = 0.22,
     video_tempo: float = 1.0,
     extra_vf: str = "",
+    include_original_audio: bool = False,
 ) -> str:
     """One-pass FFmpeg cut + smart auto-reframe + Ken Burns/Impact Punch-Zoom, xfade transitions & cinematic looks."""
     segs = plan.get("segments") or []
@@ -722,7 +799,13 @@ def render_cut(
     tmp = out.with_name(f".{out.stem}.{uuid.uuid4().hex[:8]}.tmp.mp4")
 
     # Probe source durations to safely pad segment trims for xfade overlap
-    src_durs: dict[int, float] = {idx: media_duration(p) for idx, p in paths.items()}
+    source_info = {idx: probe_video(p) for idx, p in paths.items()} if include_original_audio else {}
+    if include_original_audio and not any(info.get("has_audio") for info in source_info.values()):
+        raise ValueError("ไม่มีแทร็กเสียงต้นฉบับในวิดีโอที่เลือก")
+    src_durs: dict[int, float] = {
+        idx: float(source_info[idx]["duration"]) if source_info else media_duration(p)
+        for idx, p in paths.items()
+    }
 
     ffmpeg = find_tool("ffmpeg")
     args: list[str] = [ffmpeg, "-hide_banner", "-loglevel", "error", "-nostdin", "-y"]
@@ -805,10 +888,26 @@ def render_cut(
             chain.append(extra_vf.strip())
         elif color_grade:
             chain.extend(look_filters)
-        chain.extend(["setsar=1", "format=yuv420p", "setpts=PTS-STARTPTS"])
+        # Enforce each shot's frame budget after fps conversion. Otherwise a
+        # rounded seek can add one frame at each cut and drift from the plan.
+        chain.extend([f"trim=end_frame={n_frames}", "setsar=1", "format=yuv420p", "setpts=PTS-STARTPTS"])
         if use_xfade:
             chain.append("settb=AVTB")
         parts.append(f"{src_label}" + ",".join(chain) + f"[v{j}]")
+
+        if include_original_audio:
+            if source_info[int(s["src"])].get("has_audio"):
+                audio_chain = f"[{j}:a:0]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo"
+                if abs(tempo - 1.0) > 1e-3:
+                    audio_chain += f",atempo={tempo:.5f}"
+            else:
+                audio_chain = "anullsrc=r=48000:cl=stereo"
+            fade = min(0.025, eff_durs[j] / 4.0)
+            parts.append(
+                f"{audio_chain},apad,atrim=duration={eff_durs[j]:.3f},asetpts=PTS-STARTPTS,"
+                f"afade=t=in:st=0:d={fade:.3f},"
+                f"afade=t=out:st={max(0.0, eff_durs[j] - fade):.3f}:d={fade:.3f}[a{j}]"
+            )
 
     if use_xfade:
         xf_name = _XFADE_MAP[tr_key]
@@ -820,17 +919,27 @@ def render_cut(
             parts.append(f"{cur_label}[v{j}]xfade=transition={xf_name}:duration={td:.3f}:offset={offset:.3f}{nxt_label}")
             cur_label = nxt_label
             acc = offset + eff_durs[j]
+        if include_original_audio:
+            current_audio = "[a0]"
+            for j in range(1, len(segs)):
+                next_audio = "[aout]" if j == len(segs) - 1 else f"[ax{j}]"
+                parts.append(f"{current_audio}[a{j}]acrossfade=d={td:.3f}{next_audio}")
+                current_audio = next_audio
         fc = ";".join(parts)
     else:
-        fc = ";".join(parts) + ";" + "".join(f"[v{j}]" for j in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[out]"
+        parts.append("".join(f"[v{j}]" for j in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[out]")
+        if include_original_audio:
+            parts.append("".join(f"[a{j}]" for j in range(len(segs))) + f"concat=n={len(segs)}:v=0:a=1[aout]")
+        fc = ";".join(parts)
 
     encoders = ["h264_nvenc", "libx264"] if has_encoder("h264_nvenc") else ["libx264"]
     last_err = ""
     try:
         for enc in encoders:
             tmp.unlink(missing_ok=True)
+            audio_args = ["-map", "[aout]", "-c:a", "aac", "-b:a", "192k"] if include_original_audio else ["-an"]
             res = run_subprocess([
-                *args, "-filter_complex", fc, "-map", "[out]", "-an",
+                *args, "-filter_complex_threads", "1", "-filter_complex", fc, "-map", "[out]", *audio_args,
                 *_video_encoder_args(enc), "-pix_fmt", "yuv420p",
                 "-movflags", "+faststart", str(tmp),
             ], timeout=900)

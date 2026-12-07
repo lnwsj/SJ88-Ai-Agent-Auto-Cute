@@ -47,8 +47,8 @@ class AutoCuteConfig:
     variants: int = 1
     cut_mode: str = "auto"          # auto | beat | smart | autocute | abroll | keep
     target_sec: float = 0.0
-    seg_min: float = 3.0
-    seg_max: float = 5.0
+    seg_min: float = 1.2
+    seg_max: float = 1.8
     seed: int = 42
     color_grade: bool = True
 
@@ -138,6 +138,7 @@ class AutoCuteConfig:
     cover_duration_mode: str = "intro_3s"
     cover_custom: list[dict[str, Any]] = field(default_factory=list)
     cover_art_path: Path | None = None
+    cover_art_paths: list[Path] = field(default_factory=list)
     cover_text_hash: str = ""
     cover_source: str = "vision"
     cover_lines_override: list[str] = field(default_factory=list)

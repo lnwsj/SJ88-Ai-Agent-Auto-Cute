@@ -1,0 +1,116 @@
+[
+  {
+    "output_index": 1,
+    "checks": {
+      "exists_nonzero": true,
+      "video_sha256_matches_response": true,
+      "portrait_1080x1920": true,
+      "duration_12s": true,
+      "audio_aac_present": true,
+      "shots_10": true,
+      "distinct_sources_6": true,
+      "no_consecutive_same_source": true,
+      "no_overlapping_windows_within_output": true,
+      "cover_hash_matches": true,
+      "cover_transparent": true,
+      "cover_is_top_overlay": true,
+      "qa_passed": true,
+      "decoded_sample_count_10": true
+    }
+  },
+  {
+    "output_index": 2,
+    "checks": {
+      "exists_nonzero": true,
+      "video_sha256_matches_response": true,
+      "portrait_1080x1920": true,
+      "duration_12s": true,
+      "audio_aac_present": true,
+      "shots_10": true,
+      "distinct_sources_6": true,
+      "no_consecutive_same_source": true,
+      "no_overlapping_windows_within_output": true,
+      "cover_hash_matches": true,
+      "cover_transparent": true,
+      "cover_is_top_overlay": true,
+      "qa_passed": true,
+      "decoded_sample_count_10": true
+    }
+  },
+  {
+    "output_index": 3,
+    "checks": {
+      "exists_nonzero": true,
+      "video_sha256_matches_response": true,
+      "portrait_1080x1920": true,
+      "duration_12s": true,
+      "audio_aac_present": true,
+      "shots_10": true,
+      "distinct_sources_6": true,
+      "no_consecutive_same_source": true,
+      "no_overlapping_windows_within_output": true,
+      "cover_hash_matches": true,
+      "cover_transparent": true,
+      "cover_is_top_overlay": true,
+      "qa_passed": true,
+      "decoded_sample_count_10": true
+    }
+  },
+  {
+    "output_index": 4,
+    "checks": {
+      "exists_nonzero": true,
+      "video_sha256_matches_response": true,
+      "portrait_1080x1920": true,
+      "duration_12s": true,
+      "audio_aac_present": true,
+      "shots_10": true,
+      "distinct_sources_6": true,
+      "no_consecutive_same_source": true,
+      "no_overlapping_windows_within_output": true,
+      "cover_hash_matches": true,
+      "cover_transparent": true,
+      "cover_is_top_overlay": true,
+      "qa_passed": true,
+      "decoded_sample_count_10": true
+    }
+  },
+  {
+    "output_index": 5,
+    "checks": {
+      "exists_nonzero": true,
+      "video_sha256_matches_response": true,
+      "portrait_1080x1920": true,
+      "duration_12s": true,
+      "audio_aac_present": true,
+      "shots_10": true,
+      "distinct_sources_6": true,
+      "no_consecutive_same_source": true,
+      "no_overlapping_windows_within_output": true,
+      "cover_hash_matches": true,
+      "cover_transparent": true,
+      "cover_is_top_overlay": true,
+      "qa_passed": true,
+      "decoded_sample_count_10": true
+    }
+  },
+  {
+    "output_index": 6,
+    "checks": {
+      "exists_nonzero": true,
+      "video_sha256_matches_response": true,
+      "portrait_1080x1920": true,
+      "duration_12s": true,
+      "audio_aac_present": true,
+      "shots_10": true,
+      "distinct_sources_6": true,
+      "no_consecutive_same_source": true,
+      "no_overlapping_windows_within_output": true,
+      "cover_hash_matches": true,
+      "cover_transparent": true,
+      "cover_is_top_overlay": true,
+      "qa_passed": true,
+      "decoded_sample_count_10": true
+    }
+  }
+]

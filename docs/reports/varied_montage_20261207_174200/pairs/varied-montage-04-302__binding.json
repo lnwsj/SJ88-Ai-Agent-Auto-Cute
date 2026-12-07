@@ -1,0 +1,38 @@
+{
+  "pair_id": "varied-montage-04-302",
+  "testcase_id": "output_04",
+  "screenshots": [
+    "screenshots/varied-montage-04-302__01_open_page.png",
+    "screenshots/varied-montage-04-302__02_input_ready.png",
+    "screenshots/varied-montage-04-302__03_click_generate.png",
+    "screenshots/varied-montage-04-302__04_result_state.png",
+    "screenshots/varied-montage-04-302__05_audio_ready_or_error.png"
+  ],
+  "captured_screenshots": [],
+  "missing_screenshots": [
+    "screenshots/varied-montage-04-302__01_open_page.png",
+    "screenshots/varied-montage-04-302__02_input_ready.png",
+    "screenshots/varied-montage-04-302__03_click_generate.png",
+    "screenshots/varied-montage-04-302__04_result_state.png",
+    "screenshots/varied-montage-04-302__05_audio_ready_or_error.png"
+  ],
+  "api_request_file": "api/varied-montage-04-302__request.json",
+  "api_response_file": "api/varied-montage-04-302__response.json",
+  "api_timing_file": "api/varied-montage-04-302__timing.json",
+  "ui_request_id": null,
+  "api_request_id": 302,
+  "response_id": 302,
+  "request_id_match": false,
+  "api_request_response_id_match": true,
+  "ui_mode": null,
+  "api_mode": "autocute/original",
+  "ui_text_hash": null,
+  "api_text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+  "response_text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+  "mode_text_hash_match": false,
+  "api_text_hash_match": true,
+  "api_output_index": 4,
+  "media_sha256": "35329a05da8d1a982280bc1085a225110e9ad69df0dbd232e9a68af1ab7b0d60",
+  "pair_verdict": "FAIL",
+  "reason": "No actual browser UI screenshots or UI-side request ID/mode/text hash were captured."
+}

@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "testcases": [
+    {
+      "id": "output_01",
+      "pair_id": "varied-montage-01-302",
+      "screenshots": [
+        "screenshots/varied-montage-01-302__01_open_page.png",
+        "screenshots/varied-montage-01-302__02_input_ready.png",
+        "screenshots/varied-montage-01-302__03_click_generate.png",
+        "screenshots/varied-montage-01-302__04_result_state.png",
+        "screenshots/varied-montage-01-302__05_audio_ready_or_error.png"
+      ],
+      "request_file": "api/varied-montage-01-302__request.json",
+      "response_file": "api/varied-montage-01-302__response.json",
+      "timing_file": "api/varied-montage-01-302__timing.json",
+      "api_valid": true,
+      "media_valid": true,
+      "media_checks": {
+        "exists_nonzero": true,
+        "video_sha256_matches_response": true,
+        "portrait_1080x1920": true,
+        "duration_12s": true,
+        "audio_aac_present": true,
+        "shots_10": true,
+        "distinct_sources_6": true,
+        "no_consecutive_same_source": true,
+        "no_overlapping_windows_within_output": true,
+        "cover_hash_matches": true,
+        "cover_transparent": true,
+        "cover_is_top_overlay": true,
+        "qa_passed": true,
+        "decoded_sample_count_10": true
+      },
+      "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut01_edited.mp4",
+      "output_sha256": "0d7446c074cd0f05b51f9a8845bbcdb8de51a35b524c18295c9bf17d49a9e0e6",
+      "cover": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\covers\\badge_01.png",
+      "shot_count": 10,
+      "source_count": 6,
+      "frame_contact_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\frames\\final_01_shots.jpg",
+      "minimum_sample_correlation": 0.7149,
+      "qa_warnings": [
+        "audio_too_quiet"
+      ],
+      "integrated_lufs": -37.0,
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "output_02",
+      "pair_id": "varied-montage-02-302",
+      "screenshots": [
+        "screenshots/varied-montage-02-302__01_open_page.png",
+        "screenshots/varied-montage-02-302__02_input_ready.png",
+        "screenshots/varied-montage-02-302__03_click_generate.png",
+        "screenshots/varied-montage-02-302__04_result_state.png",
+        "screenshots/varied-montage-02-302__05_audio_ready_or_error.png"
+      ],
+      "request_file": "api/varied-montage-02-302__request.json",
+      "response_file": "api/varied-montage-02-302__response.json",
+      "timing_file": "api/varied-montage-02-302__timing.json",
+      "api_valid": true,
+      "media_valid": true,
+      "media_checks": {
+        "exists_nonzero": true,
+        "video_sha256_matches_response": true,
+        "portrait_1080x1920": true,
+        "duration_12s": true,
+        "audio_aac_present": true,
+        "shots_10": true,
+        "distinct_sources_6": true,
+        "no_consecutive_same_source": true,
+        "no_overlapping_windows_within_output": true,
+        "cover_hash_matches": true,
+        "cover_transparent": true,
+        "cover_is_top_overlay": true,
+        "qa_passed": true,
+        "decoded_sample_count_10": true
+      },
+      "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut02_edited.mp4",
+      "output_sha256": "b6c735b93f3ca708c5fea43280ce28f70db21caba7cb697ba2631fef5a4d5530",
+      "cover": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\covers\\badge_02.png",
+      "shot_count": 10,
+      "source_count": 6,
+      "frame_contact_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\frames\\final_02_shots.jpg",
+      "minimum_sample_correlation": 0.8082,
+      "qa_warnings": [
+        "audio_too_quiet"
+      ],
+      "integrated_lufs": -38.3,
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "output_03",
+      "pair_id": "varied-montage-03-302",
+      "screenshots": [
+        "screenshots/varied-montage-03-302__01_open_page.png",
+        "screenshots/varied-montage-03-302__02_input_ready.png",
+        "screenshots/varied-montage-03-302__03_click_generate.png",
+        "screenshots/varied-montage-03-302__04_result_state.png",
+        "screenshots/varied-montage-03-302__05_audio_ready_or_error.png"
+      ],
+      "request_file": "api/varied-montage-03-302__request.json",
+      "response_file": "api/varied-montage-03-302__response.json",
+      "timing_file": "api/varied-montage-03-302__timing.json",
+      "api_valid": true,
+      "media_valid": true,
+      "media_checks": {
+        "exists_nonzero": true,
+        "video_sha256_matches_response": true,
+        "portrait_1080x1920": true,
+        "duration_12s": true,
+        "audio_aac_present": true,
+        "shots_10": true,
+        "distinct_sources_6": true,
+        "no_consecutive_same_source": true,
+        "no_overlapping_windows_within_output": true,
+        "cover_hash_matches": true,
+        "cover_transparent": true,
+        "cover_is_top_overlay": true,
+        "qa_passed": true,
+        "decoded_sample_count_10": true
+      },
+      "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut03_edited.mp4",
+      "output_sha256": "914c121ac8b07153ec76554c33358d1bdb0f6e239f80c9af894e24e29c9b09fe",
+      "cover": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\covers\\badge_03.png",
+      "shot_count": 10,
+      "source_count": 6,
+      "frame_contact_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\frames\\final_03_shots.jpg",
+      "minimum_sample_correlation": 0.7871,
+      "qa_warnings": [
+        "audio_too_quiet"
+      ],
+      "integrated_lufs": -37.6,
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "output_04",
+      "pair_id": "varied-montage-04-302",
+      "screenshots": [
+        "screenshots/varied-montage-04-302__01_open_page.png",
+        "screenshots/varied-montage-04-302__02_input_ready.png",
+        "screenshots/varied-montage-04-302__03_click_generate.png",
+        "screenshots/varied-montage-04-302__04_result_state.png",
+        "screenshots/varied-montage-04-302__05_audio_ready_or_error.png"
+      ],
+      "request_file": "api/varied-montage-04-302__request.json",
+      "response_file": "api/varied-montage-04-302__response.json",
+      "timing_file": "api/varied-montage-04-302__timing.json",
+      "api_valid": true,
+      "media_valid": true,
+      "media_checks": {
+        "exists_nonzero": true,
+        "video_sha256_matches_response": true,
+        "portrait_1080x1920": true,
+        "duration_12s": true,
+        "audio_aac_present": true,
+        "shots_10": true,
+        "distinct_sources_6": true,
+        "no_consecutive_same_source": true,
+        "no_overlapping_windows_within_output": true,
+        "cover_hash_matches": true,
+        "cover_transparent": true,
+        "cover_is_top_overlay": true,
+        "qa_passed": true,
+        "decoded_sample_count_10": true
+      },
+      "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut04_edited.mp4",
+      "output_sha256": "35329a05da8d1a982280bc1085a225110e9ad69df0dbd232e9a68af1ab7b0d60",
+      "cover": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\covers\\badge_04.png",
+      "shot_count": 10,
+      "source_count": 6,
+      "frame_contact_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\frames\\final_04_shots.jpg",
+      "minimum_sample_correlation": 0.8235,
+      "qa_warnings": [
+        "audio_too_quiet"
+      ],
+      "integrated_lufs": -36.1,
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "output_05",
+      "pair_id": "varied-montage-05-302",
+      "screenshots": [
+        "screenshots/varied-montage-05-302__01_open_page.png",
+        "screenshots/varied-montage-05-302__02_input_ready.png",
+        "screenshots/varied-montage-05-302__03_click_generate.png",
+        "screenshots/varied-montage-05-302__04_result_state.png",
+        "screenshots/varied-montage-05-302__05_audio_ready_or_error.png"
+      ],
+      "request_file": "api/varied-montage-05-302__request.json",
+      "response_file": "api/varied-montage-05-302__response.json",
+      "timing_file": "api/varied-montage-05-302__timing.json",
+      "api_valid": true,
+      "media_valid": true,
+      "media_checks": {
+        "exists_nonzero": true,
+        "video_sha256_matches_response": true,
+        "portrait_1080x1920": true,
+        "duration_12s": true,
+        "audio_aac_present": true,
+        "shots_10": true,
+        "distinct_sources_6": true,
+        "no_consecutive_same_source": true,
+        "no_overlapping_windows_within_output": true,
+        "cover_hash_matches": true,
+        "cover_transparent": true,
+        "cover_is_top_overlay": true,
+        "qa_passed": true,
+        "decoded_sample_count_10": true
+      },
+      "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut05_edited.mp4",
+      "output_sha256": "f98d0a0afab1ccbeb2f732860bc76765858502b85218dfae7e4fef1f52c9541a",
+      "cover": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\covers\\badge_05.png",
+      "shot_count": 10,
+      "source_count": 6,
+      "frame_contact_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\frames\\final_05_shots.jpg",
+      "minimum_sample_correlation": 0.7835,
+      "qa_warnings": [
+        "audio_too_quiet"
+      ],
+      "integrated_lufs": -35.4,
+      "pair_verdict": "FAIL"
+    },
+    {
+      "id": "output_06",
+      "pair_id": "varied-montage-06-302",
+      "screenshots": [
+        "screenshots/varied-montage-06-302__01_open_page.png",
+        "screenshots/varied-montage-06-302__02_input_ready.png",
+        "screenshots/varied-montage-06-302__03_click_generate.png",
+        "screenshots/varied-montage-06-302__04_result_state.png",
+        "screenshots/varied-montage-06-302__05_audio_ready_or_error.png"
+      ],
+      "request_file": "api/varied-montage-06-302__request.json",
+      "response_file": "api/varied-montage-06-302__response.json",
+      "timing_file": "api/varied-montage-06-302__timing.json",
+      "api_valid": true,
+      "media_valid": true,
+      "media_checks": {
+        "exists_nonzero": true,
+        "video_sha256_matches_response": true,
+        "portrait_1080x1920": true,
+        "duration_12s": true,
+        "audio_aac_present": true,
+        "shots_10": true,
+        "distinct_sources_6": true,
+        "no_consecutive_same_source": true,
+        "no_overlapping_windows_within_output": true,
+        "cover_hash_matches": true,
+        "cover_transparent": true,
+        "cover_is_top_overlay": true,
+        "qa_passed": true,
+        "decoded_sample_count_10": true
+      },
+      "output": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\final\\VID_20261202_193846_cut06_edited.mp4",
+      "output_sha256": "f3293d9cb7d380ea06cc60a7199cb6dd138d56fd6b3f326afc30c336715b6876",
+      "cover": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\covers\\badge_06.png",
+      "shot_count": 10,
+      "source_count": 6,
+      "frame_contact_sheet": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\frames\\final_06_shots.jpg",
+      "minimum_sample_correlation": 0.8554,
+      "qa_warnings": [
+        "audio_too_quiet"
+      ],
+      "integrated_lufs": -37.4,
+      "pair_verdict": "FAIL"
+    }
+  ]
+}

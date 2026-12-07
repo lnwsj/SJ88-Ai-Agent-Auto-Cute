@@ -1,0 +1,44 @@
+{
+  "archive": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\SJ88_10shots_6videos.zip",
+  "archive_bytes": 147859134,
+  "archive_sha256": "a5e47f8bfc43859bb3aff5ad531a0301099c3baa2a3e33f82576b442b4ce6ccd",
+  "crc_bad_member": null,
+  "videos": [
+    {
+      "video": "videos/VID_20261202_193846_cut01_edited.mp4",
+      "expected_sha256": "0d7446c074cd0f05b51f9a8845bbcdb8de51a35b524c18295c9bf17d49a9e0e6",
+      "archive_sha256": "0d7446c074cd0f05b51f9a8845bbcdb8de51a35b524c18295c9bf17d49a9e0e6",
+      "match": true
+    },
+    {
+      "video": "videos/VID_20261202_193846_cut02_edited.mp4",
+      "expected_sha256": "b6c735b93f3ca708c5fea43280ce28f70db21caba7cb697ba2631fef5a4d5530",
+      "archive_sha256": "b6c735b93f3ca708c5fea43280ce28f70db21caba7cb697ba2631fef5a4d5530",
+      "match": true
+    },
+    {
+      "video": "videos/VID_20261202_193846_cut03_edited.mp4",
+      "expected_sha256": "914c121ac8b07153ec76554c33358d1bdb0f6e239f80c9af894e24e29c9b09fe",
+      "archive_sha256": "914c121ac8b07153ec76554c33358d1bdb0f6e239f80c9af894e24e29c9b09fe",
+      "match": true
+    },
+    {
+      "video": "videos/VID_20261202_193846_cut04_edited.mp4",
+      "expected_sha256": "35329a05da8d1a982280bc1085a225110e9ad69df0dbd232e9a68af1ab7b0d60",
+      "archive_sha256": "35329a05da8d1a982280bc1085a225110e9ad69df0dbd232e9a68af1ab7b0d60",
+      "match": true
+    },
+    {
+      "video": "videos/VID_20261202_193846_cut05_edited.mp4",
+      "expected_sha256": "f98d0a0afab1ccbeb2f732860bc76765858502b85218dfae7e4fef1f52c9541a",
+      "archive_sha256": "f98d0a0afab1ccbeb2f732860bc76765858502b85218dfae7e4fef1f52c9541a",
+      "match": true
+    },
+    {
+      "video": "videos/VID_20261202_193846_cut06_edited.mp4",
+      "expected_sha256": "f3293d9cb7d380ea06cc60a7199cb6dd138d56fd6b3f326afc30c336715b6876",
+      "archive_sha256": "f3293d9cb7d380ea06cc60a7199cb6dd138d56fd6b3f326afc30c336715b6876",
+      "match": true
+    }
+  ]
+}

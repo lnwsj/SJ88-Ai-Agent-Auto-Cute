@@ -156,8 +156,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--chroma-blend", type=float, default=0.04)
     p.add_argument("--chroma-despill", type=float, default=0.32)
     p.add_argument("--target-sec", type=float, default=0.0)
-    p.add_argument("--seg-min", type=float, default=3.0)
-    p.add_argument("--seg-max", type=float, default=5.0)
+    p.add_argument("--seg-min", type=float, default=1.2)
+    p.add_argument("--seg-max", type=float, default=1.8)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--no-color-grade", action="store_true")
 

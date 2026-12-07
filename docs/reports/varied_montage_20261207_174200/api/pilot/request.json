@@ -1,0 +1,25 @@
+{
+  "jsonrpc": "2.0",
+  "id": 301,
+  "method": "tools/call",
+  "params": {
+    "name": "autocute_render",
+    "arguments": {
+      "input_path": "C:\\Users\\sj88888888\\Videos\\000000",
+      "output_dir": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\pilot",
+      "outputs": 1,
+      "cut_mode": "autocute",
+      "target_sec": 12.0,
+      "seg_min": 1.2,
+      "seg_max": 1.8,
+      "seed": 42,
+      "audio_mode": "original",
+      "trim_silence": false,
+      "reduce_noise": false,
+      "enable_subtitles": false,
+      "platform": "clean",
+      "cover_text_hash": "d20c474af9c9d57743d5e00e5112ac990b0cf04bd9f83115564cf7436d3369a9",
+      "cover_art_path": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\covers\\badge_01.png"
+    }
+  }
+}

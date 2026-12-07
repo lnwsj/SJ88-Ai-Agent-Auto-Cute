@@ -1,0 +1,52 @@
+{
+  "project": "SJ88-Ai-Agent-Auto-Cute",
+  "run_id": "varied_montage_20261207_174200",
+  "generated_at_utc": "2026-12-07T11:05:12.086356+00:00",
+  "overall_status": "BLOCKED",
+  "acceptance_status": "FAIL",
+  "api_valid": 6,
+  "media_valid": 6,
+  "output_count": 6,
+  "source_hashes_unchanged": true,
+  "unique_output_hashes": 6,
+  "unique_cover_hashes": 6,
+  "current_code_real_media_verify": {
+    "request_id": 303,
+    "output_count": 1,
+    "shot_count": 10,
+    "source_count": 6,
+    "duration_seconds": 12.0,
+    "receipt": "api/verify/response.json"
+  },
+  "pytest": {
+    "passed": 48,
+    "log": "logs/pytest.log"
+  },
+  "required_ui_screenshots": 30,
+  "captured_ui_screenshots": 0,
+  "pair_completeness_percent": 0.0,
+  "pair_consistency_percent": 0.0,
+  "blocker": "No product browser Generate UI; previously rejected file:// browser route and explicit no-workaround policy. No actual UI capture occurred in this run.",
+  "next_step": "Provide an authorized real UI flow with request-id binding, or change the acceptance contract.",
+  "audio_warning": "audio_too_quiet on all outputs; no human listening acceptance",
+  "checks_passed": 45,
+  "checks_total": 93,
+  "critical_errors": 48,
+  "evidence_validator": {
+    "verdict": "FAIL",
+    "exit_code": 2,
+    "result_file": "logs/evidence_validator.json"
+  },
+  "delivery": {
+    "archive": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\varied_montage_20261207_174200\\output\\SJ88_10shots_6videos.zip",
+    "sha256": "a5e47f8bfc43859bb3aff5ad531a0301099c3baa2a3e33f82576b442b4ce6ccd",
+    "verified_videos": 6
+  },
+  "gates": {
+    "pair_completeness_100_percent": false,
+    "pair_consistency_100_percent": false,
+    "checks_passed_equals_total": false,
+    "critical_errors_zero": false,
+    "all_required_artifacts_exist": false
+  }
+}
