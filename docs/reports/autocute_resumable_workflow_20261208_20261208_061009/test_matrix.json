@@ -1,0 +1,1068 @@
+{
+  "testcases": [
+    {
+      "id": "clip-001-L1",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "provider": "omnivoice",
+      "model": "k2-fsa/OmniVoice",
+      "screenshots": [
+        "screenshots/AUTO_INPUT_E539A33FA842_3S15S-001-L1__01_open_page.png",
+        "screenshots/AUTO_INPUT_E539A33FA842_3S15S-001-L1__02_input_ready.png",
+        "screenshots/AUTO_INPUT_E539A33FA842_3S15S-001-L1__03_click_generate.png",
+        "screenshots/AUTO_INPUT_E539A33FA842_3S15S-001-L1__04_result_state.png",
+        "screenshots/AUTO_INPUT_E539A33FA842_3S15S-001-L1__05_audio_ready_or_error.png"
+      ],
+      "request_file": "api/AUTO_INPUT_E539A33FA842_3S15S-001-L1/request.json",
+      "response_file": "api/AUTO_INPUT_E539A33FA842_3S15S-001-L1/response.json",
+      "timing_file": "api/AUTO_INPUT_E539A33FA842_3S15S-001-L1/timing.json",
+      "pair_verdict": "PASS",
+      "checks": {
+        "five_screens": true,
+        "browser_submit": true,
+        "request_id_match": true,
+        "provider_body_matches": true,
+        "web_form_matches": true,
+        "picture_bound": true,
+        "text_mode_hashes_match": true,
+        "provider_identity_matches": true,
+        "success_status": true,
+        "transport_provider_matches": true,
+        "upstream_or_local_correlation": true,
+        "upstream_response_file_hash": true,
+        "downloaded_actual_wav": true,
+        "chrome_playback": true,
+        "timing_recorded": true,
+        "runner_completed": true
+      }
+    }
+  ],
+  "workflow_checks": [
+    {
+      "id": "start_created_bound_checkpoint",
+      "verdict": "PASS",
+      "evidence": "checkpoint contains source fingerprint, work/report paths, and saved settings"
+    },
+    {
+      "id": "picture_first_pause_for_scripts",
+      "verdict": "PASS",
+      "evidence": "start stopped at WAITING_FOR_SCRIPTS after locking the 15-second picture edit"
+    },
+    {
+      "id": "resume_pause_for_fresh_cover",
+      "verdict": "PASS",
+      "evidence": "after script validation, resume stopped at WAITING_FOR_COVER_ART"
+    },
+    {
+      "id": "single_use_picture_gate",
+      "verdict": "PASS",
+      "evidence": "picture gate PASS; 1 output clip uses 5 disjoint 3-second ranges covering 450 frames"
+    },
+    {
+      "id": "source_hash_revalidated",
+      "verdict": "PASS",
+      "evidence": "the same source inventory passed hash validation on the second resume"
+    },
+    {
+      "id": "script_bound_to_picture",
+      "verdict": "PASS",
+      "evidence": "script picture SHA equals the locked picture SHA; Thai/English cues and required CTA passed"
+    },
+    {
+      "id": "fresh_cover_registered",
+      "verdict": "PASS",
+      "evidence": "new transparent PNG cover was unique and registered against the locked picture"
+    },
+    {
+      "id": "omnivoice_preflight",
+      "verdict": "PASS",
+      "evidence": "OmniVoice runtime reported CUDA true; selected model k2-fsa/OmniVoice"
+    },
+    {
+      "id": "tts_pair_complete",
+      "verdict": "PASS",
+      "evidence": "one voice pair has five browser screenshots, API request/response/timing, matching ID and mode/text hashes"
+    },
+    {
+      "id": "qa_report_and_playback",
+      "verdict": "PASS",
+      "evidence": "voice QA PASS; 16/16 checks passed, playback 1/1, zero critical errors"
+    },
+    {
+      "id": "zip_verified",
+      "verdict": "PASS",
+      "evidence": "export stage verified ZIP CRC and member hashes; final state records one clip"
+    },
+    {
+      "id": "repeat_resume_idempotent",
+      "verdict": "PASS",
+      "evidence": "second resume kept voice attempt count at 2 and selected pair ID unchanged"
+    }
+  ],
+  "regression_tests": [
+    {
+      "id": "tests.test_autocute_workflow::test_source_inventory_fingerprint_changes_when_input_changes",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_default_pair_prefix_matches_voice_qa_constraints",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_checkpoint_is_atomic_and_bound_to_its_work_and_source",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_malformed_checkpoint_shape_returns_actionable_workflow_error",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_prepare_command_updates_the_picture_checkpoint_stage",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_failed_voice_pair_gets_a_fresh_attempt_id",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_non_numeric_retake_attempt_uses_url_safe_separator",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_cover_art_exact_hash_reuse_from_another_run_is_rejected",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_resume_refuses_to_run_while_checkpointed_child_is_alive",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_existing_run_rejects_a_different_report_path",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_start_preflight_block_writes_report_without_partial_work",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_resume_preflight_block_persists_checkpoint_for_retry",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_help_is_usable_in_a_default_windows_console_encoding",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_fresh_picture_pool::test_single_writer_and_owner_exit",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_fresh_picture_pool::test_nonpositive_clip_is_rejected",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_fresh_picture_pool::test_native_split_resumes_and_checks_source_changes",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_fresh_picture_pool::test_short_source_count_partial_pool_and_explicit_seed",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_locked_voice_plan::test_retake_changes_only_the_intended_local_performance",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_locked_captions::test_timed_thai_and_english_wrap_at_words",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_locked_captions::test_disallows_unexpected_animation_mode",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_dual_track_thai_normalizer",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_voice_dsp_filter_and_silence_trim",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_adaptive_cover_and_callout_avoid_product_roi",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_beat_synced_cuts_and_abroll_planner",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_wordsub_punctuation_attachment_and_qa_copy_guard",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_brand_preset_roundtrip",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_preset_enum_validation_rejects_unknown_catalog_values",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_platform_safe_zones_and_aspect_reframe",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_custom_cover_duration_modes_and_procedural_sfx",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_dual_track_alignment_zero_drift_and_autofit_pacing",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_autocute_maximum_planner_and_dialogue_parser",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_social_pack_html_gallery_batch_and_zip",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_photo_media_discovery_and_shot_scorer_hero_hook",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_thai_delivery_style_translator_and_mood_bgm",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_bilingual_subtitles_ass_and_srt",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_doctor_atomic_sku_versions_and_usage_ledger",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_language_profiles_and_preset_v4_fields",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_audio_master_presets_and_amix_no_normalize_bug",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_clause_aware_thai_wordsub_and_keyword_highlight",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_ecommerce_compliance_guard_tiktok_shopee_fda",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_timeline_json_roundtrip_and_export_matrix_parser",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_contracts_vision_cache_state_and_manifest",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_mcp_server_jsonrpc_and_highlight_fallback",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_chat_mcp_exposes_and_dispatches_tts_style_and_inline_tags",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_kinetic_text_enter_exit_animations",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_v6_viral_hormozi_pill_icons_basket_cta_progress_bar_sfx_and_looks",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_batch_job_dirname_sanitizes_path_traversal",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_api_key_ring_cooldown_retry_after_and_sticky_success",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_dialogue_tts_synthesizes_turns_in_parallel",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_whisper_warmup_reuses_process_cache",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_extract_frames_single_pass_or_parallel",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_synthesize_tts_38_httpx_success",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_synthesize_tts_38_retries_after_429_then_succeeds",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_synthesize_tts_38_rejects_unknown_voice",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_explicit_events_reach_provider_with_style_and_plain_script_hash",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_bad_authored_delivery_rejected_before_network[\\u0e25\\u0e2d\\u0e07 <gasp> \\u0e40\\u0e1b\\u0e34\\u0e14\\u0e40\\u0e25\\u0e22]",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_bad_authored_delivery_rejected_before_network[\\u0e25\\u0e2d\\u0e07 <feeling excited> \\u0e40\\u0e1b\\u0e34\\u0e14\\u0e14\\u0e39]",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_bad_authored_delivery_rejected_before_network[\\u0e25\\u0e2d\\u0e07 <gasp \\u0e40\\u0e1b\\u0e34\\u0e14\\u0e14\\u0e39]",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_bad_authored_delivery_rejected_before_network[\\u0e25\\u0e2d\\u0e07 \\u0e40\\u0e1b\\u0e34\\u0e14\\u0e14\\u0e39]",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_bad_authored_delivery_rejected_before_network[\\u0e25\\u0e2d\\u0e07 <<gasp>> \\u0e40\\u0e1b\\u0e34\\u0e14\\u0e14\\u0e39]",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_bad_authored_delivery_rejected_before_network[\\u0e25\\u0e2d\\u0e07 <short pause/> \\u0e40\\u0e1b\\u0e34\\u0e14\\u0e14\\u0e39]",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_bad_authored_delivery_rejected_before_network[\\u0e25\\u0e2d\\u0e07 &lt;gasp&gt; \\u0e40\\u0e1b\\u0e34\\u0e14\\u0e14\\u0e39]",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_defaults_bind_events_to_the_script_without_rewriting_words",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_receipt_style_can_be_reused_without_stacking_language_or_profile",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_size_limit_applies_to_actual_provider_text_before_network",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_mathematical_comparison_in_verbatim_speech_survives",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_mcp_edge_cases::test_mcp_unknown_tool_returns_is_error",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_mcp_edge_cases::test_mcp_unknown_method_returns_jsonrpc_error",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_mcp_edge_cases::test_mcp_audition_missing_text_is_error",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_mcp_edge_cases::test_mcp_patch_missing_cache_dir_is_error",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_mcp_edge_cases::test_mcp_patch_without_state_json_is_error",
+      "verdict": "PASS"
+    },
+    {
+      "id": "tests.integration.test_mcp_edge_cases::test_mcp_huge_manifest_payload_serializes",
+      "verdict": "PASS"
+    }
+  ],
+  "checks": [
+    {
+      "id": "start_created_bound_checkpoint",
+      "type": "workflow_integration",
+      "verdict": "PASS",
+      "evidence": "checkpoint contains source fingerprint, work/report paths, and saved settings"
+    },
+    {
+      "id": "picture_first_pause_for_scripts",
+      "type": "workflow_integration",
+      "verdict": "PASS",
+      "evidence": "start stopped at WAITING_FOR_SCRIPTS after locking the 15-second picture edit"
+    },
+    {
+      "id": "resume_pause_for_fresh_cover",
+      "type": "workflow_integration",
+      "verdict": "PASS",
+      "evidence": "after script validation, resume stopped at WAITING_FOR_COVER_ART"
+    },
+    {
+      "id": "single_use_picture_gate",
+      "type": "workflow_integration",
+      "verdict": "PASS",
+      "evidence": "picture gate PASS; 1 output clip uses 5 disjoint 3-second ranges covering 450 frames"
+    },
+    {
+      "id": "source_hash_revalidated",
+      "type": "workflow_integration",
+      "verdict": "PASS",
+      "evidence": "the same source inventory passed hash validation on the second resume"
+    },
+    {
+      "id": "script_bound_to_picture",
+      "type": "workflow_integration",
+      "verdict": "PASS",
+      "evidence": "script picture SHA equals the locked picture SHA; Thai/English cues and required CTA passed"
+    },
+    {
+      "id": "fresh_cover_registered",
+      "type": "workflow_integration",
+      "verdict": "PASS",
+      "evidence": "new transparent PNG cover was unique and registered against the locked picture"
+    },
+    {
+      "id": "omnivoice_preflight",
+      "type": "workflow_integration",
+      "verdict": "PASS",
+      "evidence": "OmniVoice runtime reported CUDA true; selected model k2-fsa/OmniVoice"
+    },
+    {
+      "id": "tts_pair_complete",
+      "type": "workflow_integration",
+      "verdict": "PASS",
+      "evidence": "one voice pair has five browser screenshots, API request/response/timing, matching ID and mode/text hashes"
+    },
+    {
+      "id": "qa_report_and_playback",
+      "type": "workflow_integration",
+      "verdict": "PASS",
+      "evidence": "voice QA PASS; 16/16 checks passed, playback 1/1, zero critical errors"
+    },
+    {
+      "id": "zip_verified",
+      "type": "workflow_integration",
+      "verdict": "PASS",
+      "evidence": "export stage verified ZIP CRC and member hashes; final state records one clip"
+    },
+    {
+      "id": "repeat_resume_idempotent",
+      "type": "workflow_integration",
+      "verdict": "PASS",
+      "evidence": "second resume kept voice attempt count at 2 and selected pair ID unchanged"
+    },
+    {
+      "id": "paired_ui_api_five_screens",
+      "type": "paired_ui_api",
+      "verdict": "PASS",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "evidence": "pairs/AUTO_INPUT_E539A33FA842_3S15S-001-L1__binding.json"
+    },
+    {
+      "id": "paired_ui_api_browser_submit",
+      "type": "paired_ui_api",
+      "verdict": "PASS",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "evidence": "pairs/AUTO_INPUT_E539A33FA842_3S15S-001-L1__binding.json"
+    },
+    {
+      "id": "paired_ui_api_request_id_match",
+      "type": "paired_ui_api",
+      "verdict": "PASS",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "evidence": "pairs/AUTO_INPUT_E539A33FA842_3S15S-001-L1__binding.json"
+    },
+    {
+      "id": "paired_ui_api_provider_body_matches",
+      "type": "paired_ui_api",
+      "verdict": "PASS",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "evidence": "pairs/AUTO_INPUT_E539A33FA842_3S15S-001-L1__binding.json"
+    },
+    {
+      "id": "paired_ui_api_web_form_matches",
+      "type": "paired_ui_api",
+      "verdict": "PASS",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "evidence": "pairs/AUTO_INPUT_E539A33FA842_3S15S-001-L1__binding.json"
+    },
+    {
+      "id": "paired_ui_api_picture_bound",
+      "type": "paired_ui_api",
+      "verdict": "PASS",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "evidence": "pairs/AUTO_INPUT_E539A33FA842_3S15S-001-L1__binding.json"
+    },
+    {
+      "id": "paired_ui_api_text_mode_hashes_match",
+      "type": "paired_ui_api",
+      "verdict": "PASS",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "evidence": "pairs/AUTO_INPUT_E539A33FA842_3S15S-001-L1__binding.json"
+    },
+    {
+      "id": "paired_ui_api_provider_identity_matches",
+      "type": "paired_ui_api",
+      "verdict": "PASS",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "evidence": "pairs/AUTO_INPUT_E539A33FA842_3S15S-001-L1__binding.json"
+    },
+    {
+      "id": "paired_ui_api_success_status",
+      "type": "paired_ui_api",
+      "verdict": "PASS",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "evidence": "pairs/AUTO_INPUT_E539A33FA842_3S15S-001-L1__binding.json"
+    },
+    {
+      "id": "paired_ui_api_transport_provider_matches",
+      "type": "paired_ui_api",
+      "verdict": "PASS",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "evidence": "pairs/AUTO_INPUT_E539A33FA842_3S15S-001-L1__binding.json"
+    },
+    {
+      "id": "paired_ui_api_upstream_or_local_correlation",
+      "type": "paired_ui_api",
+      "verdict": "PASS",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "evidence": "pairs/AUTO_INPUT_E539A33FA842_3S15S-001-L1__binding.json"
+    },
+    {
+      "id": "paired_ui_api_upstream_response_file_hash",
+      "type": "paired_ui_api",
+      "verdict": "PASS",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "evidence": "pairs/AUTO_INPUT_E539A33FA842_3S15S-001-L1__binding.json"
+    },
+    {
+      "id": "paired_ui_api_downloaded_actual_wav",
+      "type": "paired_ui_api",
+      "verdict": "PASS",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "evidence": "pairs/AUTO_INPUT_E539A33FA842_3S15S-001-L1__binding.json"
+    },
+    {
+      "id": "paired_ui_api_chrome_playback",
+      "type": "paired_ui_api",
+      "verdict": "PASS",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "evidence": "pairs/AUTO_INPUT_E539A33FA842_3S15S-001-L1__binding.json"
+    },
+    {
+      "id": "paired_ui_api_timing_recorded",
+      "type": "paired_ui_api",
+      "verdict": "PASS",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "evidence": "pairs/AUTO_INPUT_E539A33FA842_3S15S-001-L1__binding.json"
+    },
+    {
+      "id": "paired_ui_api_runner_completed",
+      "type": "paired_ui_api",
+      "verdict": "PASS",
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+      "evidence": "pairs/AUTO_INPUT_E539A33FA842_3S15S-001-L1__binding.json"
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_source_inventory_fingerprint_changes_when_input_changes",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_default_pair_prefix_matches_voice_qa_constraints",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_checkpoint_is_atomic_and_bound_to_its_work_and_source",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_malformed_checkpoint_shape_returns_actionable_workflow_error",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_prepare_command_updates_the_picture_checkpoint_stage",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_failed_voice_pair_gets_a_fresh_attempt_id",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_non_numeric_retake_attempt_uses_url_safe_separator",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_cover_art_exact_hash_reuse_from_another_run_is_rejected",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_resume_refuses_to_run_while_checkpointed_child_is_alive",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_existing_run_rejects_a_different_report_path",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_start_preflight_block_writes_report_without_partial_work",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_resume_preflight_block_persists_checkpoint_for_retry",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_workflow::test_help_is_usable_in_a_default_windows_console_encoding",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_fresh_picture_pool::test_single_writer_and_owner_exit",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_fresh_picture_pool::test_nonpositive_clip_is_rejected",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_fresh_picture_pool::test_native_split_resumes_and_checks_source_changes",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_fresh_picture_pool::test_short_source_count_partial_pool_and_explicit_seed",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_locked_voice_plan::test_retake_changes_only_the_intended_local_performance",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_locked_captions::test_timed_thai_and_english_wrap_at_words",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_locked_captions::test_disallows_unexpected_animation_mode",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_dual_track_thai_normalizer",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_voice_dsp_filter_and_silence_trim",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_adaptive_cover_and_callout_avoid_product_roi",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_beat_synced_cuts_and_abroll_planner",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_wordsub_punctuation_attachment_and_qa_copy_guard",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_brand_preset_roundtrip",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_preset_enum_validation_rejects_unknown_catalog_values",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_platform_safe_zones_and_aspect_reframe",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_custom_cover_duration_modes_and_procedural_sfx",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_dual_track_alignment_zero_drift_and_autofit_pacing",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_autocute_maximum_planner_and_dialogue_parser",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_social_pack_html_gallery_batch_and_zip",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_photo_media_discovery_and_shot_scorer_hero_hook",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_thai_delivery_style_translator_and_mood_bgm",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_bilingual_subtitles_ass_and_srt",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_doctor_atomic_sku_versions_and_usage_ledger",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_language_profiles_and_preset_v4_fields",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_audio_master_presets_and_amix_no_normalize_bug",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_clause_aware_thai_wordsub_and_keyword_highlight",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_ecommerce_compliance_guard_tiktok_shopee_fda",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_timeline_json_roundtrip_and_export_matrix_parser",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_contracts_vision_cache_state_and_manifest",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_mcp_server_jsonrpc_and_highlight_fallback",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_chat_mcp_exposes_and_dispatches_tts_style_and_inline_tags",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_kinetic_text_enter_exit_animations",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_v6_viral_hormozi_pill_icons_basket_cta_progress_bar_sfx_and_looks",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_batch_job_dirname_sanitizes_path_traversal",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_api_key_ring_cooldown_retry_after_and_sticky_success",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_dialogue_tts_synthesizes_turns_in_parallel",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_whisper_warmup_reuses_process_cache",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.test_autocute_upgrades::test_extract_frames_single_pass_or_parallel",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_synthesize_tts_38_httpx_success",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_synthesize_tts_38_retries_after_429_then_succeeds",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_synthesize_tts_38_rejects_unknown_voice",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_explicit_events_reach_provider_with_style_and_plain_script_hash",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_bad_authored_delivery_rejected_before_network[\\u0e25\\u0e2d\\u0e07 <gasp> \\u0e40\\u0e1b\\u0e34\\u0e14\\u0e40\\u0e25\\u0e22]",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_bad_authored_delivery_rejected_before_network[\\u0e25\\u0e2d\\u0e07 <feeling excited> \\u0e40\\u0e1b\\u0e34\\u0e14\\u0e14\\u0e39]",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_bad_authored_delivery_rejected_before_network[\\u0e25\\u0e2d\\u0e07 <gasp \\u0e40\\u0e1b\\u0e34\\u0e14\\u0e14\\u0e39]",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_bad_authored_delivery_rejected_before_network[\\u0e25\\u0e2d\\u0e07 \\u0e40\\u0e1b\\u0e34\\u0e14\\u0e14\\u0e39]",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_bad_authored_delivery_rejected_before_network[\\u0e25\\u0e2d\\u0e07 <<gasp>> \\u0e40\\u0e1b\\u0e34\\u0e14\\u0e14\\u0e39]",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_bad_authored_delivery_rejected_before_network[\\u0e25\\u0e2d\\u0e07 <short pause/> \\u0e40\\u0e1b\\u0e34\\u0e14\\u0e14\\u0e39]",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_bad_authored_delivery_rejected_before_network[\\u0e25\\u0e2d\\u0e07 &lt;gasp&gt; \\u0e40\\u0e1b\\u0e34\\u0e14\\u0e14\\u0e39]",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_defaults_bind_events_to_the_script_without_rewriting_words",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_receipt_style_can_be_reused_without_stacking_language_or_profile",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_size_limit_applies_to_actual_provider_text_before_network",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_tts_interactions_mock::test_mathematical_comparison_in_verbatim_speech_survives",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_mcp_edge_cases::test_mcp_unknown_tool_returns_is_error",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_mcp_edge_cases::test_mcp_unknown_method_returns_jsonrpc_error",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_mcp_edge_cases::test_mcp_audition_missing_text_is_error",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_mcp_edge_cases::test_mcp_patch_missing_cache_dir_is_error",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_mcp_edge_cases::test_mcp_patch_without_state_json_is_error",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    },
+    {
+      "id": "tests.integration.test_mcp_edge_cases::test_mcp_huge_manifest_payload_serializes",
+      "type": "automated_regression",
+      "verdict": "PASS",
+      "evidence": "Final seven-file regression run; 72 passed, 0 failed."
+    }
+  ],
+  "checks_passed": 100,
+  "checks_total": 100,
+  "critical_errors": 0,
+  "pair_completeness": 100.0,
+  "pair_consistency": 100.0,
+  "attempt_history": [
+    {
+      "stage": "voice",
+      "cause": "Generated pair prefix contained lowercase letters and hyphens; downstream Browser QA requires uppercase letters, digits, and underscore. It failed before TTS/API submission.",
+      "correction": "Generate uppercase underscore-only stable prefix; normalize an invalid prior prefix only when no clip has a successful selected voice.",
+      "evidence": "logs/workflow_004_voice_20261207T235414_460731Z.log"
+    },
+    {
+      "stage": "pytest_collection_setup",
+      "cause": "The standalone locked voice and caption tests initially could not import sj88_autocute because this source-layout repository had no pytest src path configured.",
+      "correction": "Added pytest.ini with pythonpath = src, then reran all four focused files together.",
+      "evidence": "logs/regression_collection_attempt.log",
+      "verdict": "CORRECTED_AND_RERUN"
+    },
+    {
+      "stage": "final_regression_tests",
+      "command": "py -3.11 -m pytest tests/test_autocute_workflow.py tests/test_fresh_picture_pool.py tests/test_locked_voice_plan.py tests/test_locked_captions.py tests/test_autocute_upgrades.py tests/integration/test_tts_interactions_mock.py tests/integration/test_mcp_edge_cases.py -q",
+      "passed": 71,
+      "failed": 0,
+      "verdict": "PASS",
+      "evidence": "logs/regression_tests.log and logs/regression_tests.junit.xml"
+    },
+    {
+      "stage": "preflight_recovery_hardening",
+      "cause": "Code review found that a resume preflight error could leave the existing checkpoint looking like a running stage, and a new start had no formal BLOCKED report.",
+      "correction": "Persist preflight blockers as blocked for existing work; write an isolated timestamped BLOCKED report for both new and resumed attempts without overwriting the main report.",
+      "evidence": "logs/regression_tests.log; test_start_preflight_block_writes_report_without_partial_work; test_resume_preflight_block_persists_checkpoint_for_retry",
+      "verdict": "CORRECTED_AND_RERUN"
+    },
+    {
+      "stage": "final_regression_tests",
+      "command": "py -3.11 -m pytest tests/test_autocute_workflow.py tests/test_fresh_picture_pool.py tests/test_locked_voice_plan.py tests/test_locked_captions.py tests/test_autocute_upgrades.py tests/integration/test_tts_interactions_mock.py tests/integration/test_mcp_edge_cases.py -q",
+      "passed": 71,
+      "failed": 0,
+      "verdict": "PASS",
+      "evidence": "logs/regression_tests.log and logs/regression_tests.junit.xml"
+    },
+    {
+      "stage": "expanded_voice_and_chat_regressions",
+      "command": "py -3.11 -m pytest tests/test_autocute_workflow.py tests/test_fresh_picture_pool.py tests/test_locked_voice_plan.py tests/test_locked_captions.py tests/test_autocute_upgrades.py tests/integration/test_tts_interactions_mock.py tests/integration/test_mcp_edge_cases.py -q",
+      "passed": 71,
+      "failed": 0,
+      "verdict": "PASS",
+      "evidence": "logs/regression_tests.log and logs/regression_tests.junit.xml"
+    },
+    {
+      "stage": "final_regression_tests_with_chat_dispatch_case",
+      "command": "py -3.11 -m pytest tests/test_autocute_workflow.py tests/test_fresh_picture_pool.py tests/test_locked_voice_plan.py tests/test_locked_captions.py tests/test_autocute_upgrades.py tests/integration/test_tts_interactions_mock.py tests/integration/test_mcp_edge_cases.py -q",
+      "passed": 72,
+      "failed": 0,
+      "verdict": "PASS",
+      "evidence": "logs/regression_tests.log and logs/regression_tests.junit.xml"
+    }
+  ]
+}

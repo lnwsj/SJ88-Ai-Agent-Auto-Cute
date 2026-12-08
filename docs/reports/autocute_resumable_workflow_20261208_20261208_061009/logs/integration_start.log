@@ -1,0 +1,14 @@
+{
+  "status": "waiting_for_user",
+  "job_id": "input_e539a33fa842_3s15s",
+  "work": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\autocute_workflow_program_smoke_20261208_064928",
+  "report": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\autocute_resumable_workflow_20261208_20261208_061009\\integration",
+  "pause": {
+    "code": "WAITING_FOR_SCRIPTS",
+    "message": "ภาพถูกล็อกแล้ว; เติมบทไทย/อังกฤษที่พูดขายสินค้า ไม่อ่านภาพ และผูก picture_sha256 ก่อนพากย์",
+    "details": [
+      "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\autocute_workflow_program_smoke_20261208_064928\\scripts\\clip_001.json"
+    ],
+    "updated_utc": "2026-12-07T23:51:38.018900+00:00"
+  }
+}

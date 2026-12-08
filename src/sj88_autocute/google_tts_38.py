@@ -3,7 +3,7 @@
 Uses the Gemini Interactions API (`https://generativelanguage.googleapis.com/v1beta/interactions`)
 with:
 - 30 official Gemini 3.8 voices (14 female, 16 male)
-- 10 Voice8 delivery tone profiles + default TikTok product creator style
+- Sustained delivery profiles, clip-specific direction and inline vocal events
 - Automatic multi-key failover/rotation across configured Google API keys
 - Strict 24kHz 16-bit mono PCM WAV verification
 """
@@ -21,6 +21,7 @@ import wave
 import httpx
 
 from .config import ApiKeyRing, tts_model
+from .speech_delivery import inline_events, prepare_speech_text
 
 INTERACTIONS_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
 VIP_MODEL = "gemini-3.8-flash-tts"
@@ -66,18 +67,20 @@ VIP_TIKTOK_STYLE = (
     "Use clear Thai tones and natural pitch movement."
 )
 
-# Ported directly from Voice8 app/auto_routes.py (_VOICE_TONE_PROFILES)
+# Delivery profiles adapted from the Auto/VIP voice paths.
 VOICE_TONE_PROFILES: dict[str, str] = {
     "tiktok": VIP_TIKTOK_STYLE,
     "friendly": "Speak like a friendly creator chatting one-to-one. Use conversational rhythm and a soft smile.",
     "confident_review": "Sound decisive and assured. Emphasize the product benefit with firm downbeats and clean endings.",
-    "high_energy": "Use a lively rising hook, clear energetic bursts, and brighter pitch movement on key words.",
+    "high_energy": "Open bright and quick, as if discovering something worth showing a friend. Give the reveal a distinct upward lift. Leave a beat between peaks, then settle into a clear invitation.",
     "documentary": "Use a grounded documentary delivery with measured pauses, a lower contour, and restrained emphasis.",
     "warm": "Sound reassuring and gentle. Use a soft onset, relaxed pitch, and a warm ending.",
     "premium": "Speak like a premium brand narrator. Use deliberate pacing, controlled energy, and understated emphasis.",
-    "playful": "Use a playful smile, light rhythmic bounce, and a lift on the surprising detail.",
-    "urgent": "Deliver a quick, direct short-form hook. Use crisp brief pauses and decisive emphasis on the call to action.",
-    "storytelling": "Tell a short story with a curious opening, a small suspense pause, and a conversational reveal.",
+    "playful": "Let a smile through the opening, suspend the rhythm before the surprise, then lift lightly and release into the next phrase.",
+    "urgent": "Open immediately and keep consonants crisp. Build toward a single decisive action, put the strongest stress there and let the ending fall.",
+    "storytelling": "Open with close conversational curiosity. Hold anticipation briefly before the reveal, let the discovery brighten the voice, then relax the rhythm.",
+    "expectation_turn": "Begin with understated curiosity. Let the contrast land after one small beat, lift on the discovery, then settle back immediately.",
+    "hand_demo": "Speak in crisp action beats. Land a clear stress as the hands demonstrate the result, then ease the pace for the detail that follows.",
     "explainer": "Explain step by step with clear consonants, even pacing, and small pauses between each point.",
 }
 
@@ -90,15 +93,21 @@ def resolve_style(tone_profile: str = "tiktok", custom_style: str = "", target_l
 
     lang = (target_lang or "th").strip().lower()
     preamble = get_language_profile(lang)["tts_preamble"]
-    if custom_style.strip():
-        translated, _ = translate_thai_delivery_style(custom_style.strip())
-        return f"{preamble} {translated}".strip()
     key = (tone_profile or "tiktok").strip().lower()
-    if key == "tiktok" and lang == "th":
-        return VIP_TIKTOK_STYLE
-    if key in VOICE_TONE_PROFILES:
-        return f"{preamble} {VOICE_TONE_PROFILES[key]}".strip()
-    return f"{preamble} {VOICE_TONE_PROFILES['friendly']}".strip()
+    profile = VOICE_TONE_PROFILES.get(key, VOICE_TONE_PROFILES["friendly"])
+    if key == "tiktok" and lang != "th":
+        profile = profile.replace("Contemporary Central Thai TikTok", "TikTok").replace("clear Thai tones", "clear diction")
+    # Some older callers persisted the fully resolved style as their next
+    # custom_style. Compose idempotently so a retry does not stack prefixes.
+    custom = custom_style.strip()
+    if custom.startswith(f"{preamble} {profile}"):
+        return custom
+    while custom.startswith(preamble):
+        custom = custom[len(preamble):].strip()
+    if custom.startswith(profile):
+        custom = custom[len(profile):].strip()
+    translated, _ = translate_thai_delivery_style(custom)
+    return " ".join(part for part in (preamble, profile, translated) if part)
 
 
 def _extract_verified_wav(payload: dict[str, Any]) -> tuple[bytes, float]:
@@ -144,21 +153,22 @@ def synthesize_tts_38(
     voice: str = "Kore",
     tone_profile: str = "tiktok",
     delivery_style: str = "",
+    tagged_text: str | None = None,
     target_lang: str = "th",
     model: str | None = None,
     key_ring: ApiKeyRing | None = None,
     output_wav: Path | None = None,
     timeout: float = 90.0,
 ) -> tuple[bytes, dict[str, Any]]:
-    """Synthesize natural multi-language speech via Google Gemini 3.8 Flash TTS with multi-key failover."""
-    ring = key_ring or ApiKeyRing()
+    """Send one styled Gemini 3.8 turn. Optional tagged_text must match the spoken script."""
+    ring = key_ring if key_ring is not None else ApiKeyRing()
     if voice not in VIP_VOICES:
         raise ValueError(
             f"ไม่รองรับเสียง {voice!r} — เลือกจาก 30 เสียงที่รองรับ เช่น Kore, Zephyr, Laomedeia, Puck, Fenrir"
         )
-    cleaned = text.strip()
-    if not cleaned or len(cleaned) > VIP_MAX_TEXT:
-        raise ValueError(f"บทพากย์ต้องมีความยาว 1–{VIP_MAX_TEXT:,} ตัวอักษร")
+    cleaned, submitted = prepare_speech_text(text, tone_profile, tagged_text)
+    if len(submitted) > VIP_MAX_TEXT:
+        raise ValueError(f"บทพากย์รวมแท็กกำกับเสียงต้องยาวไม่เกิน {VIP_MAX_TEXT:,} ตัวอักษร")
 
     style = resolve_style(tone_profile, delivery_style, target_lang=target_lang)
     selected_model = (model or tts_model() or VIP_MODEL).strip()
@@ -169,7 +179,7 @@ def synthesize_tts_38(
             "type": "user_input",
             "content": [{
                 "type": "text",
-                "text": cleaned,
+                "text": submitted,
                 "annotations": [{"type": "speech_metadata", "style": style}],
             }],
         }],
@@ -228,6 +238,11 @@ def synthesize_tts_38(
                     "duration_seconds": duration,
                     "bytes": len(audio),
                     "script_sha256": hashlib.sha256(cleaned.encode("utf-8")).hexdigest(),
+                    "tagged_text": submitted,
+                    "tagged_text_sha256": hashlib.sha256(submitted.encode("utf-8")).hexdigest(),
+                    "inline_events": inline_events(submitted),
+                    "style_sha256": hashlib.sha256(style.encode("utf-8")).hexdigest(),
+                    "interaction_id": payload.get("id"),
                     "audio_sha256": hashlib.sha256(audio).hexdigest(),
                     "http": response.status_code,
                 }

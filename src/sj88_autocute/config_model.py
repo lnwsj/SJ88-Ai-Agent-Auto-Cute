@@ -165,6 +165,7 @@ class AutoCuteConfig:
 
     # Overrides, Draft, Cache, Export & QA
     script_override: str = ""
+    tts_tagged_text: str = ""
     from_draft: Path | None = None
     keep_cache: bool = True
     run_verify: bool = True

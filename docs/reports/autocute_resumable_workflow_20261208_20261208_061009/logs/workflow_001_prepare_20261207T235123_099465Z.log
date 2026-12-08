@@ -1,0 +1,7 @@
+Work: D:\codex\SJ88-Ai-Agent-Auto-Cute\output\autocute_workflow_program_smoke_20261208_064928
+Report: D:\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\autocute_resumable_workflow_20261208_20261208_061009\integration
+{"count": 1, "unique_hashes": 1, "total_bytes": 26920683, "available_native_seconds": 15.0, "total_native_frames": 450}
+PLAN 1 pictures, 5 single-use pieces, 1 original files
+split src_01 5
+LOCKED clip_001 15.000s 5 shots 167d394b8dce
+{"files": 1, "contain_audio": 0, "silent": 1, "with_voice": 0}

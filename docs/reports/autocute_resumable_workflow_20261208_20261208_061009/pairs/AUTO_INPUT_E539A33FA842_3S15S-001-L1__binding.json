@@ -1,0 +1,59 @@
+{
+  "id": "clip-001-L1",
+  "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+  "screenshots": [
+    "screenshots/AUTO_INPUT_E539A33FA842_3S15S-001-L1__01_open_page.png",
+    "screenshots/AUTO_INPUT_E539A33FA842_3S15S-001-L1__02_input_ready.png",
+    "screenshots/AUTO_INPUT_E539A33FA842_3S15S-001-L1__03_click_generate.png",
+    "screenshots/AUTO_INPUT_E539A33FA842_3S15S-001-L1__04_result_state.png",
+    "screenshots/AUTO_INPUT_E539A33FA842_3S15S-001-L1__05_audio_ready_or_error.png"
+  ],
+  "request_file": "api/AUTO_INPUT_E539A33FA842_3S15S-001-L1/request.json",
+  "response_file": "api/AUTO_INPUT_E539A33FA842_3S15S-001-L1/response.json",
+  "timing_file": "api/AUTO_INPUT_E539A33FA842_3S15S-001-L1/timing.json",
+  "request_id_match": true,
+  "mode_text_hash_match": true,
+  "request_ids": [
+    "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+    "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+    "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+    "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+    "AUTO_INPUT_E539A33FA842_3S15S-001-L1"
+  ],
+  "picture_sha256": "167d394b8dceebd3498ff86175d18255614ea530d1d87399ea39a80b57617e64",
+  "provider": "omnivoice",
+  "model": "k2-fsa/OmniVoice",
+  "voice": "female, young adult, high pitch",
+  "ui_spoken_sha256": "03d156ef0b7ff20ef1890b9c95bd3f5ac924d744854b7bdd56dc1a7804a6a2c0",
+  "actual_body_sha256": "2034320e560a8fdc4dba1701499ddc3e59992a8b19158e3578ce46bd6efd1171",
+  "expected_body_sha256": "2034320e560a8fdc4dba1701499ddc3e59992a8b19158e3578ce46bd6efd1171",
+  "body_hash_format": "canonical JSON; integral floats normalized to integers",
+  "wav_sha256": "ace205f4eb05c6c162611132eb193ac00f4278c6f66a99f37a0edb1d5b71a62e",
+  "screenshot_sha256": {
+    "screenshots/AUTO_INPUT_E539A33FA842_3S15S-001-L1__01_open_page.png": "043fd6bb2b6912b97c441dd18c3a1363e5e68e804afa5f5225eb787e501247fe",
+    "screenshots/AUTO_INPUT_E539A33FA842_3S15S-001-L1__02_input_ready.png": "66454761caadcff0fbf429cd14d1c25fc9ebe1991fe57aa28d0bfeedf4e441ca",
+    "screenshots/AUTO_INPUT_E539A33FA842_3S15S-001-L1__03_click_generate.png": "28f923b5e34c999a86e980d80e313d1d95b54f4b9cc7c591d485d490999a8255",
+    "screenshots/AUTO_INPUT_E539A33FA842_3S15S-001-L1__04_result_state.png": "e05becf7f58ae764b7bb9816284c52a74c5e7be646a3caa804f3d8af6b1a17fa",
+    "screenshots/AUTO_INPUT_E539A33FA842_3S15S-001-L1__05_audio_ready_or_error.png": "9cfcae92183835aadf83f39459a6c9af8779a0cfbb265082068bdbdd7be638e0"
+  },
+  "checks": {
+    "five_screens": true,
+    "browser_submit": true,
+    "request_id_match": true,
+    "provider_body_matches": true,
+    "web_form_matches": true,
+    "picture_bound": true,
+    "text_mode_hashes_match": true,
+    "provider_identity_matches": true,
+    "success_status": true,
+    "transport_provider_matches": true,
+    "upstream_or_local_correlation": true,
+    "upstream_response_file_hash": true,
+    "downloaded_actual_wav": true,
+    "chrome_playback": true,
+    "timing_recorded": true,
+    "runner_completed": true
+  },
+  "pair_verdict": "PASS",
+  "utc": "2026-12-07T23:58:30.810694+00:00"
+}

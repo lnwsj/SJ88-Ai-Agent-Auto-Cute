@@ -37,6 +37,7 @@ _THAI_PROSODY_MAP: tuple[tuple[str, str], ...] = (
     # Energy / Mood / Pacing
     ("ตื่นเต้นตอนท้าย", "build excitement toward an enthusiastic ending"),
     ("ตื่นเต้น", "excited lively energy with rising inflection"),
+    ("เร้าใจ", "build anticipation with a quick, bright opening, a brief beat before the reveal, then a strong lift and release"),
     ("กระฉับกระเฉง", "brisk upbeat conversational rhythm"),
     ("สดใส", "bright cheerful smile in the voice"),
     ("อบอุ่น", "warm reassuring friendly tone"),
@@ -76,6 +77,10 @@ def translate_thai_delivery_style(instruct: str | None) -> tuple[str, dict[str, 
         return raw, {"applied": False, "reason": "no_known_terms"}
 
     translated = ", ".join(dict.fromkeys(english_parts)) + "."
+    # A free-form direction can mix mapped Thai adjectives, timing notes and
+    # quoted words. Preserve those instructions verbatim alongside the gloss.
+    if re.search(r"[\w\u0E00-\u0E7F]", remaining):
+        translated = f"{raw} ({translated})"
     return translated, {
         "applied": True,
         "source": raw,
@@ -206,6 +211,7 @@ def run_voice_audition(
     *,
     tone_profile: str = "tiktok",
     delivery_style: str = "",
+    tts_tagged_text: str = "",
     target_lang: str = "th",
     key_ring: ApiKeyRing | None = None,
 ) -> dict[str, Any]:
@@ -233,11 +239,13 @@ def run_voice_audition(
             voice=voice_id,
             tone_profile=tone_profile,
             delivery_style=delivery_style,
+            tagged_text=tts_tagged_text or None,
             target_lang=target_lang,
             key_ring=ring,
             output_wav=wav_path,
         )
         return {
+            **rec,
             "voice": voice_id,
             "label": VIP_VOICES.get(voice_id, voice_id),
             "wav": str(wav_path),

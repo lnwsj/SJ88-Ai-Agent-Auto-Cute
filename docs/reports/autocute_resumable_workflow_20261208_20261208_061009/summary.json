@@ -1,0 +1,80 @@
+{
+  "task": "Resumable AutoCute workflow program",
+  "project": "SJ88-Ai-Agent-Auto-Cute",
+  "status": "PASS",
+  "verdict": "PASS",
+  "completed_local": "2026-12-08",
+  "test_scope": "One disposable 15-second derivative sample from D:\\footage 90003\\GX015124.MP4; original footage and previous delivery were not modified",
+  "workflow": {
+    "job_id": "input_e539a33fa842_3s15s",
+    "work": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\autocute_workflow_program_smoke_20261208_064928",
+    "report": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\autocute_resumable_workflow_20261208_20261208_061009",
+    "final_state": "complete",
+    "planned_clips": 1,
+    "picture_shots": 5,
+    "voice_provider": "omnivoice",
+    "voice_model": "k2-fsa/OmniVoice",
+    "selected_pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+    "zip_sha256": "2d5cb23dd3ffff454f58eba41aaf01f5d02f0997c4d96cc9a91e11c4998f1c78",
+    "repeat_resume_voice_attempts": 2
+  },
+  "checks_passed": 100,
+  "checks_total": 100,
+  "critical_errors": 0,
+  "pair_completeness": 100.0,
+  "pair_consistency": 100.0,
+  "playback_confirmed": 1,
+  "failed_attempts_preserved": [
+    {
+      "stage": "regression_tests",
+      "cause": "First regression pass exposed the Windows cp1252 help crash, new-work lock-file false rejection, prepare/picture checkpoint mismatch, string path in event logging, and lower-case/hyphen pair prefix contract mismatch.",
+      "correction": "Set UTF-8 console output; allow lock-only new work; map prepare to picture; normalize event work paths; use downstream-compatible pair IDs and preserve retry history.",
+      "evidence": "logs/regression_initial_findings.log"
+    },
+    {
+      "stage": "voice",
+      "cause": "Generated pair prefix contained lowercase letters and hyphens; downstream Browser QA requires uppercase letters, digits, and underscore. It failed before TTS/API submission.",
+      "correction": "Generate uppercase underscore-only stable prefix; normalize an invalid prior prefix only when no clip has a successful selected voice.",
+      "evidence": "logs/workflow_004_voice_20261207T235414_460731Z.log"
+    },
+    {
+      "stage": "pytest_collection_setup",
+      "cause": "The standalone locked voice and caption test collection initially raised ModuleNotFoundError for sj88_autocute because src was not on pytest import path.",
+      "correction": "Added pytest.ini with pythonpath = src; reran the combined four-file suite with 18 passed and 0 failed.",
+      "evidence": "logs/regression_collection_attempt.log"
+    },
+    {
+      "stage": "preflight_recovery_hardening",
+      "cause": "Code review found preflight errors were not persisted as BLOCKED reports; resume could retain an ambiguous running state.",
+      "correction": "Add isolated BLOCKED report artifacts, preserve existing checkpoint as blocked on resume, and make blocked CLI status return nonzero.",
+      "evidence": "logs/regression_tests.log and regression JUnit XML"
+    }
+  ],
+  "regression_run": {
+    "command": "py -3.11 -m pytest tests/test_autocute_workflow.py tests/test_fresh_picture_pool.py tests/test_locked_voice_plan.py tests/test_locked_captions.py tests/test_autocute_upgrades.py tests/integration/test_tts_interactions_mock.py tests/integration/test_mcp_edge_cases.py -q",
+    "passed": 72,
+    "failed": 0,
+    "result": "PASS",
+    "junit_xml": "logs/regression_tests.junit.xml"
+  },
+  "ai_full_dev_records": {
+    "activity_initial": 20884,
+    "plan": 2955,
+    "activity_progress": 20885
+  },
+  "preflight_recovery": {
+    "status": "IMPLEMENTED_AND_TESTED",
+    "new_start": "BLOCKED report emitted without creating a partial work folder",
+    "resume": "checkpoint persisted as blocked and can be retried with the same work path",
+    "tests": [
+      "test_start_preflight_block_writes_report_without_partial_work",
+      "test_resume_preflight_block_persists_checkpoint_for_retry"
+    ]
+  },
+  "workflow_contract_checks": {
+    "status": "PASS",
+    "preflight_blocked_recovery": "tested for new start and resumed checkpoint",
+    "tagged_voice_direction": "provider payload, style, text hashes, and input validation covered by mocked regressions",
+    "chat_mcp_schema": "PASS; schema and dispatch of tone_profile, delivery_style, script, and tts_tagged_text"
+  }
+}

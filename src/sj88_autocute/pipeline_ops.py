@@ -11,6 +11,8 @@ from .config import ApiKeyRing
 from .config_model import AutoCuteConfig
 from .cover import clean_cover_lines
 from .google_tts_38 import synthesize_tts_38
+from .speech_delivery import prepare_speech_text
+from .thai_normalizer import NormalizationResult, normalize_for_tts
 from .spoken_hook import choose_spoken_hooks
 from .vision_script import parse_dialogue_turns, strip_dialogue_markers
 from .voice_lab import synthesize_mood_bgm
@@ -57,6 +59,37 @@ def resolve_cover_lines(
     return lines
 
 
+def separate_voice_directions(script: str, tagged_text: str | None) -> tuple[str, str | None]:
+    """Keep authored events out of captions, translation, compliance and alignment."""
+    if "<" not in script:
+        return script, tagged_text or None
+    lines = []
+    found = False
+    for line in script.splitlines():
+        if "<" in line:
+            plain, _ = prepare_speech_text(line, "friendly")
+            found |= plain != line.strip()
+            lines.append(plain)
+        else:
+            lines.append(line)
+    if not found:
+        return script, tagged_text or None
+    if tagged_text:
+        raise ValueError("ใส่แท็กในบทหรือใน tts_tagged_text เพียงที่เดียว")
+    return "\n".join(lines), script
+
+
+def normalize_voice_script(text: str, pronunciation_file: Path | None = None) -> NormalizationResult:
+    """Normalize Thai while retaining the speaker boundaries needed by Gemini."""
+    turns = parse_dialogue_turns(text)
+    if len(turns) < 2:
+        return normalize_for_tts(text, pronunciation_file=pronunciation_file)
+    parts = [normalize_for_tts(words, pronunciation_file=pronunciation_file) for _, words in turns]
+    spoken = "\n".join(f"{speaker}: {part.tts_text}" for (speaker, _), part in zip(turns, parts))
+    rules = list(dict.fromkeys(rule for part in parts for rule in part.rules_applied))
+    return NormalizationResult(text, spoken, any(part.changed for part in parts), rules)
+
+
 def synthesize_single_or_dialogue(
     tts_script: str,
     *,
@@ -65,6 +98,7 @@ def synthesize_single_or_dialogue(
     dialogue: bool,
     tone_profile: str,
     delivery_style: str,
+    tagged_text: str | None = None,
     target_lang: str,
     key_ring: ApiKeyRing,
     raw_wav: Path,
@@ -77,6 +111,18 @@ def synthesize_single_or_dialogue(
     """
     turns = parse_dialogue_turns(tts_script) if (dialogue or voice_b) else []
     if len(turns) >= 2:
+        tagged_turns = parse_dialogue_turns(tagged_text) if tagged_text else []
+        per_turn_tags: list[str | None] = [None] * len(turns)
+        if tagged_text:
+            if [sp for sp, _ in tagged_turns] != [sp for sp, _ in turns]:
+                raise ValueError("ลำดับ A/B ของบทใส่แท็กต้องตรงกับบทพากย์")
+            # Validate the entire dialogue before any billable turn runs.
+            for i, ((_, plain), (_, marked)) in enumerate(zip(turns, tagged_turns)):
+                if plain != marked:
+                    prepare_speech_text(plain, tone_profile, marked)
+                    per_turn_tags[i] = marked
+            if not any(per_turn_tags):
+                raise ValueError("บทกำกับเสียงต้องมีแท็กอย่างน้อยหนึ่งจุด")
         vb = voice_b.strip() or ("Puck" if voice_a != "Puck" else "Zephyr")
         cache_dir.mkdir(parents=True, exist_ok=True)
 
@@ -88,11 +134,13 @@ def synthesize_single_or_dialogue(
                 voice=v_id,
                 tone_profile=tone_profile,
                 delivery_style=delivery_style,
+                tagged_text=per_turn_tags[idx],
                 target_lang=target_lang,
                 key_ring=key_ring,
                 output_wav=twav,
             )
             return idx, twav, {
+                **rec,
                 "speaker": speaker,
                 "voice": v_id,
                 "duration": rec["duration_seconds"],
@@ -115,7 +163,7 @@ def synthesize_single_or_dialogue(
         total_dur = concat_dialogue_wavs(turn_wavs, raw_wav, gap_sec=0.12)
         return {
             "provider": "gemini_38_dialogue",
-            "model": "gemini-3.8-flash-tts",
+            "model": turn_receipts[0].get("model"),
             "voice": f"{voice_a} + {vb}",
             "voice_a": voice_a,
             "voice_b": vb,
@@ -130,6 +178,7 @@ def synthesize_single_or_dialogue(
     _, receipt = synthesize_tts_38(
         clean_spoken,
         voice=voice_a,
+        tagged_text=strip_dialogue_markers(tagged_text) if tagged_text else None,
         tone_profile=tone_profile,
         delivery_style=delivery_style,
         target_lang=target_lang,

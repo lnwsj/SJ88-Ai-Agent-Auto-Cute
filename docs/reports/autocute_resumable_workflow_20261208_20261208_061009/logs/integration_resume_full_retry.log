@@ -1,0 +1,33 @@
+{
+  "schema": "sj88.autocute.resumable_workflow.v1",
+  "job_id": "input_e539a33fa842_3s15s",
+  "status": "complete",
+  "current_stage": null,
+  "source": "C:\\Users\\sj88888888\\AppData\\Local\\Temp\\autocute_workflow_smoke_20261208_064928\\input",
+  "work": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\autocute_workflow_program_smoke_20261208_064928",
+  "report": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\autocute_resumable_workflow_20261208_20261208_061009\\integration",
+  "clip_count": 1,
+  "picture_ready": true,
+  "picture_gate": "PASS",
+  "scripts_ready": true,
+  "script_issues": [],
+  "cover_briefs_ready": true,
+  "brief_issues": [],
+  "missing_artwork_clips": [],
+  "cover_ready": true,
+  "cover_issues": [],
+  "voice_complete": 1,
+  "voice_expected": 1,
+  "voice_clips": [
+    {
+      "clip": 1,
+      "complete": true,
+      "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1"
+    }
+  ],
+  "report_ready": true,
+  "export_ready": true,
+  "next_action": "ไม่มีงานค้าง; output ผ่านตรวจแล้ว",
+  "pause": null,
+  "failure": null
+}

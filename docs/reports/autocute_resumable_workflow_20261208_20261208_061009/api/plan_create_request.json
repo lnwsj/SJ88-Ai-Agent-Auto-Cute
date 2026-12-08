@@ -1,0 +1,17 @@
+{
+  "method": "POST",
+  "path": "/api/plans",
+  "url": "https://todo.namnan.co.th/api/plans",
+  "body": {
+    "actor": "ai-full-dev-bot",
+    "status": "in_progress",
+    "priority": "high",
+    "due_date": "2026-12-08",
+    "project": "SJ88-Ai-Agent-Auto-Cute",
+    "site": "https://github.com/lnwsj/SJ88-Ai-Agent-Auto-Cute",
+    "owner": "ai-full-dev-bot",
+    "machine_name": "CPU=Intel(R) Core(TM) i7-14700F|CORE=20|RAM=32GB|GPU=NVIDIA GeForce RTX 4060|SSD=6114GB",
+    "title": "แผน AutoCute start/status/resume แบบ crash-safe",
+    "evidence": "Phase 1 ตรวจ AGENTS, AutoCute skill, จุดล้มเหลวจาก report 90003 และโค้ด fresh_picture_pool. Phase 2 เพิ่ม durable workflow state, atomic checkpoint, exclusive lock, source SHA binding, no-overwrite/idempotent resume, per-stage gates และชัดเจนเมื่อรอบทิ้งไว้ครึ่งทาง. Phase 3 เพิ่ม regression/integration tests, pilot UI+API pair, รายงานไทยครบรูปแบบ. Phase 4 เอกสาร runbook ละเอียด อัปเดต pointer. Phase 5 stage allowlist, commit/push, ตรวจ remote SHA."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "method": "POST",
+  "path": "/api/activities",
+  "url": "https://todo.namnan.co.th/api/activities",
+  "body": {
+    "actor": "ai-full-dev-bot",
+    "status": "in_progress",
+    "priority": "high",
+    "due_date": "2026-12-08",
+    "project": "SJ88-Ai-Agent-Auto-Cute",
+    "site": "https://github.com/lnwsj/SJ88-Ai-Agent-Auto-Cute.git",
+    "evidence": "เริ่มออกแบบและพัฒนาโปรแกรม Workflow AutoCute แบบ resumable/crash-safe จากโค้ดปัจจุบัน โดยตรวจ root cause ของรอบ footage90003, state/manifest/locking/recovery, เพิ่ม validation และเอกสาร runbook, รันทดสอบตามหลักฐาน UI+API คู่, แล้ว commit/push เฉพาะไฟล์งานนี้",
+    "owner": "ai-full-dev-bot",
+    "machine_name": "CPU=Intel(R) Core(TM) i7-14700F|CORE=20|RAM=32GB|GPU=NVIDIA GeForce RTX 4060|SSD=6114GB",
+    "title": "พัฒนา AutoCute resumable workflow และเอกสาร runbook"
+  }
+}

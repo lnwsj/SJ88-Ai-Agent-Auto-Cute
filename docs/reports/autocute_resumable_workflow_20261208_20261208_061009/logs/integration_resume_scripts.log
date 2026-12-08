@@ -1,0 +1,14 @@
+{
+  "status": "waiting_for_user",
+  "job_id": "input_e539a33fa842_3s15s",
+  "work": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\autocute_workflow_program_smoke_20261208_064928",
+  "report": "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\autocute_resumable_workflow_20261208_20261208_061009\\integration",
+  "pause": {
+    "code": "WAITING_FOR_COVER_ART",
+    "message": "วาง PNG ปกเจนใหม่ตาม cover_requests/badge_briefs.json แล้วเรียก resume; โปรแกรมไม่ใช้ปกเก่าหรือเจนแทนเอง",
+    "details": [
+      "D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\autocute_workflow_program_smoke_20261208_064928\\generated_art\\clip_001.png"
+    ],
+    "updated_utc": "2026-12-07T23:53:50.952125+00:00"
+  }
+}

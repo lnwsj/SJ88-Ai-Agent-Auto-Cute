@@ -1,0 +1,17 @@
+{
+  "method": "POST",
+  "url": "https://todo.namnan.co.th/api/activities",
+  "body": {
+    "status": "in_progress",
+    "due_date": "2026-12-08",
+    "site": "https://github.com/lnwsj/SJ88-Ai-Agent-Auto-Cute",
+    "priority": "high",
+    "evidence": "ตรวจพบและกำลังแก้ root cause ระหว่างทดสอบ: Windows console encoding ทำให้ --help พัง, lock file ทำให้ start ปฏิเสธ work ใหม่, และชื่อคำสั่ง prepare ไม่ตรง stage picture; เพิ่ม source/work binding, attempt retry, checkpoint tests และเอกสาร recovery. กำลังเพิ่ม process liveness guard ก่อน rerun และจะทำ paired Browser UI + API evidence ตาม gate ก่อน commit.",
+    "owner": "ai-full-dev-bot",
+    "title": "ความคืบหน้า AutoCute resumable workflow",
+    "project": "SJ88-Ai-Agent-Auto-Cute",
+    "actor": "ai-full-dev-bot",
+    "machine_name": "CPU=Intel(R) Core(TM) i7-14700F|CORE=20|RAM=32GB|GPU=NVIDIA GeForce RTX 4060|SSD=6114GB"
+  },
+  "path": "/api/activities"
+}

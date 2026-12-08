@@ -1,0 +1,19 @@
+{
+  "headers": {
+    "X-AI-Token": "[REDACTED]"
+  },
+  "method": "PATCH",
+  "path": "/api/plans/2955/status",
+  "body": {
+    "evidence": "กำลัง final review AutoCute resumable workflow: regression 72/72 ผ่าน, aggregate report 100/100, Browser UI+API pair ครบ 5 screenshots และ request/response/timing, BLOCKED preflight recovery มี test start/resume; กำลัง stage allowlist, commit และ push แล้วตรวจ remote SHA",
+    "owner": "ai-full-dev-bot",
+    "actor": "ai-full-dev-bot",
+    "site": "https://github.com/lnwsj/SJ88-Ai-Agent-Auto-Cute.git",
+    "due_date": "2026-12-08",
+    "project": "SJ88-Ai-Agent-Auto-Cute",
+    "priority": "high",
+    "status": "in_progress",
+    "machine_name": "CPU=Intel(R) Core(TM) i7-14700F|CORE=20|RAM=32GB|GPU=NVIDIA GeForce RTX 4060|SSD=6114GB"
+  },
+  "url": "https://todo.namnan.co.th/api/plans/2955/status"
+}

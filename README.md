@@ -1,6 +1,6 @@
 # 🎬 SJ88 AI Agent Auto Cute (v6 Viral Edition + Kinetic Motion)
 
-คู่มือทำคลิปผ่านแชท · [workflow ปก ซับ และเสียง](docs/CHAT_REELS_WORKFLOW.md) · [คู่มือ CTA เสียงและซับ](docs/CTA_AUDIO_SUBTITLE_PLAYBOOK.md) · [AutoCute ตัดภาพก่อน วางเสียงตามภาพ ตรวจชิ้นส่วนก่อนส่ง และทำตารางทุกครั้ง](docs/NONREPEAT_WORKFLOW.md)
+คู่มือทำคลิปผ่านแชท · [AutoCute Workflow Program: start/status/resume และกู้ run เดิม](docs/AUTOCUTE_WORKFLOW_PROGRAM.md) · [workflow ปก ซับ และเสียง](docs/CHAT_REELS_WORKFLOW.md) · [คู่มือ CTA เสียงและซับ](docs/CTA_AUDIO_SUBTITLE_PLAYBOOK.md) · [AutoCute ตัดภาพก่อน วางเสียงตามภาพ ตรวจชิ้นส่วนก่อนส่ง และทำตารางทุกครั้ง](docs/NONREPEAT_WORKFLOW.md)
 
 **เอนจินและสกิลตัดต่อวิดีโอสั้นเชิงพาณิชย์ระดับสตูดิโอ (TikTok / Instagram Reels / YouTube Shorts / 1:1 / 4:5)** สำหรับทั้งผู้ใช้งานทั่วไปและ **AI Agent**
 ต่อยอดจากเวิร์กโฟลว์จริงของ **Voice8 (`voice8.cutdee.com`)** ผสานพลัง **Gemini 3.8 Vision/Script (`gemini-3.8-flash`)**, **Google TTS 3.8 (`gemini-3.8-flash-tts`)**, **Hormozi Active-Word Pop Pill**, **Viral Hook Frameworks**, **Faster-Whisper CUDA**, **FFmpeg NVENC** และ **Native Local MCP Server (JSON-RPC 2.0)** ในตัวเดียว
@@ -41,6 +41,8 @@
 | **[README.md](README.md)** *(หน้านี้)* | ภาพรวมทั้งระบบ, การติดตั้ง, 12 คำสั่งหลัก, สูตรใช้งานจริง 10 รูปแบบ และผังโปรเจกต์ |
 | **[docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md)** | คู่มือคำสั่งและแฟล็กครบทุกตัว (100+ Flags) + โครงสร้างไฟล์ JSON/CSV ทั้งหมด |
 | **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** | สถาปัตยกรรมภายในเชิงลึกครบ **29 โมดูล**, อัลกอริทึมเสียง/ภาพ/ซับ/อนิเมชั่น และ Smart 3-Tier Cache |
+| **[docs/AUTOCUTE_WORKFLOW_PROGRAM.md](docs/AUTOCUTE_WORKFLOW_PROGRAM.md)** | โปรแกรม `start/status/resume/adopt`, checkpoint, lock, source hash, gates, recovery, รายงานคู่ UI/API และวิธีทดสอบ |
+| **[docs/REBUILD_FROM_FOOTAGE.md](docs/REBUILD_FROM_FOOTAGE.md)** | ขั้นตัดภาพก่อน เขียนบท/เจนปกทีหลัง พากย์ ซับสองภาษา ตรวจและส่งออก |
 | **[docs/RELIABILITY_AND_PLATFORM_UPGRADES.md](docs/RELIABILITY_AND_PLATFORM_UPGRADES.md)** | **อัปเกรดแพลตฟอร์ม 10 ข้อแบบละเอียด**: path sanitize, ApiKeyRing, frames, Whisper warm, parallel TTS, usage ledger, preset validate, TypedDict, integration tests, pipeline split |
 | **[docs/MCP_AND_AGENT_GUIDE.md](docs/MCP_AND_AGENT_GUIDE.md)** | คู่มือเชื่อมต่อ MCP Server (9 Tools) สำหรับ Antigravity, Claude Desktop, Cursor, Codex และสคริปต์ |
 | **[docs/PRODUCTION_PLAYBOOK.md](docs/PRODUCTION_PLAYBOOK.md)** | คู่มือโปรดักชัน v6 Viral ฉบับจริง: สูตร AutoCute Max ตามหมวดสินค้า, Multi-Key Pool, EXTRA_WORDS, QA & Benchmark |

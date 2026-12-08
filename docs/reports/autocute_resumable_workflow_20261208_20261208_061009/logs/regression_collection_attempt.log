@@ -1,0 +1,6 @@
+RCA summary (not a raw console transcript)
+Attempt: collected the locked voice-plan and locked-caption tests before adding pytest.ini.
+Observed: ModuleNotFoundError: No module named sj88_autocute during test collection.
+Root cause: this repository uses src/sj88_autocute and no pytest pythonpath was configured for direct pytest invocation.
+Correction: add pytest.ini with [pytest] pythonpath = src.
+Verification: the combined four-file regression command then completed with 18 passed, 0 failed; see regression_tests.log and regression_tests.junit.xml.

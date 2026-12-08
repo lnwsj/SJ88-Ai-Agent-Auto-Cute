@@ -191,6 +191,7 @@ class CacheStateV1(TypedDict, total=False):
     voice_gain_db: float
     tone_profile: str
     delivery_style: str
+    tts_tagged_text: str
     sfx: bool
     sfx_volume: float
     bgm_mood: str

@@ -176,6 +176,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--voices", default="", help="รายการเสียงคั่นด้วยจุลภาค (สำหรับหลายคลิปหรือ audition)")
     p.add_argument("--tone", default="รีวิวสายกิน/ขายของ สดใส เป็นกันเอง น่าลอง")
     p.add_argument("--tone-profile", default="tiktok", choices=sorted(VOICE_TONE_PROFILES.keys()))
+    p.add_argument("--tts-tagged-text", default="", help="บทเสียงตามคำอ่านจริงพร้อมแท็ก เช่น <short pause> ใช้คู่กับบทปกติ")
     p.add_argument("--delivery-style", default="", help="คำสั่งสไตล์การพากย์ (พิมพ์ไทยหรืออังกฤษก็ได้ แปลอัตโนมัติ)")
     p.add_argument("--note", default="")
     p.add_argument("--length-scale", type=float, default=0.88)
@@ -239,7 +240,7 @@ def _build_parser() -> argparse.ArgumentParser:
 def _explicit_flags(argv: list[str]) -> set[str]:
     flag_map = {
         "--voice": "voice", "--voice-b": "voice_b", "--dialogue": "dialogue",
-        "--tone": "tone", "--tone-profile": "tone_profile", "--delivery-style": "delivery_style",
+        "--tone": "tone", "--tone-profile": "tone_profile", "--delivery-style": "delivery_style", "--tts-tagged-text": "tts_tagged_text",
         "--target-lang": "target_lang", "--bilingual-sub": "bilingual_sub",
         "--voice-speed": "voice_speed", "--voice-pitch": "voice_pitch", "--voice-gain-db": "voice_gain_db",
         "--bgm": "bgm_path", "--bgm-mood": "bgm_mood", "--bgm-volume": "bgm_volume", "--no-bgm-ducking": "bgm_ducking",
@@ -351,6 +352,7 @@ def main() -> int:
         res = run_voice_audition(
             sample_text, v_list, Path(args.output),
             tone_profile=args.tone_profile, delivery_style=args.delivery_style, target_lang=args.target_lang,
+            tts_tagged_text=args.tts_tagged_text,
         )
         if args.json:
             print(json.dumps(res, ensure_ascii=False, indent=2))
@@ -393,6 +395,7 @@ def main() -> int:
                 voice_gain_db=args.voice_gain_db if "voice_gain_db" in explicit else None,
                 tone_profile=args.tone_profile if "tone_profile" in explicit else None,
                 delivery_style=args.delivery_style if "delivery_style" in explicit else None,
+                tts_tagged_text=args.tts_tagged_text if "tts_tagged_text" in explicit else None,
                 script=script_ov,
                 sfx=args.sfx if "sfx" in explicit else None,
                 bgm_mood=args.bgm_mood if "bgm_mood" in explicit else None,
@@ -575,6 +578,7 @@ def main() -> int:
         wordsub=not args.phrase_sub,
         font_name=args.font,
         script_override=script_override,
+        tts_tagged_text=args.tts_tagged_text,
         from_draft=Path(args.from_draft) if args.from_draft else None,
         keep_cache=not args.no_cache,
         run_verify=not args.no_verify,

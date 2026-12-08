@@ -103,6 +103,7 @@ TOOLS: list[dict[str, Any]] = [
                 "text": {"type": "string"},
                 "voices": {"type": "array", "items": {"type": "string"}, "default": ["Zephyr", "Laomedeia", "Puck"]},
                 "tone_profile": {"type": "string", "default": "tiktok"},
+                "tts_tagged_text": {"type": "string", "description": "Same spoken words after pronunciation normalization with English inline vocal events such as <short pause>. Captions use the plain script."},
                 "delivery_style": {"type": "string", "default": ""},
                 "target_lang": {"type": "string", "default": "th"},
                 "output_dir": {"type": "string", "default": "output"},
@@ -151,6 +152,9 @@ TOOLS: list[dict[str, Any]] = [
                 "from_draft": {"type": "string", "default": ""},
                 "from_timeline": {"type": "string", "default": ""},
                 "voice": {"type": "string", "default": "Zephyr"},
+                "tone_profile": {"type": "string", "enum": list(VOICE_TONE_PROFILES)},
+                "script": {"type": "string", "description": "Plain spoken script used for alignment and captions."},
+                "tts_tagged_text": {"type": "string", "description": "Same spoken words after pronunciation normalization with English inline vocal events such as <short pause>. Captions use the plain script."},
                 "delivery_style": {"type": "string", "default": ""},
                 "audio_master": {"type": "string", "default": "tiktok_punch"},
                 "platform": {"type": "string", "default": "tiktok"},
@@ -191,6 +195,8 @@ TOOLS: list[dict[str, Any]] = [
                 "cache_dir": {"type": "string"},
                 "output_dir": {"type": "string", "default": "output"},
                 "voice": {"type": "string"},
+                "tts_tagged_text": {"type": "string", "description": "Same spoken words after pronunciation normalization with English inline vocal events such as <short pause>. Captions use the plain script."},
+                "tone_profile": {"type": "string", "enum": list(VOICE_TONE_PROFILES)},
                 "delivery_style": {"type": "string"},
                 "script": {"type": "string"},
                 "cover_style": {"type": "string"},
@@ -289,6 +295,7 @@ def _dispatch_tool(name: str, args: dict[str, Any]) -> Any:
             Path(args.get("output_dir") or "output"),
             tone_profile=str(args.get("tone_profile") or "tiktok"),
             delivery_style=str(args.get("delivery_style") or ""),
+            tts_tagged_text=str(args.get("tts_tagged_text") or ""),
             target_lang=str(args.get("target_lang") or "th"),
         )
     if name == "autocute_draft":
@@ -324,7 +331,10 @@ def _dispatch_tool(name: str, args: dict[str, Any]) -> Any:
             from_draft=Path(args["from_draft"]) if args.get("from_draft") else None,
             from_timeline=Path(args["from_timeline"]) if args.get("from_timeline") else None,
             voice=str(args.get("voice") or "Zephyr"),
+            tone_profile=str(args.get("tone_profile") or "tiktok"),
+            script_override=str(args.get("script") or ""),
             delivery_style=str(args.get("delivery_style") or ""),
+            tts_tagged_text=str(args.get("tts_tagged_text") or ""),
             audio_master=str(args.get("audio_master") or "tiktok_punch"),
             platform=str(args.get("platform") or "tiktok"),
             export_matrix=parse_export_matrix(args.get("export_matrix")),
@@ -353,7 +363,7 @@ def _dispatch_tool(name: str, args: dict[str, Any]) -> Any:
             export_zip=bool(args.get("export_zip", False)),
         )
         if args.get("preset"):
-            apply_preset_file(cfg, Path(args["preset"]))
+            apply_preset_file(cfg, Path(args["preset"]), set(args))
         return run_autocute(cfg)
     if name == "autocute_patch":
         return run_patch(
@@ -361,6 +371,8 @@ def _dispatch_tool(name: str, args: dict[str, Any]) -> Any:
             Path(args.get("output_dir") or "output"),
             voice=args.get("voice"),
             delivery_style=args.get("delivery_style"),
+            tts_tagged_text=args.get("tts_tagged_text"),
+            tone_profile=args.get("tone_profile"),
             script=args.get("script"),
             cover_style=args.get("cover_style"),
             cover_lines=args.get("cover_lines"),

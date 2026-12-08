@@ -11,6 +11,8 @@ from .audio_dsp import mix_sfx_into_wav, process_voice_audio
 from .config import detect_thai_font
 from .contracts import load_cache_state, stamp_manifest
 from .google_tts_38 import synthesize_tts_38
+from .pipeline_ops import separate_voice_directions
+from .vision_script import strip_dialogue_markers
 from .media import mux_video_and_audio, probe_video
 from .overlay_burn import render_overlays_and_burn
 from .pipeline_ops import make_key_ring, resolve_bgm_path, sha256_file
@@ -201,6 +203,7 @@ def run_patch(
     voice_gain_db: float | None = None,
     tone_profile: str | None = None,
     delivery_style: str | None = None,
+    tts_tagged_text: str | None = None,
     script: str | None = None,
     sfx: bool | None = None,
     bgm_mood: str | None = None,
@@ -248,7 +251,7 @@ def run_patch(
     eff_cover_text_hash = cover_text_hash or str(state.get("cover_text_hash") or "")
 
     audio_changed = any(
-        x is not None for x in (voice, voice_speed, voice_pitch, voice_gain_db, tone_profile, delivery_style, script, sfx, bgm_mood, bgm_path, target_lang)
+        x is not None for x in (voice, voice_speed, voice_pitch, voice_gain_db, tone_profile, delivery_style, tts_tagged_text, script, sfx, bgm_mood, bgm_path, target_lang)
     )
     if not audio_changed:
         # Tier 0: Pure overlay patch -> delegate straight to instant restyle (0 TTS / 0 Vision / 0 Cut!)
@@ -286,9 +289,16 @@ def run_patch(
     eff_bgm_mood = bgm_mood if bgm_mood is not None else state.get("bgm_mood", "")
 
     display_script = (script or state["display_script"]).strip()
+    display_script, tagged = separate_voice_directions(display_script, tts_tagged_text)
     norm = normalize_for_tts(display_script) if eff_lang == "th" else None
     tts_script = norm.tts_text if norm else display_script
 
+    if tagged and eff_lang == "th":
+        tagged = normalize_for_tts(tagged).tts_text
+    if script is None and eff_lang == state.get("target_lang", "th"):
+        tts_script = state.get("tts_script") or tts_script
+        if tagged is None:
+            tagged = state.get("tts_tagged_text")
     stem = state["stem"]
     out_stem = f"{stem}_{output_suffix}" if output_suffix else f"{stem}_patched"
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -298,6 +308,7 @@ def run_patch(
     print(f"[patch Tier-1] Re-voicing ({eff_voice}, lang={eff_lang}) while reusing cut_base.mp4 & Vision ROIs...", file=sys.stderr, flush=True)
     _, tts_receipt = synthesize_tts_38(
         tts_script, voice=eff_voice, tone_profile=eff_tone, delivery_style=eff_delivery,
+        tagged_text=strip_dialogue_markers(tagged) if tagged else None,
         target_lang=eff_lang, key_ring=key_ring, output_wav=raw_wav,
     )
     raw_dur = float(tts_receipt["duration_seconds"])

@@ -1,0 +1,26 @@
+{
+  "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+  "request_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+  "provider": "omnivoice",
+  "provider_response_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+  "status": 200,
+  "http_status": 200,
+  "body": {
+    "content_type": "audio/wav",
+    "audio_sha256": "ace205f4eb05c6c162611132eb193ac00f4278c6f66a99f37a0edb1d5b71a62e",
+    "bytes": 706604,
+    "backend": "OmniVoice local stock speaker",
+    "runtime": {
+      "omnivoice": "0.1.5",
+      "torch": "2.12.0+cu126",
+      "transformers": "5.9.0",
+      "dtype": "bfloat16",
+      "device": "cuda",
+      "revision": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4"
+    }
+  },
+  "body_sha256": "fcbac37fb006e1a9380a6998c44ab17cee6d4ee1d34b598c194d10eda3fec124",
+  "wav_sha256": "ace205f4eb05c6c162611132eb193ac00f4278c6f66a99f37a0edb1d5b71a62e",
+  "wav_bytes": 706604,
+  "seconds": 14.72
+}

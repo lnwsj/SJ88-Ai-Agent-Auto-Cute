@@ -714,6 +714,37 @@ def test_mcp_server_jsonrpc_and_highlight_fallback(monkeypatch):
     assert all(h["end"] > h["start"] for h in hls)
 
 
+def test_chat_mcp_exposes_and_dispatches_tts_style_and_inline_tags(monkeypatch, tmp_path):
+    import importlib.util
+
+    monkeypatch.setenv("AUTOCUTE_SKIP_WHISPER_WARM", "1")
+    spec = importlib.util.spec_from_file_location("mcp_delivery_test", REPO_ROOT / "scripts" / "mcp_server.py")
+    assert spec and spec.loader
+    mcp_mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mcp_mod)
+    tools = {item["name"]: item["inputSchema"]["properties"] for item in mcp_mod.TOOLS}
+    for name in ("autocute_audition", "autocute_render", "autocute_patch"):
+        assert "tts_tagged_text" in tools[name]
+    assert "tone_profile" in tools["autocute_render"]
+    assert "delivery_style" in tools["autocute_render"]
+
+    script = "ไฟติดครบทุกดวง ใครสนใจ กดตะกร้าด้านล่างได้เลยนะ"
+    tagged = "ไฟติดครบทุกดวง <short pause> ใครสนใจ กดตะกร้าด้านล่างได้เลยนะ"
+    monkeypatch.setattr(mcp_mod, "run_autocute", lambda config: config)
+    config = mcp_mod._dispatch_tool("autocute_render", {
+        "input_path": str(tmp_path / "input"),
+        "output_dir": str(tmp_path / "output"),
+        "script": script,
+        "tts_tagged_text": tagged,
+        "tone_profile": "high_energy",
+        "delivery_style": "Accent the reveal, then soften the CTA.",
+    })
+    assert config.script_override == script
+    assert config.tts_tagged_text == tagged
+    assert config.tone_profile == "high_energy"
+    assert config.delivery_style == "Accent the reveal, then soften the CTA."
+
+
 def test_kinetic_text_enter_exit_animations(tmp_path: Path):
     from sj88_autocute.cover import append_opening_cover_ass, append_visual_callouts_ass
     from sj88_autocute.subtitles import write_ass
@@ -915,8 +946,12 @@ def test_dialogue_tts_synthesizes_turns_in_parallel(tmp_path: Path, monkeypatch)
     lock = threading.Lock()
     call_order: list[str] = []
 
-    def _fake_tts(text, *, voice, tone_profile, delivery_style, target_lang, key_ring, output_wav):
+    def _fake_tts(text, *, voice, tone_profile, delivery_style, tagged_text, target_lang, key_ring, output_wav):
         nonlocal active, max_active
+        if text == "หอมฉ่ำมากเลย":
+            assert tagged_text == "<gasp> หอมฉ่ำมากเลย"
+        else:
+            assert tagged_text is None
         with lock:
             active += 1
             max_active = max(max_active, active)
@@ -942,6 +977,7 @@ def test_dialogue_tts_synthesizes_turns_in_parallel(tmp_path: Path, monkeypatch)
     script = "A: สวัสดีค่ะ ซอสเผ็ดสูตรใหม่\nB: หอมฉ่ำมากเลย\nA: ต้องลองสักครั้ง!"
     receipt = _synthesize_single_or_dialogue(
         script,
+        tagged_text=script.replace("หอมฉ่ำมากเลย", "<gasp> หอมฉ่ำมากเลย"),
         voice_a="Zephyr",
         voice_b="Puck",
         dialogue=True,

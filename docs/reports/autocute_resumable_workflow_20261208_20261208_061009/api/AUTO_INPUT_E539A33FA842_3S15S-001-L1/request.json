@@ -1,0 +1,30 @@
+{
+  "pair_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+  "request_id": "AUTO_INPUT_E539A33FA842_3S15S-001-L1",
+  "clip": 1,
+  "provider": "omnivoice",
+  "mode": "design",
+  "method": "POST",
+  "url": "http://127.0.0.1:54697/infer",
+  "headers": {
+    "Authorization": "[REDACTED]",
+    "X-Clip-Number": "1",
+    "X-Request-ID": "AUTO_INPUT_E539A33FA842_3S15S-001-L1"
+  },
+  "body": {
+    "model": "k2-fsa/OmniVoice",
+    "mode": "design",
+    "text": "อยากแต่งสวนให้มีสีสันโดยไม่ต้องลากปลั๊กไหม? [surprise-oh]  ชุดไฟโซลาร์เซลล์นี้มีแผงรับแสงแยก จัดวางให้โดนแดด แล้วพาไฟไปตามพุ่มไม้ได้ มีหลายสีให้เลือก มุมสนามเดิมก็ดูมีชีวิตขึ้นตอนกลางคืน ใครสนใจ กดตะกร้าด้านล่างได้เลยนะ",
+    "language": "Thai",
+    "instruct": "female, young adult, high pitch",
+    "duration": 14.55,
+    "num_step": 32,
+    "guidance_scale": 2.0,
+    "seed": 377305419
+  },
+  "spoken_text": "อยากแต่งสวนให้มีสีสันโดยไม่ต้องลากปลั๊กไหม? ชุดไฟโซลาร์เซลล์นี้มีแผงรับแสงแยก จัดวางให้โดนแดด แล้วพาไฟไปตามพุ่มไม้ได้ มีหลายสีให้เลือก มุมสนามเดิมก็ดูมีชีวิตขึ้นตอนกลางคืน ใครสนใจ กดตะกร้าด้านล่างได้เลยนะ",
+  "picture_sha256": "167d394b8dceebd3498ff86175d18255614ea530d1d87399ea39a80b57617e64",
+  "tagged_text_sha256": "ee6e0282fc116a7c564f1cbddbbfc340d6ecc0667bb579864e6d210879726f90",
+  "body_sha256": "fcbac37fb006e1a9380a6998c44ab17cee6d4ee1d34b598c194d10eda3fec124",
+  "wire_sha256": "92748960290ebdd532c0958c0d062e0edefa8897d810b2504ec5bd3a749d7d3b"
+}

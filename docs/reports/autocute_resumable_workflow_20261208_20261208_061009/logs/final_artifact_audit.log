@@ -1,0 +1,12 @@
+{
+  "verdict": "PASS",
+  "failures": [],
+  "checks_passed": 34,
+  "checks_total": 34,
+  "testcases": 1,
+  "screenshots": 5,
+  "paired_checks": 16,
+  "regression_tests": 72,
+  "aggregate_checks": 100,
+  "broken_links": []
+}

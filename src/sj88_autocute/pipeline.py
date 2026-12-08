@@ -52,6 +52,8 @@ from .overlay_burn import render_overlays_and_burn
 from .photo_reel import discover_input_media, render_photo_reel
 from .pipeline_ops import (
     make_key_ring,
+    normalize_voice_script,
+    separate_voice_directions,
     resolve_bgm_path,
     resolve_cover_lines,
     sha256_file,
@@ -66,7 +68,6 @@ from .qa_verify import run_qa_audit, text_similarity
 from .shot_scorer import score_video_timeline
 from .spoken_hook import choose_spoken_hooks
 from .subtitles import anchors_from_audio
-from .thai_normalizer import normalize_for_tts
 from .timeline import export_timeline_json, load_timeline_json
 from .translator import (
     get_language_profile,
@@ -151,8 +152,9 @@ def run_draft(cfg: AutoCuteConfig) -> dict[str, Any]:
     )
 
     raw_script = cfg.script_override.strip() or vision_data["script"]
+    raw_script, tagged = separate_voice_directions(raw_script, cfg.tts_tagged_text)
     display_script = strip_dialogue_markers(raw_script)
-    norm = normalize_for_tts(raw_script, pronunciation_file=cfg.pronunciation_file) if cfg.target_lang == "th" else None
+    norm = normalize_voice_script(raw_script, pronunciation_file=cfg.pronunciation_file) if cfg.target_lang == "th" else None
     tts_text = norm.tts_text if norm else raw_script
     cover_lines = resolve_cover_lines(cfg, display_script, vision_data)
     product_boxes = vision_data.get("product_boxes") or []
@@ -202,6 +204,7 @@ def run_draft(cfg: AutoCuteConfig) -> dict[str, Any]:
         "aspect": cfg.aspect,
         "product_name": vision_data.get("product_name", ""),
         "raw_script": raw_script,
+        "tts_tagged_text": tagged or "",
         "display_script": display_script,
         "tts_script": tts_text,
         "normalization_rules": norm.rules_applied if norm else [],
@@ -272,9 +275,12 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
         ) if not cfg.script_override.strip() else empty_vision_result(script=cfg.script_override)
 
         raw_script = cfg.script_override.strip() or vision_data["script"]
+        raw_script, tagged = separate_voice_directions(raw_script, cfg.tts_tagged_text)
         display_script = strip_dialogue_markers(raw_script)
-        norm = normalize_for_tts(raw_script, pronunciation_file=cfg.pronunciation_file) if cfg.target_lang == "th" else None
+        norm = normalize_voice_script(raw_script, pronunciation_file=cfg.pronunciation_file) if cfg.target_lang == "th" else None
         tts_script = norm.tts_text if norm else raw_script
+        if tagged and cfg.target_lang == "th":
+            tagged = normalize_voice_script(tagged, cfg.pronunciation_file).tts_text
         raw_wav = cache_dir / "voice_raw.wav"
         voice_wav = cfg.output_dir / f"{base_stem}_voice.wav"
 
@@ -283,6 +289,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             tts_script,
             voice_a=cfg.voice, voice_b=cfg.voice_b, dialogue=cfg.dialogue,
             tone_profile=cfg.tone_profile, delivery_style=cfg.delivery_style, target_lang=cfg.target_lang,
+            tagged_text=tagged,
             key_ring=key_ring, raw_wav=raw_wav, cache_dir=cache_dir,
         )
         raw_dur = float(tts_receipt.get("duration_seconds") or media_duration(raw_wav))
@@ -372,6 +379,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             "sub_style": cfg.sub_style, "sub_position": eff_sub_pos, "font_size": cfg.font_size, "wordsub": cfg.wordsub,
             "bilingual_sub": cfg.bilingual_sub, "target_lang": cfg.target_lang,
             "voice": cfg.voice, "voice_speed": cfg.voice_speed, "voice_pitch": cfg.voice_pitch,
+            "tts_tagged_text": tagged or "",
             "tone_profile": cfg.tone_profile, "delivery_style": cfg.delivery_style, "sfx": cfg.sfx, "bgm_mood": cfg.bgm_mood,
             "platform": cfg.platform, "animate_overlays": cfg.animate_overlays, "watermark": cfg.watermark,
             "logo_path": str(cfg.logo_path) if cfg.logo_path else "", "logo_pos": cfg.logo_pos,
@@ -594,6 +602,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
         eff_end_card = cfg.end_card
 
         # Branch A: Original Audio Mode
+        tagged = None
         if cfg.audio_mode == "original":
             print(f"[{out_idx}/{n_outputs}] Original-audio mode: prepare sound and video...", file=sys.stderr, flush=True)
             prep_mp4 = cache_dir / "orig_prepared.mp4"
@@ -798,6 +807,8 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
                     eff_end_card = tl_end
 
             raw_script = cfg.script_override.strip() or (v_spec["script"] if v_spec else vision_data.get("script", ""))
+            authored_tags = cfg.tts_tagged_text or (draft_data.get("tts_tagged_text") if cfg.from_draft and not cfg.script_override.strip() else None)
+            raw_script, tagged = separate_voice_directions(raw_script, authored_tags)
             raw_callouts = output_callouts or (v_spec["visual_callouts"] if v_spec else (vision_data.get("visual_callouts") or []))
             cover_lines = resolve_cover_lines(cfg, strip_dialogue_markers(raw_script), vision_data, variant_cover=(v_spec["cover_lines"] if v_spec else None))
 
@@ -821,8 +832,10 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
                     )
 
             display_script = strip_dialogue_markers(raw_script)
-            norm = normalize_for_tts(raw_script, pronunciation_file=cfg.pronunciation_file) if cfg.target_lang == "th" else None
+            norm = normalize_voice_script(raw_script, pronunciation_file=cfg.pronunciation_file) if cfg.target_lang == "th" else None
             tts_script = norm.tts_text if norm else raw_script
+            if tagged and cfg.target_lang == "th":
+                tagged = normalize_voice_script(tagged, cfg.pronunciation_file).tts_text
             norm_rules = norm.rules_applied if norm else []
             product_boxes = vision_data.get("product_boxes") or []
             social_pack = vision_data.get("social_pack") or {}
@@ -847,6 +860,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
                     tts_script,
                     voice_a=voice_id, voice_b=cfg.voice_b, dialogue=cfg.dialogue,
                     tone_profile=cfg.tone_profile, delivery_style=cfg.delivery_style, target_lang=cfg.target_lang,
+                    tagged_text=tagged,
                     key_ring=key_ring, raw_wav=raw_wav, cache_dir=cache_dir,
                 )
 
@@ -854,18 +868,19 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
                 pacing_meta = compute_autofit_pacing(
                     analysis_info["duration"], raw_dur, cfg.voice_speed, enabled=(cfg.fit_pace == "auto" and audio_first),
                 )
-                if pacing_meta.get("needs_script_tighten") and attempt_no == 1 and not cfg.script_override.strip() and not (cfg.dialogue or cfg.voice_b) and cfg.target_lang == "th":
+                if pacing_meta.get("needs_script_tighten") and attempt_no == 1 and not tagged and not cfg.script_override.strip() and not (cfg.dialogue or cfg.voice_b) and cfg.target_lang == "th":
                     target_chars = max(55, int(analysis_info["duration"] * CHARS_PER_SEC * 0.86))
                     print(f"[{out_idx}/{n_outputs}] Voice ({raw_dur:.1f}s) overflows video ({analysis_info['duration']:.1f}s) — tightening script...", file=sys.stderr, flush=True)
                     raw_script = tighten_script_to_fit(raw_script, target_chars, key_ring=key_ring)
                     display_script = strip_dialogue_markers(raw_script)
-                    norm = normalize_for_tts(raw_script, pronunciation_file=cfg.pronunciation_file)
+                    norm = normalize_voice_script(raw_script, pronunciation_file=cfg.pronunciation_file)
                     tts_script = norm.tts_text
                     norm_rules = norm.rules_applied
                     tts_receipt = synthesize_single_or_dialogue(
                         tts_script,
                         voice_a=voice_id, voice_b=cfg.voice_b, dialogue=cfg.dialogue,
                         tone_profile=cfg.tone_profile, delivery_style=cfg.delivery_style, target_lang=cfg.target_lang,
+                        tagged_text=tagged,
                         key_ring=key_ring, raw_wav=raw_wav, cache_dir=cache_dir,
                     )
                     raw_dur = float(tts_receipt.get("duration_seconds") or media_duration(raw_wav))
@@ -1046,6 +1061,7 @@ def run_autocute(cfg: AutoCuteConfig) -> dict[str, Any]:
             "voice_speed": cfg.voice_speed,
             "voice_pitch": cfg.voice_pitch,
             "voice_gain_db": cfg.voice_gain_db,
+            "tts_tagged_text": tagged or "",
             "tone_profile": cfg.tone_profile,
             "delivery_style": cfg.delivery_style,
             "sfx": cfg.sfx,

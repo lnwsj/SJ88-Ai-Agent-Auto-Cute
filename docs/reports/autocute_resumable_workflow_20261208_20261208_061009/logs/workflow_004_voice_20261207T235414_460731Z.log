@@ -1,0 +1,23 @@
+Work: D:\codex\SJ88-Ai-Agent-Auto-Cute\output\autocute_workflow_program_smoke_20261208_064928
+Report: D:\codex\SJ88-Ai-Agent-Auto-Cute\docs\reports\autocute_resumable_workflow_20261208_20261208_061009\integration
+usage: qa_picture_first_voice.py [-h] --work WORK --report REPORT --runner
+                                 RUNNER --clips CLIPS [CLIPS ...] --provider
+                                 PROVIDER --attempt ATTEMPT
+                                 [--pair-prefix PAIR_PREFIX]
+                                 [--result-wav RESULT_WAV]
+                                 [--picture-dir PICTURE_DIR]
+                                 [--browser-channel BROWSER_CHANNEL]
+                                 [--concurrency CONCURRENCY] [--speech-only]
+qa_picture_first_voice.py: error: Use a URL-safe uppercase pair prefix and attempt
+Traceback (most recent call last):
+  File "D:\codex\SJ88-Ai-Agent-Auto-Cute\scripts\rebuild_reels.py", line 300, in <module>
+    main()
+  File "D:\codex\SJ88-Ai-Agent-Auto-Cute\scripts\rebuild_reels.py", line 282, in main
+    voice(args, work, report)
+  File "D:\codex\SJ88-Ai-Agent-Auto-Cute\scripts\rebuild_reels.py", line 189, in voice
+    run(
+  File "D:\codex\SJ88-Ai-Agent-Auto-Cute\scripts\rebuild_reels.py", line 26, in run
+    subprocess.run(
+  File "C:\Users\sj88888888\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\sj88888888\\AppData\\Local\\Programs\\Python\\Python311\\python.exe', '-X', 'utf8', 'D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\scripts\\qa_picture_first_voice.py', '--work', 'D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\output\\autocute_workflow_program_smoke_20261208_064928', '--report', 'D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\docs\\reports\\autocute_resumable_workflow_20261208_20261208_061009\\integration', '--runner', 'D:\\codex\\SJ88-Ai-Agent-Auto-Cute\\scripts\\picture_first_voice.py', '--provider', 'omnivoice', '--pair-prefix', 'AUTO-input_e539a33fa842_3s15s', '--attempt', 'L1', '--speech-only', '--clips', '1']' returned non-zero exit status 2.

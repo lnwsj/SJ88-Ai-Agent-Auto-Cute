@@ -1,0 +1,12 @@
+Regression attempt 1 RCA notes (summary from observed test output; not a raw console transcript)
+
+Observed findings:
+- CLI help raised UnicodeEncodeError on Thai text when stdout used cp1252.
+- A fresh start created .workflow.lock before the empty-directory check, so the new work folder looked occupied.
+- _stage_call looked up state_stage before initialization; prepare used a different name from the picture checkpoint stage.
+- append_event received state["work"] as str and attempted the Path / operator.
+- Pair prefix from the job ID contained lowercase letters and hyphens; the downstream browser QA parser accepts uppercase letters, digits, underscore only.
+
+Corrections: UTF-8 console output; allow lock-only empty work; map prepare to picture; normalize event path values; stable uppercase underscore-only pair prefix and safe retry normalization.
+
+Final rerun evidence is in regression_tests.log and regression_tests.junit.xml. The later real voice/API attempt passed using pair AUTO_INPUT_E539A33FA842_3S15S-001-L1.
