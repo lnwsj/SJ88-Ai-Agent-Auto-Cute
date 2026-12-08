@@ -1,0 +1,4 @@
+{
+  "http_status": 400,
+  "body": "{\"error\":\"Invalid status for plans. Allowed: planned, in_progress, blocked, done, cancelled\",\"ok\":false}\n"
+}

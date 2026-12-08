@@ -48,6 +48,18 @@
       "cause": "Code review found preflight errors were not persisted as BLOCKED reports; resume could retain an ambiguous running state.",
       "correction": "Add isolated BLOCKED report artifacts, preserve existing checkpoint as blocked on resume, and make blocked CLI status return nonzero.",
       "evidence": "logs/regression_tests.log and regression JUnit XML"
+    },
+    {
+      "stage": "ai_full_dev_status_update_attempt_1",
+      "cause": "The activity endpoint was pluralized mechanically as /api/activitys and returned 404; the plan request used unsupported status=complete and returned 400.",
+      "correction": "Use explicit /api/activities and /api/plans paths. Preserve the initial failure request/response/timing under api/activity_20884_complete/, api/activity_20885_complete/, and api/plan_2955_complete/.",
+      "evidence": "api/activity_20884_complete/, api/activity_20885_complete/, and api/plan_2955_complete/"
+    },
+    {
+      "stage": "ai_full_dev_status_update_attempt_2",
+      "cause": "All correct paths returned 400 because complete is not an accepted status; the API returned the allowed enums.",
+      "correction": "Set status=done and retry all three records; each returned HTTP 200 with {\"ok\":true}.",
+      "evidence": "api/activitie_20884_complete/, api/activitie_20885_complete/, api/activity_20884_complete_attempt2/, api/activity_20885_complete_attempt2/, api/plan_2955_complete_attempt2/, and *_done/"
     }
   ],
   "regression_run": {
@@ -60,7 +72,9 @@
   "ai_full_dev_records": {
     "activity_initial": 20884,
     "plan": 2955,
-    "activity_progress": 20885
+    "activity_progress": 20885,
+    "final_status": "done",
+    "final_status_http": 200
   },
   "preflight_recovery": {
     "status": "IMPLEMENTED_AND_TESTED",

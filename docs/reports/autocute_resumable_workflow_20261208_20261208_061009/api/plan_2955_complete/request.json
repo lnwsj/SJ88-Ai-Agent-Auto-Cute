@@ -1,0 +1,20 @@
+{
+  "headers": {
+    "X-AI-Token": "[REDACTED]",
+    "Content-Type": "application/json"
+  },
+  "method": "PATCH",
+  "path": "/api/plans/2955/status",
+  "url": "https://todo.namnan.co.th/api/plans/2955/status",
+  "body": {
+    "evidence": "เสร็จสมบูรณ์: โปรแกรม Workflow AutoCute แบบ checkpoint/resume พร้อมคู่มือและ runbook; regression 72/72 ผ่าน; paired Browser UI+API sample 16/16 checks ผ่าน; report aggregate 100/100; commit 29729339797338b881c453eb6fd6dd9888632923 push origin/main แล้วและยืนยัน remote SHA ตรงกับ local HEAD",
+    "owner": "ai-full-dev-bot",
+    "actor": "ai-full-dev-bot",
+    "site": "https://github.com/lnwsj/SJ88-Ai-Agent-Auto-Cute.git",
+    "due_date": "2026-12-08",
+    "project": "SJ88-Ai-Agent-Auto-Cute",
+    "priority": "high",
+    "status": "complete",
+    "machine_name": "CPU=Intel(R) Core(TM) i7-14700F|CORE=20|RAM=32GB|GPU=NVIDIA GeForce RTX 4060|SSD=6114GB"
+  }
+}

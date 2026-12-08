@@ -1,0 +1,4 @@
+{
+  "http_status": 400,
+  "body": "{\"error\":\"Invalid status for activities. Allowed: todo, in_progress, blocked, done, cancelled\",\"ok\":false}\n"
+}

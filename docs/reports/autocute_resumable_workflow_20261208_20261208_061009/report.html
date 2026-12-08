@@ -86,7 +86,7 @@
 <h3>Preflight เมื่อกลับมาใช้และเครื่องมือไม่พร้อม</h3>
 <p>พบจาก code review ว่าถ้า runtime หายระหว่างกลับมาทำงาน checkpoint อาจดูเหมือนยัง running ทั้งที่ preflight หยุดแล้ว เพิ่มการเก็บสถานะ blocked แยกจาก stage ที่กำลังทำ และรายงาน preflight ใหม่ตาม timestamp โดยไม่ทับ report หลัก สำหรับ start ใหม่จะไม่สร้าง work ที่ค้างครึ่งทาง; สำหรับ resume จะบันทึก blocker ลง checkpoint และเรียก resume path เดิมได้หลังแก้ environment ทดสอบแล้วด้วยกรณี start และ resume แยกกันใน regression suite ชุดท้ายยังตรวจแท็กส่ง TTS, การรวม style direction, hash บทที่พูดจริง และ arguments ของ MCP ที่ใช้สั่งผ่านแชท</p>
 <h3>การตั้งค่า test suite สำหรับ source layout</h3>
-<p>ตอนเพิ่มชุดทดสอบ voice plan และ captions เข้ามาทดสอบแยกครั้งแรก pytest หาแพ็กเกจ sj88_autocute ไม่เจอ เพราะ repository วางแพ็กเกจไว้ใต้ src/ แต่ยังไม่มี pytest path config เพิ่ม pytest.ini (pythonpath = src) แล้วรัน regression 4 ไฟล์ ได้ 18 ผ่าน 0 ล้มเหลว ก่อนเพิ่มกรณี preflight, TTS tag/style และ MCP แล้วรันชุดสุดท้ายรวม 7 ไฟล์ ได้ 71 ผ่าน 0 ล้มเหลว รายละเอียดการลองครั้งแรกและ root cause: <a href="logs/regression_collection_attempt.log">regression collection note</a>.</p>
+<p>ตอนเพิ่มชุดทดสอบ voice plan และ captions เข้ามาทดสอบแยกครั้งแรก pytest หาแพ็กเกจ sj88_autocute ไม่เจอ เพราะ repository วางแพ็กเกจไว้ใต้ src/ แต่ยังไม่มี pytest path config เพิ่ม pytest.ini (pythonpath = src) แล้วรัน regression 4 ไฟล์ได้ 18 ผ่าน 0 ล้มเหลว จากนั้นเพิ่มกรณี preflight, TTS tag/style และ MCP; ชุด regression สุดท้าย 7 ไฟล์ได้ 72 ผ่าน 0 ล้มเหลว รายละเอียดการลองครั้งแรกและ root cause: <a href="logs/regression_collection_attempt.log">regression collection note</a>, <a href="logs/regression_tests.log">final pytest output</a>.</p>
 <h3>การแก้ไขและการยืนยันซ้ำ</h3>
 <ul>
 <li>บังคับ stdout/stderr ของ CLI เป็น UTF-8 และบล็อก checkpoint ที่ JSON shape ไม่ถูกต้องด้วยข้อผิดพลาดที่อ่านได้.</li>
@@ -97,6 +97,9 @@
 <li>ปฏิเสธ PNG ปกที่มี SHA-256 ซ้ำกับงานก่อนหน้าที่ค้นพบใน output/work parent.</li>
 <li>รันต่อจาก checkpoint ที่ล้มเหลว ผลสุดท้าย complete; resume ซ้ำหลัง complete ไม่สร้างเสียงซ้ำ.</li>
 </ul>
+<h2>บันทึกปิดงานใน AI Full Dev</h2>
+<p>PATCH สถานะเสร็จของ activity 20884, activity 20885 และ plan 2955 ผ่าน HTTP 200 โดยใช้สถานะ <code>done</code> ซึ่งเป็นค่าที่ API ของระบบนี้อนุญาต พร้อมแนบหลักฐาน commit, remote SHA, regression และ report ไว้ใน evidence ของแต่ละรายการ คำขอ/คำตอบ/เวลาเก็บไว้ใต้ <code>api/activity_20884_done/</code>, <code>api/activity_20885_done/</code> และ <code>api/plan_2955_done/</code>.</p>
+<p>ระหว่างอัปเดตพบข้อผิดพลาดของตัวอัปเดต: attempt แรกประกอบ path activities ผิดเป็น <code>/api/activitys/...</code> จึงได้ 404; attempt ถัดไปใช้ path ถูกแต่ส่ง <code>status=complete</code> ซึ่ง API ปฏิเสธด้วย 400 และแจ้ง enum ที่ใช้ได้ จากนั้นแก้เป็น plural path แบบระบุชัด (<code>activities</code>, <code>plans</code>) และ <code>status=done</code>; ส่งซ้ำทั้งสามรายการได้ HTTP 200 สำเร็จ ความผิดพลาดนี้อยู่ในงานบันทึกสถานะ ไม่กระทบ workflow/media testcase หลัก RCA และประวัติทุก attempt: <a href="logs/ai_full_dev_status_update_rca.md">AI Full Dev status update RCA</a>.</p>
 <h2>หลักฐาน UI + API</h2>
 <p>Browser screenshots 5 สถานะและ API request/response/timing ผูกกับ pair ID เดียวกัน:</p>
 <ul>

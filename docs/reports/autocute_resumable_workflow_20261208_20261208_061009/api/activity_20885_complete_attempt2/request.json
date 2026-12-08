@@ -1,0 +1,20 @@
+{
+  "headers": {
+    "Content-Type": "application/json",
+    "X-AI-Token": "[REDACTED]"
+  },
+  "method": "PATCH",
+  "path": "/api/activities/20885/status",
+  "url": "https://todo.namnan.co.th/api/activities/20885/status",
+  "body": {
+    "evidence": "เสร็จสมบูรณ์: AutoCute resumable workflow, docs, regression 72/72, paired UI/API sample 16/16, aggregate report 100/100, commit 29729339797338b881c453eb6fd6dd9888632923 pushed and remote SHA verified.",
+    "owner": "ai-full-dev-bot",
+    "actor": "ai-full-dev-bot",
+    "site": "https://github.com/lnwsj/SJ88-Ai-Agent-Auto-Cute.git",
+    "due_date": "2026-12-08",
+    "project": "SJ88-Ai-Agent-Auto-Cute",
+    "priority": "high",
+    "status": "complete",
+    "machine_name": "CPU=Intel(R) Core(TM) i7-14700F|CORE=20|RAM=32GB|GPU=NVIDIA GeForce RTX 4060|SSD=6114GB"
+  }
+}

@@ -43,7 +43,7 @@
 
 ### การตั้งค่า test suite สำหรับ source layout
 
-ตอนเพิ่มชุดทดสอบ voice plan และ captions เข้ามาทดสอบแยกครั้งแรก pytest หาแพ็กเกจ sj88_autocute ไม่เจอ เพราะ repository วางแพ็กเกจไว้ใต้ src/ แต่ยังไม่มี pytest path config เพิ่ม pytest.ini (pythonpath = src) แล้วรัน regression 4 ไฟล์ ได้ 18 ผ่าน 0 ล้มเหลว ก่อนเพิ่มกรณี preflight, TTS tag/style และ MCP แล้วรันชุดสุดท้ายรวม 7 ไฟล์ ได้ 71 ผ่าน 0 ล้มเหลว รายละเอียดการลองครั้งแรกและ root cause: [regression collection note](logs/regression_collection_attempt.log).
+ตอนเพิ่มชุดทดสอบ voice plan และ captions เข้ามาทดสอบแยกครั้งแรก pytest หาแพ็กเกจ sj88_autocute ไม่เจอ เพราะ repository วางแพ็กเกจไว้ใต้ src/ แต่ยังไม่มี pytest path config เพิ่ม pytest.ini (pythonpath = src) แล้วรัน regression 4 ไฟล์ได้ 18 ผ่าน 0 ล้มเหลว จากนั้นเพิ่มกรณี preflight, TTS tag/style และ MCP; ชุด regression สุดท้าย 7 ไฟล์ได้ 72 ผ่าน 0 ล้มเหลว รายละเอียดการลองครั้งแรกและ root cause: [regression collection note](logs/regression_collection_attempt.log), [final pytest output](logs/regression_tests.log).
 
 ### การแก้ไขและการยืนยันซ้ำ
 
@@ -54,6 +54,12 @@
 - บังคับ pair prefix/attempt เป็นตัวพิมพ์ใหญ่และขีดล่างตาม Browser QA contract; ซ่อม prefix ใน checkpoint ที่ยังไม่มีเสียงสำเร็จได้โดยเก็บประวัติ attempt เดิม.
 - ปฏิเสธ PNG ปกที่มี SHA-256 ซ้ำกับงานก่อนหน้าที่ค้นพบใน output/work parent.
 - รันต่อจาก checkpoint ที่ล้มเหลว ผลสุดท้าย complete; resume ซ้ำหลัง complete ไม่สร้างเสียงซ้ำ.
+
+## บันทึกปิดงานใน AI Full Dev
+
+PATCH สถานะเสร็จของ activity 20884, activity 20885 และ plan 2955 ผ่าน HTTP 200 โดยใช้สถานะ `done` ซึ่งเป็นค่าที่ API ของระบบนี้อนุญาต พร้อมแนบหลักฐาน commit, remote SHA, regression และ report ไว้ใน evidence ของแต่ละรายการ คำขอ/คำตอบ/เวลาเก็บไว้ใต้ `api/activity_20884_done/`, `api/activity_20885_done/` และ `api/plan_2955_done/`.
+
+ระหว่างอัปเดตพบข้อผิดพลาดของตัวอัปเดต: attempt แรกประกอบ path activities ผิดเป็น `/api/activitys/...` จึงได้ 404; attempt ถัดไปใช้ path ถูกแต่ส่ง `status=complete` ซึ่ง API ปฏิเสธด้วย 400 และแจ้ง enum ที่ใช้ได้ จากนั้นแก้เป็น plural path แบบระบุชัด (`activities`, `plans`) และ `status=done`; ส่งซ้ำทั้งสามรายการได้ HTTP 200 สำเร็จ ความผิดพลาดนี้อยู่ในงานบันทึกสถานะ ไม่กระทบ workflow/media testcase หลัก RCA และประวัติทุก attempt: [AI Full Dev status update RCA](logs/ai_full_dev_status_update_rca.md).
 
 ## หลักฐาน UI + API
 
