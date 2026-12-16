@@ -12,6 +12,8 @@
 | จัดซับและเสียง | ถอดเสียงด้วย Whisper ในเครื่อง จับเวลา ย้ายเฉพาะช่วงพัก ปรับระดับเสียง และฝังซับสองภาษา | SRT, ASS, เวลา CTA, ค่าสหสัมพันธ์เสียงใน MP4 และระดับ LUFS |
 | ส่งออก | ตรวจไฟล์สุดท้าย เล่นใน Chrome ตรวจคู่หลักฐาน คัดลอก MP4 และเทียบ SHA-256 ที่ปลายทาง | report.html, รายละเอียดทุกคลิป, shot_table.csv และ delivery.json |
 
+ถ้าต้องการเติมข้อความ Shopee ในกรอบ 3:4 โดยคงภาพและเสียงเดิม ใช้ [คู่มือเติมข้อความ Shopee](SHOPEE_TEXT_WORKFLOW.md)
+
 ## 1. เตรียมเครื่อง
 
 จากราก repository ใช้ Python 3.11, FFmpeg รุ่นที่รองรับตัวเลือก `scale=reset_sar`, libx264 และ libass, ffprobe, Chrome และฟอนต์ไทยที่ libass มองเห็น เช่น Bai Jamjuree Bold

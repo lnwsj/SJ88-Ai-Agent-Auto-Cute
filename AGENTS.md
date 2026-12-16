@@ -36,6 +36,7 @@ py -3.11 scripts/mcp_server.py
 
 - Put Google API keys ONLY in local `.env` (gitignored) via `GOOGLE_TTS_API_KEYS=key1,key2,key3`. NEVER commit or hardcode keys.
 - Use `gemini-3.8-flash-tts` via the Gemini Interactions API for narration and `gemini-3.8-flash` for vision/OCR/script writing/compliance rewrite.
+- For [Shopee text-only jobs](docs/SHOPEE_TEXT_WORKFLOW.md), use `scripts/shopee_text_workflow.py`. Preserve the source picture timeline and stream-copy original audio. Verify the text bounds in the centered 3:4 preview and pair browser playback with the local media audit.
 - For [single-take jobs](docs/SINGLE_TAKE_WORKFLOW.md), review the locked product footage and author the bilingual sales script in chat. Use Google Gemini 3.8 only to synthesize the approved Thai narration.
 - Prefer `restyle` (Tier 0) or `patch` (Tier 0/1) over full re-renders when iterating on overlays, animations, voice, or script.
 - Always verify rendered MP4 frames visually via `output/<stem>_qa_sheet.jpg` and check `output/manifest.json` (`schema` / `qa.passed == true`, `errors == []`) after every export.

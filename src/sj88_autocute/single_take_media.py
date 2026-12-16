@@ -33,6 +33,7 @@ class VideoTimeline:
     duration: Fraction
     stream: dict
     time_base: Fraction
+    origin: Fraction = Fraction(0)
 
     @property
     def frames(self):
@@ -87,7 +88,7 @@ def timeline(path: Path) -> VideoTimeline:
         seconds = base * (ticks[-1] + ticks[-1] - ticks[-2])
     else:
         raise ValueError(f"Cannot determine last frame duration: {path.name}")
-    return VideoTimeline(tuple(t * base for t in ticks), seconds, stream, base)
+    return VideoTimeline(tuple(t * base for t in ticks), seconds, stream, base, first * base)
 
 
 def compare_timeline(source: VideoTimeline, output: VideoTimeline) -> dict:
