@@ -123,6 +123,12 @@ Full catalog: [references/catalog.md](./references/catalog.md).
 
 When the user requests generated artwork on video covers, create one fresh transparent title badge per output and include the requested title text in the image. Keep it small near the top so the source video remains visible; do not add product photography unless requested. Use `scripts/generate_cover_art_prompts.py` for a prompt per clip, call chat `image_gen` with only the style reference and transparent background, inspect the text and transparency, then pass the image as `cover_art_path` to `autocute_render` or `autocute_patch`. Verify the rendered opening frame and thumbnail because an API receipt alone does not prove a readable top overlay. See [cover art generation](../../../docs/COVER_ART_GENERATION.md). Do not silently fall back to the text-only cover when the user requested generated art.
 
+## Continuous Single-Take Product Clips
+
+ใช้ `scripts/single_take_workflow.py` เมื่อต้นฉบับหนึ่งไฟล์ต้องได้คลิปต่อเนื่องหนึ่งไฟล์ ทำ `prepare` ให้ภาพและจังหวะซูมเสร็จก่อน เปิด `review_queue.json` แล้วดูภาพจริง เขียนบทขายภาษาไทยและแปลซับอังกฤษจากสินค้าที่เห็น เก็บชื่อสินค้า ข้อเท็จจริงที่อ่านได้และเวลาที่เห็นในไฟล์บท เจน PNG โปร่งใสใหม่ตามชื่อเรื่องทุกคลิป
+
+`run` ใช้ Google Gemini 3.8 TTS สร้างเสียงจากบทและคำกำกับที่เขียนไว้ ส่งข้อความเท่านั้น แล้วใช้ Whisper ในเครื่องจัดซับ ไทยเริ่ม 140 px และมีซับอังกฤษพร้อม CTA “ใครสนใจ กดตะกร้าด้านล่างได้เลยนะ” รักษาความเร็วพูด 1 เท่า ใช้คลื่นเสียงกับจุดเริ่มคำจัดช่วงพักให้พอดี ตรวจทุกเฟรมและเล่น MP4 จากหลักฐานคู่ UI/API ก่อน `export` ใช้ [คู่มือคลิปเดี่ยว](../../../docs/SINGLE_TAKE_WORKFLOW.md) สำหรับการเขียนบท ทำปก กลับมารันต่อ และเปลี่ยนเทก
+
 ## Varied Multi-Source Outputs
 
 When each piece must be used once across outputs from one input folder, use `scripts/nonrepeat_workflow.py` for the whole batch. Set the duration and reserve guarded source ranges with `plan`. Call `run` to cut one temporary file per piece, lock the silent picture, record consumption, and remove used temporary files. Review the locked picture and write narration and subtitles for its timing. Pass the cover, audio and subtitle files with the reference picture SHA-256 to `finish --assets`. Use `plan --picture-only` for intentionally silent delivery.

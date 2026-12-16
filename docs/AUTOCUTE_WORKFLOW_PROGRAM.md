@@ -9,6 +9,8 @@
 
 This document describes the supported program for starting, checking, resuming, adopting, and delivering a picture-first AutoCute run. Use this entry point for a new batch or a stopped run. It owns the run identity, persists checkpoints, serializes writers, records subprocess logs, and checks each deliverable before it advances. The lower-level commands remain available for diagnosis; operators should use the program commands below for routine production.
 
+สำหรับงานที่ใช้ภาพต่อเนื่องจากต้นฉบับหนึ่งไฟล์ ให้ใช้ `single_take_workflow.py` ตาม [คู่มือ Workflow คลิปเดี่ยว](SINGLE_TAKE_WORKFLOW.md)
+
 ## 1. What the program guarantees
 
 | Risk from a manual run | Program behavior | Evidence written |
