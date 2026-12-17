@@ -30,6 +30,8 @@ py -3.11 scripts/autocute.py [command] [flags...]
 
 ## 2. ตารางแฟล็กทั้งหมดแบ่งตามหมวดหมู่
 
+งานหลังพากย์ที่ต้องการ MP4 สองชุด ใช้ `py -3.11 scripts/cta_two_sets_workflow.py --input <โฟลเดอร์ MP4>` เพื่อส่งชุดมีคำชวนกดตะกร้าและชุดตัดคำชวนทั้งเสียงกับซับ [เงื่อนไขอินพุต ตัวเลือก และวิธีตรวจ](CTA_TWO_SETS_WORKFLOW.md)
+
 ### 2.1 Core I/O, Presets, Variants, Matrix, Timeline & SKU
 
 | Flag | Type / Choices | Default | คำอธิบาย |

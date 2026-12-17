@@ -43,6 +43,7 @@
 | **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** | สถาปัตยกรรมภายในเชิงลึกครบ **29 โมดูล**, อัลกอริทึมเสียง/ภาพ/ซับ/อนิเมชั่น และ Smart 3-Tier Cache |
 | **[docs/SHOPEE_TEXT_WORKFLOW.md](docs/SHOPEE_TEXT_WORKFLOW.md)** | รับโฟลเดอร์ เติมข้อความในกรอบกลาง 3:4 คงเวลาเฟรมและเสียงเดิม พร้อมตรวจและส่งออก MP4 |
 | **[docs/SINGLE_TAKE_WORKFLOW.md](docs/SINGLE_TAKE_WORKFLOW.md)** | คลิปเดี่ยวคงเวลาและจำนวนเฟรม ตั้งจังหวะซูม เขียนบทขายจากสินค้าจริง Google TTS 3.8 ซับไทย–อังกฤษ CTA และส่ง MP4 |
+| **[docs/CTA_TWO_SETS_WORKFLOW.md](docs/CTA_TWO_SETS_WORKFLOW.md)** | รับโฟลเดอร์ MP4 ที่พากย์แล้ว ทำชุดมี CTA กับชุดตัดเสียงและซับ CTA พร้อมเปิดตรวจทั้งสองชุด |
 | **[docs/AUTOCUTE_WORKFLOW_PROGRAM.md](docs/AUTOCUTE_WORKFLOW_PROGRAM.md)** | โปรแกรม `start/status/resume/adopt`, checkpoint, lock, source hash, gates, recovery, รายงานคู่ UI/API และวิธีทดสอบ |
 | **[docs/REBUILD_FROM_FOOTAGE.md](docs/REBUILD_FROM_FOOTAGE.md)** | ขั้นตัดภาพก่อน เขียนบท/เจนปกทีหลัง พากย์ ซับสองภาษา ตรวจและส่งออก |
 | **[docs/RELIABILITY_AND_PLATFORM_UPGRADES.md](docs/RELIABILITY_AND_PLATFORM_UPGRADES.md)** | **อัปเกรดแพลตฟอร์ม 10 ข้อแบบละเอียด**: path sanitize, ApiKeyRing, frames, Whisper warm, parallel TTS, usage ledger, preset validate, TypedDict, integration tests, pipeline split |
